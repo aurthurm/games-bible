@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "prepared_at": "2026-10-08",
+  "files": [
+    {
+      "path": "00-START-HERE.md",
+      "bytes": 6163,
+      "sha256": "6980a38d533bf57247bbdf1505adbe387aabb76bf7b5aa2469a58723b53d6b80"
+    },
+    {
+      "path": "01-product-strategy.md",
+      "bytes": 5685,
+      "sha256": "6ff7b437b5eaea650b1aebf581a06d3b9644f8d5642ceee3cd7bc54a54ed34ee"
+    },
+    {
+      "path": "02-all-50-games.md",
+      "bytes": 37316,
+      "sha256": "8b44fe132bcd1b692c3d9bb6a1c40b77407f94123e496ac771b6c9c94dd57ee3"
+    },
+    {
+      "path": "03-ui-screen-flows.md",
+      "bytes": 12497,
+      "sha256": "f74e1bcb992d7dc5a8b428789874b56e951319f6bcb78a5dd3a538075dc632ad"
+    },
+    {
+      "path": "04-design-system-accessibility.md",
+      "bytes": 5060,
+      "sha256": "9b95c1db1876cff6ff4243fd021cabe61510cfcbda38fbf0aef2a4f6cfd142e0"
+    },
+    {
+      "path": "05-mobile-architecture.md",
+      "bytes": 7863,
+      "sha256": "211870233abd692624ab4c866f71343e11e63ca4f014c7998a556648540f0eb5"
+    },
+    {
+      "path": "06-backend-architecture.md",
+      "bytes": 7265,
+      "sha256": "e0bbc25fd3fb6d97f7a2ef04abd05d04d0e8d8affaa3e46d8e18daeca9c3fcbd"
+    },
+    {
+      "path": "07-data-model-api-contracts.md",
+      "bytes": 9160,
+      "sha256": "2692289b0737a3e165bff021020288b53bf3382b68222f97fb7b509ddefa511e"
+    },
+    {
+      "path": "08-bible-import-content-pipeline.md",
+      "bytes": 6919,
+      "sha256": "dc1a2700e72352857de8651974332376ec47d3d6d835a82c00f5af2dab713d6b"
+    },
+    {
+      "path": "09-ai-voice-personalisation.md",
+      "bytes": 6810,
+      "sha256": "b26da7ec309c052d2f1b1470cede0fd74bf55fb0c765337f7908654eebd1f320"
+    },
+    {
+      "path": "10-multiplayer-tournaments.md",
+      "bytes": 5956,
+      "sha256": "3684ebe893e5900acb5e00fabe7dd38f23d7f0546e56e5e21822c22e841331c5"
+    },
+    {
+      "path": "11-monetisation-subscriptions.md",
+      "bytes": 6181,
+      "sha256": "f1e4cc53fbd9f0b783afe46114a58ef84ce0fb033f0639e1364d39871451113e"
+    },
+    {
+      "path": "12-diamonds-gifting-payouts.md",
+      "bytes": 9914,
+      "sha256": "05b3833d88820bbaa50f1684bab819cf3c26eeb736f60d477476f5fc9e6037ab"
+    },
+    {
+      "path": "13-creators-revenue-share.md",
+      "bytes": 5994,
+      "sha256": "0219e08daac840418d6b904b920591025bbcdf3e971f44e81b12624152b6231f"
+    },
+    {
+      "path": "14-safety-privacy-security-rights.md",
+      "bytes": 8326,
+      "sha256": "ef29b6789cbcee882bb0bfb1d76b28fa9d3f72188228f650870249ee29eee719"
+    },
+    {
+      "path": "15-infrastructure-quality-operations.md",
+      "bytes": 6690,
+      "sha256": "72fb66ad348a1fb3b97ffb9f650b55d0bf8a5c6ecab4d4a1644266186e3e0e1d"
+    },
+    {
+      "path": "16-roadmap-team-budget.md",
+      "bytes": 6439,
+      "sha256": "0747bbb3c57526b078dbaeb36fdfe8924ba71b63c9c5b370c6b35b882315c393"
+    },
+    {
+      "path": "17-growth-analytics-financial-model.md",
+      "bytes": 8387,
+      "sha256": "574aca105c7bdc82dcabfb8818287dff8ed6eb7c6688bfa32dcb26b06035a5eb"
+    },
+    {
+      "path": "18-delivery-backlog-acceptance.md",
+      "bytes": 5909,
+      "sha256": "ae34b3a35e40e5565f6646c960c29a1a2ce1b48ae733840d9c07fe09f25435df"
+    },
+    {
+      "path": "19-decisions-sources-open-questions.md",
+      "bytes": 6730,
+      "sha256": "5a721578c11b10795cee1f9a7cba3814f8920cf072990b383f1042b960488641"
+    },
+    {
+      "path": "20-content-art-production.md",
+      "bytes": 5399,
+      "sha256": "b45e0e5dce7500fe7828b8985b934f1ea80e8f164e0c5d596acf50569e905150"
+    },
+    {
+      "path": "21-validation-and-review-notes.md",
+      "bytes": 2186,
+      "sha256": "b4a3176d518e3ae77e0c58b5f5cf334ce11cf51764e2416e4b00d4ebb2142bae"
+    },
+    {
+      "path": "BIBLE-GAMES-MASTER-PLAN.md",
+      "bytes": 184524,
+      "sha256": "7a331a24cbf49fc1ce6288683a3b05824f9107ae2b8ab5c049aaa45d4dd34d14"
+    },
+    {
+      "path": "game-catalogue.json",
+      "bytes": 35897,
+      "sha256": "415d3329e36a12353c65b881d868f1c0b88bfd9d5ba029fbc6098f2c45a1c372"
+    },
+    {
+      "path": "planning-model.csv",
+      "bytes": 497,
+      "sha256": "4c2496abcb28b7b947344b5721cf727e545aca9625bc98dea2f105e88e681bde"
+    },
+    {
+      "path": "source-audit.json",
+      "bytes": 1860,
+      "sha256": "ba2e56e72c15193956942c781d57a28663519528561e54478366dbd8373652e5"
+    },
+    {
+      "path": "visuals/mobile-screen-board.png",
+      "bytes": 961359,
+      "sha256": "234d0655e53f1253710f47bc8945181d5bbb36cf716d9a4f80cc1dbab3da0f18"
+    },
+    {
+      "path": "visuals/mobile-screen-board.svg",
+      "bytes": 52090,
+      "sha256": "78af9a87b8e7234db5e1389d1717f2275254c4d0533321194fd50c329ac3dd44"
+    },
+    {
+      "path": "visuals/ui-preview.html",
+      "bytes": 27171,
+      "sha256": "e41faac70c41a660ebb4b5fb28b56d3fd36e73001b4da1c1333052dbd86c8a24"
+    }
+  ]
+}

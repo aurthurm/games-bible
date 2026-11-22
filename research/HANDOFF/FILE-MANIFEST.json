@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-11-22",
+  "purpose": "Agent development handoff; original plan plus new instructions",
+  "files": [
+    {
+      "path": "00-START-HERE.md",
+      "sha256": "6980a38d533bf57247bbdf1505adbe387aabb76bf7b5aa2469a58723b53d6b80",
+      "bytes": 6163
+    },
+    {
+      "path": "01-product-strategy.md",
+      "sha256": "6ff7b437b5eaea650b1aebf581a06d3b9644f8d5642ceee3cd7bc54a54ed34ee",
+      "bytes": 5685
+    },
+    {
+      "path": "02-all-50-games.md",
+      "sha256": "8b44fe132bcd1b692c3d9bb6a1c40b77407f94123e496ac771b6c9c94dd57ee3",
+      "bytes": 37316
+    },
+    {
+      "path": "03-ui-screen-flows.md",
+      "sha256": "f74e1bcb992d7dc5a8b428789874b56e951319f6bcb78a5dd3a538075dc632ad",
+      "bytes": 12497
+    },
+    {
+      "path": "04-design-system-accessibility.md",
+      "sha256": "9b95c1db1876cff6ff4243fd021cabe61510cfcbda38fbf0aef2a4f6cfd142e0",
+      "bytes": 5060
+    },
+    {
+      "path": "05-mobile-architecture.md",
+      "sha256": "211870233abd692624ab4c866f71343e11e63ca4f014c7998a556648540f0eb5",
+      "bytes": 7863
+    },
+    {
+      "path": "06-backend-architecture.md",
+      "sha256": "e0bbc25fd3fb6d97f7a2ef04abd05d04d0e8d8affaa3e46d8e18daeca9c3fcbd",
+      "bytes": 7265
+    },
+    {
+      "path": "07-data-model-api-contracts.md",
+      "sha256": "2692289b0737a3e165bff021020288b53bf3382b68222f97fb7b509ddefa511e",
+      "bytes": 9160
+    },
+    {
+      "path": "08-bible-import-content-pipeline.md",
+      "sha256": "dc1a2700e72352857de8651974332376ec47d3d6d835a82c00f5af2dab713d6b",
+      "bytes": 6919
+    },
+    {
+      "path": "09-ai-voice-personalisation.md",
+      "sha256": "b26da7ec309c052d2f1b1470cede0fd74bf55fb0c765337f7908654eebd1f320",
+      "bytes": 6810
+    },
+    {
+      "path": "10-multiplayer-tournaments.md",
+      "sha256": "3684ebe893e5900acb5e00fabe7dd38f23d7f0546e56e5e21822c22e841331c5",
+      "bytes": 5956
+    },
+    {
+      "path": "11-monetisation-subscriptions.md",
+      "sha256": "f1e4cc53fbd9f0b783afe46114a58ef84ce0fb033f0639e1364d39871451113e",
+      "bytes": 6181
+    },
+    {
+      "path": "12-diamonds-gifting-payouts.md",
+      "sha256": "05b3833d88820bbaa50f1684bab819cf3c26eeb736f60d477476f5fc9e6037ab",
+      "bytes": 9914
+    },
+    {
+      "path": "13-creators-revenue-share.md",
+      "sha256": "0219e08daac840418d6b904b920591025bbcdf3e971f44e81b12624152b6231f",
+      "bytes": 5994
+    },
+    {
+      "path": "14-safety-privacy-security-rights.md",
+      "sha256": "ef29b6789cbcee882bb0bfb1d76b28fa9d3f72188228f650870249ee29eee719",
+      "bytes": 8326
+    },
+    {
+      "path": "15-infrastructure-quality-operations.md",
+      "sha256": "72fb66ad348a1fb3b97ffb9f650b55d0bf8a5c6ecab4d4a1644266186e3e0e1d",
+      "bytes": 6690
+    },
+    {
+      "path": "16-roadmap-team-budget.md",
+      "sha256": "0747bbb3c57526b078dbaeb36fdfe8924ba71b63c9c5b370c6b35b882315c393",
+      "bytes": 6439
+    },
+    {
+      "path": "17-growth-analytics-financial-model.md",
+      "sha256": "574aca105c7bdc82dcabfb8818287dff8ed6eb7c6688bfa32dcb26b06035a5eb",
+      "bytes": 8387
+    },
+    {
+      "path": "18-delivery-backlog-acceptance.md",
+      "sha256": "ae34b3a35e40e5565f6646c960c29a1a2ce1b48ae733840d9c07fe09f25435df",
+      "bytes": 5909
+    },
+    {
+      "path": "19-decisions-sources-open-questions.md",
+      "sha256": "5a721578c11b10795cee1f9a7cba3814f8920cf072990b383f1042b960488641",
+      "bytes": 6730
+    },
+    {
+      "path": "20-content-art-production.md",
+      "sha256": "b45e0e5dce7500fe7828b8985b934f1ea80e8f164e0c5d596acf50569e905150",
+      "bytes": 5399
+    },
+    {
+      "path": "21-validation-and-review-notes.md",
+      "sha256": "b4a3176d518e3ae77e0c58b5f5cf334ce11cf51764e2416e4b00d4ebb2142bae",
+      "bytes": 2186
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "79d7cb95fb4496a71d95e579fd5b6f90a0095dc3b95d168a3ec16e8450fa98f4",
+      "bytes": 4306
+    },
+    {
+      "path": "BIBLE-GAMES-MASTER-PLAN.md",
+      "sha256": "7a331a24cbf49fc1ce6288683a3b05824f9107ae2b8ab5c049aaa45d4dd34d14",
+      "bytes": 184524
+    },
+    {
+      "path": "HANDOFF/AGENT-KICKOFF-PROMPT.md",
+      "sha256": "4ec73fddbe285accb1e191cf85ecaf7304cd7a6c0f8d4152e56cae1d4ea21c5c",
+      "bytes": 1708
+    },
+    {
+      "path": "HANDOFF/DECISIONS.md",
+      "sha256": "cb636543739821dff9c0fc4b7c172b4113fbbb993295f25ddbbe38dceb45b5d0",
+      "bytes": 1408
+    },
+    {
+      "path": "HANDOFF/EXECUTION-PLAN.md",
+      "sha256": "758414404fb8792cd09fba491283f1ec861f83c1e74fb0b344a3a87222e00b0b",
+      "bytes": 4988
+    },
+    {
+      "path": "HANDOFF/MVP-ACCEPTANCE.md",
+      "sha256": "ec3e02126caece0208863d6e4c179a891df24cf571f735346de7a0ac24c68be6",
+      "bytes": 2505
+    },
+    {
+      "path": "HANDOFF/PROGRESS.md",
+      "sha256": "3c17dcbfba1694720494ae429d11af69b4275db26b0230aaf5088100df017d29",
+      "bytes": 1414
+    },
+    {
+      "path": "HANDOFF/RESEARCH-VERIFY.md",
+      "sha256": "cbae59ba95ac0150f016910d7b8eea478e44e416262991a47edfd1f09c53a8bd",
+      "bytes": 1681
+    },
+    {
+      "path": "README.md",
+      "sha256": "0323028429abe8c55055846c0fe2a23191ce7e6e152de33a26453a1bc430ec5b",
+      "bytes": 2834
+    },
+    {
+      "path": "content/source/README.md",
+      "sha256": "a009cd6dc0d18c06a6943e9a7b78d494d3af6c2a60d1e1e88b16e48df5494578",
+      "bytes": 479
+    },
+    {
+      "path": "content/source/bible-kjv-full.md",
+      "sha256": "855ff23080ab558a6869b2d0942443dac69a0590391d22937378a8eb434e624f",
+      "bytes": 4368529
+    },
+    {
+      "path": "game-catalogue.json",
+      "sha256": "415d3329e36a12353c65b881d868f1c0b88bfd9d5ba029fbc6098f2c45a1c372",
+      "bytes": 35897
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "012a6802fff1b5c2dd468b81a96b9ba707f21e7563e8b90664a877c8c13d89e8",
+      "bytes": 4804
+    },
+    {
+      "path": "planning-model.csv",
+      "sha256": "4c2496abcb28b7b947344b5721cf727e545aca9625bc98dea2f105e88e681bde",
+      "bytes": 497
+    },
+    {
+      "path": "scripts/install-handoff.sh",
+      "sha256": "dee03ef7e82ba8f828220e9fcd34675c899f42ecf304e8cbd9748157c16306a9",
+      "bytes": 440
+    },
+    {
+      "path": "source-audit.json",
+      "sha256": "ba2e56e72c15193956942c781d57a28663519528561e54478366dbd8373652e5",
+      "bytes": 1860
+    },
+    {
+      "path": "visuals/mobile-screen-board.png",
+      "sha256": "234d0655e53f1253710f47bc8945181d5bbb36cf716d9a4f80cc1dbab3da0f18",
+      "bytes": 961359
+    },
+    {
+      "path": "visuals/mobile-screen-board.svg",
+      "sha256": "78af9a87b8e7234db5e1389d1717f2275254c4d0533321194fd50c329ac3dd44",
+      "bytes": 52090
+    },
+    {
+      "path": "visuals/ui-preview.html",
+      "sha256": "e41faac70c41a660ebb4b5fb28b56d3fd36e73001b4da1c1333052dbd86c8a24",
+      "bytes": 27171
+    }
+  ]
+}

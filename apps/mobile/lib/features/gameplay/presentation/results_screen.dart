@@ -1,0 +1,75 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/providers.dart';
+import '../../scripture/evidence_sheet.dart';
+import '../application/play_session.dart';
+
+class ResultsScreen extends ConsumerWidget {
+  const ResultsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(playControllerProvider);
+    final pack = ref.watch(packProvider);
+    if (state.phase != PlayPhase.complete) {
+      return Scaffold(
+        body: Center(
+          child: FilledButton(onPressed: () => context.go('/'), child: const Text('Home')),
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Round complete')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        children: [
+          Text(
+            '${state.sessionXp} practice XP',
+            key: const Key('session-xp'),
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'This XP stays on this device. It is practice progress, not a ranked score, and paying cannot change it.',
+            style: TextStyle(fontSize: 16, height: 1.45),
+          ),
+          const SizedBox(height: 16),
+          for (final round in state.rounds)
+            Card(
+              child: ListTile(
+                title: Text(round.reference),
+                subtitle: Text(
+                  round.correct
+                      ? (round.duplicate ? 'Correct · already recorded' : 'Correct · ${round.xpGranted} XP')
+                      : 'Not quite · 0 XP',
+                ),
+                trailing: const Icon(Icons.menu_book),
+                onTap: () {
+                  final question = pack.tryById(round.questionId);
+                  if (question == null) return;
+                  showEvidenceSheet(context: context, pack: pack, question: question);
+                },
+              ),
+            ),
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('play-again'),
+            onPressed: () async {
+              await ref.read(playControllerProvider.notifier).startNew(exactMemory: state.exactMemory);
+              if (context.mounted) context.go('/play');
+            },
+            child: const Text('Play again'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            key: const Key('home'),
+            onPressed: () => context.go('/'),
+            child: const Text('Home'),
+          ),
+        ],
+      ),
+    );
+  }
+}

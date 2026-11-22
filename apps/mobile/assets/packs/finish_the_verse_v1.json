@@ -1,0 +1,391 @@
+{
+  "packId": "finish-the-verse-starter",
+  "revision": 1,
+  "gameId": "g01-finish-the-verse",
+  "engine": "answer",
+  "ruleVersion": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "language": "en",
+  "offline": true,
+  "practiceOnly": true,
+  "independentReview": false,
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-22",
+  "scoring": {
+    "correct": 100,
+    "correctWithHint": 60,
+    "incorrect": 0
+  },
+  "items": [
+    {
+      "id": "jhn-3-16-begotten",
+      "reference": "John 3:16",
+      "verseId": "kjv-pce-source-v1:JHN.3.16",
+      "book": "John",
+      "chapter": 3,
+      "verse": 16,
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 50,
+          "end": 58,
+          "answer": "begotten",
+          "aliases": [],
+          "options": [
+            "begotten",
+            "beloved",
+            "righteous",
+            "holy"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "gen-1-1-created",
+      "reference": "Genesis 1:1",
+      "verseId": "kjv-pce-source-v1:GEN.1.1",
+      "book": "Genesis",
+      "chapter": 1,
+      "verse": 1,
+      "text": "In the beginning God created the heaven and the earth.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 28,
+          "answer": "created",
+          "aliases": [],
+          "options": [
+            "created",
+            "imagined",
+            "copied",
+            "borrowed"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "php-4-13-strengtheneth",
+      "reference": "Philippians 4:13",
+      "verseId": "kjv-pce-source-v1:PHP.4.13",
+      "book": "Philippians",
+      "chapter": 4,
+      "verse": 13,
+      "text": "I can do all things through Christ which strengtheneth me.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 41,
+          "end": 54,
+          "answer": "strengtheneth",
+          "aliases": [],
+          "options": [
+            "strengtheneth",
+            "weakeneth",
+            "forsaketh",
+            "hideth"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "pro-3-5-heart",
+      "reference": "Proverbs 3:5",
+      "verseId": "kjv-pce-source-v1:PRO.3.5",
+      "book": "Proverbs",
+      "chapter": 3,
+      "verse": 5,
+      "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 33,
+          "end": 38,
+          "answer": "heart",
+          "aliases": [],
+          "options": [
+            "heart",
+            "mind",
+            "soul",
+            "hands"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-14-6-way-truth",
+      "reference": "John 14:6",
+      "verseId": "kjv-pce-source-v1:JHN.14.6",
+      "book": "John",
+      "chapter": 14,
+      "verse": 6,
+      "text": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 31,
+          "end": 34,
+          "answer": "way",
+          "aliases": [],
+          "options": [
+            "way",
+            "door",
+            "gate",
+            "road"
+          ]
+        },
+        {
+          "start": 40,
+          "end": 45,
+          "answer": "truth",
+          "aliases": [],
+          "options": [
+            "truth",
+            "light",
+            "law",
+            "hope"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "psa-23-1-shepherd-want",
+      "reference": "Psalm 23:1",
+      "verseId": "kjv-pce-source-v1:PSA.23.1",
+      "book": "Psalm",
+      "chapter": 23,
+      "verse": 1,
+      "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 35,
+          "end": 43,
+          "answer": "shepherd",
+          "aliases": [],
+          "options": [
+            "shepherd",
+            "king",
+            "priest",
+            "prophet"
+          ]
+        },
+        {
+          "start": 57,
+          "end": 61,
+          "answer": "want",
+          "aliases": [],
+          "options": [
+            "want",
+            "fear",
+            "hunger",
+            "wander"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "mic-6-8-justly-mercy",
+      "reference": "Micah 6:8",
+      "verseId": "kjv-pce-source-v1:MIC.6.8",
+      "book": "Micah",
+      "chapter": 6,
+      "verse": 8,
+      "text": "He hath shewed thee, O man, what [is] good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 94,
+          "end": 100,
+          "answer": "justly",
+          "aliases": [],
+          "options": [
+            "justly",
+            "proudly",
+            "loudly",
+            "secretly"
+          ]
+        },
+        {
+          "start": 114,
+          "end": 119,
+          "answer": "mercy",
+          "aliases": [],
+          "options": [
+            "mercy",
+            "gold",
+            "power",
+            "fame"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "mat-5-14-light-city",
+      "reference": "Matthew 5:14",
+      "verseId": "kjv-pce-source-v1:MAT.5.14",
+      "book": "Matthew",
+      "chapter": 5,
+      "verse": 14,
+      "text": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 11,
+          "end": 16,
+          "answer": "light",
+          "aliases": [],
+          "options": [
+            "light",
+            "salt",
+            "seed",
+            "sword"
+          ]
+        },
+        {
+          "start": 33,
+          "end": 37,
+          "answer": "city",
+          "aliases": [],
+          "options": [
+            "city",
+            "river",
+            "mountain",
+            "garden"
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-3-16-only-begotten",
+      "reference": "John 3:16",
+      "verseId": "kjv-pce-source-v1:JHN.3.16",
+      "book": "John",
+      "chapter": 3,
+      "verse": 16,
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 45,
+          "end": 58,
+          "answer": "only begotten",
+          "aliases": [
+            "only-begotten"
+          ],
+          "options": []
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "php-4-13-type-strengtheneth",
+      "reference": "Philippians 4:13",
+      "verseId": "kjv-pce-source-v1:PHP.4.13",
+      "book": "Philippians",
+      "chapter": 4,
+      "verse": 13,
+      "text": "I can do all things through Christ which strengtheneth me.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 41,
+          "end": 54,
+          "answer": "strengtheneth",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jos-1-9-dismayed",
+      "reference": "Joshua 1:9",
+      "verseId": "kjv-pce-source-v1:JOS.1.9",
+      "book": "Joshua",
+      "chapter": 1,
+      "verse": 9,
+      "text": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God [is] with thee whithersoever thou goest.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 91,
+          "end": 99,
+          "answer": "dismayed",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "psa-119-105-lamp",
+      "reference": "Psalm 119:105",
+      "verseId": "kjv-pce-source-v1:PSA.119.105",
+      "book": "Psalm",
+      "chapter": 119,
+      "verse": 105,
+      "text": "NUN. Thy word [is] a lamp unto my feet, and a light unto my path.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 25,
+          "answer": "lamp",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-1-1-withdrawn",
+      "reference": "John 1:1",
+      "verseId": "kjv-pce-source-v1:JHN.1.1",
+      "book": "John",
+      "chapter": 1,
+      "verse": 1,
+      "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 7,
+          "end": 16,
+          "answer": "beginning",
+          "aliases": [],
+          "options": [
+            "beginning",
+            "ending",
+            "middle",
+            "evening"
+          ]
+        }
+      ],
+      "withdrawn": true,
+      "withdrawnReason": "Withdrawn before publication. This item is kept in the pack so the game can prove unpublished questions are never served."
+    }
+  ]
+}

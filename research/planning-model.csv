@@ -1,0 +1,6 @@
+scenario,illustrative_consumer_mau,individual_payers,family_paying_accounts,group_payers,individual_monthly_arpa_usd,family_monthly_arpa_usd,group_monthly_arpa_usd,gross_mrr_usd,annualised_recurring_revenue_usd
+Pilot,5000,100,20,0,3.25,6,19,445.0,5340.0
+Early traction,20000,600,100,10,3.25,6,19,2740.0,32880.0
+Established niche,60000,2000,300,50,3.25,6,19,9250.0,111000.0
+Growth,150000,6000,1000,150,3.25,6,19,28350.0,340200.0
+Large outcome,400000,16000,2500,400,3.25,6,19,74600.0,895200.0

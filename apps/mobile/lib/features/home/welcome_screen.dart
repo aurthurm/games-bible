@@ -1,0 +1,174 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../design_system/bible_theme.dart';
+import '../gameplay/application/play_session.dart';
+import '../gameplay/domain/finish_the_verse.dart';
+
+class WelcomeScreen extends ConsumerStatefulWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
+  var _exactMemory = false;
+  var _busy = false;
+
+  Future<void> _start({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(playControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) {
+      await controller.startNew(exactMemory: _exactMemory);
+    }
+    if (!mounted) return;
+    final phase = ref.read(playControllerProvider).phase;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    if (phase == PlayPhase.complete) {
+      context.go('/results');
+    } else {
+      context.go('/play');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final home = ref.watch(homeSnapshotProvider);
+    final pack = ref.watch(packProvider);
+    return Scaffold(
+      body: SafeArea(
+        child: home.when(
+          loading: () => const Padding(
+            padding: EdgeInsets.all(20),
+            child: Text('Loading practice…'),
+          ),
+          error: (error, stack) => Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Progress could not be read on this device.'),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => ref.invalidate(homeSnapshotProvider),
+                  child: const Text('Try again'),
+                ),
+              ],
+            ),
+          ),
+          data: (snapshot) {
+            final checkpoint = snapshot.checkpoint;
+            final inProgress = checkpoint != null && !checkpoint.completed;
+            final finished = checkpoint != null && checkpoint.completed;
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+              children: [
+                const _OfflineBadge(),
+                const SizedBox(height: 16),
+                Text('Bible Games', style: Theme.of(context).textTheme.headlineMedium),
+                const SizedBox(height: 8),
+                const Text(
+                  'Finish the Verse',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Fill in the missing words, then read the verse they came from. This round is untimed and stays on this device.',
+                  style: TextStyle(fontSize: 16, height: 1.5),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
+                      style: const TextStyle(fontSize: 14, height: 1.45, color: BibleColors.muted),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  key: const Key('exact-memory'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Exact memory'),
+                  subtitle: Text(
+                    _exactMemory ? exactMemoryRules : practiceRules,
+                    style: const TextStyle(fontSize: 14, height: 1.4, color: BibleColors.muted),
+                  ),
+                  value: _exactMemory,
+                  onChanged: _busy ? null : (value) => setState(() => _exactMemory = value),
+                ),
+                if (inProgress) ...[
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    key: const Key('resume'),
+                    onPressed: _busy ? null : () => _start(resume: true),
+                    child: const Text('Resume this round'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    key: const Key('start-over'),
+                    onPressed: _busy ? null : () => _start(resume: false),
+                    child: const Text('Start over'),
+                  ),
+                ] else ...[
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    key: const Key('play-now'),
+                    onPressed: _busy ? null : () => _start(resume: false),
+                    child: Text(finished ? 'Play again' : 'Play now'),
+                  ),
+                  if (finished)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: OutlinedButton(
+                        key: const Key('round-summary'),
+                        onPressed: _busy ? null : () => _start(resume: true),
+                        child: const Text('Round summary'),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 8),
+                TextButton(
+                  key: const Key('progress-link'),
+                  onPressed: () => context.push('/progress'),
+                  child: Text(
+                    snapshot.mastered == 0
+                        ? 'Your progress'
+                        : '${snapshot.mastered} verses practiced · ${snapshot.totalXp} XP',
+                  ),
+                ),
+                TextButton(
+                  key: const Key('about-link'),
+                  onPressed: () => context.push('/about'),
+                  child: const Text('What is turned off'),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _OfflineBadge extends StatelessWidget {
+  const _OfflineBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      children: [
+        Icon(Icons.offline_pin, color: BibleColors.primary, size: 20),
+        SizedBox(width: 8),
+        Text('On this device', style: TextStyle(color: BibleColors.primary, fontWeight: FontWeight.w700)),
+      ],
+    );
+  }
+}

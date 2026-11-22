@@ -1,0 +1,139 @@
+"""Prove the Finish the Verse pack quotes the supplied KJV source exactly."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from kjv_md import parse_kjv_markdown  # noqa: E402
+
+SOURCE = ROOT / "research" / "content" / "source" / "bible-kjv-full.md"
+AUDIT = ROOT / "research" / "source-audit.json"
+PACK = ROOT / "apps" / "mobile" / "assets" / "packs" / "finish_the_verse_v1.json"
+
+CANONICAL_SOURCE_NAMES = [
+    "Genesis",
+    "Exodus",
+    "Leviticus",
+    "Numbers",
+    "Deuteronomy",
+    "Joshua",
+    "Judges",
+    "Ruth",
+    "1 Samuel",
+    "2 Samuel",
+    "1 Kings",
+    "2 Kings",
+    "1 Chronicles",
+    "2 Chronicles",
+    "Ezra",
+    "Nehemiah",
+    "Esther",
+    "Job",
+    "Psalm",
+    "Proverbs",
+    "Ecclesiastes",
+    "Song of Solomon",
+    "Isaiah",
+    "Jeremiah",
+    "Lamentations",
+    "Ezekiel",
+    "Daniel",
+    "Hosea",
+    "Joel",
+    "Amos",
+    "Obadiah",
+    "Jonah",
+    "Micah",
+    "Nahum",
+    "Habakkuk",
+    "Zephaniah",
+    "Haggai",
+    "Zechariah",
+    "Malachi",
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Romans",
+    "1 Corinthians",
+    "2 Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "1 Thessalonians",
+    "2 Thessalonians",
+    "1 Timothy",
+    "2 Timothy",
+    "Titus",
+    "Philemon",
+    "Hebrews",
+    "James",
+    "1 Peter",
+    "2 Peter",
+    "1 John",
+    "2 John",
+    "3 John",
+    "Jude",
+    "Revelation",
+]
+
+WORD = re.compile(r"[A-Za-z']+")
+
+
+class FinishTheVersePackTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.audit = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.verses = parse_kjv_markdown(SOURCE)
+        cls.pack = json.loads(PACK.read_text(encoding="utf-8"))
+
+    def test_source_hash_and_canonical_books(self) -> None:
+        digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+        self.assertEqual(digest, self.audit["md_sha256"])
+        self.assertEqual(len(self.verses), self.audit["verses"])
+        books = {book for book, _, _ in self.verses}
+        self.assertEqual(books, set(CANONICAL_SOURCE_NAMES))
+        self.assertEqual(len(CANONICAL_SOURCE_NAMES), 66)
+        self.assertNotEqual(self.audit["input_book_order"], CANONICAL_SOURCE_NAMES)
+
+    def test_pack_quotes_are_exact_and_unambiguous(self) -> None:
+        self.assertEqual(self.pack["rightsStatus"], "unresolved-not-for-public-distribution")
+        self.assertFalse(self.pack["independentReview"])
+        self.assertTrue(self.pack["practiceOnly"])
+        self.assertEqual(self.pack["scoring"], {"correct": 100, "correctWithHint": 60, "incorrect": 0})
+        active_kinds: dict[str, int] = {}
+        for item in self.pack["items"]:
+            text = self.verses[(item["book"], item["chapter"], item["verse"])]
+            self.assertEqual(item["text"], text)
+            if item["withdrawn"]:
+                self.assertTrue(item["withdrawnReason"])
+                continue
+            active_kinds[item["kind"]] = active_kinds.get(item["kind"], 0) + 1
+            verse_words = {match.group(0).casefold() for match in WORD.finditer(text)}
+            for blank in item["blanks"]:
+                self.assertEqual(text[blank["start"] : blank["end"]], blank["answer"])
+                if item["kind"] == "typed-recall":
+                    self.assertEqual(blank["options"], [])
+                    continue
+                self.assertIn(blank["answer"], blank["options"])
+                self.assertEqual(len(blank["options"]), 4)
+                for option in blank["options"]:
+                    if option != blank["answer"]:
+                        self.assertNotIn(option.casefold(), verse_words)
+        self.assertGreaterEqual(active_kinds.get("select-one", 0), 2)
+        self.assertGreaterEqual(active_kinds.get("select-multiple", 0), 2)
+        self.assertGreaterEqual(active_kinds.get("typed-recall", 0), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

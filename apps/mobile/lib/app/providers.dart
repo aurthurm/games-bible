@@ -1,0 +1,102 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/gameplay/application/play_session.dart';
+import '../features/gameplay/domain/finish_the_verse.dart';
+import '../features/progress/progress_store.dart';
+
+final packProvider = Provider<FinishTheVersePack>((ref) {
+  throw StateError('FinishTheVersePack was not loaded');
+});
+
+final progressStoreProvider = Provider<ProgressStore>((ref) {
+  throw StateError('ProgressStore was not opened');
+});
+
+final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
+  final store = ref.watch(progressStoreProvider);
+  return HomeSnapshot(
+    checkpoint: await store.loadCheckpoint(),
+    totalXp: await store.totalXp(),
+    mastered: await store.masteredCount(),
+  );
+});
+
+class HomeSnapshot {
+  const HomeSnapshot({
+    required this.checkpoint,
+    required this.totalXp,
+    required this.mastered,
+  });
+
+  final SessionCheckpoint? checkpoint;
+  final int totalXp;
+  final int mastered;
+}
+
+class PlayController extends Notifier<PlayViewState> {
+  PlaySession? _session;
+
+  PlaySession get _live {
+    return _session ??= PlaySession(
+      pack: ref.read(packProvider),
+      store: ref.read(progressStoreProvider),
+    );
+  }
+
+  @override
+  PlayViewState build() => PlayViewState.idle();
+
+  Future<void> startNew({required bool exactMemory}) async {
+    await _live.startNew(exactMemory: exactMemory);
+    state = _live.state;
+    ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<bool> resume() async {
+    final restored = await _live.resume();
+    state = _live.state;
+    return restored;
+  }
+
+  Future<void> useHint() async {
+    await _live.useHint();
+    state = _live.state;
+  }
+
+  void selectOption(int blankIndex, String option) {
+    _live.selectOption(blankIndex, option);
+    state = _live.state;
+  }
+
+  void setTyped(String value) {
+    _live.setTyped(value);
+    state = _live.state;
+  }
+
+  Future<void> submit() async {
+    await _live.submit();
+    state = _live.state;
+    ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<void> continueRound() async {
+    await _live.continueRound();
+    state = _live.state;
+  }
+
+  Future<void> pause() async {
+    await _live.pause();
+    state = _live.state;
+    ref.invalidate(homeSnapshotProvider);
+  }
+}
+
+final playControllerProvider = NotifierProvider<PlayController, PlayViewState>(
+  PlayController.new,
+);
+
+Future<FinishTheVersePack> loadBundledPack() async {
+  final raw = await rootBundle.loadString('assets/packs/finish_the_verse_v1.json');
+  return FinishTheVersePack.fromJsonString(raw);
+}

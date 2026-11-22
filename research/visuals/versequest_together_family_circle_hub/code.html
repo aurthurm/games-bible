@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fdf8ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#6f7976","on-surface-variant":"#3f4946","surface":"#fdf8ff","secondary":"#7f5700","on-tertiary-fixed":"#002112","on-secondary-fixed":"#281900","on-secondary-container":"#6f4b00","on-primary-fixed":"#00201c","surface-container":"#f1ebff","on-surface":"#1c192c","surface-tint":"#22695f","on-tertiary-container":"#85d9aa","primary-container":"#135e54","tertiary-fixed":"#a0f4c3","on-secondary":"#ffffff","primary-fixed-dim":"#90d3c6","on-primary":"#ffffff","inverse-primary":"#90d3c6","tertiary-container":"#00603c","tertiary":"#00462b","on-background":"#1c192c","surface-container-high":"#ebe5ff","on-tertiary":"#ffffff","outline-variant":"#bfc9c5","surface-container-highest":"#e6dffa","primary-fixed":"#abf0e2","inverse-on-surface":"#f4eeff","on-secondary-fixed-variant":"#604100","tertiary-fixed-dim":"#84d8a9","on-tertiary-fixed-variant":"#005233","on-error":"#ffffff","surface-variant":"#e6dffa","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-primary-fixed-variant":"#005047","surface-container-low":"#f7f1ff","inverse-surface":"#312e42","on-error-container":"#93000a","secondary-fixed":"#ffdeae","surface-bright":"#fdf8ff","secondary-fixed-dim":"#fdba45","primary":"#00453d","surface-dim":"#ddd6f1","secondary-container":"#fdba45","background":"#fdf8ff","on-primary-container":"#91d5c8","error":"#ba1a1a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.25rem","space-sm":"0.5rem","margin-tablet":"2rem","gutter":"1rem","gutter-tablet":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2.25rem","space-lg":"1.5rem"},"fontFamily":{"scripture-quote":["Newsreader"],"label-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Newsreader"],"headline-md":["Newsreader"],"tile-text":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Newsreader"],"scripture-quote-mobile":["Newsreader"],"headline-lg":["Newsreader"]},"fontSize":{"scripture-quote":["20px",{"lineHeight":"32px","letterSpacing":"0.01em","fontWeight":"400"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"700"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"0em","fontWeight":"500"}],"tile-text":["16px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"500"}],"scripture-quote-mobile":["18px",{"lineHeight":"28px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-full select-none"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="VerseQuest Icon Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XhG56-eygMrG1zPYyGI0BvuCL1bVtr7tg3y31X5jUYVjn4W7pW_EOlk9NBD7Ej7Xn-GTcHLGrGVZfMqi76OtH8YaXPi0sAB8giCSIDa-D0W5kTlvXhgdCvyHM-MHY0npLU5WKjuPb-R165mjhPvf8cmzkAlJz13AabcyirWvC5h4buMWKnJVvOLQPglX1X-UHVSqC0QDTB4E3WZMENruCW0YpWb1EAhRtIgs-L-WPU7uI14SqbET-8IKI"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md text-primary tracking-tight font-medium">VerseQuest</span><span class="font-label-sm text-label-sm text-on-surface-variant font-normal opacity-40">/</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Together &amp; Family Circle Hub</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Offline Ready • KJV</span></div></div></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1 bg-secondary-container/40 text-on-secondary-container px-2 py-1 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]"><span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span><span class="font-label-sm text-label-sm font-bold text-secondary">7d</span></div><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_6px_rgba(30,27,46,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp--zW7dlmNX4eUK81G0FaYlkZYtQLPcu7Iu3cvaQoNxLyqjQYLzRSx1V4pM80lxnJxBORrtaiuuJRCBkY0izemqpHX7OvBOrZh-U35kzN-UjwT9VfXEa0sRCaluRd0cdQWeHjlZbZOq24a54YiAx9H-KZXCAELJrbD1nI_vgq5SV2i6nrSpmY3BWxfrTv_9GY6aUWtW-8UceTV5IRYJezHcFpD0ZGiaf75pFZcGp3HBu5zMqWYTfg"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full px-margin pb-space-xl space-y-space-lg">
+<!-- Hub Atmosphere / Header Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="space-y-space-xs max-w-[80%]">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">diversity_1</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Sanctuary Circle</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Together &amp; Fellowship</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Discover and memorize sacred scripture with family and your study circle.
+        </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[26px]">groups_3</span>
+</div>
+</div>
+<!-- Ambient scripture accent cardlet -->
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/80 backdrop-blur rounded-lg p-space-sm flex items-center gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">format_quote</span>
+<p class="font-scripture-quote-mobile text-scripture-quote-mobile text-on-surface italic line-clamp-1">
+        “As iron sharpeneth iron; so a man sharpeneth the countenance of his friend.”
+      </p>
+<span class="font-label-sm text-label-sm text-secondary font-bold shrink-0">PROV 27:17</span>
+</div>
+</div>
+<!-- Aurthur's Family Circle Card (Parent-managed child & family environment) -->
+<div class="relative rounded-xl bg-surface-container-lowest p-space-md shadow-md space-y-space-md overflow-hidden">
+<!-- Subtle Golden Halo Gradient Background -->
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-secondary-container/30 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">family_restroom</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">The Musendame Family Circle</h2>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Level 4 Hearth • 4 Keepers Active</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">shield_with_heart</span>
+</div>
+<!-- Member Avatars Mosaic -->
+<div class="grid grid-cols-4 gap-2 pt-1 pb-1">
+<!-- Member 1: Aurthur -->
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low transition-transform active:scale-95">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Warm oil painting style portrait of a smiling African father named Aurthur, gentle devotional lighting, deep parchment warm tones, dignified portrait avatar for biblical family study" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClQ3DQ28xLZjnxe7y4dey0PlVAFv_H_pW-mpXW1WLoGNvmtSKshv-aLvI3JBJ2cb_vJqTc4UlZPQWUDG5MmLfbGBfvCBHg5U9WbEPF1wX0NMepaNLFu0UUHyZ9WbtTquRpzE_0LWbBEnQH9F_oziKBLTxKq1PF7Gi7jxGEJvHDLlnAqiOdI01XCyws4KR5K1X0Y9JaX8AHhvE8viBb6giWZtSdLPDLcnlYS8IAvfPrGwGV7xDt8pcX"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[10px]">key</span>
+</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface mt-1.5 font-bold truncate w-full">Aurthur</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Admin Dad</span>
+</div>
+<!-- Member 2: Sarah -->
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low transition-transform active:scale-95">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Warm portrait of a mother named Sarah with an illuminated gentle smile, archival devotional lighting, soft amber hues, biblical study companion avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSdul57MMEcJUynmdMwPkftgF7h5xTcrvFme2nroaw1ja1RjZUHMznVuSgvorbMcaIucHH2oCyO63P-RKAn3JNWYzOayul1s7gCkvHyx2S8seFhgm3MH6V1v_PMKgmMidUnLVrtA8k3lVJDfu3ISbZ4_6bOklfSjumFLV98kMijSqe067czS4CVB6qq7ZvyN_Yv-iFkIpL6oXKwItxQRUGrOKL_kfK6tPRM70qAbnuaum3zY5LrGJJ"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-tertiary"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface mt-1.5 font-bold truncate w-full">Sarah</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mom</span>
+</div>
+<!-- Member 3: Ethan -->
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low transition-transform active:scale-95">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Studio portrait sketch of a 9 year old inquisitive cheerful boy Ethan holding a wooden scriptural scroll, glowing rim light, warm papyrus palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADWAVxvbT6ANqgwCYBhoBZwXKpdcIskm6-2PpMIY4EF_OrGFBNjK1LAAr2ANgbMlU-hlOYjoDfujw8hv_heXvK-WqQ7LnIPOvAN1MjAZ7Muevriv9GxVVQ2Vw8WjT7QI00NwTGZu0b-eALgo2P1iraD2jno25fvSKdJYVDUKH9iNvHoqXe8_b41irGbXgxjXw7V611799l-gLYJyZnHhHHl5ZhYh5bzOpenMiZWJM2K2vYLHkJtNw0"/>
+<span class="absolute -bottom-1 -right-1 px-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[9px] font-bold">9</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface mt-1.5 font-bold truncate w-full">Ethan</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Jr Quest</span>
+</div>
+<!-- Member 4: Chloe -->
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low transition-transform active:scale-95">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Portrait illustration of a 12 year old girl Chloe with braided hair and an open illuminated parchment notebook, warm natural light, thoughtful scholar expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0xwdEa6UwMI6EVNH6snObNa7qwKrgp2v6bUefzxEJJEYxr0Das5gNe0zNLschCB3gdkQfyEXxbaFRj6nyVt7y17pyiWemP_aXjiOqiI2qUT61_SZ7FfPh9kXmSa_h0bE9ghYGVEr9a1cNwS3UDJ-hQaYTmG4ALgOtmmjGYV6ZU5jZDZ_x9ebYAoZgZ0HoDXY8ObCgEv3ZugVO5q077Mv0sv9V9MT3m45MG7hfh_1ZNFn8wSDhyIw2"/>
+<span class="absolute -bottom-1 -right-1 px-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[9px] font-bold">12</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface mt-1.5 font-bold truncate w-full">Chloe</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Scholar</span>
+</div>
+</div>
+<!-- Active Family Quest: Proverbs of Wisdom Challenge -->
+<div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Weekly Quest: Proverbs of Wisdom</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">14 / 20 Verses</span>
+</div>
+<!-- Visual Cooperative Progress Bar -->
+<div class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden flex relative">
+<div class="bg-primary h-full transition-all duration-500 rounded-full" style="width: 70%;"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-0.5">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+          Ethan added Prov 3:5 today!
+        </span>
+<span class="text-secondary font-semibold">3 Days Left</span>
+</div>
+</div>
+<!-- Parent Controls Trigger Button -->
+<button class="w-full h-12 bg-surface-container-high text-on-surface rounded-xl flex items-center justify-center gap-space-sm font-label-md text-label-md active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">lock_reset</span>
+<span>Manage Family Profiles &amp; Safety Controls</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+<!-- Private Asynchronous Challenges (Game G49 'Challenge a Friend') -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">swords</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Private Duels</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-bold">2 Active</span>
+</div>
+<!-- Card 1: Who Am I? Patriarchs Duel vs Brother Mark -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Brother Mark, middle-aged bearded scholar with cheerful expression, soft sepia archival tone, biblical fellowship teammate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnEx4DOpUXH-lLHYZ89A2DQk7-_CwghUSWP-ibRkTS8pNcba8vj3yYeUKdWz2pQyLHSfaqL4MmFRx_RjKPHgeVDvee9mWdX20IHmkUet-OvY1FholYN6OaGeDqUzNTTXCbLmT3_vbZ8I9Ukp8NvTu7y8oeUVEint00aVmbgN2qPx3c8zpegeKIpddPcbXDEHrVPdS4rqzWwiagaj42mxLelEdjlQdxc9n-dgUaFqDQ-jw6aSBW_wqg"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div>
+<h3 class="font-tile-text text-tile-text text-on-surface">Who Am I? Patriarchs Duel</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">vs. Brother Mark (Berean Circle)</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-[12px]">schedule</span> 14h left
+        </span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+<div class="space-y-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Game Status</span>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Your turn to guess • Round 4 of 5</p>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+</div>
+</div>
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl flex items-center justify-center gap-space-sm font-label-lg text-label-lg active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+<span>Play Round 4 Now</span>
+</button>
+</div>
+<!-- Card 2: Verse Scramble: Romans 8 vs Sarah M -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Sarah with warm smile, devotional linen headwrap, archival painting aesthetic, scriptural duel companion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6rBl2eEa6WL_JRj3HDkgFL9LV1sq_FBTF48jOynKn6ZbKtCQXI3uCRQPqZPHB9LwzwP3gE36fDipkbxNAyaZCyVh42RfeZ4bGaJEEUKNWXp-Dy8i2jBuDUGsxTBFpAB9EQSrtSJ_ahVjGZViGjJR4wp51DacS5_kWLj0OADsc_uToc1xRBnyDQorRvPfdXVHM_gZ_BeyzGtsadZ66pu6l4IF4SGTe57D9ak2Oz466hm0gm234ntzt"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div>
+<h3 class="font-tile-text text-tile-text text-on-surface">Verse Scramble: Romans 8</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">vs. Sarah M. (Completed)</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Solved
+        </span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Both finished! Score tied 480 - 480</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">100% Accuracy</span>
+</div>
+<button class="w-full h-11 bg-surface-container-high text-primary rounded-xl flex items-center justify-center gap-space-sm font-label-md text-label-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span>View Evidence Comparison</span>
+</button>
+</div>
+<!-- Create New Private Challenge Button -->
+<button class="w-full h-12 bg-secondary-container/30 text-on-secondary-container rounded-xl flex items-center justify-center gap-space-sm font-label-md text-label-md active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">share</span>
+<span>Create New Private Challenge &amp; Share Link</span>
+</button>
+</div>
+<!-- Hosted Group Rooms & Church Quizzes (Game G41 & G48) -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">meeting_room</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Hosted Study Rooms &amp; Quizzes</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Live Fellowship</span>
+</div>
+<!-- PIN Room Join Box -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Join Room with 6-Digit PIN</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Instant Sync</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-surface-container-low rounded-xl px-4 py-3 flex items-center justify-between">
+<input class="bg-transparent border-0 outline-none w-full font-tile-text text-tile-text text-on-surface tracking-widest placeholder:text-on-surface-variant/40 placeholder:tracking-normal" maxlength="6" placeholder="Enter PIN (e.g. 742 910)" type="text"/>
+<span class="material-symbols-outlined text-primary text-[20px]">pin</span>
+</div>
+<button class="h-12 px-5 bg-primary text-on-primary rounded-xl flex items-center justify-center font-label-md text-label-md active:scale-95 transition-transform shadow-sm">
+          Enter
+        </button>
+</div>
+</div>
+<!-- Host a Session & Templates Card -->
+<div class="rounded-xl bg-surface-container-high p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-tile-text text-tile-text text-on-surface">Host a Live Group Session</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lead your Sunday school or study cohort in real time</p>
+</div>
+<div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">broadcast_on_personal</span>
+</div>
+</div>
+<!-- Quick Session Templates Horizontal Scroll -->
+<div class="space-y-1.5 pt-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Quick Templates</span>
+<div class="grid grid-cols-1 gap-2">
+<!-- Template 1: Youth Group Weekly -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between active:scale-98 transition-transform cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/40 text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Youth Group Weekly</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">15 Rapid Verses • Speed &amp; Accuracy</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+<!-- Template 2: Sunday School Chapter Sprint -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between active:scale-98 transition-transform cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Sunday School Chapter Sprint</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gospel of John Clues • Team Play</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+<!-- Template 3: Family Evening Devotional -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between active:scale-98 transition-transform cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">candle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Family Evening Devotional</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reflective • No Timers • Audio Read-along</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cooperative Quests & Shared Study -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">neurology</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Cooperative Room Quests</h2>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary inline-block"></span> Untimed Play
+      </span>
+</div>
+<!-- Cooperative Quest Feature Card -->
+<div class="rounded-xl bg-surface-container-lowest overflow-hidden shadow-md">
+<!-- Atmospheric Quest Artwork -->
+<div class="relative h-36 w-full">
+<img class="w-full h-full object-cover" data-alt="Grand archaeological illustration of King Solomon's ancient temple archive chamber, cedar columns, illuminated golden menorahs, ancient vellum scrolls on stone pedestals, warm golden biblical atmosphere, digital matte painting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiOjPsilUYWTH3MARYqXQwUt00DasWeRV8NXxGzTcMHGY4xpPzVHAhR92pEmwImSyj1bi1OU1s9tguSlsqOosSZCr2iZPvxsEbC-nGoOdWJ5z78VKa_RQZidRY2XRsLvKyPjpWQ4_sEf_dDF72INapYOweL9YCx4hiQ0C49Kd5MGOyYbPZOZA8olP06R9LVK2ZzkfSoPgSkNkTR7hX69Di7PUike_zAWcyQuhvL5yhS6cSw9TIMcql"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-on-surface/70 backdrop-blur text-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">extension</span> 2-4 Players Shared Puzzle
+        </div>
+</div>
+<div class="p-space-md pt-2 space-y-space-sm">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Escape the Bible Room: Solomon’s Temple Archive</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Work together to decrypt 3 locked scripture chambers without time pressure. Assemble sacred architectural clues from 1 Kings.
+          </p>
+</div>
+<div class="flex items-center justify-between py-1 text-on-surface font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-[16px]">hourglass_disabled</span> Untimed
+            </span>
+<span class="text-on-surface-variant">•</span>
+<span class="text-on-surface-variant">Archival Difficulty II</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">4 Chambers Left</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-12 bg-primary text-on-primary rounded-xl flex items-center justify-center gap-space-sm font-label-md text-label-md active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+<span>Invite Circle &amp; Start</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-high text-on-surface rounded-xl flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">bookmark_add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Privacy & Safety Notice (Parent Peace of Mind) -->
+<div class="rounded-xl bg-surface-container-high/60 p-space-md flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Safe Circles Guaranteed</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Safe Circles • No unsolicited stranger messaging. All family duel invites and study circles require parent PIN approval and encrypted OS invites.
+      </p>
+</div>
+</div>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="h-20 px-2 flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-on-surface-variant transition-colors hover:text-primary" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">auto_awesome</span><span class="font-label-sm text-label-sm uppercase mt-1 tracking-wider">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-on-surface-variant transition-colors hover:text-primary" data-path="versequest-play-library" href="#"><span class="material-symbols-outlined text-[24px]">sports_esports</span><span class="font-label-sm text-label-sm uppercase mt-1 tracking-wider">Play</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-on-surface-variant transition-colors hover:text-primary" data-path="journey" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-sm text-label-sm uppercase mt-1 tracking-wider">Journey</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-on-surface-variant transition-colors hover:text-primary" data-path="together-family-circle-hub" href="#"><span class="material-symbols-outlined text-[24px]">groups</span><span class="font-label-sm text-label-sm uppercase mt-1 tracking-wider">Together</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-on-surface-variant transition-colors hover:text-primary" data-path="me" href="#"><span class="material-symbols-outlined text-[24px]">menu_book</span><span class="font-label-sm text-label-sm uppercase mt-1 tracking-wider">Me</span></a></div></nav></body></html>

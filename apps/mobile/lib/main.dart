@@ -1,0 +1,69 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app/providers.dart';
+import 'app/router.dart';
+import 'design_system/bible_theme.dart';
+import 'features/progress/progress_store.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  configureDatabaseFactory();
+  try {
+    final pack = await loadBundledPack();
+    final store = await SqliteProgressStore.openDefault();
+    runApp(
+      ProviderScope(
+        overrides: [
+          packProvider.overrideWithValue(pack),
+          progressStoreProvider.overrideWithValue(store),
+        ],
+        child: const BibleGamesApp(),
+      ),
+    );
+  } catch (error) {
+    runApp(StartupErrorApp(message: '$error'));
+  }
+}
+
+class BibleGamesApp extends ConsumerWidget {
+  const BibleGamesApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      title: 'Bible Games',
+      theme: bibleTheme(),
+      routerConfig: ref.watch(routerProvider),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class StartupErrorApp extends StatelessWidget {
+  const StartupErrorApp({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: bibleTheme(),
+      home: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Bible Games could not start', style: TextStyle(fontSize: 24)),
+                const SizedBox(height: 12),
+                Text(message),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
