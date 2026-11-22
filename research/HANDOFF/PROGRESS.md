@@ -24,6 +24,7 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Supplied markdown hash matches `source-audit.json` (`855ff23080ab558a6869b2d0942443dac69a0590391d22937378a8eb434e624f`). Parser finds 31,102 verses and the 66 canonical book names. File order is alphabetical, and the app does not use it.
 - [x] Finish the Verse: guest, offline, select / two blanks / typed recall, hint, evidence, pause and resume, local XP.
 - [x] Who Am I?: five passage-backed clues, aliases, same-name rejection, early answers worth more XP, no portraits.
+- [x] Verse Scramble: tap or drag tiles, repeated words, case and punctuation kept, phrase tiles for longer verses.
 - [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, and the play screen.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
@@ -40,10 +41,10 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:02 +28: All tests passed!
+00:02 +37: All tests passed!
 
-python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack -v
-Ran 3 tests in 0.102s
+python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack -v
+Ran 4 tests in 0.193s
 OK
 
 cd apps/mobile && flutter test integration_test/play_finish_the_verse_test.dart -d emulator-5554
@@ -56,4 +57,4 @@ The emulator check installed the debug APK on Android 17 and completed one Finis
 Toolchains seen here: Flutter 3.50.1, Dart 3.14.0, Python 3.14.6. An Android emulator (API 37) was connected. Node is installed, and no Expo app was created.
 
 ## Next blockers
-Public scripture rights and licensed portraits, then Verse Scramble, Find the Evidence, and Daily Five. A backend starts when competitive scoring, account sync, or billing is actually switched on.
+Public scripture rights and licensed portraits, then Find the Evidence and Daily Five. A backend starts when competitive scoring, account sync, or billing is actually switched on.

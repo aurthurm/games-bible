@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/gameplay/application/play_session.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
+import '../features/gameplay/domain/verse_scramble.dart';
 import '../features/gameplay/domain/who_am_i.dart';
 import '../features/progress/progress_store.dart';
 
@@ -18,11 +19,16 @@ final whoPackProvider = Provider<WhoAmIPack>((ref) {
   throw StateError('WhoAmIPack was not loaded');
 });
 
+final scramblePackProvider = Provider<VerseScramblePack>((ref) {
+  throw StateError('VerseScramblePack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   return HomeSnapshot(
     checkpoint: await store.loadCheckpoint(),
     whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
+    scrambleHome: scrambleHomeFrom(await store.loadGameCheckpoint(verseScrambleGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
   );
@@ -32,12 +38,14 @@ class HomeSnapshot {
   const HomeSnapshot({
     required this.checkpoint,
     required this.whoHome,
+    required this.scrambleHome,
     required this.totalXp,
     required this.mastered,
   });
 
   final SessionCheckpoint? checkpoint;
   final WhoHome whoHome;
+  final ScrambleHome scrambleHome;
   final int totalXp;
   final int mastered;
 }
@@ -112,4 +120,9 @@ Future<FinishTheVersePack> loadBundledPack() async {
 Future<WhoAmIPack> loadWhoAmIPack() async {
   final raw = await rootBundle.loadString('assets/packs/who_am_i_v1.json');
   return WhoAmIPack.fromJsonString(raw);
+}
+
+Future<VerseScramblePack> loadVerseScramblePack() async {
+  final raw = await rootBundle.loadString('assets/packs/verse_scramble_v1.json');
+  return VerseScramblePack.fromJsonString(raw);
 }

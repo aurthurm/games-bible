@@ -55,5 +55,23 @@ Guest, offline, untimed. No backend. Portraits stay off because no licensed like
 | G03-9 | Pause and resume keep the person and the open clue. Finish the Verse progress stays on its own checkpoint | Engine test and SQLite upgrade test |
 | G03-10 | Public release, portraits, payments, multiplayer, sync, and AI clues stay off | Pack flags and the on-screen portrait notice |
 
+## G11 Verse Scramble — local slice shipped 2026-11-22
+
+Guest, offline, untimed. No backend. Proof is `apps/mobile` `flutter test` and `tests/test_verse_scramble_pack.py`.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| G11-1 | A guest can start Verse Scramble without an account | Widget test taps Verse Scramble |
+| G11-2 | Tiles are the supplied verse, joined in order with single spaces | Pack test compares every verse to `bible-kjv-full.md` |
+| G11-3 | Repeated words are separate tiles, and swapping two identical words is still correct | Engine test on Genesis 1:1 `the` |
+| G11-4 | Case and punctuation stay on the tile. `And` is not `and`. `light:` is not `light.` | Engine test on Genesis 1:3 |
+| G11-5 | A correct order is 100 XP. One hint places the next tile and a correct finish is 60. A wrong order is 0 | Engine tests |
+| G11-6 | Submitting before every tile is placed is not a scored attempt | Engine test |
+| G11-7 | A miss does not block a later correct order. A second success adds 0 XP | Engine test |
+| G11-8 | The same seed deals the same three verses. A withdrawn verse is never dealt. The dealt order is not the original order | Engine test |
+| G11-9 | Pause and resume keep the tiles already placed | Engine test |
+| G11-10 | Tap places a tile. Drag onto the line does the same. The solved verse and verse id appear after checking | Widget test and the play screen |
+| G11-11 | Public release, payments, multiplayer, and AI segmentation stay off | Pack flags |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

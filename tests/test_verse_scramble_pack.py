@@ -1,0 +1,57 @@
+"""Prove Verse Scramble tiles quote the supplied KJV without changing words."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+import sys
+
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from kjv_md import parse_kjv_markdown  # noqa: E402
+
+SOURCE = ROOT / "research" / "content" / "source" / "bible-kjv-full.md"
+PACK = ROOT / "apps" / "mobile" / "assets" / "packs" / "verse_scramble_v1.json"
+
+
+class VerseScramblePackTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.verses = parse_kjv_markdown(SOURCE)
+        cls.pack = json.loads(PACK.read_text(encoding="utf-8"))
+
+    def test_tiles_match_the_source_and_keep_repeated_words(self) -> None:
+        self.assertFalse(self.pack["independentReview"])
+        self.assertTrue(self.pack["practiceOnly"])
+        self.assertEqual(self.pack["rightsStatus"], "unresolved-not-for-public-distribution")
+        self.assertEqual(
+            self.pack["scoring"],
+            {"correct": 100, "correctWithHint": 60, "incorrect": 0},
+        )
+        active = 0
+        for item in self.pack["items"]:
+            source = self.verses[(item["book"], item["chapter"], item["verse"])]
+            self.assertEqual(item["text"], source)
+            tiles = [token["text"] for token in item["tokens"]]
+            self.assertEqual(" ".join(tiles), source)
+            self.assertEqual(len(tiles), len({token["id"] for token in item["tokens"]}))
+            if item["withdrawn"]:
+                self.assertTrue(item["withdrawnReason"])
+            else:
+                active += 1
+        creation = [token["text"] for token in next(item for item in self.pack["items"] if item["id"] == "scramble-gen-1-1")["tokens"]]
+        self.assertGreater(creation.count("the"), 1)
+        marked = next(item for item in self.pack["items"] if item["id"] == "scramble-gen-1-3")
+        texts = [token["text"] for token in marked["tokens"]]
+        self.assertIn("And", texts)
+        self.assertIn("and", texts)
+        self.assertIn("light:", texts)
+        self.assertIn("light.", texts)
+        self.assertGreaterEqual(active, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

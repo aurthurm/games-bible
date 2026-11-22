@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
 import '../gameplay/application/play_session.dart';
+import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
 import '../gameplay/domain/finish_the_verse.dart';
+import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
@@ -34,6 +36,23 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       context.go('/who/results');
     } else {
       context.go('/who');
+    }
+  }
+
+  Future<void> _startScramble({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(verseScrambleControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    final phase = ref.read(verseScrambleControllerProvider).phase;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    if (phase == ScramblePhase.complete) {
+      context.go('/scramble/results');
+    } else {
+      context.go('/scramble');
     }
   }
 
@@ -189,6 +208,45 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         key: const Key('who-summary'),
                         onPressed: _busy ? null : () => _startWho(resume: true),
                         child: const Text('Who Am I? summary'),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 20),
+                const Text(
+                  'Verse Scramble',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Put the tiles back in the verse order. Repeated words stay separate, and capitals and punctuation count.',
+                  style: TextStyle(fontSize: 16, height: 1.5),
+                ),
+                const SizedBox(height: 8),
+                if (snapshot.scrambleHome == ScrambleHome.playing) ...[
+                  FilledButton(
+                    key: const Key('scramble-resume'),
+                    onPressed: _busy ? null : () => _startScramble(resume: true),
+                    child: const Text('Resume Verse Scramble'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    key: const Key('verse-scramble'),
+                    onPressed: _busy ? null : () => _startScramble(resume: false),
+                    child: const Text('Start Verse Scramble over'),
+                  ),
+                ] else ...[
+                  OutlinedButton(
+                    key: const Key('verse-scramble'),
+                    onPressed: _busy ? null : () => _startScramble(resume: false),
+                    child: const Text('Verse Scramble'),
+                  ),
+                  if (snapshot.scrambleHome == ScrambleHome.complete)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: OutlinedButton(
+                        key: const Key('scramble-summary'),
+                        onPressed: _busy ? null : () => _startScramble(resume: true),
+                        child: const Text('Verse Scramble summary'),
                       ),
                     ),
                 ],
