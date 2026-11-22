@@ -26,6 +26,7 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Who Am I?: five passage-backed clues, aliases, same-name rejection, early answers worth more XP, no portraits.
 - [x] Verse Scramble: tap or drag tiles, repeated words, case and punctuation kept, phrase tiles for longer verses.
 - [x] Find the Evidence: choose the passage that contains the claim's supporting span. Explanation mode stays off.
+- [x] Daily Bible Five: five-step playlist of the four engines, one local date, no makeup purchase.
 - [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, and the play screen.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
@@ -42,7 +43,7 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:02 +46: All tests passed!
+00:04 +51: All tests passed!
 
 python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack -v
 Ran 5 tests in 0.172s
@@ -58,4 +59,4 @@ The emulator check installed the debug APK on Android 17 and completed one Finis
 Toolchains seen here: Flutter 3.50.1, Dart 3.14.0, Python 3.14.6. An Android emulator (API 37) was connected. Node is installed, and no Expo app was created.
 
 ## Next blockers
-Public scripture rights and licensed portraits, then Daily Five. The four P0 engines are now playable locally. A backend starts when competitive scoring, account sync, or billing is actually switched on.
+The P0 game list is complete locally: four engines plus Daily Bible Five. Still outside this slice, and not started: public scripture rights, licensed portraits, accounts, sync, subscriptions, multiplayer, a large reviewed question bank, and an editorial withdraw path to other devices. A backend starts only when one of those server features is actually switched on.

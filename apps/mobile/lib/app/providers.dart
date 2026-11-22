@@ -77,6 +77,11 @@ class PlayController extends Notifier<PlayViewState> {
     ref.invalidate(homeSnapshotProvider);
   }
 
+  void beginPlaylist(VerseQuestion question, {required int seed}) {
+    _live.beginPlaylist(question, seed: seed);
+    state = _live.state;
+  }
+
   Future<bool> resume() async {
     final restored = await _live.resume();
     state = _live.state;

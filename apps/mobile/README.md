@@ -1,6 +1,6 @@
 # Bible Games mobile
 
-Local guest build of **Finish the Verse**, **Who Am I?**, **Verse Scramble**, and **Find the Evidence**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
+Local guest build of **Finish the Verse**, **Who Am I?**, **Verse Scramble**, **Find the Evidence**, and **Daily Bible Five**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
 
 Scripture on screen is copied from `research/content/source/bible-kjv-full.md` (Pure Cambridge Edition source). Public distribution is off until edition rights and a full text check are cleared. The in-app About screen lists the other features that stay off.
 
@@ -14,7 +14,7 @@ flutter test
 flutter run -d emulator-5554
 ```
 
-`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. **Find the Evidence** asks which passage supports a claim. Pause keeps each round separately. Practice XP is recorded once per correct answer.
+`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. **Find the Evidence** asks which passage supports a claim. **Daily Bible Five** plays one of each, then a second Who Am I?, for the local date. Pause keeps each round separately. Practice XP is recorded once per correct answer.
 
 On a desktop or CI machine without a phone, `flutter test` is the acceptance check. It does not need a device.
 
@@ -73,3 +73,11 @@ The same seed always deals the same six questions. Acceptance detail is in `rese
 - A correct passage is 100 practice XP. A wrong passage is 0. Choosing nothing is not scored.
 - A distractor must not contain the supporting span. A claim that more than one passage could support is withdrawn and not dealt.
 - Writing an explanation is off. A miss does not block a later correct choice. A second success adds 0.
+
+## Daily Bible Five
+
+- Five steps, in order: Finish the Verse, Who Am I?, Verse Scramble, Find the Evidence, and a second Who Am I?.
+- The same local date always deals the same five. Each step uses that game's existing screen and scoring.
+- Finishing a step returns to the trail. Finishing the day does not grant more XP if you open it again.
+- A missed day is replaced by today. It is not sold back.
+- The trail does not replace a saved round of the individual games.

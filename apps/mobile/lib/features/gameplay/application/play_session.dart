@@ -92,8 +92,10 @@ class PlaySession {
   final FinishTheVersePack pack;
   final ProgressStore store;
   PlayViewState state = PlayViewState.idle();
+  bool retainCheckpoint = true;
 
   Future<void> startNew({required bool exactMemory}) async {
+    retainCheckpoint = true;
     final seed = await store.takeNextSeed();
     final questions = sessionForSeed(pack, seed);
     state = PlayViewState(
@@ -110,6 +112,23 @@ class PlaySession {
       validationMessage: null,
     );
     await _persist();
+  }
+
+  void beginPlaylist(VerseQuestion question, {required int seed}) {
+    retainCheckpoint = false;
+    state = PlayViewState(
+      phase: PlayPhase.playing,
+      seed: seed,
+      exactMemory: false,
+      questions: [question],
+      index: 0,
+      hintUsed: false,
+      responses: const {},
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+      validationMessage: null,
+    );
   }
 
   Future<bool> resume() async {
@@ -246,7 +265,7 @@ class PlaySession {
   Future<void> pause() => _persist();
 
   Future<void> _persist() async {
-    if (state.phase == PlayPhase.idle) return;
+    if (!retainCheckpoint || state.phase == PlayPhase.idle) return;
     await store.saveCheckpoint(
       SessionCheckpoint(
         seed: state.seed,

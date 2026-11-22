@@ -205,8 +205,10 @@ class WhoAmISession {
   final WhoAmIPack pack;
   final ProgressStore store;
   WhoAmIState state = WhoAmIState.idle();
+  bool retainCheckpoint = true;
 
   Future<void> startNew() async {
+    retainCheckpoint = true;
     final seed = await store.takeNamedSeed(whoAmIGameId);
     state = WhoAmIState(
       phase: WhoPhase.playing,
@@ -222,6 +224,23 @@ class WhoAmISession {
       rounds: const [],
     );
     await _persist();
+  }
+
+  void beginPlaylist(WhoQuestion question, {required int seed}) {
+    retainCheckpoint = false;
+    state = WhoAmIState(
+      phase: WhoPhase.playing,
+      seed: seed,
+      questions: [question],
+      index: 0,
+      cluesRevealed: 1,
+      guessesLeft: whoAmIMaxGuesses,
+      draft: '',
+      notice: null,
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+    );
   }
 
   Future<bool> resume() async {
@@ -335,7 +354,7 @@ class WhoAmISession {
   Future<void> pause() => _persist();
 
   Future<void> _persist() async {
-    if (state.phase == WhoPhase.idle) return;
+    if (!retainCheckpoint || state.phase == WhoPhase.idle) return;
     await store.saveGameCheckpoint(whoAmIGameId, jsonEncode(state.toJson()));
   }
 }
@@ -357,6 +376,11 @@ class WhoAmIController extends Notifier<WhoAmIState> {
     await _live.startNew();
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  void beginPlaylist(WhoQuestion question, {required int seed}) {
+    _live.beginPlaylist(question, seed: seed);
+    state = _live.state;
   }
 
   Future<bool> resume() async {

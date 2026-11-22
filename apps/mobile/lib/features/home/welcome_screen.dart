@@ -308,6 +308,22 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       ),
                     ),
                 ],
+                const SizedBox(height: 20),
+                const Text(
+                  'Daily Bible Five',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'One trail of the four games already on this device. Today is free, and a missed day is not for sale.',
+                  style: TextStyle(fontSize: 16, height: 1.5),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  key: const Key('daily-five'),
+                  onPressed: _busy ? null : () => context.go('/daily'),
+                  child: const Text('Daily Bible Five'),
+                ),
                 const SizedBox(height: 8),
                 TextButton(
                   key: const Key('progress-link'),

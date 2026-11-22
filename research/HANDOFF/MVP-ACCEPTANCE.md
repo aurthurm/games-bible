@@ -91,5 +91,19 @@ Guest, offline, untimed. No backend. Choosing a passage is the round. Writing an
 | G28-10 | Pause and resume keep the selected passage | Engine test |
 | G28-11 | Explanation mode, public release, payments, and multiplayer stay off | Pack flag `explanationMode: false` and the on-screen notice |
 
+## G10 Daily Bible Five — local slice shipped 2026-11-22
+
+A playlist of the four released engines, not a fifth engine. Guest, offline, one local date. No backend and no payment to recover a missed day. Proof is `apps/mobile` `flutter test`.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| G10-1 | The trail is Finish the Verse, Who Am I?, Verse Scramble, Find the Evidence, then a second Who Am I? | Engine test of step kinds |
+| G10-2 | The same date deals the same five items. Another date has its own seed | Engine tests |
+| G10-3 | The two Who Am I? steps are different people. Withdrawn items are not dealt | Engine test |
+| G10-4 | Playing the first step uses the Finish the Verse screen and returns to the trail | Widget test |
+| G10-5 | That step does not erase a saved Finish the Verse round or consume its free-play seed | Engine test and widget test |
+| G10-6 | Completing the five records XP once. Recording again does not add XP | Engine test |
+| G10-7 | The screen says a missed day is not for sale | Widget test |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

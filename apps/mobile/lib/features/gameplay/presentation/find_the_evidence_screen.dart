@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../application/daily_five_session.dart';
 import '../application/find_the_evidence_session.dart';
 import '../domain/find_the_evidence.dart';
 
@@ -24,10 +25,11 @@ class FindTheEvidenceScreen extends ConsumerWidget {
         actions: [
           TextButton(
             key: const Key('evidence-pause'),
-            onPressed: () async {
-              await ref.read(findTheEvidenceControllerProvider.notifier).pause();
-              if (context.mounted) context.go('/');
-            },
+            onPressed: () => leaveToDailyOrHome(
+              ref,
+              context,
+              () => ref.read(findTheEvidenceControllerProvider.notifier).pause(),
+            ),
             child: const Text('Pause'),
           ),
         ],
@@ -43,10 +45,14 @@ class FindTheEvidenceScreen extends ConsumerWidget {
                         onPressed: () => ref.read(findTheEvidenceControllerProvider.notifier).submit(),
                         child: const Text('Check passage'),
                       )
-                    : FilledButton(
-                        key: const Key('evidence-continue'),
-                        onPressed: () => ref.read(findTheEvidenceControllerProvider.notifier).continueRound(),
-                        child: Text(state.index + 1 >= state.items.length ? 'See results' : 'Next claim'),
+                    : DailyContinueButton(
+                        correct: state.pending!.correct,
+                        xpGranted: state.pending!.xpGranted,
+                        fallback: FilledButton(
+                          key: const Key('evidence-continue'),
+                          onPressed: () => ref.read(findTheEvidenceControllerProvider.notifier).continueRound(),
+                          child: Text(state.index + 1 >= state.items.length ? 'See results' : 'Next claim'),
+                        ),
                       ),
               ),
             ),

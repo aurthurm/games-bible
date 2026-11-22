@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../application/daily_five_session.dart';
 import '../application/verse_scramble_session.dart';
 import '../domain/verse_scramble.dart';
 
@@ -24,10 +25,11 @@ class VerseScrambleScreen extends ConsumerWidget {
         actions: [
           TextButton(
             key: const Key('scramble-pause'),
-            onPressed: () async {
-              await ref.read(verseScrambleControllerProvider.notifier).pause();
-              if (context.mounted) context.go('/');
-            },
+            onPressed: () => leaveToDailyOrHome(
+              ref,
+              context,
+              () => ref.read(verseScrambleControllerProvider.notifier).pause(),
+            ),
             child: const Text('Pause'),
           ),
         ],
@@ -43,10 +45,14 @@ class VerseScrambleScreen extends ConsumerWidget {
                         onPressed: () => ref.read(verseScrambleControllerProvider.notifier).submit(),
                         child: const Text('Check order'),
                       )
-                    : FilledButton(
-                        key: const Key('scramble-continue'),
-                        onPressed: () => ref.read(verseScrambleControllerProvider.notifier).continueRound(),
-                        child: Text(state.index + 1 >= state.verses.length ? 'See results' : 'Next verse'),
+                    : DailyContinueButton(
+                        correct: state.pending!.correct,
+                        xpGranted: state.pending!.xpGranted,
+                        fallback: FilledButton(
+                          key: const Key('scramble-continue'),
+                          onPressed: () => ref.read(verseScrambleControllerProvider.notifier).continueRound(),
+                          child: Text(state.index + 1 >= state.verses.length ? 'See results' : 'Next verse'),
+                        ),
                       ),
               ),
             ),

@@ -190,8 +190,10 @@ class FindTheEvidenceSession {
   final FindTheEvidencePack pack;
   final ProgressStore store;
   EvidenceState state = EvidenceState.idle();
+  bool retainCheckpoint = true;
 
   Future<void> startNew() async {
+    retainCheckpoint = true;
     final seed = await store.takeNamedSeed(findTheEvidenceGameId);
     state = EvidenceState(
       phase: EvidencePhase.playing,
@@ -205,6 +207,21 @@ class FindTheEvidenceSession {
       rounds: const [],
     );
     await _persist();
+  }
+
+  void beginPlaylist(EvidenceItem item, {required int seed}) {
+    retainCheckpoint = false;
+    state = EvidenceState(
+      phase: EvidencePhase.playing,
+      seed: seed,
+      items: [item],
+      index: 0,
+      selectedPassageId: null,
+      notice: null,
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+    );
   }
 
   Future<bool> resume() async {
@@ -287,7 +304,7 @@ class FindTheEvidenceSession {
   Future<void> pause() => _persist();
 
   Future<void> _persist() async {
-    if (state.phase == EvidencePhase.idle) return;
+    if (!retainCheckpoint || state.phase == EvidencePhase.idle) return;
     await store.saveGameCheckpoint(findTheEvidenceGameId, jsonEncode(state.toJson()));
   }
 }
@@ -309,6 +326,11 @@ class FindTheEvidenceController extends Notifier<EvidenceState> {
     await _live.startNew();
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  void beginPlaylist(EvidenceItem item, {required int seed}) {
+    _live.beginPlaylist(item, seed: seed);
+    state = _live.state;
   }
 
   Future<bool> resume() async {

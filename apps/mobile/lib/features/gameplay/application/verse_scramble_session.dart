@@ -198,12 +198,19 @@ class VerseScrambleSession {
   final VerseScramblePack pack;
   final ProgressStore store;
   ScrambleState state = ScrambleState.idle();
+  bool retainCheckpoint = true;
 
   Future<void> startNew() async {
+    retainCheckpoint = true;
     final seed = await store.takeNamedSeed(verseScrambleGameId);
     final verses = scrambleSessionForSeed(pack, seed);
     state = _fresh(seed: seed, verses: verses, sessionXp: 0, rounds: const []);
     await _persist();
+  }
+
+  void beginPlaylist(ScrambleVerse verse, {required int seed}) {
+    retainCheckpoint = false;
+    state = _fresh(seed: seed, verses: [verse], sessionXp: 0, rounds: const []);
   }
 
   Future<bool> resume() async {
@@ -341,7 +348,7 @@ class VerseScrambleSession {
   }
 
   Future<void> _persist() async {
-    if (state.phase == ScramblePhase.idle) return;
+    if (!retainCheckpoint || state.phase == ScramblePhase.idle) return;
     await store.saveGameCheckpoint(verseScrambleGameId, jsonEncode(state.toJson()));
   }
 }
@@ -363,6 +370,11 @@ class VerseScrambleController extends Notifier<ScrambleState> {
     await _live.startNew();
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  void beginPlaylist(ScrambleVerse verse, {required int seed}) {
+    _live.beginPlaylist(verse, seed: seed);
+    state = _live.state;
   }
 
   Future<bool> resume() async {
