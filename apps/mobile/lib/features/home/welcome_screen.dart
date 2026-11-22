@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
 import '../gameplay/application/play_session.dart';
+import '../gameplay/application/who_am_i_session.dart';
 import '../gameplay/domain/finish_the_verse.dart';
+import '../gameplay/domain/who_am_i.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -17,6 +19,23 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   var _exactMemory = false;
   var _busy = false;
+
+  Future<void> _startWho({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(whoAmIControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    final phase = ref.read(whoAmIControllerProvider).phase;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    if (phase == WhoPhase.complete) {
+      context.go('/who/results');
+    } else {
+      context.go('/who');
+    }
+  }
 
   Future<void> _start({required bool resume}) async {
     if (_busy) return;
@@ -131,6 +150,45 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         key: const Key('round-summary'),
                         onPressed: _busy ? null : () => _start(resume: true),
                         child: const Text('Round summary'),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 20),
+                const Text(
+                  'Who Am I?',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Read up to five clues and name the person. An earlier answer is worth more practice XP. No portrait is shown.',
+                  style: TextStyle(fontSize: 16, height: 1.5),
+                ),
+                const SizedBox(height: 8),
+                if (snapshot.whoHome == WhoHome.playing) ...[
+                  FilledButton(
+                    key: const Key('who-resume'),
+                    onPressed: _busy ? null : () => _startWho(resume: true),
+                    child: const Text('Resume Who Am I?'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    key: const Key('who-am-i'),
+                    onPressed: _busy ? null : () => _startWho(resume: false),
+                    child: const Text('Start Who Am I? over'),
+                  ),
+                ] else ...[
+                  OutlinedButton(
+                    key: const Key('who-am-i'),
+                    onPressed: _busy ? null : () => _startWho(resume: false),
+                    child: const Text('Who Am I?'),
+                  ),
+                  if (snapshot.whoHome == WhoHome.complete)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: OutlinedButton(
+                        key: const Key('who-summary'),
+                        onPressed: _busy ? null : () => _startWho(resume: true),
+                        child: const Text('Who Am I? summary'),
                       ),
                     ),
                 ],

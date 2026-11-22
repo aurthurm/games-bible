@@ -67,6 +67,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/packs/finish_the_verse_v1.json
+    - assets/packs/who_am_i_v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

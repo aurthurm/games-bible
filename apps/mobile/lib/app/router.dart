@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/about/about_screen.dart';
 import '../features/gameplay/presentation/play_screen.dart';
 import '../features/gameplay/presentation/results_screen.dart';
+import '../features/gameplay/presentation/who_am_i_screen.dart';
 import '../features/home/welcome_screen.dart';
 import '../features/progress/progress_screen.dart';
 
@@ -13,6 +14,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: '/play', builder: (context, state) => const PlayScreen()),
       GoRoute(path: '/results', builder: (context, state) => const ResultsScreen()),
+      GoRoute(path: '/who', builder: (context, state) => const WhoAmIScreen()),
+      GoRoute(path: '/who/results', builder: (context, state) => const WhoAmIResultsScreen()),
       GoRoute(path: '/progress', builder: (context, state) => const ProgressScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
     ],

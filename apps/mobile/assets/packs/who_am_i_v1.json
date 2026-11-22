@@ -1,0 +1,451 @@
+{
+  "packId": "who-am-i-starter",
+  "revision": 1,
+  "gameId": "g03-who-am-i",
+  "engine": "clues",
+  "ruleVersion": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "language": "en",
+  "offline": true,
+  "practiceOnly": true,
+  "independentReview": false,
+  "portraits": false,
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-22",
+  "scoring": {
+    "byCluesRevealed": [
+      100,
+      80,
+      60,
+      40,
+      20
+    ],
+    "incorrect": 0,
+    "maxGuesses": 3
+  },
+  "items": [
+    {
+      "id": "who-joseph-son-of-jacob",
+      "identity": "Joseph son of Jacob",
+      "aliases": [
+        "Joseph"
+      ],
+      "rejected": [
+        "Joseph of Arimathea",
+        "Joseph the husband of Mary"
+      ],
+      "disambiguation": "Joseph son of Jacob, later set over Egypt. Not Joseph of Arimathea, and not Joseph the husband of Mary.",
+      "clues": [
+        {
+          "text": "His father loved him more than the other children because he was the son of his old age, and gave him a coat of many colours.",
+          "reference": "Genesis 37:3",
+          "book": "Genesis",
+          "chapter": 37,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:GEN.37.3",
+          "evidence": "Now Israel loved Joseph more than all his children, because he [was] the son of his old age: and he made him a coat of [many] colours."
+        },
+        {
+          "text": "Merchants lifted him out of a pit and sold him for twenty pieces of silver, and he was taken to Egypt.",
+          "reference": "Genesis 37:28",
+          "book": "Genesis",
+          "chapter": 37,
+          "verse": 28,
+          "verseId": "kjv-pce-source-v1:GEN.37.28",
+          "evidence": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty [pieces] of silver: and they brought Joseph into Egypt."
+        },
+        {
+          "text": "He told dreamers that interpretations belong to God, and he asked them to tell him their dreams.",
+          "reference": "Genesis 40:8",
+          "book": "Genesis",
+          "chapter": 40,
+          "verse": 8,
+          "verseId": "kjv-pce-source-v1:GEN.40.8",
+          "evidence": "And they said unto him, We have dreamed a dream, and [there is] no interpreter of it. And Joseph said unto them, [Do] not interpretations [belong] to God? tell me [them], I pray you."
+        },
+        {
+          "text": "Pharaoh set him over all the land of Egypt.",
+          "reference": "Genesis 41:41",
+          "book": "Genesis",
+          "chapter": 41,
+          "verse": 41,
+          "verseId": "kjv-pce-source-v1:GEN.41.41",
+          "evidence": "And Pharaoh said unto Joseph, See, I have set thee over all the land of Egypt."
+        },
+        {
+          "text": "He told his brothers that he was the one they had sold into Egypt.",
+          "reference": "Genesis 45:4",
+          "book": "Genesis",
+          "chapter": 45,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:GEN.45.4",
+          "evidence": "And Joseph said unto his brethren, Come near to me, I pray you. And they came near. And he said, I [am] Joseph your brother, whom ye sold into Egypt."
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-moses",
+      "identity": "Moses",
+      "aliases": [],
+      "rejected": [
+        "Pharaoh"
+      ],
+      "disambiguation": "Moses, drawn out of the water and sent to Pharaoh.",
+      "clues": [
+        {
+          "text": "As a child he was laid in an ark of bulrushes among the flags by a river.",
+          "reference": "Exodus 2:3",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:EXO.2.3",
+          "evidence": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid [it] in the flags by the river’s brink."
+        },
+        {
+          "text": "Pharaoh's daughter raised him as her son because she had drawn him out of the water.",
+          "reference": "Exodus 2:10",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:EXO.2.10",
+          "evidence": "And the child grew, and she brought him unto Pharaoh’s daughter, and he became her son. And she called his name Moses: and she said, Because I drew him out of the water."
+        },
+        {
+          "text": "God called to him twice from the midst of a bush, and he answered.",
+          "reference": "Exodus 3:4",
+          "book": "Exodus",
+          "chapter": 3,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:EXO.3.4",
+          "evidence": "And when the LORD saw that he turned aside to see, God called unto him out of the midst of the bush, and said, Moses, Moses. And he said, Here [am] I."
+        },
+        {
+          "text": "God sent him to Pharaoh to bring the children of Israel out of Egypt.",
+          "reference": "Exodus 3:10",
+          "book": "Exodus",
+          "chapter": 3,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:EXO.3.10",
+          "evidence": "Come now therefore, and I will send thee unto Pharaoh, that thou mayest bring forth my people the children of Israel out of Egypt."
+        },
+        {
+          "text": "He stretched out his hand over the sea, and the waters were divided.",
+          "reference": "Exodus 14:21",
+          "book": "Exodus",
+          "chapter": 14,
+          "verse": 21,
+          "verseId": "kjv-pce-source-v1:EXO.14.21",
+          "evidence": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided."
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-david",
+      "identity": "David",
+      "aliases": [],
+      "rejected": [
+        "Jesse",
+        "Samuel"
+      ],
+      "disambiguation": "David, Jesse's youngest son, later anointed king over Israel.",
+      "clues": [
+        {
+          "text": "He was Jesse's youngest son, and he was keeping the sheep.",
+          "reference": "1 Samuel 16:11",
+          "book": "1 Samuel",
+          "chapter": 16,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:1SA.16.11",
+          "evidence": "And Samuel said unto Jesse, Are here all [thy] children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither."
+        },
+        {
+          "text": "Samuel anointed him with oil from a horn while his brothers watched.",
+          "reference": "1 Samuel 16:13",
+          "book": "1 Samuel",
+          "chapter": 16,
+          "verse": 13,
+          "verseId": "kjv-pce-source-v1:1SA.16.13",
+          "evidence": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the LORD came upon David from that day forward. So Samuel rose up, and went to Ramah."
+        },
+        {
+          "text": "A stone from his sling struck a Philistine in the forehead.",
+          "reference": "1 Samuel 17:49",
+          "book": "1 Samuel",
+          "chapter": 17,
+          "verse": 49,
+          "verseId": "kjv-pce-source-v1:1SA.17.49",
+          "evidence": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth."
+        },
+        {
+          "text": "He defeated that Philistine with a sling and a stone, and there was no sword in his hand.",
+          "reference": "1 Samuel 17:50",
+          "book": "1 Samuel",
+          "chapter": 17,
+          "verse": 50,
+          "verseId": "kjv-pce-source-v1:1SA.17.50",
+          "evidence": "So David prevailed over the Philistine with a sling and with a stone, and smote the Philistine, and slew him; but [there was] no sword in the hand of David."
+        },
+        {
+          "text": "At Hebron the elders anointed him king over Israel.",
+          "reference": "2 Samuel 5:3",
+          "book": "2 Samuel",
+          "chapter": 5,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:2SA.5.3",
+          "evidence": "So all the elders of Israel came to the king to Hebron; and king David made a league with them in Hebron before the LORD: and they anointed David king over Israel."
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-ruth",
+      "identity": "Ruth",
+      "aliases": [
+        "Ruth the Moabitess"
+      ],
+      "rejected": [
+        "Naomi",
+        "Orpah",
+        "Boaz"
+      ],
+      "disambiguation": "Ruth the Moabitess, who stayed with Naomi and married Boaz.",
+      "clues": [
+        {
+          "text": "She asked Naomi if she could glean ears of corn in the field.",
+          "reference": "Ruth 2:2",
+          "book": "Ruth",
+          "chapter": 2,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:RUT.2.2",
+          "evidence": "And Ruth the Moabitess said unto Naomi, Let me now go to the field, and glean ears of corn after [him] in whose sight I shall find grace. And she said unto her, Go, my daughter."
+        },
+        {
+          "text": "She was a woman of Moab, and she returned with her mother-in-law to Bethlehem at barley harvest.",
+          "reference": "Ruth 1:22",
+          "book": "Ruth",
+          "chapter": 1,
+          "verse": 22,
+          "verseId": "kjv-pce-source-v1:RUT.1.22",
+          "evidence": "So Naomi returned, and Ruth the Moabitess, her daughter in law, with her, which returned out of the country of Moab: and they came to Bethlehem in the beginning of barley harvest."
+        },
+        {
+          "text": "She asked a near kinsman to spread his skirt over her.",
+          "reference": "Ruth 3:9",
+          "book": "Ruth",
+          "chapter": 3,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:RUT.3.9",
+          "evidence": "And he said, Who [art] thou? And she answered, I [am] Ruth thine handmaid: spread therefore thy skirt over thine handmaid; for thou [art] a near kinsman."
+        },
+        {
+          "text": "She told Naomi that Naomi's people would be her people, and Naomi's God her God.",
+          "reference": "Ruth 1:16",
+          "book": "Ruth",
+          "chapter": 1,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:RUT.1.16",
+          "evidence": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:"
+        },
+        {
+          "text": "Boaz took her as his wife, and she bore a son.",
+          "reference": "Ruth 4:13",
+          "book": "Ruth",
+          "chapter": 4,
+          "verse": 13,
+          "verseId": "kjv-pce-source-v1:RUT.4.13",
+          "evidence": "So Boaz took Ruth, and she was his wife: and when he went in unto her, the LORD gave her conception, and she bare a son."
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-mary-mother-of-jesus",
+      "identity": "Mary the mother of Jesus",
+      "aliases": [
+        "Mary mother of Jesus"
+      ],
+      "rejected": [
+        "Mary",
+        "Mary Magdalene"
+      ],
+      "disambiguation": "Mary the mother of Jesus. The name Mary alone is not enough, and Mary Magdalene is a different person.",
+      "clues": [
+        {
+          "text": "She was told she would conceive and bring forth a son, and call him Jesus.",
+          "reference": "Luke 1:31",
+          "book": "Luke",
+          "chapter": 1,
+          "verse": 31,
+          "verseId": "kjv-pce-source-v1:LUK.1.31",
+          "evidence": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS."
+        },
+        {
+          "text": "She wrapped her firstborn son in swaddling clothes and laid him in a manger, because there was no room in the inn.",
+          "reference": "Luke 2:7",
+          "book": "Luke",
+          "chapter": 2,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:LUK.2.7",
+          "evidence": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+        },
+        {
+          "text": "An angel told her not to be afraid, because she had found favour with God.",
+          "reference": "Luke 1:30",
+          "book": "Luke",
+          "chapter": 1,
+          "verse": 30,
+          "verseId": "kjv-pce-source-v1:LUK.1.30",
+          "evidence": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+        },
+        {
+          "text": "She was a virgin espoused to a man of the house of David.",
+          "reference": "Luke 1:27",
+          "book": "Luke",
+          "chapter": 1,
+          "verse": 27,
+          "verseId": "kjv-pce-source-v1:LUK.1.27",
+          "evidence": "To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name [was] Mary."
+        },
+        {
+          "text": "A genealogy says Jesus, who is called Christ, was born of her.",
+          "reference": "Matthew 1:16",
+          "book": "Matthew",
+          "chapter": 1,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:MAT.1.16",
+          "evidence": "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ."
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-paul",
+      "identity": "Paul",
+      "aliases": [
+        "Saul",
+        "Saul of Tarsus"
+      ],
+      "rejected": [
+        "Gamaliel",
+        "Ananias"
+      ],
+      "disambiguation": "Paul, also called Saul, from Tarsus. Gamaliel was his teacher, not this person.",
+      "clues": [
+        {
+          "text": "As he neared Damascus, a light from heaven suddenly shone around him.",
+          "reference": "Acts 9:3",
+          "book": "Acts",
+          "chapter": 9,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:ACT.9.3",
+          "evidence": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:"
+        },
+        {
+          "text": "He fell to the earth and heard a voice ask why he was persecuting the speaker.",
+          "reference": "Acts 9:4",
+          "book": "Acts",
+          "chapter": 9,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:ACT.9.4",
+          "evidence": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?"
+        },
+        {
+          "text": "The Lord called him a chosen vessel to bear his name before the Gentiles and kings.",
+          "reference": "Acts 9:15",
+          "book": "Acts",
+          "chapter": 9,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:ACT.9.15",
+          "evidence": "But the Lord said unto him, Go thy way: for he is a chosen vessel unto me, to bear my name before the Gentiles, and kings, and the children of Israel:"
+        },
+        {
+          "text": "He said he was a Jew, born in Tarsus, and brought up at the feet of Gamaliel.",
+          "reference": "Acts 22:3",
+          "book": "Acts",
+          "chapter": 22,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:ACT.22.3",
+          "evidence": "I am verily a man [which am] a Jew, born in Tarsus, [a city] in Cilicia, yet brought up in this city at the feet of Gamaliel, [and] taught according to the perfect manner of the law of the fathers, and was zealous toward God, as ye all are this day."
+        },
+        {
+          "text": "One sentence in the account gives him two names.",
+          "reference": "Acts 13:9",
+          "book": "Acts",
+          "chapter": 13,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:ACT.13.9",
+          "evidence": "Then Saul, (who also [is called] Paul,) filled with the Holy Ghost, set his eyes on him,"
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-jonah-withdrawn",
+      "identity": "Jonah",
+      "aliases": [],
+      "rejected": [
+        "Nineveh"
+      ],
+      "disambiguation": "Jonah. This item is withdrawn and is not dealt.",
+      "clues": [
+        {
+          "text": "He paid the fare at Joppa and boarded a ship to flee to Tarshish from the presence of the LORD.",
+          "reference": "Jonah 1:3",
+          "book": "Jonah",
+          "chapter": 1,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JON.1.3",
+          "evidence": "But Jonah rose up to flee unto Tarshish from the presence of the LORD, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the LORD."
+        },
+        {
+          "text": "A great fish swallowed him, and he was in its belly three days and three nights.",
+          "reference": "Jonah 1:17",
+          "book": "Jonah",
+          "chapter": 1,
+          "verse": 17,
+          "verseId": "kjv-pce-source-v1:JON.1.17",
+          "evidence": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights."
+        },
+        {
+          "text": "He prayed to the LORD from the fish's belly.",
+          "reference": "Jonah 2:1",
+          "book": "Jonah",
+          "chapter": 2,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JON.2.1",
+          "evidence": "Then Jonah prayed unto the LORD his God out of the fish’s belly,"
+        },
+        {
+          "text": "He cried that in forty days Nineveh would be overthrown.",
+          "reference": "Jonah 3:4",
+          "book": "Jonah",
+          "chapter": 3,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:JON.3.4",
+          "evidence": "And Jonah began to enter into the city a day’s journey, and he cried, and said, Yet forty days, and Nineveh shall be overthrown."
+        },
+        {
+          "text": "When the city was spared, it displeased him and he was very angry.",
+          "reference": "Jonah 4:1",
+          "book": "Jonah",
+          "chapter": 4,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JON.4.1",
+          "evidence": "But it displeased Jonah exceedingly, and he was very angry."
+        }
+      ],
+      "withdrawn": true,
+      "withdrawnReason": "Withdrawn before publication so an unpublished identity is never dealt in this practice set."
+    }
+  ]
+}

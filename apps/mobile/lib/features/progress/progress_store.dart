@@ -172,9 +172,13 @@ class SessionCheckpoint {
 
 abstract class ProgressStore {
   Future<int> takeNextSeed();
+  Future<int> takeNamedSeed(String name);
   Future<void> saveCheckpoint(SessionCheckpoint checkpoint);
   Future<SessionCheckpoint?> loadCheckpoint();
   Future<void> clearCheckpoint();
+  Future<void> saveGameCheckpoint(String gameId, String payload);
+  Future<String?> loadGameCheckpoint(String gameId);
+  Future<void> clearGameCheckpoint(String gameId);
   Future<XpDecision> awardXp({
     required String questionId,
     required int xp,
@@ -190,12 +194,21 @@ class MemoryProgressStore implements ProgressStore {
 
   int seed;
   SessionCheckpoint? checkpoint;
+  final Map<String, int> namedSeeds = {};
+  final Map<String, String> gameCheckpoints = {};
   final Map<String, _Award> _awards = {};
 
   @override
   Future<int> takeNextSeed() async {
     final current = seed;
     seed += 1;
+    return current;
+  }
+
+  @override
+  Future<int> takeNamedSeed(String name) async {
+    final current = namedSeeds[name] ?? 1;
+    namedSeeds[name] = current + 1;
     return current;
   }
 
@@ -210,6 +223,19 @@ class MemoryProgressStore implements ProgressStore {
   @override
   Future<void> clearCheckpoint() async {
     checkpoint = null;
+  }
+
+  @override
+  Future<void> saveGameCheckpoint(String gameId, String payload) async {
+    gameCheckpoints[gameId] = payload;
+  }
+
+  @override
+  Future<String?> loadGameCheckpoint(String gameId) async => gameCheckpoints[gameId];
+
+  @override
+  Future<void> clearGameCheckpoint(String gameId) async {
+    gameCheckpoints.remove(gameId);
   }
 
   @override
@@ -250,6 +276,14 @@ class _Award {
   final int xp;
   final String eventId;
 }
+
+const gameCheckpointSql = '''
+CREATE TABLE IF NOT EXISTS game_checkpoint (
+  game_id TEXT PRIMARY KEY,
+  payload TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+''';
 
 const schemaV1 = '''
 CREATE TABLE meta (
@@ -294,14 +328,18 @@ class SqliteProgressStore implements ProgressStore {
   }) async {
     final db = await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('PRAGMA foreign_keys = ON');
         for (final statement in schemaV1.split(';')) {
           final sql = statement.trim();
           if (sql.isNotEmpty) await db.execute(sql);
         }
+        await db.execute(gameCheckpointSql);
         await db.insert('meta', {'key': 'next_seed', 'value': '1'});
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) await db.execute(gameCheckpointSql);
       },
     );
     return SqliteProgressStore(db, now: now);
@@ -341,6 +379,51 @@ class SqliteProgressStore implements ProgressStore {
   @override
   Future<void> clearCheckpoint() async {
     await _db.delete('checkpoint', where: 'id = 1');
+  }
+
+  @override
+  Future<int> takeNamedSeed(String name) async {
+    final key = 'next_seed:$name';
+    return _db.transaction((txn) async {
+      final rows = await txn.query('meta', where: 'key = ?', whereArgs: [key]);
+      final current = rows.isEmpty ? 1 : int.parse(rows.single['value'] as String);
+      if (rows.isEmpty) {
+        await txn.insert('meta', {'key': key, 'value': '${current + 1}'});
+      } else {
+        await txn.update(
+          'meta',
+          {'value': '${current + 1}'},
+          where: 'key = ?',
+          whereArgs: [key],
+        );
+      }
+      return current;
+    });
+  }
+
+  @override
+  Future<void> saveGameCheckpoint(String gameId, String payload) async {
+    await _db.insert('game_checkpoint', {
+      'game_id': gameId,
+      'payload': payload,
+      'updated_at': _now().toUtc().toIso8601String(),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  @override
+  Future<String?> loadGameCheckpoint(String gameId) async {
+    final rows = await _db.query(
+      'game_checkpoint',
+      where: 'game_id = ?',
+      whereArgs: [gameId],
+    );
+    if (rows.isEmpty) return null;
+    return rows.single['payload'] as String;
+  }
+
+  @override
+  Future<void> clearGameCheckpoint(String gameId) async {
+    await _db.delete('game_checkpoint', where: 'game_id = ?', whereArgs: [gameId]);
   }
 
   @override

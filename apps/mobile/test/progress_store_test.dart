@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bible_games/features/progress/progress_store.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqflite/sqflite.dart';
 
 void main() {
   setUpAll(configureDatabaseFactory);
@@ -49,5 +50,49 @@ void main() {
     expect(await reopened.totalXp(), 160);
     await reopened.clearCheckpoint();
     expect(await reopened.loadCheckpoint(), isNull);
+  });
+
+  test('a version 1 checkpoint survives and Who Am I? has its own seed', () async {
+    final directory = await Directory.systemTemp.createTemp('bible_games_v1');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final path = '${directory.path}/game.db';
+    const checkpoint = SessionCheckpoint(
+      seed: 7,
+      exactMemory: false,
+      questionIds: ['gen-1-1-created'],
+      index: 1,
+      hintUsed: false,
+      responses: {},
+      pending: null,
+      sessionXp: 40,
+      completed: false,
+      rounds: [],
+    );
+    final created = await openDatabase(
+      path,
+      version: 1,
+      onCreate: (db, version) async {
+        for (final statement in schemaV1.split(';')) {
+          final sql = statement.trim();
+          if (sql.isNotEmpty) await db.execute(sql);
+        }
+        await db.insert('meta', {'key': 'next_seed', 'value': '4'});
+        await db.insert('checkpoint', {
+          'id': 1,
+          'payload': checkpoint.encode(),
+          'updated_at': '2026-11-22T00:00:00.000Z',
+        });
+      },
+    );
+    await created.close();
+
+    final store = await SqliteProgressStore.openFile(path);
+    expect((await store.loadCheckpoint())!.seed, 7);
+    expect(await store.takeNextSeed(), 4);
+    expect(await store.takeNamedSeed('who-am-i'), 1);
+    expect(await store.takeNextSeed(), 5);
+    await store.saveGameCheckpoint('who-am-i', '{"phase":"playing"}');
+    expect((await store.loadCheckpoint())!.questionIds, ['gen-1-1-created']);
+    expect(await store.loadGameCheckpoint('who-am-i'), '{"phase":"playing"}');
   });
 }

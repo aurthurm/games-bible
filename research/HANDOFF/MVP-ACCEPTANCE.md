@@ -38,5 +38,22 @@ This does not close A01–A12. It is the first playable game: guest, offline, un
 | G01-9 | Body text pairings meet WCAG AA 4.5:1, and Play now is reachable at 200% text | Contrast test and large-text widget test |
 | G01-10 | Public release, payments, multiplayer, sync, AI quotations, and child social stay off | `FeatureFlags` test and the About screen |
 
+## G03 Who Am I? — local slice shipped 2026-11-22
+
+Guest, offline, untimed. No backend. Portraits stay off because no licensed likeness is cleared. Proof is `apps/mobile` `flutter test` and `tests/test_who_am_i_pack.py`.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| G03-1 | A guest can start Who Am I? without an account | Widget test taps Who Am I? |
+| G03-2 | Each clue cites a supplied verse, and the verse text is hidden until the name is settled | Pack test matches every evidence line to `bible-kjv-full.md`; widget test does not show the verse before submit |
+| G03-3 | Clues do not contain the identity or an alias | Pack test and engine test |
+| G03-4 | Correct on clue 1 is 100 XP, then 80, 60, 40, and 20. A miss is 0. XP is never negative | Engine tests |
+| G03-5 | Three wrong names end the person. A blank entry does not use a guess. The next clue is not a wrong guess | Engine tests |
+| G03-6 | A miss does not block a later correct name. A second success adds 0 XP | Engine tests |
+| G03-7 | `Joseph` is accepted for Joseph son of Jacob. `Joseph of Arimathea` is not. `Mary` alone and `Mary Magdalene` are not accepted for Mary the mother of Jesus. `Saul` and `Paul` both match Paul | Engine test |
+| G03-8 | The same seed deals the same three people. The withdrawn identity is never dealt | Engine test |
+| G03-9 | Pause and resume keep the person and the open clue. Finish the Verse progress stays on its own checkpoint | Engine test and SQLite upgrade test |
+| G03-10 | Public release, portraits, payments, multiplayer, sync, and AI clues stay off | Pack flags and the on-screen portrait notice |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

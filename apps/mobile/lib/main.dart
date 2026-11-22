@@ -11,11 +11,13 @@ Future<void> main() async {
   configureDatabaseFactory();
   try {
     final pack = await loadBundledPack();
+    final whoPack = await loadWhoAmIPack();
     final store = await SqliteProgressStore.openDefault();
     runApp(
       ProviderScope(
         overrides: [
           packProvider.overrideWithValue(pack),
+          whoPackProvider.overrideWithValue(whoPack),
           progressStoreProvider.overrideWithValue(store),
         ],
         child: const BibleGamesApp(),

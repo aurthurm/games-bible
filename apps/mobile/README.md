@@ -1,6 +1,6 @@
 # Bible Games mobile
 
-Local guest build of **Finish the Verse**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
+Local guest build of **Finish the Verse** and **Who Am I?**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
 
 Scripture on screen is copied from `research/content/source/bible-kjv-full.md` (Pure Cambridge Edition source). Public distribution is off until edition rights and a full text check are cleared. The in-app About screen lists the other features that stay off.
 
@@ -14,7 +14,7 @@ flutter test
 flutter run -d emulator-5554
 ```
 
-`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins a six-question round. Pause keeps the round. Practice XP is recorded once per correct verse.
+`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. Pause keeps each round separately. Practice XP is recorded once per correct answer.
 
 On a desktop or CI machine without a phone, `flutter test` is the acceptance check. It does not need a device.
 
@@ -23,15 +23,16 @@ On a desktop or CI machine without a phone, `flutter test` is the acceptance che
 ```bash
 flutter analyze
 flutter test
-python3 -m unittest tests/test_g01_pack.py
+python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack
 ```
 
-Run the Python check from the repository root. It hashes the supplied markdown, checks the 66-book set, and proves every pack quotation matches that file.
+Run the Python checks from the repository root. They prove every quotation and Who Am I? evidence verse matches the supplied file, and that clues do not contain the person's name.
 
-Rebuild the pack only from the source file:
+Rebuild a pack only from the source file:
 
 ```bash
 python3 scripts/build_g01_pack.py
+python3 scripts/build_who_am_i_pack.py
 ```
 
 ## Round rules
@@ -45,3 +46,11 @@ python3 scripts/build_g01_pack.py
 - A withdrawn pack item is never dealt.
 
 The same seed always deals the same six questions. Acceptance detail is in `research/HANDOFF/MVP-ACCEPTANCE.md` under the G01 slice.
+
+## Who Am I?
+
+- Up to five clues. The verse text stays hidden until the name is settled, so the clue cannot print the answer.
+- Correct on clue 1 is 100 practice XP, then 80, 60, 40, and 20. Three wrong names end that person at 0.
+- A blank guess does not use a guess. Asking for the next clue is not a wrong guess.
+- Aliases are accepted after the same case and punctuation normalisation as typed verses. `Saul` and `Paul` are the same person. `Mary` alone is not accepted for Mary the mother of Jesus. `Joseph of Arimathea` is not accepted for Joseph son of Jacob.
+- No portraits. Public release, payments, and multiplayer stay off.

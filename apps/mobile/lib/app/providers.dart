@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/gameplay/application/play_session.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
+import '../features/gameplay/domain/who_am_i.dart';
 import '../features/progress/progress_store.dart';
 
 final packProvider = Provider<FinishTheVersePack>((ref) {
@@ -13,10 +14,15 @@ final progressStoreProvider = Provider<ProgressStore>((ref) {
   throw StateError('ProgressStore was not opened');
 });
 
+final whoPackProvider = Provider<WhoAmIPack>((ref) {
+  throw StateError('WhoAmIPack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   return HomeSnapshot(
     checkpoint: await store.loadCheckpoint(),
+    whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
   );
@@ -25,11 +31,13 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
 class HomeSnapshot {
   const HomeSnapshot({
     required this.checkpoint,
+    required this.whoHome,
     required this.totalXp,
     required this.mastered,
   });
 
   final SessionCheckpoint? checkpoint;
+  final WhoHome whoHome;
   final int totalXp;
   final int mastered;
 }
@@ -99,4 +107,9 @@ final playControllerProvider = NotifierProvider<PlayController, PlayViewState>(
 Future<FinishTheVersePack> loadBundledPack() async {
   final raw = await rootBundle.loadString('assets/packs/finish_the_verse_v1.json');
   return FinishTheVersePack.fromJsonString(raw);
+}
+
+Future<WhoAmIPack> loadWhoAmIPack() async {
+  final raw = await rootBundle.loadString('assets/packs/who_am_i_v1.json');
+  return WhoAmIPack.fromJsonString(raw);
 }
