@@ -73,5 +73,23 @@ Guest, offline, untimed. No backend. Proof is `apps/mobile` `flutter test` and `
 | G11-10 | Tap places a tile. Drag onto the line does the same. The solved verse and verse id appear after checking | Widget test and the play screen |
 | G11-11 | Public release, payments, multiplayer, and AI segmentation stay off | Pack flags |
 
+## G28 Find the Evidence — local slice shipped 2026-11-22
+
+Guest, offline, untimed. No backend. Choosing a passage is the round. Writing an explanation stays off. Proof is `apps/mobile` `flutter test` and `tests/test_find_the_evidence_pack.py`.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| G28-1 | A guest can start Find the Evidence without an account | Widget test taps Find the Evidence |
+| G28-2 | Each passage is the supplied verse, not a generated line | Pack test compares every passage to `bible-kjv-full.md` |
+| G28-3 | One passage contains the supporting span, and neither distractor does | Pack test and engine test |
+| G28-4 | The span is shown only after the choice is checked | Widget test finds no span label before submit |
+| G28-5 | A correct passage is 100 XP. A wrong passage is 0. XP is never negative | Engine tests |
+| G28-6 | Choosing nothing is not a scored attempt | Engine test |
+| G28-7 | A miss does not block a later correct choice. A second success adds 0 XP | Engine tests |
+| G28-8 | The same seed deals the same three claims. A withdrawn ambiguous claim is never dealt | Engine test |
+| G28-9 | Passage order is stable and still includes the supporting verse | Engine test |
+| G28-10 | Pause and resume keep the selected passage | Engine test |
+| G28-11 | Explanation mode, public release, payments, and multiplayer stay off | Pack flag `explanationMode: false` and the on-screen notice |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

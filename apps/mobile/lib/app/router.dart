@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/about/about_screen.dart';
+import '../features/gameplay/presentation/find_the_evidence_screen.dart';
 import '../features/gameplay/presentation/play_screen.dart';
 import '../features/gameplay/presentation/results_screen.dart';
 import '../features/gameplay/presentation/verse_scramble_screen.dart';
@@ -19,6 +20,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/who/results', builder: (context, state) => const WhoAmIResultsScreen()),
       GoRoute(path: '/scramble', builder: (context, state) => const VerseScrambleScreen()),
       GoRoute(path: '/scramble/results', builder: (context, state) => const VerseScrambleResultsScreen()),
+      GoRoute(path: '/evidence', builder: (context, state) => const FindTheEvidenceScreen()),
+      GoRoute(path: '/evidence/results', builder: (context, state) => const FindTheEvidenceResultsScreen()),
       GoRoute(path: '/progress', builder: (context, state) => const ProgressScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
     ],

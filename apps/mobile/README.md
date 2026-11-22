@@ -1,6 +1,6 @@
 # Bible Games mobile
 
-Local guest build of **Finish the Verse**, **Who Am I?**, and **Verse Scramble**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
+Local guest build of **Finish the Verse**, **Who Am I?**, **Verse Scramble**, and **Find the Evidence**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
 
 Scripture on screen is copied from `research/content/source/bible-kjv-full.md` (Pure Cambridge Edition source). Public distribution is off until edition rights and a full text check are cleared. The in-app About screen lists the other features that stay off.
 
@@ -14,7 +14,7 @@ flutter test
 flutter run -d emulator-5554
 ```
 
-`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. Pause keeps each round separately. Practice XP is recorded once per correct answer.
+`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. **Find the Evidence** asks which passage supports a claim. Pause keeps each round separately. Practice XP is recorded once per correct answer.
 
 On a desktop or CI machine without a phone, `flutter test` is the acceptance check. It does not need a device.
 
@@ -23,7 +23,7 @@ On a desktop or CI machine without a phone, `flutter test` is the acceptance che
 ```bash
 flutter analyze
 flutter test
-python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack
+python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack
 ```
 
 Run the Python checks from the repository root. They prove every quotation and Who Am I? evidence verse matches the supplied file, and that clues do not contain the person's name.
@@ -34,6 +34,7 @@ Rebuild a pack only from the source file:
 python3 scripts/build_g01_pack.py
 python3 scripts/build_who_am_i_pack.py
 python3 scripts/build_verse_scramble_pack.py
+python3 scripts/build_find_evidence_pack.py
 ```
 
 ## Round rules
@@ -64,3 +65,11 @@ The same seed always deals the same six questions. Acceptance detail is in `rese
 - A verse longer than 11 words uses phrase tiles.
 - Correct without a hint is 100 practice XP. The one hint places the next correct tile and caps a correct answer at 60. A wrong order is 0.
 - The one hint does not spend XP. A miss does not block a later correct order. A second success adds 0.
+
+## Find the Evidence
+
+- Read a concrete claim and choose which of three passages supports it.
+- The supporting words are marked only after the answer is checked.
+- A correct passage is 100 practice XP. A wrong passage is 0. Choosing nothing is not scored.
+- A distractor must not contain the supporting span. A claim that more than one passage could support is withdrawn and not dealt.
+- Writing an explanation is off. A miss does not block a later correct choice. A second success adds 0.

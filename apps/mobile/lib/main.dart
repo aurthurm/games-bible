@@ -13,6 +13,7 @@ Future<void> main() async {
     final pack = await loadBundledPack();
     final whoPack = await loadWhoAmIPack();
     final scramblePack = await loadVerseScramblePack();
+    final evidencePack = await loadFindTheEvidencePack();
     final store = await SqliteProgressStore.openDefault();
     runApp(
       ProviderScope(
@@ -20,6 +21,7 @@ Future<void> main() async {
           packProvider.overrideWithValue(pack),
           whoPackProvider.overrideWithValue(whoPack),
           scramblePackProvider.overrideWithValue(scramblePack),
+          evidencePackProvider.overrideWithValue(evidencePack),
           progressStoreProvider.overrideWithValue(store),
         ],
         child: const BibleGamesApp(),

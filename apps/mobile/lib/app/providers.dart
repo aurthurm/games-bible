@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/gameplay/application/play_session.dart';
+import '../features/gameplay/domain/find_the_evidence.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
 import '../features/gameplay/domain/verse_scramble.dart';
 import '../features/gameplay/domain/who_am_i.dart';
@@ -23,12 +24,17 @@ final scramblePackProvider = Provider<VerseScramblePack>((ref) {
   throw StateError('VerseScramblePack was not loaded');
 });
 
+final evidencePackProvider = Provider<FindTheEvidencePack>((ref) {
+  throw StateError('FindTheEvidencePack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   return HomeSnapshot(
     checkpoint: await store.loadCheckpoint(),
     whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
     scrambleHome: scrambleHomeFrom(await store.loadGameCheckpoint(verseScrambleGameId)),
+    evidenceHome: evidenceHomeFrom(await store.loadGameCheckpoint(findTheEvidenceGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
   );
@@ -39,6 +45,7 @@ class HomeSnapshot {
     required this.checkpoint,
     required this.whoHome,
     required this.scrambleHome,
+    required this.evidenceHome,
     required this.totalXp,
     required this.mastered,
   });
@@ -46,6 +53,7 @@ class HomeSnapshot {
   final SessionCheckpoint? checkpoint;
   final WhoHome whoHome;
   final ScrambleHome scrambleHome;
+  final EvidenceHome evidenceHome;
   final int totalXp;
   final int mastered;
 }
@@ -125,4 +133,9 @@ Future<WhoAmIPack> loadWhoAmIPack() async {
 Future<VerseScramblePack> loadVerseScramblePack() async {
   final raw = await rootBundle.loadString('assets/packs/verse_scramble_v1.json');
   return VerseScramblePack.fromJsonString(raw);
+}
+
+Future<FindTheEvidencePack> loadFindTheEvidencePack() async {
+  final raw = await rootBundle.loadString('assets/packs/find_the_evidence_v1.json');
+  return FindTheEvidencePack.fromJsonString(raw);
 }

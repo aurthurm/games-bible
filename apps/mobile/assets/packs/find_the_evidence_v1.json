@@ -1,0 +1,317 @@
+{
+  "packId": "find-the-evidence-starter",
+  "revision": 1,
+  "gameId": "g28-find-the-evidence",
+  "engine": "evidence",
+  "ruleVersion": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "language": "en",
+  "offline": true,
+  "practiceOnly": true,
+  "independentReview": false,
+  "explanationMode": false,
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-22",
+  "scoring": {
+    "correct": 100,
+    "incorrect": 0
+  },
+  "items": [
+    {
+      "id": "evidence-joseph-sold",
+      "claim": "Joseph was sold to the Ishmeelites.",
+      "correctPassageId": "GEN.37.28",
+      "passages": [
+        {
+          "passageId": "GEN.37.28",
+          "reference": "Genesis 37:28",
+          "verseId": "kjv-pce-source-v1:GEN.37.28",
+          "book": "Genesis",
+          "chapter": 37,
+          "verse": 28,
+          "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty [pieces] of silver: and they brought Joseph into Egypt.",
+          "spanStart": 100,
+          "spanEnd": 130
+        },
+        {
+          "passageId": "GEN.1.1",
+          "reference": "Genesis 1:1",
+          "verseId": "kjv-pce-source-v1:GEN.1.1",
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 1,
+          "text": "In the beginning God created the heaven and the earth.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "book": "John",
+          "chapter": 11,
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-moses-water",
+      "claim": "Moses was named because he was drawn out of the water.",
+      "correctPassageId": "EXO.2.10",
+      "passages": [
+        {
+          "passageId": "EXO.2.10",
+          "reference": "Exodus 2:10",
+          "verseId": "kjv-pce-source-v1:EXO.2.10",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 10,
+          "text": "And the child grew, and she brought him unto Pharaoh’s daughter, and he became her son. And she called his name Moses: and she said, Because I drew him out of the water.",
+          "spanStart": 141,
+          "spanEnd": 168
+        },
+        {
+          "passageId": "GEN.1.3",
+          "reference": "Genesis 1:3",
+          "verseId": "kjv-pce-source-v1:GEN.1.3",
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 3,
+          "text": "And God said, Let there be light: and there was light.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "PSA.117.1",
+          "reference": "Psalm 117:1",
+          "verseId": "kjv-pce-source-v1:PSA.117.1",
+          "book": "Psalm",
+          "chapter": 117,
+          "verse": 1,
+          "text": "O praise the LORD, all ye nations: praise him, all ye people.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-david-stone",
+      "claim": "A stone struck the Philistine in the forehead.",
+      "correctPassageId": "1SA.17.49",
+      "passages": [
+        {
+          "passageId": "1SA.17.49",
+          "reference": "1 Samuel 17:49",
+          "verseId": "kjv-pce-source-v1:1SA.17.49",
+          "book": "1 Samuel",
+          "chapter": 17,
+          "verse": 49,
+          "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+          "spanStart": 80,
+          "spanEnd": 116
+        },
+        {
+          "passageId": "RUT.2.2",
+          "reference": "Ruth 2:2",
+          "verseId": "kjv-pce-source-v1:RUT.2.2",
+          "book": "Ruth",
+          "chapter": 2,
+          "verse": 2,
+          "text": "And Ruth the Moabitess said unto Naomi, Let me now go to the field, and glean ears of corn after [him] in whose sight I shall find grace. And she said unto her, Go, my daughter.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "LUK.1.31",
+          "reference": "Luke 1:31",
+          "verseId": "kjv-pce-source-v1:LUK.1.31",
+          "book": "Luke",
+          "chapter": 1,
+          "verse": 31,
+          "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-ruth-people",
+      "claim": "Ruth said that Naomi's people would be her people.",
+      "correctPassageId": "RUT.1.16",
+      "passages": [
+        {
+          "passageId": "RUT.1.16",
+          "reference": "Ruth 1:16",
+          "verseId": "kjv-pce-source-v1:RUT.1.16",
+          "book": "Ruth",
+          "chapter": 1,
+          "verse": 16,
+          "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+          "spanStart": 160,
+          "spanEnd": 191
+        },
+        {
+          "passageId": "EST.4.16",
+          "reference": "Esther 4:16",
+          "verseId": "kjv-pce-source-v1:EST.4.16",
+          "book": "Esther",
+          "chapter": 4,
+          "verse": 16,
+          "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "DAN.1.6",
+          "reference": "Daniel 1:6",
+          "verseId": "kjv-pce-source-v1:DAN.1.6",
+          "book": "Daniel",
+          "chapter": 1,
+          "verse": 6,
+          "text": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-manger",
+      "claim": "The child was laid in a manger.",
+      "correctPassageId": "LUK.2.7",
+      "passages": [
+        {
+          "passageId": "LUK.2.7",
+          "reference": "Luke 2:7",
+          "verseId": "kjv-pce-source-v1:LUK.2.7",
+          "book": "Luke",
+          "chapter": 2,
+          "verse": 7,
+          "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+          "spanStart": 83,
+          "spanEnd": 103
+        },
+        {
+          "passageId": "GEN.6.14",
+          "reference": "Genesis 6:14",
+          "verseId": "kjv-pce-source-v1:GEN.6.14",
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 14,
+          "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "ACT.9.3",
+          "reference": "Acts 9:3",
+          "verseId": "kjv-pce-source-v1:ACT.9.3",
+          "book": "Acts",
+          "chapter": 9,
+          "verse": 3,
+          "text": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-lions",
+      "claim": "Daniel was cast into a den of lions.",
+      "correctPassageId": "DAN.6.16",
+      "passages": [
+        {
+          "passageId": "DAN.6.16",
+          "reference": "Daniel 6:16",
+          "verseId": "kjv-pce-source-v1:DAN.6.16",
+          "book": "Daniel",
+          "chapter": 6,
+          "verse": 16,
+          "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+          "spanStart": 54,
+          "spanEnd": 86
+        },
+        {
+          "passageId": "JON.1.17",
+          "reference": "Jonah 1:17",
+          "verseId": "kjv-pce-source-v1:JON.1.17",
+          "book": "Jonah",
+          "chapter": 1,
+          "verse": 17,
+          "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "MAT.4.18",
+          "reference": "Matthew 4:18",
+          "verseId": "kjv-pce-source-v1:MAT.4.18",
+          "book": "Matthew",
+          "chapter": 4,
+          "verse": 18,
+          "text": "And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-ark-withdrawn",
+      "claim": "Someone was associated with an ark.",
+      "correctPassageId": "GEN.7.7",
+      "passages": [
+        {
+          "passageId": "GEN.7.7",
+          "reference": "Genesis 7:7",
+          "verseId": "kjv-pce-source-v1:GEN.7.7",
+          "book": "Genesis",
+          "chapter": 7,
+          "verse": 7,
+          "text": "And Noah went in, and his sons, and his wife, and his sons’ wives with him, into the ark, because of the waters of the flood.",
+          "spanStart": 76,
+          "spanEnd": 88
+        },
+        {
+          "passageId": "EXO.2.3",
+          "reference": "Exodus 2:3",
+          "verseId": "kjv-pce-source-v1:EXO.2.3",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 3,
+          "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid [it] in the flags by the river’s brink.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "book": "John",
+          "chapter": 11,
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": true,
+      "withdrawnReason": "Withdrawn before publication. Noah enters an ark and the child is laid in an ark of bulrushes, so this claim is not a single passage."
+    }
+  ]
+}

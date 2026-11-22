@@ -1,6 +1,6 @@
 # Bible Games — developer handoff
 
-**Status:** Planning package restored from the 8 October 2026 baseline. A local Flutter guest build of Finish the Verse, Who Am I?, and Verse Scramble lives in `apps/mobile`. It is not a finished P0 app: there is no API, account, multiplayer, or payment path, and the supplied KJV edition is not cleared for public release. See `HANDOFF/PROGRESS.md`.
+**Status:** Planning package restored from the 8 October 2026 baseline. A local Flutter guest build of Finish the Verse, Who Am I?, Verse Scramble, and Find the Evidence lives in `apps/mobile`. It is not a finished P0 app: there is no API, account, multiplayer, or payment path, and the supplied KJV edition is not cleared for public release. See `HANDOFF/PROGRESS.md`.
 
 ## Begin here
 1. Read `AGENTS.md` and `HANDOFF/EXECUTION-PLAN.md`.
