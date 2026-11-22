@@ -153,6 +153,50 @@ void main() {
     expect(dailyRoundIsOpen(trailDate: null, completed: null, today: today), isFalse);
   });
 
+  test('only categories with a playable game are offered', () {
+    final offered = categoriesOnOffer(gameListings);
+    expect(offered.map((category) => category.id), [
+      categoryToday,
+      categoryRecall,
+      categoryPeople,
+      categoryOrder,
+      categoryEvidence,
+    ]);
+    expect(offered.map((category) => category.id), isNot(contains(categoryGroups)));
+    expect(offered.map((category) => category.id), isNot(contains(categoryWords)));
+  });
+
+  test('a category shows its games and All keeps catalogue order', () {
+    expect(gamesForCategory(gameListings, categoryRecall).single.id, finishTheVerseGameId);
+    expect(gamesForCategory(gameListings, categoryGroups), isEmpty);
+    expect(gamesForCategory(gameListings, allGamesCategory).map((game) => game.id), [
+      dailyFiveGameId,
+      finishTheVerseGameId,
+      whoAmIGameId,
+      verseScrambleGameId,
+      findTheEvidenceGameId,
+    ]);
+  });
+
+  test('a heading appears once a category has more than one game', () {
+    expect(categoryHeadings(gameListings), isEmpty);
+    final withAnother = [
+      ...gameListings,
+      const GameListing(
+        id: 'who-said-it',
+        title: 'Who Said It?',
+        summary: 'Name the speaker.',
+        categoryId: categoryRecall,
+      ),
+    ];
+    expect(categoryHeadings(withAnother).single.id, categoryRecall);
+    expect(categoriesOnOffer(withAnother).map((category) => category.id), contains(categoryRecall));
+    expect(gamesForCategory(withAnother, categoryRecall).map((game) => game.id), [
+      finishTheVerseGameId,
+      'who-said-it',
+    ]);
+  });
+
   test('a later play replaces an earlier timestamp for the same game', () {
     final summary = summarizePlays(const [
       PlayRecord(gameId: whoAmIGameId, xp: 20, playedAt: '2026-11-22T12:00:00.000Z'),

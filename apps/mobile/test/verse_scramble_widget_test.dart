@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'reveal.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -45,7 +47,7 @@ void main() {
 
     final verse = scrambleSessionForSeed(scramblePack, 1).first;
     expect(find.text(verse.text), findsNothing);
-    await tester.scrollUntilVisible(find.byKey(const Key('verse-scramble')), 200);
+    await reveal(tester, find.byKey(const Key('verse-scramble')));
     await tester.tap(find.byKey(const Key('verse-scramble')));
     await tester.pumpAndSettle();
     expect(find.text(verse.text), findsNothing);

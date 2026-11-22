@@ -5,35 +5,61 @@ import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
 import '../progress/progress_store.dart';
 
-/// The five games that can actually be played.
+const allGamesCategory = 'all';
+const categoryToday = 'today';
+const categoryRecall = 'recall';
+const categoryPeople = 'people';
+const categoryOrder = 'order';
+const categoryEvidence = 'evidence';
+const categoryGroups = 'groups';
+const categoryWords = 'words';
+
+/// Catalogue order. A category with no offered game stays off the screen.
+const gameCategories = <GameCategory>[
+  GameCategory(id: categoryToday, title: 'Today'),
+  GameCategory(id: categoryRecall, title: 'Recall'),
+  GameCategory(id: categoryPeople, title: 'People'),
+  GameCategory(id: categoryOrder, title: 'Order'),
+  GameCategory(id: categoryEvidence, title: 'Evidence'),
+  GameCategory(id: categoryGroups, title: 'Groups'),
+  GameCategory(id: categoryWords, title: 'Words'),
+];
+
+/// The games that can actually be played.
 ///
 /// A suggestion never names a mode that is not in this list. Locked, preview,
-/// and unreleased catalogue entries are not offered.
+/// and unreleased catalogue entries are not offered. Empty categories are
+/// hidden until a game is added to them.
 const gameListings = <GameListing>[
   GameListing(
     id: dailyFiveGameId,
     title: 'Daily Bible Five',
     summary: 'Five short steps from the four games, for this date only.',
+    categoryId: categoryToday,
   ),
   GameListing(
     id: finishTheVerseGameId,
     title: 'Finish the Verse',
     summary: 'Fill the missing words, then read the verse.',
+    categoryId: categoryRecall,
   ),
   GameListing(
     id: whoAmIGameId,
     title: 'Who Am I?',
     summary: 'Name the person from up to five clues. No portrait.',
+    categoryId: categoryPeople,
   ),
   GameListing(
     id: verseScrambleGameId,
     title: 'Verse Scramble',
     summary: 'Put the tiles back in verse order.',
+    categoryId: categoryOrder,
   ),
   GameListing(
     id: findTheEvidenceGameId,
     title: 'Find the Evidence',
     summary: 'Choose the passage that supports the claim.',
+    categoryId: categoryEvidence,
   ),
 ];
 
@@ -44,12 +70,45 @@ const _engineIds = <String>[
   findTheEvidenceGameId,
 ];
 
+class GameCategory {
+  const GameCategory({required this.id, required this.title});
+
+  final String id;
+  final String title;
+}
+
 class GameListing {
-  const GameListing({required this.id, required this.title, required this.summary});
+  const GameListing({
+    required this.id,
+    required this.title,
+    required this.summary,
+    required this.categoryId,
+  });
 
   final String id;
   final String title;
   final String summary;
+  final String categoryId;
+}
+
+/// Categories that contain at least one offered game, in catalogue order.
+List<GameCategory> categoriesOnOffer(Iterable<GameListing> games) {
+  final used = {for (final game in games) game.categoryId};
+  return [for (final category in gameCategories) if (used.contains(category.id)) category];
+}
+
+/// [allGamesCategory] keeps the catalogue order. Any other id returns that category only.
+List<GameListing> gamesForCategory(Iterable<GameListing> games, String categoryId) {
+  if (categoryId == allGamesCategory) return [for (final game in games) game];
+  return [for (final game in games) if (game.categoryId == categoryId) game];
+}
+
+/// A heading is worth showing once a category holds more than one game.
+List<GameCategory> categoryHeadings(Iterable<GameListing> games) {
+  return [
+    for (final category in categoriesOnOffer(games))
+      if (gamesForCategory(games, category.id).length > 1) category,
+  ];
 }
 
 class PlaySummary {

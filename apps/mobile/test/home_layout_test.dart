@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bible_games/app/providers.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
+import 'package:bible_games/features/home/play_suggestion.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/gameplay/domain/verse_scramble.dart';
@@ -78,7 +79,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(find.byKey(const Key('about-link')), 240);
+    await reveal(tester, find.byKey(const Key('about-link')));
     expect(tester.takeException(), isNull);
   });
 
@@ -127,6 +128,39 @@ void main() {
 
     expect(tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data, 'Who Am I?');
     expect(find.text('You have not tried this one yet.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a category shows only its games', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          packProvider.overrideWithValue(pack),
+          progressStoreProvider.overrideWithValue(MemoryProgressStore()),
+        ],
+        child: const BibleGamesApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byKey(const Key('category-$categoryRecall')));
+    await tester.tap(find.byKey(const Key('category-$categoryRecall')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('play-now')), findsOneWidget);
+    expect(find.byKey(const Key('who-am-i')), findsNothing);
+    expect(find.byKey(const Key('daily-five')), findsNothing);
+    expect(find.byKey(const Key('category-$categoryGroups')), findsNothing);
+
+    await tester.ensureVisible(find.byKey(const Key('category-$allGamesCategory')));
+    await tester.tap(find.byKey(const Key('category-$allGamesCategory')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('daily-five')), findsOneWidget);
+    expect(find.byKey(const Key('who-am-i')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

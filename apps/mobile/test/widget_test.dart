@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'reveal.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -47,7 +49,7 @@ void main() {
     expect(find.text('Play now'), findsOneWidget);
     expect(find.textContaining('Public release is off'), findsOneWidget);
     expect(find.text('A short mix of the four games.'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const Key('play-now')), 200);
+    await reveal(tester, find.byKey(const Key('play-now')));
     await tester.tap(find.byKey(const Key('play-now')));
     await tester.pumpAndSettle();
 
@@ -74,7 +76,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('resume')), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.byKey(const Key('resume')), 200);
+    await reveal(tester, find.byKey(const Key('resume')));
     await tester.tap(find.byKey(const Key('resume')));
     await tester.pumpAndSettle();
     expect(find.text('Philippians 4:13'), findsOneWidget);

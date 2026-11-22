@@ -26,6 +26,7 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   var _exactMemory = false;
   var _busy = false;
+  var _category = allGamesCategory;
 
   Future<void> _startWho({required bool resume}) async {
     if (_busy) return;
@@ -186,18 +187,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
                 ),
                 const SizedBox(height: 8),
-                for (final game in gameListings)
-                  _GameCard(
-                    game: game,
-                    open: open.contains(game.id),
-                    finished: _finished(game.id, snapshot),
-                    plays: snapshot.playCounts[game.id] ?? 0,
-                    busy: _busy,
-                    exactMemory: _exactMemory,
-                    onExactMemory: (value) => setState(() => _exactMemory = value),
-                    onPrimary: () => _primary(game.id, open.contains(game.id)),
-                    onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
-                  ),
+                _CategoryBar(
+                  selected: _category,
+                  categories: categoriesOnOffer(gameListings),
+                  onSelected: (id) => setState(() => _category = id),
+                ),
+                const SizedBox(height: 10),
+                ..._listedGames(snapshot, open),
                 const SizedBox(height: 8),
                 Text(
                   '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
@@ -223,6 +219,43 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         ),
       ),
     );
+  }
+
+  List<Widget> _listedGames(HomeSnapshot snapshot, Set<String> open) {
+    final offered = gamesForCategory(gameListings, _category);
+    final headings = _category == allGamesCategory
+        ? {for (final heading in categoryHeadings(gameListings)) heading.id: heading.title}
+        : const <String, String>{};
+    final seen = <String>{};
+    final widgets = <Widget>[];
+    for (final game in offered) {
+      if (headings.containsKey(game.categoryId) && seen.add(game.categoryId)) {
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              headings[game.categoryId]!,
+              key: Key('heading-${game.categoryId}'),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+            ),
+          ),
+        );
+      }
+      widgets.add(
+        _GameCard(
+          game: game,
+          open: open.contains(game.id),
+          finished: _finished(game.id, snapshot),
+          plays: snapshot.playCounts[game.id] ?? 0,
+          busy: _busy,
+          exactMemory: _exactMemory,
+          onExactMemory: (value) => setState(() => _exactMemory = value),
+          onPrimary: () => _primary(game.id, open.contains(game.id)),
+          onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
+        ),
+      );
+    }
+    return widgets;
   }
 
   Future<void> _primary(String id, bool open) {
@@ -532,6 +565,59 @@ Key _summaryKey(String id) {
       return const Key('evidence-summary');
     default:
       return const Key('round-summary');
+  }
+}
+
+class _CategoryBar extends StatelessWidget {
+  const _CategoryBar({
+    required this.selected,
+    required this.categories,
+    required this.onSelected,
+  });
+
+  final String selected;
+  final List<GameCategory> categories;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = <Widget>[
+      _chip(allGamesCategory, 'All'),
+      for (final category in categories) _chip(category.id, category.title),
+    ];
+    return SingleChildScrollView(
+      key: const Key('category-bar'),
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var index = 0; index < chips.length; index++) ...[
+            if (index > 0) const SizedBox(width: 8),
+            chips[index],
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _chip(String id, String label) {
+    final chosen = id == selected;
+    return ChoiceChip(
+      key: Key('category-$id'),
+      label: Text(label),
+      selected: chosen,
+      showCheckmark: false,
+      onSelected: (_) => onSelected(id),
+      selectedColor: BibleColors.primary,
+      backgroundColor: BibleColors.surface,
+      labelStyle: TextStyle(
+        color: chosen ? BibleColors.surface : BibleColors.ink,
+        fontWeight: FontWeight.w700,
+        fontSize: 14,
+      ),
+      side: BorderSide(color: chosen ? BibleColors.primary : BibleColors.border),
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+    );
   }
 }
 

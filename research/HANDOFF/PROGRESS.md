@@ -27,7 +27,7 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Verse Scramble: tap or drag tiles, repeated words, case and punctuation kept, phrase tiles for longer verses.
 - [x] Find the Evidence: choose the passage that contains the claim's supporting span. Explanation mode stays off.
 - [x] Daily Bible Five: five-step playlist of the four engines, one local date, no makeup purchase.
-- [x] Home suggests the next game from rounds already played on this device, then lists the five real modes for one-tap play or resume.
+- [x] Home suggests the next game from rounds already played on this device, then lists the five real modes by category. Empty categories stay hidden.
 - [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, the play screen, and the suggestion rules.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
@@ -47,7 +47,7 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:04 +65: All tests passed!
+00:10 +69: All tests passed!
 
 python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack
 Ran 5 tests in 0.224s

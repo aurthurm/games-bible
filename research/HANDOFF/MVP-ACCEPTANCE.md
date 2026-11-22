@@ -117,6 +117,7 @@ The five modes, their scoring, and pause/resume stay as shipped. The home is a s
 | H4 | Yesterday's trail is not treated as today, and an id outside the five games is not suggested | Suggestion test |
 | H5 | The suggestion's play control fits a 360 by 640 dp screen, and each game's control can be brought fully on screen. Text at 200% does not overflow | Home layout test |
 | H6 | Settled answers are logged without changing XP. A miss, a later success, and a duplicate success stay 0, 100, and 0 | Engine test and the version 2 SQLite upgrade test |
+| H7 | Games are grouped by category. A category with no game is hidden. All restores the full list. A heading appears once a category has two games | Suggestion test and the home widget test |
 
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.
