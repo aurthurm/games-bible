@@ -32,6 +32,18 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
           icon: const Icon(Icons.arrow_back),
         ),
       ),
+      bottomNavigationBar: trail == null || trail.completed
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                child: FilledButton(
+                  key: const Key('daily-play'),
+                  onPressed: () => launchDailyStep(ref, context, trail),
+                  child: Text('Play step ${trail.index + 1}'),
+                ),
+              ),
+            ),
       body: trail == null
           ? const Padding(padding: EdgeInsets.all(20), child: Text('Loading today…'))
           : ListView(
@@ -52,12 +64,6 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
                     'Today is complete. ${trail.xp} practice XP. Playing again does not add more.',
                     key: const Key('daily-complete'),
                     style: const TextStyle(fontSize: 16, height: 1.45),
-                  )
-                else
-                  FilledButton(
-                    key: const Key('daily-play'),
-                    onPressed: () => launchDailyStep(ref, context, trail),
-                    child: Text('Play step ${trail.index + 1}'),
                   ),
               ],
             ),

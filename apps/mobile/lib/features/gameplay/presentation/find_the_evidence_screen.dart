@@ -73,6 +73,7 @@ class FindTheEvidenceScreen extends ConsumerWidget {
                   style: TextStyle(fontSize: 16, height: 1.45),
                 ),
                 const SizedBox(height: 16),
+                if (state.pending != null) _EvidenceReveal(item: item, outcome: state.pending!),
                 for (final passage in orderedPassages(item, state.seed))
                   _PassageCard(
                     passage: passage,
@@ -89,8 +90,6 @@ class FindTheEvidenceScreen extends ConsumerWidget {
                     key: const Key('evidence-notice'),
                     style: const TextStyle(color: BibleColors.error, fontSize: 16),
                   ),
-                if (state.pending != null)
-                  _EvidenceReveal(item: item, outcome: state.pending!),
               ],
             ),
     );
@@ -126,6 +125,7 @@ class _PassageCard extends StatelessWidget {
       border = BibleColors.error;
       background = const Color(0xFFF8E8EA);
     }
+    final showFull = (revealed && correctPassage) || selected;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -134,24 +134,44 @@ class _PassageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           side: BorderSide(color: border, width: selected || revealed ? 2 : 1),
         ),
-        child: InkWell(
-          key: Key('passage-${passage.passageId}'),
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(passage.reference, style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
-                  const SizedBox(height: 8),
-                  _PassageText(passage: passage, highlight: revealed && correctPassage),
-                ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              key: Key('passage-${passage.passageId}'),
+              onTap: onTap,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          passage.reference,
+                          style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary),
+                        ),
+                      ),
+                      if (!revealed)
+                        Text(
+                          selected ? 'Chosen' : 'Choose',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: _PassageText(
+                passage: passage,
+                highlight: revealed && correctPassage,
+                expanded: showFull,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -159,17 +179,23 @@ class _PassageCard extends StatelessWidget {
 }
 
 class _PassageText extends StatelessWidget {
-  const _PassageText({required this.passage, required this.highlight});
+  const _PassageText({required this.passage, required this.highlight, required this.expanded});
 
   final EvidencePassage passage;
   final bool highlight;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
     final start = passage.spanStart;
     final end = passage.spanEnd;
     if (!highlight || start == null || end == null) {
-      return Text(passage.text, style: scriptureStyle);
+      return Text(
+        passage.text,
+        style: scriptureStyle,
+        maxLines: expanded ? null : 3,
+        overflow: expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+      );
     }
     return Text.rich(
       TextSpan(
