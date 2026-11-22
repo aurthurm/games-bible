@@ -260,6 +260,7 @@ class FindTheEvidenceSession {
       seed: state.seed,
       mode: 'find-the-evidence',
     );
+    await store.recordPlay(gameId: findTheEvidenceGameId, xp: decision.granted);
     state = state.copyWith(
       pending: EvidenceOutcome(
         correct: correct,

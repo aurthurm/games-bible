@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../test/reveal.dart';
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -14,6 +16,7 @@ void main() {
     final pack = await loadBundledPack();
 
     expect(find.text('Bible Games'), findsWidgets);
+    await reveal(tester, find.byKey(const Key('play-now')));
     await tester.tap(find.byKey(const Key('play-now')));
     await tester.pumpAndSettle();
 

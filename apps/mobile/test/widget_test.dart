@@ -46,6 +46,8 @@ void main() {
 
     expect(find.text('Play now'), findsOneWidget);
     expect(find.textContaining('Public release is off'), findsOneWidget);
+    expect(find.text('A short mix of the four games.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const Key('play-now')), 200);
     await tester.tap(find.byKey(const Key('play-now')));
     await tester.pumpAndSettle();
 
@@ -72,6 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('resume')), findsOneWidget);
 
+    await tester.scrollUntilVisible(find.byKey(const Key('resume')), 200);
     await tester.tap(find.byKey(const Key('resume')));
     await tester.pumpAndSettle();
     expect(find.text('Philippians 4:13'), findsOneWidget);

@@ -181,6 +181,9 @@ void main() {
     expect(again.state.pending!.duplicate, isTrue);
     expect(again.state.pending!.xpGranted, 0);
     expect(await store.totalXp(), 100);
+    final plays = await store.plays();
+    expect(plays.map((play) => play.gameId), everyElement(finishTheVerseGameId));
+    expect(plays.map((play) => play.xp), [0, 100, 0]);
   });
 
   test('XP cannot be negative', () {

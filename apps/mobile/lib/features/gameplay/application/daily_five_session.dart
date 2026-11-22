@@ -51,7 +51,11 @@ class DailyFiveController extends Notifier<DailyTrail?> {
     if (trail == null) return;
     final next = recordDailyStep(trail, correct: correct, xpGranted: xpGranted);
     if (identical(trail, next)) return;
-    await ref.read(progressStoreProvider).saveGameCheckpoint(dailyFiveGameId, next.encode());
+    final store = ref.read(progressStoreProvider);
+    await store.saveGameCheckpoint(dailyFiveGameId, next.encode());
+    if (next.completed && !trail.completed) {
+      await store.recordPlay(gameId: dailyFiveGameId, xp: next.xp);
+    }
     state = next;
   }
 

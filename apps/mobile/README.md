@@ -14,7 +14,7 @@ flutter test
 flutter run -d emulator-5554
 ```
 
-`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. **Find the Evidence** asks which passage supports a claim. **Daily Bible Five** plays one of each, then a second Who Am I?, for the local date. Pause keeps each round separately. Practice XP is recorded once per correct answer.
+`flutter run -d linux` also works on a machine with the Linux desktop toolchain. A fresh install starts in guest mode. The home suggests one next game from rounds already played on this device, then lists the five modes. **Play now** begins Finish the Verse. **Who Am I?** begins a three-person clue round. **Verse Scramble** begins a three-verse ordering round. **Find the Evidence** asks which passage supports a claim. **Daily Bible Five** plays one of each, then a second Who Am I?, for the local date. Pause keeps each round separately. Practice XP is recorded once per correct answer. The small-phone check uses the `Small_Phone` emulator, adb `emulator-5556`, at 360 by 640 dp.
 
 On a desktop or CI machine without a phone, `flutter test` is the acceptance check. It does not need a device.
 
@@ -41,7 +41,7 @@ python3 scripts/build_find_evidence_pack.py
 
 - Choose the missing word, then two blanks, then type a missing phrase. The round is untimed.
 - Practice ignores capitalisation and punctuation and accepts a declared alias such as `only-begotten`.
-- Exact memory keeps capitalisation and punctuation. The rules are shown before and during the round.
+- Exact memory keeps capitalisation and punctuation. The switch on Finish the Verse explains the rule, and the play screen shows it again before the answer.
 - Correct without a hint: 100 practice XP. Correct after the one hint: 60. A miss: 0.
 - XP is never negative. A miss does not spend XP and does not block a later correct answer. A second success on the same verse adds 0.
 - After each answer the exact verse is shown. Evidence gives the verse id, for example `kjv-pce-source-v1:JHN.3.16`.

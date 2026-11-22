@@ -10,6 +10,7 @@ import 'dart:math';
 /// memory keeps both, and only declared aliases are extra accepted forms.
 const int xpCorrect = 100;
 const int xpHinted = 60;
+const finishTheVerseGameId = 'finish-the-verse';
 
 const String practiceRules =
     'Practice ignores capitalisation and punctuation. Extra spaces do not matter. A declared alias, such as a hyphenated form, is accepted.';

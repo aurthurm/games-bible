@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'reveal.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -40,7 +42,7 @@ void main() {
 
     final item = evidenceSessionForSeed(evidencePack, 1).first;
     expect(find.byKey(const Key('evidence-span')), findsNothing);
-    await tester.scrollUntilVisible(find.byKey(const Key('find-the-evidence')), 200, scrollable: find.byType(Scrollable).first);
+    await reveal(tester, find.byKey(const Key('find-the-evidence')));
     await tester.tap(find.byKey(const Key('find-the-evidence')));
     await tester.pumpAndSettle();
 

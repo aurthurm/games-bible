@@ -284,6 +284,7 @@ class WhoAmISession {
         seed: state.seed,
         mode: 'who-am-i',
       );
+      await store.recordPlay(gameId: whoAmIGameId, xp: decision.granted);
       state = state.copyWith(
         pending: WhoOutcome(
           correct: true,
@@ -300,6 +301,7 @@ class WhoAmISession {
     }
     final left = state.guessesLeft - 1;
     if (left <= 0) {
+      await store.recordPlay(gameId: whoAmIGameId, xp: 0);
       state = state.copyWith(
         guessesLeft: 0,
         pending: WhoOutcome(

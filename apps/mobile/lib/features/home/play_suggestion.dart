@@ -1,0 +1,157 @@
+import '../gameplay/domain/daily_five.dart';
+import '../gameplay/domain/find_the_evidence.dart';
+import '../gameplay/domain/finish_the_verse.dart';
+import '../gameplay/domain/verse_scramble.dart';
+import '../gameplay/domain/who_am_i.dart';
+import '../progress/progress_store.dart';
+
+/// The five games that can actually be played.
+///
+/// A suggestion never names a mode that is not in this list. Locked, preview,
+/// and unreleased catalogue entries are not offered.
+const gameListings = <GameListing>[
+  GameListing(
+    id: dailyFiveGameId,
+    title: 'Daily Bible Five',
+    summary: 'Five short steps from the four games, for this date only.',
+  ),
+  GameListing(
+    id: finishTheVerseGameId,
+    title: 'Finish the Verse',
+    summary: 'Fill the missing words, then read the verse.',
+  ),
+  GameListing(
+    id: whoAmIGameId,
+    title: 'Who Am I?',
+    summary: 'Name the person from up to five clues. No portrait.',
+  ),
+  GameListing(
+    id: verseScrambleGameId,
+    title: 'Verse Scramble',
+    summary: 'Put the tiles back in verse order.',
+  ),
+  GameListing(
+    id: findTheEvidenceGameId,
+    title: 'Find the Evidence',
+    summary: 'Choose the passage that supports the claim.',
+  ),
+];
+
+const _engineIds = <String>[
+  finishTheVerseGameId,
+  whoAmIGameId,
+  verseScrambleGameId,
+  findTheEvidenceGameId,
+];
+
+class GameListing {
+  const GameListing({required this.id, required this.title, required this.summary});
+
+  final String id;
+  final String title;
+  final String summary;
+}
+
+class PlaySummary {
+  const PlaySummary({required this.counts, required this.lastPlayedAt});
+
+  final Map<String, int> counts;
+  final Map<String, String> lastPlayedAt;
+}
+
+class NextPlay {
+  const NextPlay({required this.gameId, required this.reason, required this.resume});
+
+  final String gameId;
+  final String reason;
+  final bool resume;
+
+  String get title => gameListings.firstWhere((game) => game.id == gameId).title;
+}
+
+/// Counts settled plays and keeps the latest timestamp for each game.
+PlaySummary summarizePlays(Iterable<PlayRecord> records) {
+  final counts = <String, int>{};
+  final last = <String, String>{};
+  for (final record in records) {
+    counts[record.gameId] = (counts[record.gameId] ?? 0) + 1;
+    final previous = last[record.gameId];
+    if (previous == null || record.playedAt.compareTo(previous) > 0) {
+      last[record.gameId] = record.playedAt;
+    }
+  }
+  return PlaySummary(counts: Map.unmodifiable(counts), lastPlayedAt: Map.unmodifiable(last));
+}
+
+/// Today's unfinished trail is the only daily round that can be resumed.
+bool dailyRoundIsOpen({String? trailDate, bool? completed, required String today}) {
+  if (trailDate == null || completed == null) return false;
+  return trailDate == today && !completed;
+}
+
+/// A finished trail counts only for the date it was played.
+bool dailyIsDoneToday({String? trailDate, bool? completed, required String today}) {
+  if (trailDate == null || completed == null) return false;
+  return trailDate == today && completed;
+}
+
+/// What to offer next from games already played on this device.
+///
+/// An open round comes first, the most recently touched one if several are
+/// open. Otherwise today's five is offered until it is finished. After that,
+/// the engine with the fewest settled plays is offered. A tie goes to the one
+/// left longest, and a game that has never been played comes before one that has.
+NextPlay suggestNextPlay({
+  required Map<String, int> playCounts,
+  required Map<String, String> lastPlayedAt,
+  required Set<String> inProgress,
+  required bool dailyDoneToday,
+}) {
+  final known = {for (final game in gameListings) game.id};
+  final open = [for (final id in inProgress) if (known.contains(id)) id];
+  if (open.isNotEmpty) {
+    open.sort((a, b) {
+      final newer = _newerFirst(lastPlayedAt[a], lastPlayedAt[b]);
+      if (newer != 0) return newer;
+      return _catalogIndex(a).compareTo(_catalogIndex(b));
+    });
+    return NextPlay(gameId: open.first, reason: 'This round is still open.', resume: true);
+  }
+  if (!dailyDoneToday) {
+    final anyPlay = playCounts.values.any((count) => count > 0);
+    return NextPlay(
+      gameId: dailyFiveGameId,
+      reason: anyPlay ? "Today's five is still open." : 'A short mix of the four games.',
+      resume: false,
+    );
+  }
+  final ranked = [..._engineIds]..sort((a, b) {
+    final count = (playCounts[a] ?? 0).compareTo(playCounts[b] ?? 0);
+    if (count != 0) return count;
+    final older = _olderFirst(lastPlayedAt[a], lastPlayedAt[b]);
+    if (older != 0) return older;
+    return _catalogIndex(a).compareTo(_catalogIndex(b));
+  });
+  final chosen = ranked.first;
+  final count = playCounts[chosen] ?? 0;
+  final others = _engineIds.where((id) => id != chosen).map((id) => playCounts[id] ?? 0);
+  final leastOther = others.reduce((left, right) => left < right ? left : right);
+  final reason = count == 0
+      ? 'You have not tried this one yet.'
+      : count < leastOther
+      ? 'You have played this less than the others.'
+      : 'It has been the longest since you played this.';
+  return NextPlay(gameId: chosen, reason: reason, resume: false);
+}
+
+int _catalogIndex(String id) => gameListings.indexWhere((game) => game.id == id);
+
+/// Missing timestamps are older than any recorded play.
+int _olderFirst(String? a, String? b) {
+  if (a == null && b == null) return 0;
+  if (a == null) return -1;
+  if (b == null) return 1;
+  return a.compareTo(b);
+}
+
+int _newerFirst(String? a, String? b) => _olderFirst(b, a);

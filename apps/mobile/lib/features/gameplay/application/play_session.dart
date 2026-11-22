@@ -220,6 +220,7 @@ class PlaySession {
       seed: state.seed,
       mode: state.exactMemory ? 'exact' : 'practice',
     );
+    await store.recordPlay(gameId: finishTheVerseGameId, xp: decision.granted);
     state = state.copyWith(
       pending: AttemptOutcome(
         questionId: question.id,

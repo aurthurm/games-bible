@@ -4,14 +4,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
-import '../gameplay/application/play_session.dart';
+import '../gameplay/application/daily_five_session.dart';
 import '../gameplay/application/find_the_evidence_session.dart';
+import '../gameplay/application/play_session.dart';
 import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
+import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
+import 'play_suggestion.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -94,10 +97,27 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     }
   }
 
+  Future<void> _openSuggestion(NextPlay next) async {
+    switch (next.gameId) {
+      case dailyFiveGameId:
+        if (!mounted) return;
+        context.go('/daily');
+      case finishTheVerseGameId:
+        await _start(resume: next.resume);
+      case whoAmIGameId:
+        await _startWho(resume: next.resume);
+      case verseScrambleGameId:
+        await _startScramble(resume: next.resume);
+      case findTheEvidenceGameId:
+        await _startEvidence(resume: next.resume);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final home = ref.watch(homeSnapshotProvider);
     final pack = ref.watch(packProvider);
+    final today = ref.watch(dailyDateProvider);
     return Scaffold(
       body: SafeArea(
         child: home.when(
@@ -120,211 +140,69 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             ),
           ),
           data: (snapshot) {
-            final checkpoint = snapshot.checkpoint;
-            final inProgress = checkpoint != null && !checkpoint.completed;
-            final finished = checkpoint != null && checkpoint.completed;
+            final trail = _trail(snapshot.dailyCheckpoint);
+            final dailyOpen = dailyRoundIsOpen(
+              trailDate: trail?.date,
+              completed: trail?.completed,
+              today: today,
+            );
+            final open = _openIds(snapshot, dailyOpen);
+            final suggestion = suggestNextPlay(
+              playCounts: snapshot.playCounts,
+              lastPlayedAt: snapshot.lastPlayedAt,
+              inProgress: open,
+              dailyDoneToday: dailyIsDoneToday(
+                trailDate: trail?.date,
+                completed: trail?.completed,
+                today: today,
+              ),
+            );
             return ListView(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
-                const _OfflineBadge(),
-                const SizedBox(height: 16),
-                Text('Bible Games', style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 8),
+                const _OfflineLine(),
+                const SizedBox(height: 10),
+                Text(
+                  'Bible Games',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    height: 1.15,
+                  ),
+                ),
+                const SizedBox(height: 4),
                 const Text(
-                  'Finish the Verse',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                  'Choose a game, or take the suggestion.',
+                  style: TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
+                _SuggestionCard(
+                  suggestion: suggestion,
+                  busy: _busy,
+                  onPlay: () => _openSuggestion(suggestion),
+                ),
+                const SizedBox(height: 18),
                 const Text(
-                  'Fill in the missing words, then read the verse they came from. This round is untimed and stays on this device.',
-                  style: TextStyle(fontSize: 16, height: 1.5),
-                ),
-                const SizedBox(height: 16),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
-                      style: const TextStyle(fontSize: 14, height: 1.45, color: BibleColors.muted),
-                    ),
-                  ),
+                  'Games',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
                 ),
                 const SizedBox(height: 8),
-                SwitchListTile(
-                  key: const Key('exact-memory'),
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Exact memory'),
-                  subtitle: Text(
-                    _exactMemory ? exactMemoryRules : practiceRules,
-                    style: const TextStyle(fontSize: 14, height: 1.4, color: BibleColors.muted),
+                for (final game in gameListings)
+                  _GameCard(
+                    game: game,
+                    open: open.contains(game.id),
+                    finished: _finished(game.id, snapshot),
+                    plays: snapshot.playCounts[game.id] ?? 0,
+                    busy: _busy,
+                    exactMemory: _exactMemory,
+                    onExactMemory: (value) => setState(() => _exactMemory = value),
+                    onPrimary: () => _primary(game.id, open.contains(game.id)),
+                    onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
                   ),
-                  value: _exactMemory,
-                  onChanged: _busy ? null : (value) => setState(() => _exactMemory = value),
-                ),
-                if (inProgress) ...[
-                  const SizedBox(height: 8),
-                  FilledButton(
-                    key: const Key('resume'),
-                    onPressed: _busy ? null : () => _start(resume: true),
-                    child: const Text('Resume this round'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('start-over'),
-                    onPressed: _busy ? null : () => _start(resume: false),
-                    child: const Text('Start over'),
-                  ),
-                ] else ...[
-                  const SizedBox(height: 8),
-                  FilledButton(
-                    key: const Key('play-now'),
-                    onPressed: _busy ? null : () => _start(resume: false),
-                    child: Text(finished ? 'Play again' : 'Play now'),
-                  ),
-                  if (finished)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: OutlinedButton(
-                        key: const Key('round-summary'),
-                        onPressed: _busy ? null : () => _start(resume: true),
-                        child: const Text('Round summary'),
-                      ),
-                    ),
-                ],
-                const SizedBox(height: 20),
-                const Text(
-                  'Who Am I?',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
-                ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Read up to five clues and name the person. An earlier answer is worth more practice XP. No portrait is shown.',
-                  style: TextStyle(fontSize: 16, height: 1.5),
+                Text(
+                  '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
+                  style: const TextStyle(fontSize: 13, height: 1.4, color: BibleColors.muted),
                 ),
-                const SizedBox(height: 8),
-                if (snapshot.whoHome == WhoHome.playing) ...[
-                  FilledButton(
-                    key: const Key('who-resume'),
-                    onPressed: _busy ? null : () => _startWho(resume: true),
-                    child: const Text('Resume Who Am I?'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('who-am-i'),
-                    onPressed: _busy ? null : () => _startWho(resume: false),
-                    child: const Text('Start Who Am I? over'),
-                  ),
-                ] else ...[
-                  OutlinedButton(
-                    key: const Key('who-am-i'),
-                    onPressed: _busy ? null : () => _startWho(resume: false),
-                    child: const Text('Who Am I?'),
-                  ),
-                  if (snapshot.whoHome == WhoHome.complete)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: OutlinedButton(
-                        key: const Key('who-summary'),
-                        onPressed: _busy ? null : () => _startWho(resume: true),
-                        child: const Text('Who Am I? summary'),
-                      ),
-                    ),
-                ],
-                const SizedBox(height: 20),
-                const Text(
-                  'Verse Scramble',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Put the tiles back in the verse order. Repeated words stay separate, and capitals and punctuation count.',
-                  style: TextStyle(fontSize: 16, height: 1.5),
-                ),
-                const SizedBox(height: 8),
-                if (snapshot.scrambleHome == ScrambleHome.playing) ...[
-                  FilledButton(
-                    key: const Key('scramble-resume'),
-                    onPressed: _busy ? null : () => _startScramble(resume: true),
-                    child: const Text('Resume Verse Scramble'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('verse-scramble'),
-                    onPressed: _busy ? null : () => _startScramble(resume: false),
-                    child: const Text('Start Verse Scramble over'),
-                  ),
-                ] else ...[
-                  OutlinedButton(
-                    key: const Key('verse-scramble'),
-                    onPressed: _busy ? null : () => _startScramble(resume: false),
-                    child: const Text('Verse Scramble'),
-                  ),
-                  if (snapshot.scrambleHome == ScrambleHome.complete)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: OutlinedButton(
-                        key: const Key('scramble-summary'),
-                        onPressed: _busy ? null : () => _startScramble(resume: true),
-                        child: const Text('Verse Scramble summary'),
-                      ),
-                    ),
-                ],
-                const SizedBox(height: 20),
-                const Text(
-                  'Find the Evidence',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Choose the passage that supports the claim. The supporting words are marked after you answer.',
-                  style: TextStyle(fontSize: 16, height: 1.5),
-                ),
-                const SizedBox(height: 8),
-                if (snapshot.evidenceHome == EvidenceHome.playing) ...[
-                  FilledButton(
-                    key: const Key('evidence-resume'),
-                    onPressed: _busy ? null : () => _startEvidence(resume: true),
-                    child: const Text('Resume Find the Evidence'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('find-the-evidence'),
-                    onPressed: _busy ? null : () => _startEvidence(resume: false),
-                    child: const Text('Start Find the Evidence over'),
-                  ),
-                ] else ...[
-                  OutlinedButton(
-                    key: const Key('find-the-evidence'),
-                    onPressed: _busy ? null : () => _startEvidence(resume: false),
-                    child: const Text('Find the Evidence'),
-                  ),
-                  if (snapshot.evidenceHome == EvidenceHome.complete)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: OutlinedButton(
-                        key: const Key('evidence-summary'),
-                        onPressed: _busy ? null : () => _startEvidence(resume: true),
-                        child: const Text('Find the Evidence summary'),
-                      ),
-                    ),
-                ],
-                const SizedBox(height: 20),
-                const Text(
-                  'Daily Bible Five',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: BibleColors.primary),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'One trail of the four games already on this device. Today is free, and a missed day is not for sale.',
-                  style: TextStyle(fontSize: 16, height: 1.5),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  key: const Key('daily-five'),
-                  onPressed: _busy ? null : () => context.go('/daily'),
-                  child: const Text('Daily Bible Five'),
-                ),
-                const SizedBox(height: 8),
                 TextButton(
                   key: const Key('progress-link'),
                   onPressed: () => context.push('/progress'),
@@ -346,18 +224,332 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       ),
     );
   }
+
+  Future<void> _primary(String id, bool open) {
+    switch (id) {
+      case dailyFiveGameId:
+        context.go('/daily');
+        return Future.value();
+      case finishTheVerseGameId:
+        return _start(resume: open);
+      case whoAmIGameId:
+        return _startWho(resume: open);
+      case verseScrambleGameId:
+        return _startScramble(resume: open);
+      case findTheEvidenceGameId:
+        return _startEvidence(resume: open);
+      default:
+        return Future.value();
+    }
+  }
+
+  Future<void> _secondary(String id, bool open, bool finished) {
+    switch (id) {
+      case finishTheVerseGameId:
+        return _start(resume: !open && finished);
+      case whoAmIGameId:
+        return _startWho(resume: !open && finished);
+      case verseScrambleGameId:
+        return _startScramble(resume: !open && finished);
+      case findTheEvidenceGameId:
+        return _startEvidence(resume: !open && finished);
+      default:
+        return Future.value();
+    }
+  }
 }
 
-class _OfflineBadge extends StatelessWidget {
-  const _OfflineBadge();
+DailyTrail? _trail(String? raw) {
+  if (raw == null) return null;
+  try {
+    return DailyTrail.decode(raw);
+  } catch (_) {
+    return null;
+  }
+}
+
+Set<String> _openIds(HomeSnapshot snapshot, bool dailyOpen) {
+  return {
+    if (snapshot.checkpoint != null && !snapshot.checkpoint!.completed) finishTheVerseGameId,
+    if (snapshot.whoHome == WhoHome.playing) whoAmIGameId,
+    if (snapshot.scrambleHome == ScrambleHome.playing) verseScrambleGameId,
+    if (snapshot.evidenceHome == EvidenceHome.playing) findTheEvidenceGameId,
+    if (dailyOpen) dailyFiveGameId,
+  };
+}
+
+bool _finished(String id, HomeSnapshot snapshot) {
+  switch (id) {
+    case finishTheVerseGameId:
+      final checkpoint = snapshot.checkpoint;
+      return checkpoint != null && checkpoint.completed;
+    case whoAmIGameId:
+      return snapshot.whoHome == WhoHome.complete;
+    case verseScrambleGameId:
+      return snapshot.scrambleHome == ScrambleHome.complete;
+    case findTheEvidenceGameId:
+      return snapshot.evidenceHome == EvidenceHome.complete;
+    default:
+      return false;
+  }
+}
+
+class _SuggestionCard extends StatelessWidget {
+  const _SuggestionCard({
+    required this.suggestion,
+    required this.busy,
+    required this.onPlay,
+  });
+
+  final NextPlay suggestion;
+  final bool busy;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 4, child: ColoredBox(color: BibleColors.accent)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Suggested',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  suggestion.title,
+                  key: const Key('suggestion-title'),
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  suggestion.reason,
+                  key: const Key('suggestion-reason'),
+                  style: const TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const Key('suggestion-play'),
+                    onPressed: busy ? null : onPlay,
+                    child: Text(suggestion.resume ? 'Resume' : 'Play'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GameCard extends StatelessWidget {
+  const _GameCard({
+    required this.game,
+    required this.open,
+    required this.finished,
+    required this.plays,
+    required this.busy,
+    required this.exactMemory,
+    required this.onExactMemory,
+    required this.onPrimary,
+    required this.onSecondary,
+  });
+
+  final GameListing game;
+  final bool open;
+  final bool finished;
+  final int plays;
+  final bool busy;
+  final bool exactMemory;
+  final ValueChanged<bool> onExactMemory;
+  final VoidCallback onPrimary;
+  final VoidCallback onSecondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final status = open ? 'Open round' : (plays == 0 ? '' : (plays == 1 ? '1 play' : '$plays plays'));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(game.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+              if (status.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  status,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                ),
+              ],
+              const SizedBox(height: 4),
+              Text(
+                game.summary,
+                style: const TextStyle(fontSize: 14, height: 1.35, color: BibleColors.muted),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(width: double.infinity, child: _primaryButton()),
+              ..._secondary(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _primaryButton() {
+    final action = _primaryAction();
+    return OutlinedButton(
+      key: action.key,
+      onPressed: busy ? null : onPrimary,
+      child: Text(action.label),
+    );
+  }
+
+  _Action _primaryAction() {
+    switch (game.id) {
+      case dailyFiveGameId:
+        return _Action(const Key('daily-five'), open ? 'Continue' : 'Open');
+      case finishTheVerseGameId:
+        if (open) return const _Action(Key('resume'), 'Resume this round');
+        return _Action(const Key('play-now'), finished ? 'Play again' : 'Play now');
+      case whoAmIGameId:
+        if (open) return const _Action(Key('who-resume'), 'Resume');
+        return const _Action(Key('who-am-i'), 'Play');
+      case verseScrambleGameId:
+        if (open) return const _Action(Key('scramble-resume'), 'Resume');
+        return const _Action(Key('verse-scramble'), 'Play');
+      case findTheEvidenceGameId:
+        if (open) return const _Action(Key('evidence-resume'), 'Resume');
+        return const _Action(Key('find-the-evidence'), 'Play');
+      default:
+        return const _Action(Key('unknown-game'), 'Play');
+    }
+  }
+
+  List<Widget> _secondary() {
+    if (game.id == finishTheVerseGameId) {
+      return [
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                exactMemory ? 'Exact memory is on.' : 'Exact memory is off.',
+                style: const TextStyle(fontSize: 13, height: 1.3, color: BibleColors.muted),
+              ),
+            ),
+            Switch(
+              key: const Key('exact-memory'),
+              value: exactMemory,
+              onChanged: busy ? null : onExactMemory,
+            ),
+          ],
+        ),
+        Text(
+          exactMemory
+              ? 'Capitals and punctuation count. The play screen shows the full rule.'
+              : 'Practice ignores capitals and punctuation.',
+          style: const TextStyle(fontSize: 13, height: 1.35, color: BibleColors.muted),
+        ),
+        if (open)
+          TextButton(
+            key: const Key('start-over'),
+            onPressed: busy ? null : onSecondary,
+            child: const Text('Start over'),
+          )
+        else if (finished)
+          TextButton(
+            key: const Key('round-summary'),
+            onPressed: busy ? null : onSecondary,
+            child: const Text('Round summary'),
+          ),
+      ];
+    }
+    if (open && game.id != dailyFiveGameId) {
+      return [
+        TextButton(
+          key: _restartKey(game.id),
+          onPressed: busy ? null : onSecondary,
+          child: const Text('Start over'),
+        ),
+      ];
+    }
+    if (finished) {
+      return [
+        TextButton(
+          key: _summaryKey(game.id),
+          onPressed: busy ? null : onSecondary,
+          child: const Text('Summary'),
+        ),
+      ];
+    }
+    return const [];
+  }
+}
+
+class _Action {
+  const _Action(this.key, this.label);
+
+  final Key key;
+  final String label;
+}
+
+Key _restartKey(String id) {
+  switch (id) {
+    case whoAmIGameId:
+      return const Key('who-am-i');
+    case verseScrambleGameId:
+      return const Key('verse-scramble');
+    case findTheEvidenceGameId:
+      return const Key('find-the-evidence');
+    default:
+      return const Key('start-over');
+  }
+}
+
+Key _summaryKey(String id) {
+  switch (id) {
+    case whoAmIGameId:
+      return const Key('who-summary');
+    case verseScrambleGameId:
+      return const Key('scramble-summary');
+    case findTheEvidenceGameId:
+      return const Key('evidence-summary');
+    default:
+      return const Key('round-summary');
+  }
+}
+
+class _OfflineLine extends StatelessWidget {
+  const _OfflineLine();
 
   @override
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        Icon(Icons.offline_pin, color: BibleColors.primary, size: 20),
+        Icon(Icons.offline_pin, color: BibleColors.primary, size: 18),
         SizedBox(width: 8),
-        Text('On this device', style: TextStyle(color: BibleColors.primary, fontWeight: FontWeight.w700)),
+        Expanded(
+          child: Text(
+            'On this device',
+            style: TextStyle(color: BibleColors.primary, fontWeight: FontWeight.w700),
+          ),
+        ),
       ],
     );
   }

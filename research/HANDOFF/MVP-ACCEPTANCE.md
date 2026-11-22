@@ -105,5 +105,18 @@ A playlist of the four released engines, not a fifth engine. Guest, offline, one
 | G10-6 | Completing the five records XP once. Recording again does not add XP | Engine test |
 | G10-7 | The screen says a missed day is not for sale | Widget test |
 
+## Home selection — local slice shipped 2026-11-23
+
+The five modes, their scoring, and pause/resume stay as shipped. The home is a suggestion plus a list of those five games.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| H1 | A device with no plays is offered Daily Bible Five | Suggestion test and the home widget test |
+| H2 | An open round is resumed before a new game. If several are open, the most recently played one is resumed | Suggestion test |
+| H3 | After today's trail is finished, the engine with the fewest settled plays is offered. A tie goes to the one left longest. A game never played comes first | Suggestion test and the home widget test |
+| H4 | Yesterday's trail is not treated as today, and an id outside the five games is not suggested | Suggestion test |
+| H5 | The suggestion's play control fits a 360 by 640 dp screen, and each game's control can be brought fully on screen. Text at 200% does not overflow | Home layout test |
+| H6 | Settled answers are logged without changing XP. A miss, a later success, and a duplicate success stay 0, 100, and 0 | Engine test and the version 2 SQLite upgrade test |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

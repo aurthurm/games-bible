@@ -95,4 +95,31 @@ void main() {
     expect((await store.loadCheckpoint())!.questionIds, ['gen-1-1-created']);
     expect(await store.loadGameCheckpoint('who-am-i'), '{"phase":"playing"}');
   });
+
+  test('a version 2 database gains a play log without losing its checkpoint', () async {
+    final directory = await Directory.systemTemp.createTemp('bible_games_v2');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final path = '${directory.path}/game.db';
+    final created = await openDatabase(
+      path,
+      version: 2,
+      onCreate: (db, version) async {
+        for (final statement in schemaV1.split(';')) {
+          final sql = statement.trim();
+          if (sql.isNotEmpty) await db.execute(sql);
+        }
+        await db.execute(gameCheckpointSql);
+        await db.insert('meta', {'key': 'next_seed', 'value': '1'});
+      },
+    );
+    await created.close();
+
+    final store = await SqliteProgressStore.openFile(path);
+    await store.recordPlay(gameId: 'who-am-i', xp: 80);
+    final reopened = await SqliteProgressStore.openFile(path);
+    final plays = await reopened.plays();
+    expect(plays.single.gameId, 'who-am-i');
+    expect(plays.single.xp, 80);
+    expect(plays.single.playedAt, isNotEmpty);
+  });
 }

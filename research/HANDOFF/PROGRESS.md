@@ -27,36 +27,39 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Verse Scramble: tap or drag tiles, repeated words, case and punctuation kept, phrase tiles for longer verses.
 - [x] Find the Evidence: choose the passage that contains the claim's supporting span. Explanation mode stays off.
 - [x] Daily Bible Five: five-step playlist of the four engines, one local date, no makeup purchase.
-- [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, and the play screen.
+- [x] Home suggests the next game from rounds already played on this device, then lists the five real modes for one-tap play or resume.
+- [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, the play screen, and the suggestion rules.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
 - [ ] Subscriptions, diamonds, gifts, payouts, multiplayer, AI quotations, child social. Flags are off.
 
 ## How to run
-From `apps/mobile`: `flutter pub get`, then `flutter test`, then `flutter run -d emulator-5554` or `flutter run -d linux`. Details are in `apps/mobile/README.md`.
+From `apps/mobile`: `flutter pub get`, then `flutter test`, then `flutter run -d emulator-5556` for the small phone (360 by 640 dp) or `flutter run -d linux`. Details are in `apps/mobile/README.md`.
+
+## Home (2026-11-23)
+The home leads with one suggestion from local play history, then the five shipped games. An open round is resumed first. Otherwise today's five is offered until it is finished. After that, the engine with the fewest settled plays is offered. A missed day, a locked catalogue entry, a streak, and a portrait are not part of the suggestion.
 
 ## Latest validation
-Commands run from this machine on 2026-11-22:
+Commands run from this machine on 2026-11-23:
 
 ```text
 cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:04 +51: All tests passed!
+00:04 +65: All tests passed!
 
-python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack -v
-Ran 5 tests in 0.172s
+python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack
+Ran 5 tests in 0.224s
 OK
 
-cd apps/mobile && flutter test integration_test/play_finish_the_verse_test.dart -d emulator-5554
-✓ Built build/app/outputs/flutter-apk/app-debug.apk
-00:05 +1: All tests passed!
+cd apps/mobile && flutter test integration_test/small_phone_playthrough_test.dart -d emulator-5556
+00:29 +1: All tests passed!
 ```
 
-The emulator check installed the debug APK on Android 17 and completed one Finish the Verse answer, including the source verse id. Who Am I? was added after that install. Its guest path is covered by the widget test in the 28 passing tests: open the mode, confirm the name and verse are hidden, submit the name, and read the source verse.
+The device was the Small_Phone emulator, adb `emulator-5556`, 720 by 1280 px at 320 dpi (360 by 640 dp). The playthrough opened each of the five modes, answered, paused, resumed, and returned to Daily Bible Five. The normal debug build was then installed and left open on that emulator. Package `com.beakinsights.biblegames.bible_games`.
 
-Toolchains seen here: Flutter 3.50.1, Dart 3.14.0, Python 3.14.6. An Android emulator (API 37) was connected. Node is installed, and no Expo app was created.
+Toolchains seen here: Flutter 3.50.1, Dart 3.14.0, Python 3.14.6. Node is installed, and no Expo app was created.
 
 ## Next blockers
 The P0 game list is complete locally: four engines plus Daily Bible Five. Still outside this slice, and not started: public scripture rights, licensed portraits, accounts, sync, subscriptions, multiplayer, a large reviewed question bank, and an editorial withdraw path to other devices. A backend starts only when one of those server features is actually switched on.

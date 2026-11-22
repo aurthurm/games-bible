@@ -10,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../test/reveal.dart';
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -25,6 +27,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     final verse = sessionForSeed(finish, 1).first;
+    await reveal(tester, find.byKey(const Key('play-now')));
     await tester.tap(find.byKey(const Key('play-now')));
     await tester.pumpAndSettle();
     debugPrint('SHOT finish');
@@ -36,6 +39,7 @@ void main() {
     expect(find.byKey(const Key('resume')), findsOneWidget);
     debugPrint('SHOT finish-home-resume');
     await tester.pump(const Duration(milliseconds: 400));
+    await reveal(tester, find.byKey(const Key('resume')));
     await tester.tap(find.byKey(const Key('resume')));
     await tester.pumpAndSettle();
     expect(find.text(verse.reference), findsOneWidget);
@@ -44,7 +48,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final person = whoSessionForSeed(who, 1).first;
-    await tester.scrollUntilVisible(find.byKey(const Key('who-am-i')), 300);
+    await reveal(tester, find.byKey(const Key('who-am-i')));
     await tester.tap(find.byKey(const Key('who-am-i')));
     await tester.pumpAndSettle();
     debugPrint('SHOT who-clue');
@@ -55,7 +59,7 @@ void main() {
     expect(find.text('Correct'), findsOneWidget);
     await tester.tap(find.byKey(const Key('who-pause')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('who-resume')), 300);
+    await reveal(tester, find.byKey(const Key('who-resume')));
     await tester.tap(find.byKey(const Key('who-resume')));
     await tester.pumpAndSettle();
     expect(find.text(person.identity), findsWidgets);
@@ -64,7 +68,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final scrambled = scrambleSessionForSeed(scramble, 1).first;
-    await tester.scrollUntilVisible(find.byKey(const Key('verse-scramble')), 300);
+    await reveal(tester, find.byKey(const Key('verse-scramble')));
     await tester.tap(find.byKey(const Key('verse-scramble')));
     await tester.pumpAndSettle();
     debugPrint('SHOT scramble');
@@ -80,7 +84,7 @@ void main() {
     expect(find.text(scrambled.text), findsOneWidget);
     await tester.tap(find.byKey(const Key('scramble-pause')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('scramble-resume')), 300);
+    await reveal(tester, find.byKey(const Key('scramble-resume')));
     await tester.tap(find.byKey(const Key('scramble-resume')));
     await tester.pumpAndSettle();
     expect(find.text(scrambled.reference), findsOneWidget);
@@ -89,7 +93,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final claim = evidenceSessionForSeed(evidence, 1).first;
-    await tester.scrollUntilVisible(find.byKey(const Key('find-the-evidence')), 300);
+    await reveal(tester, find.byKey(const Key('find-the-evidence')));
     await tester.tap(find.byKey(const Key('find-the-evidence')));
     await tester.pumpAndSettle();
     debugPrint('SHOT evidence');
@@ -104,7 +108,7 @@ void main() {
     expect(find.text('Supporting words: ${claim.correct.span}'), findsOneWidget);
     await tester.tap(find.byKey(const Key('evidence-pause')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('evidence-resume')), 300);
+    await reveal(tester, find.byKey(const Key('evidence-resume')));
     await tester.tap(find.byKey(const Key('evidence-resume')));
     await tester.pumpAndSettle();
     expect(find.text(claim.claim), findsOneWidget);
@@ -120,7 +124,7 @@ void main() {
       evidence: evidence,
     );
     final dailyQuestion = finish.tryById(daily.steps.first.itemId)!;
-    await tester.scrollUntilVisible(find.byKey(const Key('daily-five')), 300);
+    await reveal(tester, find.byKey(const Key('daily-five')));
     await tester.tap(find.byKey(const Key('daily-five')));
     await tester.pumpAndSettle();
     debugPrint('SHOT daily');

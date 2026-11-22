@@ -45,6 +45,7 @@ void main() {
 
     final verse = scrambleSessionForSeed(scramblePack, 1).first;
     expect(find.text(verse.text), findsNothing);
+    await tester.scrollUntilVisible(find.byKey(const Key('verse-scramble')), 200);
     await tester.tap(find.byKey(const Key('verse-scramble')));
     await tester.pumpAndSettle();
     expect(find.text(verse.text), findsNothing);

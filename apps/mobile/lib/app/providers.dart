@@ -2,10 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/gameplay/application/play_session.dart';
+import '../features/gameplay/domain/daily_five.dart';
 import '../features/gameplay/domain/find_the_evidence.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
 import '../features/gameplay/domain/verse_scramble.dart';
 import '../features/gameplay/domain/who_am_i.dart';
+import '../features/home/play_suggestion.dart';
 import '../features/progress/progress_store.dart';
 
 final packProvider = Provider<FinishTheVersePack>((ref) {
@@ -30,6 +32,7 @@ final evidencePackProvider = Provider<FindTheEvidencePack>((ref) {
 
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
+  final summary = summarizePlays(await store.plays());
   return HomeSnapshot(
     checkpoint: await store.loadCheckpoint(),
     whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
@@ -37,6 +40,9 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
     evidenceHome: evidenceHomeFrom(await store.loadGameCheckpoint(findTheEvidenceGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
+    playCounts: summary.counts,
+    lastPlayedAt: summary.lastPlayedAt,
+    dailyCheckpoint: await store.loadGameCheckpoint(dailyFiveGameId),
   );
 });
 
@@ -48,6 +54,9 @@ class HomeSnapshot {
     required this.evidenceHome,
     required this.totalXp,
     required this.mastered,
+    required this.playCounts,
+    required this.lastPlayedAt,
+    required this.dailyCheckpoint,
   });
 
   final SessionCheckpoint? checkpoint;
@@ -56,6 +65,9 @@ class HomeSnapshot {
   final EvidenceHome evidenceHome;
   final int totalXp;
   final int mastered;
+  final Map<String, int> playCounts;
+  final Map<String, String> lastPlayedAt;
+  final String? dailyCheckpoint;
 }
 
 class PlayController extends Notifier<PlayViewState> {

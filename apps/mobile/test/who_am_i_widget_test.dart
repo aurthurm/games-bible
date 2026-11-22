@@ -40,6 +40,7 @@ void main() {
 
     final person = whoSessionForSeed(whoPack, 1).first;
     expect(find.text(person.identity), findsNothing);
+    await tester.scrollUntilVisible(find.byKey(const Key('who-am-i')), 200);
     await tester.tap(find.byKey(const Key('who-am-i')));
     await tester.pumpAndSettle();
 

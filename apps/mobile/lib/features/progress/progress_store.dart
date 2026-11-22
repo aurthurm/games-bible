@@ -20,6 +20,20 @@ class XpDecision {
   final String eventId;
 }
 
+/// One settled play, kept so the home can suggest a next game.
+/// This is not an XP award. Scoring still goes through [decideXp].
+class PlayRecord {
+  const PlayRecord({
+    required this.gameId,
+    required this.xp,
+    required this.playedAt,
+  });
+
+  final String gameId;
+  final int xp;
+  final String playedAt;
+}
+
 XpDecision decideXp({
   required bool alreadyAwarded,
   required int proposed,
@@ -185,6 +199,8 @@ abstract class ProgressStore {
     required int seed,
     required String mode,
   });
+  Future<void> recordPlay({required String gameId, required int xp});
+  Future<List<PlayRecord>> plays();
   Future<int> totalXp();
   Future<int> masteredCount();
 }
@@ -197,6 +213,8 @@ class MemoryProgressStore implements ProgressStore {
   final Map<String, int> namedSeeds = {};
   final Map<String, String> gameCheckpoints = {};
   final Map<String, _Award> _awards = {};
+  final List<PlayRecord> playLog = [];
+  DateTime Function()? clock;
 
   @override
   Future<int> takeNextSeed() async {
@@ -259,6 +277,22 @@ class MemoryProgressStore implements ProgressStore {
   }
 
   @override
+  Future<void> recordPlay({required String gameId, required int xp}) async {
+    if (xp < 0) throw ArgumentError('XP cannot be negative');
+    if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
+    playLog.add(
+      PlayRecord(
+        gameId: gameId,
+        xp: xp,
+        playedAt: (clock ?? DateTime.now)().toUtc().toIso8601String(),
+      ),
+    );
+  }
+
+  @override
+  Future<List<PlayRecord>> plays() async => List.unmodifiable(playLog);
+
+  @override
   Future<int> totalXp() async {
     var total = 0;
     for (final award in _awards.values) {
@@ -282,6 +316,15 @@ CREATE TABLE IF NOT EXISTS game_checkpoint (
   game_id TEXT PRIMARY KEY,
   payload TEXT NOT NULL,
   updated_at TEXT NOT NULL
+);
+''';
+
+const playsSql = '''
+CREATE TABLE IF NOT EXISTS plays (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game_id TEXT NOT NULL,
+  xp INTEGER NOT NULL CHECK (xp >= 0),
+  played_at TEXT NOT NULL
 );
 ''';
 
@@ -328,7 +371,7 @@ class SqliteProgressStore implements ProgressStore {
   }) async {
     final db = await openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('PRAGMA foreign_keys = ON');
         for (final statement in schemaV1.split(';')) {
@@ -336,10 +379,12 @@ class SqliteProgressStore implements ProgressStore {
           if (sql.isNotEmpty) await db.execute(sql);
         }
         await db.execute(gameCheckpointSql);
+        await db.execute(playsSql);
         await db.insert('meta', {'key': 'next_seed', 'value': '1'});
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) await db.execute(gameCheckpointSql);
+        if (oldVersion < 3) await db.execute(playsSql);
       },
     );
     return SqliteProgressStore(db, now: now);
@@ -458,6 +503,30 @@ class SqliteProgressStore implements ProgressStore {
       }
       return decision;
     });
+  }
+
+  @override
+  Future<void> recordPlay({required String gameId, required int xp}) async {
+    if (xp < 0) throw ArgumentError('XP cannot be negative');
+    if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
+    await _db.insert('plays', {
+      'game_id': gameId,
+      'xp': xp,
+      'played_at': _now().toUtc().toIso8601String(),
+    });
+  }
+
+  @override
+  Future<List<PlayRecord>> plays() async {
+    final rows = await _db.query('plays', orderBy: 'id ASC');
+    return [
+      for (final row in rows)
+        PlayRecord(
+          gameId: row['game_id'] as String,
+          xp: row['xp'] as int,
+          playedAt: row['played_at'] as String,
+        ),
+    ];
   }
 
   @override

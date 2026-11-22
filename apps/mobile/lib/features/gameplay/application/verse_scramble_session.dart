@@ -274,6 +274,7 @@ class VerseScrambleSession {
       seed: state.seed,
       mode: 'verse-scramble',
     );
+    await store.recordPlay(gameId: verseScrambleGameId, xp: decision.granted);
     state = state.copyWith(
       pending: ScrambleOutcome(
         correct: correct,
