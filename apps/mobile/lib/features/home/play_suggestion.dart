@@ -1,3 +1,5 @@
+import '../gameplay/domain/chapter_challenge.dart';
+import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
@@ -61,6 +63,18 @@ const gameListings = <GameListing>[
     summary: 'Choose the passage that supports the claim.',
     categoryId: categoryEvidence,
   ),
+  GameListing(
+    id: connectionsGameId,
+    title: 'Bible Connections',
+    summary: 'Sort sixteen words into four named groups.',
+    categoryId: categoryGroups,
+  ),
+  GameListing(
+    id: chapterGameId,
+    title: 'Who Knows the Chapter?',
+    summary: 'Read one chapter, then answer from it. The chapter stays on screen.',
+    categoryId: categoryRecall,
+  ),
 ];
 
 const _engineIds = <String>[
@@ -68,6 +82,8 @@ const _engineIds = <String>[
   whoAmIGameId,
   verseScrambleGameId,
   findTheEvidenceGameId,
+  connectionsGameId,
+  chapterGameId,
 ];
 
 class GameCategory {

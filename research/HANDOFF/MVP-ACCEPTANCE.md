@@ -119,5 +119,18 @@ The five modes, their scoring, and pause/resume stay as shipped. The home is a s
 | H6 | Settled answers are logged without changing XP. A miss, a later success, and a duplicate success stay 0, 100, and 0 | Engine test and the version 2 SQLite upgrade test |
 | H7 | Games are grouped by category. A category with no game is hidden. All restores the full list. A heading appears once a category has two games | Suggestion test and the home widget test |
 
+## P1 local slice — 2026-11-23
+
+Bible Connections and Who Knows the Chapter? are playable offline. Bible Detective, Challenge a Friend, and private live quizzes stay off.
+
+| ID | Criterion | How to prove it |
+|---|---|---|
+| P1-1 | A guest can sort four words into a named group | Connections widget test |
+| P1-2 | A correct group is 100 XP. A wrong set of four is 0 and can be corrected. A second success adds 0 | Connections engine test |
+| P1-3 | The same seed deals the same boards. A withdrawn board is not dealt. Each word is in that group's evidence | Engine test and pack test |
+| P1-4 | Who Knows the Chapter? stays open book and says so | Pack flag and the chapter screen |
+| P1-5 | A correct chapter answer is 100 XP. A miss is 0. A second success adds 0. Pause returns to the open question | Chapter engine test |
+| P1-6 | Bible Detective, friend challenges, and live quizzes are not playable | About screen |
+
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

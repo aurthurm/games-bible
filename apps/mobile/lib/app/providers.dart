@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/gameplay/application/play_session.dart';
+import '../features/gameplay/domain/chapter_challenge.dart';
+import '../features/gameplay/domain/connections.dart';
 import '../features/gameplay/domain/daily_five.dart';
 import '../features/gameplay/domain/find_the_evidence.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
@@ -30,6 +32,14 @@ final evidencePackProvider = Provider<FindTheEvidencePack>((ref) {
   throw StateError('FindTheEvidencePack was not loaded');
 });
 
+final connectionsPackProvider = Provider<ConnectionsPack>((ref) {
+  throw StateError('ConnectionsPack was not loaded');
+});
+
+final chapterPackProvider = Provider<ChapterPack>((ref) {
+  throw StateError('ChapterPack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   final summary = summarizePlays(await store.plays());
@@ -38,6 +48,8 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
     whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
     scrambleHome: scrambleHomeFrom(await store.loadGameCheckpoint(verseScrambleGameId)),
     evidenceHome: evidenceHomeFrom(await store.loadGameCheckpoint(findTheEvidenceGameId)),
+    connectionsHome: connectionsHomeFrom(await store.loadGameCheckpoint(connectionsGameId)),
+    chapterHome: chapterHomeFrom(await store.loadGameCheckpoint(chapterGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
     playCounts: summary.counts,
@@ -52,6 +64,8 @@ class HomeSnapshot {
     required this.whoHome,
     required this.scrambleHome,
     required this.evidenceHome,
+    required this.connectionsHome,
+    required this.chapterHome,
     required this.totalXp,
     required this.mastered,
     required this.playCounts,
@@ -63,6 +77,8 @@ class HomeSnapshot {
   final WhoHome whoHome;
   final ScrambleHome scrambleHome;
   final EvidenceHome evidenceHome;
+  final ConnectionsHome connectionsHome;
+  final ChapterHome chapterHome;
   final int totalXp;
   final int mastered;
   final Map<String, int> playCounts;
@@ -155,4 +171,14 @@ Future<VerseScramblePack> loadVerseScramblePack() async {
 Future<FindTheEvidencePack> loadFindTheEvidencePack() async {
   final raw = await rootBundle.loadString('assets/packs/find_the_evidence_v1.json');
   return FindTheEvidencePack.fromJsonString(raw);
+}
+
+Future<ConnectionsPack> loadConnectionsPack() async {
+  final raw = await rootBundle.loadString('assets/packs/bible_connections_v1.json');
+  return ConnectionsPack.fromJsonString(raw);
+}
+
+Future<ChapterPack> loadChapterPack() async {
+  final raw = await rootBundle.loadString('assets/packs/who_knows_the_chapter_v1.json');
+  return ChapterPack.fromJsonString(raw);
 }

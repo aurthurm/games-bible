@@ -4,11 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
+import '../gameplay/application/chapter_session.dart';
+import '../gameplay/application/connections_session.dart';
 import '../gameplay/application/daily_five_session.dart';
 import '../gameplay/application/find_the_evidence_session.dart';
 import '../gameplay/application/play_session.dart';
 import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
+import '../gameplay/domain/chapter_challenge.dart';
+import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
@@ -79,6 +83,30 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     }
   }
 
+  Future<void> _startConnections({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(connectionsControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    context.go('/connections');
+  }
+
+  Future<void> _startChapter({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(chapterControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    context.go('/chapter');
+  }
+
   Future<void> _start({required bool resume}) async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -111,6 +139,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         await _startScramble(resume: next.resume);
       case findTheEvidenceGameId:
         await _startEvidence(resume: next.resume);
+      case connectionsGameId:
+        await _startConnections(resume: next.resume);
+      case chapterGameId:
+        await _startChapter(resume: next.resume);
     }
   }
 
@@ -222,38 +254,44 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   List<Widget> _listedGames(HomeSnapshot snapshot, Set<String> open) {
-    final offered = gamesForCategory(gameListings, _category);
     final headings = _category == allGamesCategory
         ? {for (final heading in categoryHeadings(gameListings)) heading.id: heading.title}
         : const <String, String>{};
-    final seen = <String>{};
+    final blocks = _category == allGamesCategory
+        ? [for (final category in categoriesOnOffer(gameListings)) category.id]
+        : [_category];
     final widgets = <Widget>[];
-    for (final game in offered) {
-      if (headings.containsKey(game.categoryId) && seen.add(game.categoryId)) {
+    for (final categoryId in blocks) {
+      final games = gamesForCategory(gameListings, categoryId);
+      if (games.isEmpty) continue;
+      final title = headings[categoryId];
+      if (title != null) {
         widgets.add(
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              headings[game.categoryId]!,
-              key: Key('heading-${game.categoryId}'),
+              title,
+              key: Key('heading-$categoryId'),
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
             ),
           ),
         );
       }
-      widgets.add(
-        _GameCard(
-          game: game,
-          open: open.contains(game.id),
-          finished: _finished(game.id, snapshot),
-          plays: snapshot.playCounts[game.id] ?? 0,
-          busy: _busy,
-          exactMemory: _exactMemory,
-          onExactMemory: (value) => setState(() => _exactMemory = value),
-          onPrimary: () => _primary(game.id, open.contains(game.id)),
-          onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
-        ),
-      );
+      for (final game in games) {
+        widgets.add(
+          _GameCard(
+            game: game,
+            open: open.contains(game.id),
+            finished: _finished(game.id, snapshot),
+            plays: snapshot.playCounts[game.id] ?? 0,
+            busy: _busy,
+            exactMemory: _exactMemory,
+            onExactMemory: (value) => setState(() => _exactMemory = value),
+            onPrimary: () => _primary(game.id, open.contains(game.id)),
+            onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
+          ),
+        );
+      }
     }
     return widgets;
   }
@@ -271,6 +309,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         return _startScramble(resume: open);
       case findTheEvidenceGameId:
         return _startEvidence(resume: open);
+      case connectionsGameId:
+        return _startConnections(resume: open);
+      case chapterGameId:
+        return _startChapter(resume: open);
       default:
         return Future.value();
     }
@@ -286,6 +328,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         return _startScramble(resume: !open && finished);
       case findTheEvidenceGameId:
         return _startEvidence(resume: !open && finished);
+      case connectionsGameId:
+        return _startConnections(resume: !open && finished);
+      case chapterGameId:
+        return _startChapter(resume: !open && finished);
       default:
         return Future.value();
     }
@@ -307,6 +353,8 @@ Set<String> _openIds(HomeSnapshot snapshot, bool dailyOpen) {
     if (snapshot.whoHome == WhoHome.playing) whoAmIGameId,
     if (snapshot.scrambleHome == ScrambleHome.playing) verseScrambleGameId,
     if (snapshot.evidenceHome == EvidenceHome.playing) findTheEvidenceGameId,
+    if (snapshot.connectionsHome == ConnectionsHome.playing) connectionsGameId,
+    if (snapshot.chapterHome == ChapterHome.playing) chapterGameId,
     if (dailyOpen) dailyFiveGameId,
   };
 }
@@ -322,6 +370,10 @@ bool _finished(String id, HomeSnapshot snapshot) {
       return snapshot.scrambleHome == ScrambleHome.complete;
     case findTheEvidenceGameId:
       return snapshot.evidenceHome == EvidenceHome.complete;
+    case connectionsGameId:
+      return snapshot.connectionsHome == ConnectionsHome.complete;
+    case chapterGameId:
+      return snapshot.chapterHome == ChapterHome.complete;
     default:
       return false;
   }
@@ -469,6 +521,12 @@ class _GameCard extends StatelessWidget {
       case findTheEvidenceGameId:
         if (open) return const _Action(Key('evidence-resume'), 'Resume');
         return const _Action(Key('find-the-evidence'), 'Play');
+      case connectionsGameId:
+        if (open) return const _Action(Key('connections-resume'), 'Resume');
+        return const _Action(Key('connections'), 'Play');
+      case chapterGameId:
+        if (open) return const _Action(Key('chapter-resume'), 'Resume');
+        return const _Action(Key('chapter'), 'Play');
       default:
         return const _Action(Key('unknown-game'), 'Play');
     }
@@ -550,6 +608,10 @@ Key _restartKey(String id) {
       return const Key('verse-scramble');
     case findTheEvidenceGameId:
       return const Key('find-the-evidence');
+    case connectionsGameId:
+      return const Key('connections');
+    case chapterGameId:
+      return const Key('chapter');
     default:
       return const Key('start-over');
   }
@@ -563,6 +625,10 @@ Key _summaryKey(String id) {
       return const Key('scramble-summary');
     case findTheEvidenceGameId:
       return const Key('evidence-summary');
+    case connectionsGameId:
+      return const Key('connections-summary');
+    case chapterGameId:
+      return const Key('chapter-summary');
     default:
       return const Key('round-summary');
   }

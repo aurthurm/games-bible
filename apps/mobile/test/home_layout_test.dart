@@ -152,14 +152,18 @@ void main() {
     await tester.tap(find.byKey(const Key('category-$categoryRecall')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('play-now')), findsOneWidget);
+    expect(find.byKey(const Key('chapter')), findsOneWidget);
+    expect(find.byKey(const Key('connections')), findsNothing);
     expect(find.byKey(const Key('who-am-i')), findsNothing);
     expect(find.byKey(const Key('daily-five')), findsNothing);
-    expect(find.byKey(const Key('category-$categoryGroups')), findsNothing);
+    expect(find.byKey(const Key('category-$categoryWords')), findsNothing);
 
     await tester.ensureVisible(find.byKey(const Key('category-$allGamesCategory')));
     await tester.tap(find.byKey(const Key('category-$allGamesCategory')));
     await tester.pumpAndSettle();
+    await reveal(tester, find.byKey(const Key('daily-five')));
     expect(find.byKey(const Key('daily-five')), findsOneWidget);
+    await reveal(tester, find.byKey(const Key('who-am-i')));
     expect(find.byKey(const Key('who-am-i')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

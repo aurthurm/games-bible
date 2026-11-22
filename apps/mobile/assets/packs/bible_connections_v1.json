@@ -1,0 +1,317 @@
+{
+  "packId": "bible-connections-starter",
+  "revision": 1,
+  "gameId": "g18-bible-connections",
+  "engine": "grouping",
+  "ruleVersion": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "language": "en",
+  "offline": true,
+  "practiceOnly": true,
+  "independentReview": false,
+  "explicitCategories": true,
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-23",
+  "scoring": {
+    "correct": 100,
+    "incorrect": 0
+  },
+  "items": [
+    {
+      "id": "connections-names",
+      "title": "Four named sets",
+      "groups": [
+        {
+          "id": "rivers",
+          "label": "The four rivers from Eden",
+          "words": [
+            "Pison",
+            "Gihon",
+            "Hiddekel",
+            "Euphrates"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.2.11",
+              "reference": "Genesis 2:11",
+              "verseId": "kjv-pce-source-v1:GEN.2.11",
+              "book": "Genesis",
+              "chapter": 2,
+              "verse": 11,
+              "text": "The name of the first [is] Pison: that [is] it which compasseth the whole land of Havilah, where [there is] gold;"
+            },
+            {
+              "passageId": "GEN.2.13",
+              "reference": "Genesis 2:13",
+              "verseId": "kjv-pce-source-v1:GEN.2.13",
+              "book": "Genesis",
+              "chapter": 2,
+              "verse": 13,
+              "text": "And the name of the second river [is] Gihon: the same [is] it that compasseth the whole land of Ethiopia."
+            },
+            {
+              "passageId": "GEN.2.14",
+              "reference": "Genesis 2:14",
+              "verseId": "kjv-pce-source-v1:GEN.2.14",
+              "book": "Genesis",
+              "chapter": 2,
+              "verse": 14,
+              "text": "And the name of the third river [is] Hiddekel: that [is] it which goeth toward the east of Assyria. And the fourth river [is] Euphrates."
+            }
+          ]
+        },
+        {
+          "id": "faces",
+          "label": "The four faces in Ezekiel",
+          "words": [
+            "man",
+            "lion",
+            "ox",
+            "eagle"
+          ],
+          "evidence": [
+            {
+              "passageId": "EZK.1.10",
+              "reference": "Ezekiel 1:10",
+              "verseId": "kjv-pce-source-v1:EZK.1.10",
+              "book": "Ezekiel",
+              "chapter": 1,
+              "verse": 10,
+              "text": "As for the likeness of their faces, they four had the face of a man, and the face of a lion, on the right side: and they four had the face of an ox on the left side; they four also had the face of an eagle."
+            }
+          ]
+        },
+        {
+          "id": "judah",
+          "label": "Named together from Judah",
+          "words": [
+            "Daniel",
+            "Hananiah",
+            "Mishael",
+            "Azariah"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.1.6",
+              "reference": "Daniel 1:6",
+              "verseId": "kjv-pce-source-v1:DAN.1.6",
+              "book": "Daniel",
+              "chapter": 1,
+              "verse": 6,
+              "text": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:"
+            }
+          ]
+        },
+        {
+          "id": "noah",
+          "label": "Named together with Noah",
+          "words": [
+            "Noah",
+            "Shem",
+            "Ham",
+            "Japheth"
+          ],
+          "evidence": [
+            {
+              "passageId": "1CH.1.4",
+              "reference": "1 Chronicles 1:4",
+              "verseId": "kjv-pce-source-v1:1CH.1.4",
+              "book": "1 Chronicles",
+              "chapter": 1,
+              "verse": 4,
+              "text": "Noah, Shem, Ham, and Japheth."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-kings",
+      "title": "Four more named sets",
+      "groups": [
+        {
+          "id": "kings",
+          "label": "The four kings in Genesis 14",
+          "words": [
+            "Amraphel",
+            "Arioch",
+            "Chedorlaomer",
+            "Tidal"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.14.1",
+              "reference": "Genesis 14:1",
+              "verseId": "kjv-pce-source-v1:GEN.14.1",
+              "book": "Genesis",
+              "chapter": 14,
+              "verse": 1,
+              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;"
+            }
+          ]
+        },
+        {
+          "id": "ham",
+          "label": "The sons of Ham",
+          "words": [
+            "Cush",
+            "Mizraim",
+            "Put",
+            "Canaan"
+          ],
+          "evidence": [
+            {
+              "passageId": "1CH.1.8",
+              "reference": "1 Chronicles 1:8",
+              "verseId": "kjv-pce-source-v1:1CH.1.8",
+              "book": "1 Chronicles",
+              "chapter": 1,
+              "verse": 8,
+              "text": "The sons of Ham; Cush, and Mizraim, Put, and Canaan."
+            }
+          ]
+        },
+        {
+          "id": "reuben",
+          "label": "The sons of Reuben",
+          "words": [
+            "Hanoch",
+            "Pallu",
+            "Hezron",
+            "Carmi"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.6.14",
+              "reference": "Exodus 6:14",
+              "verseId": "kjv-pce-source-v1:EXO.6.14",
+              "book": "Exodus",
+              "chapter": 6,
+              "verse": 14,
+              "text": "These [be] the heads of their fathers’ houses: The sons of Reuben the firstborn of Israel; Hanoch, and Pallu, Hezron, and Carmi: these [be] the families of Reuben."
+            }
+          ]
+        },
+        {
+          "id": "given-names",
+          "label": "Names given in Babylon",
+          "words": [
+            "Belteshazzar",
+            "Shadrach",
+            "Meshach",
+            "Abednego"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.1.7",
+              "reference": "Daniel 1:7",
+              "verseId": "kjv-pce-source-v1:DAN.1.7",
+              "book": "Daniel",
+              "chapter": 1,
+              "verse": 7,
+              "text": "Unto whom the prince of the eunuchs gave names: for he gave unto Daniel [the name] of Belteshazzar; and to Hananiah, of Shadrach; and to Mishael, of Meshach; and to Azariah, of Abednego."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-duplicate-kings",
+      "title": "Repeated kings",
+      "groups": [
+        {
+          "id": "kings-again",
+          "label": "The four kings in Genesis 14",
+          "words": [
+            "Amraphel",
+            "Arioch",
+            "Chedorlaomer",
+            "Tidal"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.14.1",
+              "reference": "Genesis 14:1",
+              "verseId": "kjv-pce-source-v1:GEN.14.1",
+              "book": "Genesis",
+              "chapter": 14,
+              "verse": 1,
+              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;"
+            }
+          ]
+        },
+        {
+          "id": "ham-again",
+          "label": "The sons of Ham",
+          "words": [
+            "Cush",
+            "Mizraim",
+            "Put",
+            "Canaan"
+          ],
+          "evidence": [
+            {
+              "passageId": "1CH.1.8",
+              "reference": "1 Chronicles 1:8",
+              "verseId": "kjv-pce-source-v1:1CH.1.8",
+              "book": "1 Chronicles",
+              "chapter": 1,
+              "verse": 8,
+              "text": "The sons of Ham; Cush, and Mizraim, Put, and Canaan."
+            }
+          ]
+        },
+        {
+          "id": "reuben-again",
+          "label": "The sons of Reuben",
+          "words": [
+            "Hanoch",
+            "Pallu",
+            "Hezron",
+            "Carmi"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.6.14",
+              "reference": "Exodus 6:14",
+              "verseId": "kjv-pce-source-v1:EXO.6.14",
+              "book": "Exodus",
+              "chapter": 6,
+              "verse": 14,
+              "text": "These [be] the heads of their fathers’ houses: The sons of Reuben the firstborn of Israel; Hanoch, and Pallu, Hezron, and Carmi: these [be] the families of Reuben."
+            }
+          ]
+        },
+        {
+          "id": "given-again",
+          "label": "Names given in Babylon",
+          "words": [
+            "Belteshazzar",
+            "Shadrach",
+            "Meshach",
+            "Abednego"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.1.7",
+              "reference": "Daniel 1:7",
+              "verseId": "kjv-pce-source-v1:DAN.1.7",
+              "book": "Daniel",
+              "chapter": 1,
+              "verse": 7,
+              "text": "Unto whom the prince of the eunuchs gave names: for he gave unto Daniel [the name] of Belteshazzar; and to Hananiah, of Shadrach; and to Mishael, of Meshach; and to Azariah, of Abednego."
+            }
+          ]
+        }
+      ],
+      "withdrawn": true,
+      "withdrawnReason": "The same four kings are already an active board."
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import 'package:bible_games/features/gameplay/domain/chapter_challenge.dart';
+import 'package:bible_games/features/gameplay/domain/connections.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
@@ -98,12 +100,16 @@ void main() {
         whoAmIGameId: 2,
         verseScrambleGameId: 2,
         findTheEvidenceGameId: 2,
+        connectionsGameId: 2,
+        chapterGameId: 2,
       },
       lastPlayedAt: const {
         finishTheVerseGameId: '2026-11-22T12:00:00.000Z',
         whoAmIGameId: '2026-11-20T12:00:00.000Z',
         verseScrambleGameId: '2026-11-22T09:00:00.000Z',
         findTheEvidenceGameId: '2026-11-21T12:00:00.000Z',
+        connectionsGameId: '2026-11-22T12:00:00.000Z',
+        chapterGameId: '2026-11-22T12:00:00.000Z',
       },
       inProgress: const {},
       dailyDoneToday: true,
@@ -119,12 +125,16 @@ void main() {
         whoAmIGameId: 2,
         verseScrambleGameId: 4,
         findTheEvidenceGameId: 3,
+        connectionsGameId: 6,
+        chapterGameId: 6,
       },
       lastPlayedAt: const {
         finishTheVerseGameId: '2026-11-22T12:00:00.000Z',
         whoAmIGameId: '2026-11-22T11:00:00.000Z',
         verseScrambleGameId: '2026-11-22T10:00:00.000Z',
         findTheEvidenceGameId: '2026-11-22T09:00:00.000Z',
+        connectionsGameId: '2026-11-22T12:00:00.000Z',
+        chapterGameId: '2026-11-22T12:00:00.000Z',
       },
       inProgress: const {},
       dailyDoneToday: true,
@@ -161,25 +171,31 @@ void main() {
       categoryPeople,
       categoryOrder,
       categoryEvidence,
+      categoryGroups,
     ]);
-    expect(offered.map((category) => category.id), isNot(contains(categoryGroups)));
     expect(offered.map((category) => category.id), isNot(contains(categoryWords)));
   });
 
   test('a category shows its games and All keeps catalogue order', () {
-    expect(gamesForCategory(gameListings, categoryRecall).single.id, finishTheVerseGameId);
-    expect(gamesForCategory(gameListings, categoryGroups), isEmpty);
+    expect(gamesForCategory(gameListings, categoryRecall).map((game) => game.id), [
+      finishTheVerseGameId,
+      chapterGameId,
+    ]);
+    expect(gamesForCategory(gameListings, categoryGroups).single.id, connectionsGameId);
+    expect(gamesForCategory(gameListings, categoryWords), isEmpty);
     expect(gamesForCategory(gameListings, allGamesCategory).map((game) => game.id), [
       dailyFiveGameId,
       finishTheVerseGameId,
       whoAmIGameId,
       verseScrambleGameId,
       findTheEvidenceGameId,
+      connectionsGameId,
+      chapterGameId,
     ]);
   });
 
   test('a heading appears once a category has more than one game', () {
-    expect(categoryHeadings(gameListings), isEmpty);
+    expect(categoryHeadings(gameListings).single.id, categoryRecall);
     final withAnother = [
       ...gameListings,
       const GameListing(
@@ -193,6 +209,7 @@ void main() {
     expect(categoriesOnOffer(withAnother).map((category) => category.id), contains(categoryRecall));
     expect(gamesForCategory(withAnother, categoryRecall).map((game) => game.id), [
       finishTheVerseGameId,
+      chapterGameId,
       'who-said-it',
     ]);
   });

@@ -33,6 +33,9 @@ class AboutScreen extends StatelessWidget {
           const _OffRow('AI scripture', FeatureFlags.aiScripture, 'Displayed verses come from the supplied text, never a generated quotation.'),
           const _OffRow('Child social play', FeatureFlags.childSocial, 'No child profiles, chat, or paid gifts.'),
           const _OffRow('Public scripture release', FeatureFlags.publicDistribution, 'Pure Cambridge Edition rights and a full text check are unresolved.'),
+          const _OffRow('Bible Detective', false, 'Needs reviewed scene art. No invented illustration is shown.'),
+          const _OffRow('Challenge a Friend', FeatureFlags.multiplayer, 'Needs another player and a server that keeps both scores.'),
+          const _OffRow('Private live quizzes', FeatureFlags.multiplayer, 'Needs a host, a room, and a server.'),
           const SizedBox(height: 16),
           const Text(
             'The placeholder name VerseQuest is not used. It is not a cleared trademark.',
