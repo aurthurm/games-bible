@@ -1,6 +1,6 @@
 # Bible Games — developer handoff
 
-**Status:** Planning package restored from the 8 October 2026 baseline. A local Flutter guest build lives in `apps/mobile`: the four P0 engines, Daily Bible Five, the local P1 rounds, and the local P2 rounds that can be checked from a verse. Scene art, open-ended grading, live tournaments, accounts, and payments stay off. The supplied KJV edition is not cleared for public release. See `HANDOFF/PROGRESS.md`.
+**Status:** Planning package restored from the 8 October 2026 baseline. A local Flutter guest build lives in `apps/mobile`: the four P0 engines, Daily Bible Five, the local P1 rounds, and the local P2 rounds that can be checked from a verse. A Hono room server lives in `services/api` for private rooms and organization tenants. The phone build does not call it. Scene art, open-ended grading, payments, and a public scripture release stay off. See `HANDOFF/PROGRESS.md`.
 
 ## Begin here
 1. Read `AGENTS.md` and `HANDOFF/EXECUTION-PLAN.md`.

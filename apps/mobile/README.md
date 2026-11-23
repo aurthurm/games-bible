@@ -1,6 +1,6 @@
 # Bible Games mobile
 
-Local guest build of **Finish the Verse**, **Who Am I?**, **Verse Scramble**, **Find the Evidence**, and **Daily Bible Five**. Progress stays on the device. There is no account, score server, multiplayer, subscription, or payout path in this build.
+Local guest build of **Finish the Verse**, **Who Am I?**, **Verse Scramble**, **Find the Evidence**, and **Daily Bible Five**. Progress stays on the device. This phone build does not call the room server in `services/api`. There is no account, subscription, or payout path in this build.
 
 Scripture on screen is copied from `research/content/source/bible-kjv-full.md` (Pure Cambridge Edition source). Public distribution is off until edition rights and a full text check are cleared. The in-app About screen lists the other features that stay off.
 

@@ -39,8 +39,8 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 ## P1 pending for later
 These P1 modes are not playable yet. Do not treat them as dropped.
 - Bible Detective: needs reviewed scene art. No invented illustration.
-- Challenge a Friend: needs another player and a server.
-- Private live quizzes: needs a host, a room, and a server.
+- Challenge a Friend: the room server can score a two-player challenge. The phone does not call it yet.
+- Private live quizzes: the room server can run a private room. The phone does not call it yet.
 - Family mixed-level play: needs parent-managed profiles.
 
 ## P2 pending for later
@@ -48,7 +48,7 @@ These P2 modes are not playable yet. Do not treat them as dropped.
 - Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure: need reviewed art. No invented illustration.
 - Explain It Simply and Retell the Story: the app does not grade your own words.
 - Clue Creator: a player cannot publish a clue as scored scripture.
-- Church Tournament: needs a host, a roster, and a server.
+- Church Tournament: an organization can host rooms. Brackets, appeals, and certificates are not built.
 - Voice, generated scripture, and creator payouts stay off.
 
 The local P2 rounds that did ship stay inside these limits: Theme Trail matches a phrase and does not rank a doctrine. Yes, No, or Unknown is not a twenty-question chat. The riddle is packed and is not written on the device. The duel has no other player and changes level only on the next visit after a correct answer. The relay is three questions on one phone. Draw and Guess is paper only, with no canvas and no saved picture.
@@ -56,6 +56,13 @@ The local P2 rounds that did ship stay inside these limits: Theme Trail matches 
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
 - [ ] Subscriptions, diamonds, gifts, payouts, multiplayer, AI quotations, child social. Flags are off.
+
+## Room server (2026-11-23)
+- [x] Hono room server in `services/api`, created with the official Node scaffold. FastAPI was not started.
+- [x] Private rooms, organization tenants, and the shared global tenant. Same questions for everyone in a room. Answers stay hidden until reveal. Reconnect uses the event log.
+- [x] Async two-player challenges. Party games the server cannot hear stay off. Verse text is not returned.
+- [ ] The phone build does not call the server yet. Practice XP stays on the device.
+- [ ] A second API process, PostgreSQL, and a shared fan-out bus. This process uses SQLite.
 
 ## How to run
 From `apps/mobile`: `flutter pub get`, then `flutter test`, then `flutter run -d emulator-5556` for the small phone (360 by 640 dp) or `flutter run -d linux`. Details are in `apps/mobile/README.md`.
@@ -72,6 +79,9 @@ No issues found!
 
 cd apps/mobile && flutter test
 00:13 +91: All tests passed!
+
+cd services/api && npm test
+9 passed
 
 python3 -m unittest tests.test_local_p2_pack
 Ran 1 test
@@ -90,4 +100,4 @@ The device was the Small_Phone emulator, adb `emulator-5556`, 720 by 1280 px at 
 Toolchains seen here: Flutter 3.50.1, Dart 3.14.0, Python 3.14.6. Node is installed, and no Expo app was created.
 
 ## Next blockers
-The P0 game list is complete locally: four engines plus Daily Bible Five. Still outside this slice, and not started: public scripture rights, licensed portraits, accounts, sync, subscriptions, multiplayer, a large reviewed question bank, and an editorial withdraw path to other devices. A backend starts only when one of those server features is actually switched on.
+The P0 game list is complete locally: four engines plus Daily Bible Five. The room server in `services/api` now scores private rooms and organization tenants. The phone build does not call it. Still outside this slice: public scripture rights, licensed portraits, subscriptions, payouts, generated scripture, child profiles, and a second API process with a shared fan-out bus.

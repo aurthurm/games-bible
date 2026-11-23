@@ -3,7 +3,7 @@
 | Ref | Proposed default | State | Verification / owner |
 |---|---|---|---|
 | D01 | Flutter mobile | Confirmed for the client, 2026-11-22 | Flutter 3.50.1 / Dart 3.14.0 on this machine. Expo SDK 54 was compared and not adopted. See the log below. |
-| D02 | FastAPI + SQLAlchemy 2 + PostgreSQL | Deferred, still the backend when a server is required | No API in the G01 slice. Versions stay unpinned until the first server feature. |
+| D02 | Hono on Node for rooms | Confirmed for the room server, 2026-11-23 | Official `create-hono` Node template. FastAPI was not started. Fastify was the other candidate. See the log below. |
 | D03 | Guest-first and local SQLite scripture/progress | Confirmed for G01 | sqflite schema version 1. Drift remains acceptable later; G01 uses explicit SQL migrations. |
 | D04 | Working name VerseQuest | UNRESOLVED | Legal trademark, domain and store search |
 | D05 | KJV markdown as source input | BLOCKED for public launch | Edition license, territories, accuracy and metadata audit |
@@ -24,3 +24,11 @@ Tradeoff accepted: we do not get Expo's over-the-air JavaScript updates or a Jav
 **D02 / D12 — no backend for Finish the Verse.** The first game is guest, offline, untimed practice. The phone is the authority for that practice XP. A server is not required to deal a question, check it, show the verse, or resume. Multiplayer is specified as a later identical-pack duel and private live rounds. Competitive scores, hidden answer keys, accounts, family permissions, receipt validation, and editorial withdraw-to-clients are what require FastAPI, PostgreSQL, and idempotent sync. Those stay off. Building the API now would not make this round playable.
 
 **D05 — unchanged block.** The starter pack quotes the supplied Pure Cambridge Edition file and records `unresolved-not-for-public-distribution`. The app is not a store release. Payments, diamonds, gifts, payouts, AI quotations, and child social play are compile-time flags set to off.
+
+## 2026-11-23 — room server runtime
+
+**D02 — Hono, not FastAPI.** Aurthur asked for the server that rooms need, and asked for Hono or Fastify through the official project scaffold. FastAPI had not been started. The official command `npm create hono@latest services/api -- --template nodejs` created the Node service. Hono was chosen over Fastify because that scaffold is the one the project already matches: a small TypeScript HTTP app plus the official `@hono/node-ws` upgrade. Fastify remains a rollback if the plugin ecosystem becomes the reason to move. Rollback of the whole server is to stop the process; the phone build does not call it.
+
+The phone remains the authority for practice XP. Room points are a separate score for that room. The server does not send verse text. It sends a reference and a verse id after an answer or a reveal, and the phone shows the verse it already stored.
+
+One process hosts every tenant. `global` is the shared tenant and its rooms are still private by code. An organization tenant only answers to its members. SQLite holds the durable event log for this process. A second process would need a shared database and a shared fan-out bus; Redis was not added ahead of that. Payments, child profiles, generated scripture, and public scripture distribution stay out of this service.
