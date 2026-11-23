@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import 'household.dart';
 import '../../design_system/bible_theme.dart';
 import '../gameplay/application/chapter_session.dart';
 import '../gameplay/application/connections_session.dart';
@@ -161,7 +162,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     setState(() => _busy = true);
     final controller = ref.read(localRoundControllerProvider.notifier);
     final restored = resume ? await controller.resume(id) : false;
-    if (!resume || !restored) await controller.start(id);
+    if (!resume || !restored) {
+      final level = await householdLevel(ref.read(progressStoreProvider));
+      await controller.start(id, maxItems: level == 'short' ? 1 : null);
+    }
     if (!mounted) return;
     setState(() => _busy = false);
     if (!mounted) return;
@@ -347,6 +351,18 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _primary(String id, bool open) {
+    if (id == 'clue-creator') {
+      context.go('/clues');
+      return Future.value();
+    }
+    if (id == 'family-mixed') {
+      context.go('/family');
+      return Future.value();
+    }
+    if (id == 'challenge-a-friend' || id == 'live-quiz' || id == 'church-tournament') {
+      context.go('/together?mode=$id');
+      return Future.value();
+    }
     if (localGameIds.contains(id)) return _startLocal(id, resume: open);
     switch (id) {
       case dailyFiveGameId:

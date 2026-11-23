@@ -203,6 +203,8 @@ abstract class ProgressStore {
   Future<List<PlayRecord>> plays();
   Future<int> totalXp();
   Future<int> masteredCount();
+  Future<String?> readMeta(String key);
+  Future<void> writeMeta(String key, String value);
 }
 
 class MemoryProgressStore implements ProgressStore {
@@ -214,6 +216,7 @@ class MemoryProgressStore implements ProgressStore {
   final Map<String, String> gameCheckpoints = {};
   final Map<String, _Award> _awards = {};
   final List<PlayRecord> playLog = [];
+  final Map<String, String> meta = {};
   DateTime Function()? clock;
 
   @override
@@ -303,6 +306,14 @@ class MemoryProgressStore implements ProgressStore {
 
   @override
   Future<int> masteredCount() async => _awards.length;
+
+  @override
+  Future<String?> readMeta(String key) async => meta[key];
+
+  @override
+  Future<void> writeMeta(String key, String value) async {
+    meta[key] = value;
+  }
 }
 
 class _Award {
@@ -539,6 +550,23 @@ class SqliteProgressStore implements ProgressStore {
   Future<int> masteredCount() async {
     final rows = await _db.rawQuery('SELECT COUNT(*) AS count FROM xp_awards');
     return (rows.single['count'] as int?) ?? 0;
+  }
+
+  @override
+  Future<String?> readMeta(String key) async {
+    final rows = await _db.query('meta', where: 'key = ?', whereArgs: [key]);
+    if (rows.isEmpty) return null;
+    return rows.single['value'] as String;
+  }
+
+  @override
+  Future<void> writeMeta(String key, String value) async {
+    final existing = await readMeta(key);
+    if (existing == null) {
+      await _db.insert('meta', {'key': key, 'value': value});
+    } else {
+      await _db.update('meta', {'value': value}, where: 'key = ?', whereArgs: [key]);
+    }
   }
 }
 

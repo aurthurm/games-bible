@@ -10,7 +10,7 @@ void main() {
     File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
   ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync())).merge(
     LocalRoundPack.fromJsonString(File('assets/packs/draft_scenes_v1.json').readAsStringSync()),
-  );
+  ).merge(LocalRoundPack.fromJsonString(File('assets/packs/remaining_modes_v1.json').readAsStringSync()));
 
   test('blocked modes are named and not playable', () {
     expect(pack.independentReview, isFalse);
@@ -169,5 +169,20 @@ void main() {
     expect(sling.image, endsWith('sling.png'));
     expect(sling.caption, contains('not an archaeological artefact'));
     expect(sling.prompt.contains('1 Samuel 17:40'), isFalse);
+  });
+
+  test('own words are not the verse score', () async {
+    final explain = pack.tryGame('explain-it-simply')!;
+    expect(explain.items.single.reflect, isTrue);
+    final session = LocalRoundSession(pack: pack, store: MemoryProgressStore());
+    await session.start('explain-it-simply');
+    session.type('This is my own sentence and it is not the verse.');
+    session.select('Jonah preached from the ship.');
+    await session.submit();
+    expect(session.state.pending!.correct, isFalse);
+    expect(session.state.pending!.xpGranted, 0);
+    final analogy = pack.tryGame('bible-analogy')!;
+    expect(analogy.items.single.prompt, contains('made up'));
+    expect(analogy.items.single.reflect, isTrue);
   });
 }

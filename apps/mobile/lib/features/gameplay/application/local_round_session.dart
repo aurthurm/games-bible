@@ -148,11 +148,14 @@ class LocalRoundSession {
   final ProgressStore store;
   LocalState state = LocalState.idle();
 
-  Future<void> start(String gameId) async {
+  Future<void> start(String gameId, {int? maxItems}) async {
     final game = pack.tryGame(gameId);
     if (game == null) return;
     final seed = await store.takeNamedSeed(gameId);
-    final items = gameId == 'adaptive-duel' ? await _duelItem(game) : localSessionForSeed(game, seed);
+    var items = gameId == 'adaptive-duel' ? await _duelItem(game) : localSessionForSeed(game, seed);
+    if (maxItems != null && maxItems > 0 && items.length > maxItems) {
+      items = items.sublist(0, maxItems);
+    }
     state = _fresh(game: game, seed: seed, items: items, index: 0, sessionXp: 0);
     await _persist();
   }
@@ -430,8 +433,8 @@ class LocalRoundController extends Notifier<LocalState> {
   @override
   LocalState build() => LocalState.idle();
 
-  Future<void> start(String gameId) async {
-    await _live.start(gameId);
+  Future<void> start(String gameId, {int? maxItems}) async {
+    await _live.start(gameId, maxItems: maxItems);
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
   }

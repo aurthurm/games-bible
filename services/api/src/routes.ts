@@ -30,10 +30,11 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
     const body = await readBody(c)
     return c.json(bible.createPlayer(body.displayName), 201)
   })
+  app.post('/v1/reflect', async (c) => c.json(await bible.reflect(await readBody(c))))
 
   app.use('*', async (c, next) => {
     const path = c.req.path
-    if (!path.startsWith('/v1/') || path === '/v1/catalogue' || path === '/v1/players') return next()
+    if (!path.startsWith('/v1/') || path === '/v1/catalogue' || path === '/v1/players' || path === '/v1/reflect') return next()
     const header = c.req.header('authorization') ?? ''
     const token = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : ''
     if (!token && c.req.path !== '/v1/live') throw new ApiError(401, 'unauthorized', 'Sign in again.')
@@ -84,6 +85,13 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
   app.get('/v1/challenges/:id', (c) => c.json(bible.challenge(player(c), c.req.param('id'))))
   app.post('/v1/challenges/:id/answers', async (c) => c.json(bible.answerChallenge(player(c), c.req.param('id'), await readBody(c))))
   app.post('/v1/challenges/:id/finish', (c) => c.json(bible.finishChallenge(player(c), c.req.param('id'))))
+  app.post('/v1/tenants/:slug/tournaments', async (c) => {
+    const body = await readBody(c)
+    return c.json(bible.createTournament(player(c), c.req.param('slug'), body), 201)
+  })
+  app.post('/v1/tournaments/join', async (c) => c.json(bible.joinTournament(player(c), await readBody(c))))
+  app.get('/v1/tournaments/:id', (c) => c.json(bible.tournament(player(c), c.req.param('id'))))
+  app.post('/v1/tournaments/:id/start', (c) => c.json(bible.startTournament(player(c), c.req.param('id'))))
 
   app.get('/v1/live', upgradeWebSocket((c) => {
     const roomId = c.req.query('roomId') ?? ''

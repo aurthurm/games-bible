@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../together/room_api.dart';
 import '../../../design_system/bible_theme.dart';
 import '../application/local_round_session.dart';
 import '../domain/local_round.dart';
@@ -80,6 +81,20 @@ class LocalRoundScreen extends ConsumerWidget {
             const SizedBox(height: 8),
           ],
           if (item.prompt.isNotEmpty) Text(item.prompt, style: const TextStyle(fontSize: 18, height: 1.35, fontWeight: FontWeight.w700)),
+          if (item.reflect) ...[
+            const SizedBox(height: 8),
+            const Text('Your words are not graded.', key: Key('ungraded-note'), style: TextStyle(fontSize: 14, height: 1.35, color: BibleColors.muted)),
+            const SizedBox(height: 8),
+            TextField(
+              key: const Key('reflection'),
+              minLines: 2,
+              maxLines: 4,
+              decoration: const InputDecoration(hintText: 'Optional. Checked only against the supplied verse.'),
+              onChanged: pending == null ? ref.read(localRoundControllerProvider.notifier).type : null,
+            ),
+            const SizedBox(height: 8),
+            _WordCheck(gameId: state.gameId, itemId: item.id),
+          ],
           if (state.notice != null) ...[
             const SizedBox(height: 8),
             Text(state.notice!, key: const Key('local-notice'), style: const TextStyle(color: BibleColors.error)),
@@ -249,5 +264,62 @@ class LocalRoundScreen extends ConsumerWidget {
       copy[swap] = current;
     }
     return copy;
+  }
+}
+
+class _WordCheck extends ConsumerStatefulWidget {
+  const _WordCheck({required this.gameId, required this.itemId});
+
+  final String gameId;
+  final String itemId;
+
+  @override
+  ConsumerState<_WordCheck> createState() => _WordCheckState();
+}
+
+class _WordCheckState extends ConsumerState<_WordCheck> {
+  String? _result;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        OutlinedButton(
+          key: const Key('check-words'),
+          onPressed: _check,
+          child: const Text('Check my words'),
+        ),
+        if (_result != null) ...[
+          const SizedBox(height: 8),
+          Text(_result!, key: const Key('reflect-result'), style: const TextStyle(height: 1.35, color: BibleColors.muted)),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _check() async {
+    final store = ref.read(progressStoreProvider);
+    final url = await roomServerUrl(store);
+    final words = ref.read(localRoundControllerProvider).typed.trim();
+    if (url.isEmpty) {
+      setState(() => _result = 'OpenAI is not configured. Your words are not graded.');
+      return;
+    }
+    try {
+      final result = await RoomApi(url).send('POST', '/v1/reflect', body: {
+        'gameId': widget.gameId,
+        'itemId': widget.itemId,
+        'words': words,
+      });
+      final graded = result['graded'] == true;
+      final comment = result['comment'] as String? ?? 'Your words are not graded.';
+      final xp = result['xp'];
+      setState(() {
+        _result = graded ? '$comment Practice XP from your words: $xp.' : comment;
+      });
+    } on RoomApiException catch (error) {
+      setState(() => _result = error.message);
+    }
   }
 }

@@ -223,5 +223,6 @@ Future<LocalRoundPack> loadLocalRoundPack() async {
   final first = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/remaining_p1_v1.json'));
   final second = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/local_p2_v1.json'));
   final scenes = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/draft_scenes_v1.json'));
-  return first.merge(second).merge(scenes);
+  final rest = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/remaining_modes_v1.json'));
+  return first.merge(second).merge(scenes).merge(rest);
 }

@@ -16,6 +16,14 @@ export interface DealItem {
   aliases: string[]
   note: string
   evidence: EvidenceRef[]
+  sourceText: SuppliedSource[]
+  reflect: boolean
+}
+
+export interface SuppliedSource {
+  verseId: string
+  reference: string
+  text: string
 }
 
 export interface LiveGame {
@@ -132,12 +140,16 @@ function readItem(raw: unknown): DealItem | null {
   const options = Array.isArray(item.options) ? item.options.filter((option) => typeof option === 'string') : []
   const aliases = Array.isArray(item.aliases) ? item.aliases.filter((alias) => typeof alias === 'string') : []
   const evidence: EvidenceRef[] = []
+  const sourceText: SuppliedSource[] = []
   if (Array.isArray(item.evidence)) {
     for (const source of item.evidence) {
       if (!source || typeof source !== 'object') continue
       const row = source as Record<string, unknown>
       if (typeof row.reference === 'string' && typeof row.verseId === 'string') {
         evidence.push({ reference: row.reference, verseId: row.verseId })
+        if (typeof row.text === 'string') {
+          sourceText.push({ reference: row.reference, verseId: row.verseId, text: row.text })
+        }
       }
     }
   }
@@ -149,6 +161,8 @@ function readItem(raw: unknown): DealItem | null {
     aliases,
     note: typeof item.note === 'string' ? item.note : '',
     evidence,
+    sourceText,
+    reflect: item.reflect === true,
   }
 }
 

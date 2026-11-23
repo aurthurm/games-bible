@@ -12,6 +12,7 @@ import type { Db } from './db.js'
 import { ApiError } from './errors.js'
 import type { Hub } from './hub.js'
 import { hashToken, id, newToken, now, roomCode } from './ids.js'
+import { reflectOnWords } from './reflect.js'
 import { cleanName, cleanRequestId, cleanSlug } from './names.js'
 
 const pointsForCorrect = 100
@@ -537,6 +538,91 @@ export class BibleServer {
     )
   }
 
+  async reflect(input: { gameId?: unknown; itemId?: unknown; words?: unknown }) {
+    if (typeof input.gameId !== 'string' || typeof input.itemId !== 'string' || typeof input.words !== 'string') {
+      throw new ApiError(400, 'invalid_reflection', 'Send the game, the question, and your words.')
+    }
+    const game = this.catalogue.live.get(input.gameId)
+    const item = game?.items.find((entry) => entry.id === input.itemId)
+    if (!game || !item || !item.reflect) throw new ApiError(404, 'item_not_found', 'That reflection is not available.')
+    return reflectOnWords({
+      apiKey: process.env.OPENAI_API_KEY,
+      model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
+      words: input.words,
+      supplied: item.sourceText,
+    })
+  }
+
+  createTournament(player: Player, slug: string, input: { name?: unknown; gameId?: unknown }) {
+    const tenant = this.requireMember(player, slug)
+    const game = this.requireLiveGame(input.gameId)
+    const name = cleanName(input.name)
+    const tournamentId = id('trn')
+    const code = this.freshTournamentCode(tenant.id)
+    const createdAt = now()
+    this.db.transact(() => {
+      this.db.run(
+        `INSERT INTO tournaments (id, tenant_id, code, name, host_player_id, game_id, status, room_id, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, 'open', NULL, ?)`,
+        tournamentId,
+        tenant.id,
+        code,
+        name,
+        player.id,
+        game.id,
+        createdAt,
+      )
+      this.db.run(
+        'INSERT INTO tournament_members (tournament_id, player_id) VALUES (?, ?)',
+        tournamentId,
+        player.id,
+      )
+    })
+    return this.tournamentView(tournamentId)
+  }
+
+  joinTournament(player: Player, input: { tenantSlug?: unknown; code?: unknown }) {
+    if (typeof input.tenantSlug !== 'string' || typeof input.code !== 'string') {
+      throw new ApiError(400, 'invalid_tournament', 'Send the group and the tournament code.')
+    }
+    const tenant = this.requireMember(player, input.tenantSlug)
+    const row = this.db.get<{ id: string; status: string }>(
+      'SELECT id, status FROM tournaments WHERE tenant_id = ? AND code = ?',
+      tenant.id,
+      input.code.trim().toUpperCase(),
+    )
+    if (!row) throw new ApiError(404, 'tournament_not_found', 'That tournament was not found.')
+    if (row.status !== 'open') throw new ApiError(409, 'tournament_closed', 'This tournament is no longer taking players.')
+    this.db.run(
+      'INSERT OR IGNORE INTO tournament_members (tournament_id, player_id) VALUES (?, ?)',
+      row.id,
+      player.id,
+    )
+    return this.tournamentView(row.id)
+  }
+
+  startTournament(player: Player, tournamentId: string) {
+    const row = this.tournamentRow(tournamentId)
+    if (row.host_player_id !== player.id) throw new ApiError(403, 'not_host', 'Only the host can start.')
+    if (row.room_id) return this.tournamentView(tournamentId)
+    const tenant = this.db.get<{ slug: string }>('SELECT slug FROM tenants WHERE id = ?', row.tenant_id)
+    if (!tenant) throw new ApiError(404, 'tenant_not_found', 'That group was not found.')
+    const room = this.createRoom(player, tenant.slug, { gameId: row.game_id, cap: 8, questionCount: 3 })
+    this.db.run(`UPDATE tournaments SET status = 'playing', room_id = ? WHERE id = ?`, room.roomId as string, tournamentId)
+    return this.tournamentView(tournamentId)
+  }
+
+  tournament(player: Player, tournamentId: string) {
+    const row = this.tournamentRow(tournamentId)
+    const member = this.db.get(
+      'SELECT player_id FROM tournament_members WHERE tournament_id = ? AND player_id = ?',
+      tournamentId,
+      player.id,
+    )
+    if (!member) throw new ApiError(404, 'tournament_not_found', 'That tournament was not found.')
+    return this.tournamentView(row.id)
+  }
+
   finishChallenge(player: Player, challengeId: string) {
     this.requireChallengeMember(player, challengeId)
     this.db.run(
@@ -751,6 +837,45 @@ export class BibleServer {
       if (!taken) return code
     }
     throw new ApiError(503, 'code_unavailable', 'Try creating the room again.', true)
+  }
+
+  private freshTournamentCode(tenantId: string) {
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const code = roomCode()
+      const taken = this.db.get('SELECT id FROM tournaments WHERE tenant_id = ? AND code = ?', tenantId, code)
+      if (!taken) return code
+    }
+    throw new ApiError(503, 'code_unavailable', 'Try creating the tournament again.', true)
+  }
+
+  private tournamentRow(tournamentId: string) {
+    const row = this.db.get<{ id: string; host_player_id: string; game_id: string; tenant_id: string; room_id: string | null; name: string; code: string; status: string }>(
+      'SELECT id, host_player_id, game_id, tenant_id, room_id, name, code, status FROM tournaments WHERE id = ?',
+      tournamentId,
+    )
+    if (!row) throw new ApiError(404, 'tournament_not_found', 'That tournament was not found.')
+    return row
+  }
+
+  private tournamentView(tournamentId: string) {
+    const row = this.tournamentRow(tournamentId)
+    const members = this.db.all<{ player_id: string; display_name: string }>(
+      `SELECT tournament_members.player_id, players.display_name
+       FROM tournament_members JOIN players ON players.id = tournament_members.player_id
+       WHERE tournament_members.tournament_id = ?`,
+      tournamentId,
+    )
+    return {
+      tournamentId,
+      name: row.name,
+      code: row.code,
+      gameId: row.game_id,
+      status: row.status,
+      roomId: row.room_id,
+      prizes: false,
+      note: 'No prizes.',
+      roster: members.map((member) => ({ playerId: member.player_id, displayName: member.display_name })),
+    }
   }
 
   private freshChallengeCode(tenantId: string) {

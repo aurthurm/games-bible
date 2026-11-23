@@ -13,6 +13,7 @@
 | D09 | AI used to draft reviewed content, not source scripture | Proposed | Human editorial review and cost/privacy tests |
 | D10 | No public free-text chat at launch | Proposed | Moderation capacity, child risk and platform policies |
 | D13 | Codex draft art is not clearance | Confirmed 2026-11-23 | Ten PNGs in `apps/mobile/assets/illustrations/`. `licensed` and `publicRelease` are false. The five modes are playable as drafts. |
+| D14 | OpenAI may comment on a player's own words | Confirmed 2026-11-23 | The key stays in `OPENAI_API_KEY` outside the repo. The model cannot add a verse id or replace the supplied text. Without a key, those words are not graded. |
 
 For each changed entry, capture date, reasoning, alternatives, approvals, affected systems and rollback path. Avoid treating price and revenue scenarios as market facts.
 
@@ -37,3 +38,7 @@ One process hosts every tenant. `global` is the shared tenant and its rooms are 
 ## 2026-11-23 — draft illustrations
 
 **D13 — draft art is not clearance.** Codex CLI generated ten PNGs for Bible Detective, Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure. They live in `apps/mobile/assets/illustrations/` with `licensed: false` and `publicRelease: false`. The pictures are not a licence, not an editorial review, and not a claim about how a person looked. The five modes can be played on the phone with those drafts. A reviewer has still not approved the pictures. Payments, accounts, and generated scripture stay off.
+
+## 2026-11-23 — OpenAI for a player's own words
+
+**D14 — OpenAI compares words with the supplied verse.** Explain It Simply, Retell the Story, and Bible Analogy Challenge let someone type their own words. The phone sends those words to the room server. The server sends OpenAI only the sentences already stored from the supplied KJV file, with the verse ids those sentences already have. The model may say which of those ids the words cover, and may add a short comment. The server drops any verse id the model invents. A comment that uses Bible diction and is not in the supplied text is dropped. The verse on screen stays the supplied text. Practice XP for the words is 100 only when that check marks a supplied verse, and 0 when it does not. If `OPENAI_API_KEY` is missing, the phone says the words are not graded and the choice or the event order can still be scored. The key is not stored in the repository. The model name defaults to `gpt-4.1-mini` and can be overridden with `OPENAI_MODEL`.

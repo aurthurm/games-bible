@@ -16,6 +16,8 @@ The server listens on `0.0.0.0:3000`. `GET /health/live` and `GET /health/ready`
 
 `DATA_FILE` chooses the SQLite file. The default is `data/bible-games.sqlite`. Tests use a private memory database. `CONTENT_DIR` chooses the pack directory. `PORT` chooses the port.
 
+`OPENAI_API_KEY` is read from the environment when a player asks for a check of their own words. Do not put that key in the repository. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. The check may only mark verse ids the pack already stored. If the key is missing, the reply says the words are not graded.
+
 ## What a room is
 
 One process serves every tenant.

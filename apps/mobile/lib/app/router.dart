@@ -12,7 +12,10 @@ import '../features/gameplay/presentation/play_screen.dart';
 import '../features/gameplay/presentation/results_screen.dart';
 import '../features/gameplay/presentation/verse_scramble_screen.dart';
 import '../features/gameplay/presentation/who_am_i_screen.dart';
+import '../features/home/clue_screen.dart';
+import '../features/home/family_screen.dart';
 import '../features/home/welcome_screen.dart';
+import '../features/together/together_screen.dart';
 import '../features/progress/progress_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -35,6 +38,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/round', builder: (context, state) => const LocalRoundScreen()),
       GoRoute(path: '/progress', builder: (context, state) => const ProgressScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(path: '/clues', builder: (context, state) => const ClueScreen()),
+      GoRoute(path: '/family', builder: (context, state) => const FamilyScreen()),
+      GoRoute(
+        path: '/together',
+        builder: (context, state) => TogetherScreen(mode: state.uri.queryParameters['mode'] ?? 'challenge-a-friend'),
+      ),
     ],
   );
 });

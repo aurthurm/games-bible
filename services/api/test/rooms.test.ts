@@ -235,6 +235,22 @@ test('both sockets see the same opened question and not the answer', async () =>
   }
 })
 
+test('a church tournament has a roster and no prizes', async () => {
+  const { app } = boot()
+  const host = await signIn(app, 'Host')
+  const guest = await signIn(app, 'Guest')
+  const created = await post(app, '/v1/tenants/global/tournaments', host.token, { name: 'Youth night', gameId: 'bible-crossword' })
+  assert.equal(created.status, 201)
+  assert.equal(created.body.prizes, false)
+  assert.equal(created.body.note, 'No prizes.')
+  const joined = await post(app, '/v1/tournaments/join', guest.token, { tenantSlug: 'global', code: created.body.code })
+  assert.equal(joined.status, 200)
+  const started = await post(app, `/v1/tournaments/${created.body.tournamentId}/start`, host.token)
+  assert.equal(started.status, 200)
+  assert.equal(typeof started.body.roomId, 'string')
+  assert.equal(started.text.includes('In the beginning God created'), false)
+})
+
 function collect(url: string) {
   const socket = new WebSocket(url)
   const messages: { type: string; payload: Record<string, unknown> }[] = []

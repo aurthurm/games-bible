@@ -205,6 +205,30 @@ const localGames = <LocalGameInfo>[
     summary: 'A drawn sling. It is not an archaeological artefact.',
     categoryId: 'evidence',
   ),
+  LocalGameInfo(
+    id: 'explain-it-simply',
+    title: 'Explain It Simply',
+    summary: 'Write in your own words. Those words are not graded. The verse check is.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'retell-the-story',
+    title: 'Retell the Story',
+    summary: 'Type a retelling if you want. Only the event order is scored.',
+    categoryId: 'order',
+  ),
+  LocalGameInfo(
+    id: 'bible-analogy',
+    title: 'Bible Analogy Challenge',
+    summary: 'A made-up modern scene. Pick the reviewed story it was written to match.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'witness-interview',
+    title: 'Witness Interview',
+    summary: 'A fictional witness. The only answers are the words of the verse.',
+    categoryId: 'people',
+  ),
 ];
 
 final localGameIds = <String>[for (final game in localGames) game.id];
@@ -231,6 +255,7 @@ class LocalItem {
     this.withdrawnReason,
     this.image = '',
     this.caption = '',
+    this.reflect = false,
   });
 
   final String id;
@@ -245,6 +270,7 @@ class LocalItem {
   final String? withdrawnReason;
   final String image;
   final String caption;
+  final bool reflect;
 }
 
 class LocalGame {
@@ -436,5 +462,6 @@ LocalItem _item(LocalKind kind, Map<String, Object?> json) {
     withdrawnReason: json['withdrawnReason'] as String?,
     image: json['image'] as String? ?? '',
     caption: json['caption'] as String? ?? '',
+    reflect: json['reflect'] == true,
   );
 }

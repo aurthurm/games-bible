@@ -46,9 +46,13 @@ These P1 modes are not playable yet. Do not treat them as dropped.
 ## P2 pending for later
 These P2 modes are not playable yet. Do not treat them as dropped.
 - Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure are playable with the draft pictures. The pictures stay unreviewed and unlicensed. Journey is a story path, not a map.
-- Explain It Simply and Retell the Story: the app does not grade your own words.
-- Clue Creator: a player cannot publish a clue as scored scripture.
-- Church Tournament: an organization can host rooms. Brackets, appeals, and certificates are not built.
+- Explain It Simply, Retell the Story, and Bible Analogy Challenge are playable. A choice or an event order is scored from the supplied verse. Own words are sent to OpenAI only when `OPENAI_API_KEY` is set outside the repo. Without that key, the words are not graded.
+- Clue Creator saves a draft on the phone. A clue that contains the answer is not saved. Drafts score no XP and are not published.
+- Church Tournament, Challenge a Friend, and a private live quiz use the room server. A tournament has a roster and no prizes.
+- Family mixed-level play uses a parent pin and profiles on this phone. There is no chat.
+- Bible Map Explorer is not built. This project has no licensed geographic dataset.
+- Cooperative Escape is not a separate mode. A private live quiz can still use Escape the Bible Room.
+- Witness Interview is playable. The witness has no generated lines. The answer is the supplied verse.
 - Voice, generated scripture, and creator payouts stay off.
 
 The local P2 rounds that did ship stay inside these limits: Theme Trail matches a phrase and does not rank a doctrine. Yes, No, or Unknown is not a twenty-question chat. The riddle is packed and is not written on the device. The duel has no other player and changes level only on the next visit after a correct answer. The relay is three questions on one phone. Draw and Guess is paper only, with no canvas and no saved picture.
@@ -78,7 +82,7 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:15 +93: All tests passed!
+00:10 +96: All tests passed!
 
 cd services/api && npm test
 9 passed

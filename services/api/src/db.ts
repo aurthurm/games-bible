@@ -167,6 +167,23 @@ CREATE TABLE IF NOT EXISTS challenge_answers (
   PRIMARY KEY (challenge_id, player_id, item_id),
   UNIQUE (challenge_id, player_id, request_id)
 );
+CREATE TABLE IF NOT EXISTS tournaments (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  host_player_id TEXT NOT NULL,
+  game_id TEXT NOT NULL,
+  status TEXT NOT NULL,
+  room_id TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE (tenant_id, code)
+);
+CREATE TABLE IF NOT EXISTS tournament_members (
+  tournament_id TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  PRIMARY KEY (tournament_id, player_id)
+);
 `
 
 export function openDb(path: string) {

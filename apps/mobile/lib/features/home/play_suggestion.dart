@@ -92,6 +92,36 @@ final gameListings = <GameListing>[
   ),
   for (final game in localGames)
     GameListing(id: game.id, title: game.title, summary: game.summary, categoryId: game.categoryId),
+  const GameListing(
+    id: 'clue-creator',
+    title: 'Clue Creator',
+    summary: 'Write a clue on this phone. It is saved as a draft and scores no XP.',
+    categoryId: categoryPeople,
+  ),
+  const GameListing(
+    id: 'family-mixed',
+    title: 'Family mixed-level',
+    summary: 'A parent sets profiles on this phone. There is no chat.',
+    categoryId: categoryGroups,
+  ),
+  const GameListing(
+    id: 'challenge-a-friend',
+    title: 'Challenge a Friend',
+    summary: 'Two players, the same questions, when a room server address is saved.',
+    categoryId: categoryGroups,
+  ),
+  const GameListing(
+    id: 'live-quiz',
+    title: 'Private live quiz',
+    summary: 'A private room on the room server. Answers stay hidden until reveal.',
+    categoryId: categoryGroups,
+  ),
+  const GameListing(
+    id: 'church-tournament',
+    title: 'Church Tournament',
+    summary: 'A host and a roster on the room server. No prizes.',
+    categoryId: categoryGroups,
+  ),
 ];
 
 final suggestionEngineIds = <String>[

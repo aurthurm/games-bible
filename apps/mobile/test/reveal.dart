@@ -14,7 +14,7 @@ Future<void> reveal(WidgetTester tester, Finder finder) async {
   position.jumpTo(0);
   await tester.pumpAndSettle();
 
-  for (var attempt = 0; attempt < 30; attempt++) {
+  for (var attempt = 0; attempt < 80; attempt++) {
     if (finder.evaluate().isNotEmpty) {
       final rect = tester.getRect(finder);
       if (rect.top >= 1 && rect.bottom <= height - 1) return;

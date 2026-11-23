@@ -1,0 +1,168 @@
+{
+  "packId": "remaining-modes",
+  "revision": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "practiceOnly": true,
+  "independentReview": false,
+  "licensed": false,
+  "publicRelease": false,
+  "scoring": {
+    "correct": 100,
+    "incorrect": 0
+  },
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-23",
+  "blocked": [],
+  "games": [
+    {
+      "id": "explain-it-simply",
+      "title": "Explain It Simply",
+      "kind": "choose",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "explain-jonah",
+          "prompt": "Which point does Jonah 1:17 make? Your own explanation is not a new verse.",
+          "options": [
+            "A great fish swallowed Jonah.",
+            "Jonah preached from the ship.",
+            "The fish was a boat."
+          ],
+          "answer": "A great fish swallowed Jonah.",
+          "note": "The choice is checked against Jonah 1:17. Your own words are checked only by the word check, against this supplied verse.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "reflect": true,
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "retell-the-story",
+      "title": "Retell the Story",
+      "kind": "order",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "retell-ruth-1",
+          "prompt": "Put these Ruth 1 events in the order the chapter tells them. A typed retelling is not graded by itself.",
+          "options": [
+            "Naomi's husband died",
+            "Ruth says she will go"
+          ],
+          "answer": [
+            "Naomi's husband died",
+            "Ruth says she will go"
+          ],
+          "note": "Ruth 1:3 comes before Ruth 1:16. The order is the score. Your own words are a separate check.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:3",
+              "verseId": "kjv-pce-source-v1:RUT.1.3",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 3,
+              "text": "And Elimelech Naomi’s husband died; and she was left, and her two sons.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "reflect": true,
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "bible-analogy",
+      "title": "Bible Analogy Challenge",
+      "kind": "choose",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "analogy-meal",
+          "prompt": "This scene is made up: two neighbours share a meal after a long silence. Which reviewed story was it written to match?",
+          "options": [
+            "Jonah and a great fish",
+            "Joseph and his brothers",
+            "The heaven and the earth"
+          ],
+          "answer": "Joseph and his brothers",
+          "note": "The made-up scene is not scripture. The match is Genesis 45:15. Another comparison is not scored.",
+          "evidence": [
+            {
+              "reference": "Genesis 45:15",
+              "verseId": "kjv-pce-source-v1:GEN.45.15",
+              "book": "Genesis",
+              "chapter": 45,
+              "verse": 15,
+              "text": "Moreover he kissed all his brethren, and wept upon them: and after that his brethren talked with him.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "reflect": true,
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "witness-interview",
+      "title": "Witness Interview",
+      "kind": "choose",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "witness-chains",
+          "prompt": "A fictional witness is asked what Acts 12:7 says happened to the chains. The witness has no other lines.",
+          "options": [
+            "His chains fell off from his hands.",
+            "A lamp was lit in the yard.",
+            "An olive tree stood by the gate."
+          ],
+          "answer": "His chains fell off from his hands.",
+          "note": "The witness does not speak generated scripture. The answer is the supplied verse.",
+          "evidence": [
+            {
+              "reference": "Acts 12:7",
+              "verseId": "kjv-pce-source-v1:ACT.12.7",
+              "book": "Acts",
+              "chapter": 12,
+              "verse": 7,
+              "text": "And, behold, the angel of the Lord came upon [him], and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from [his] hands.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "reflect": false,
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    }
+  ]
+}
