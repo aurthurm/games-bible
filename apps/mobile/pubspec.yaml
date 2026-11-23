@@ -75,6 +75,7 @@ flutter:
     - assets/packs/who_said_it_v1.json
     - assets/packs/name_that_book_v1.json
     - assets/packs/remaining_p1_v1.json
+    - assets/packs/local_p2_v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

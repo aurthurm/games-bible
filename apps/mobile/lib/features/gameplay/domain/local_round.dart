@@ -97,6 +97,36 @@ const localGames = <LocalGameInfo>[
     summary: 'Pass the phone. Act the prompt. No camera and no timer.',
     categoryId: 'people',
   ),
+  LocalGameInfo(
+    id: 'verse-reference',
+    title: 'Verse Reference Challenge',
+    summary: 'Match a line to its chapter. The line does not name the book.',
+    categoryId: 'recall',
+  ),
+  LocalGameInfo(
+    id: 'bible-crossword',
+    title: 'Bible Crossword',
+    summary: 'One across answer from a clue. The clue does not contain the answer.',
+    categoryId: 'words',
+  ),
+  LocalGameInfo(
+    id: 'passage-jigsaw',
+    title: 'Passage Jigsaw',
+    summary: 'Put three verses back in the order the book tells them.',
+    categoryId: 'order',
+  ),
+  LocalGameInfo(
+    id: 'hidden-bible-names',
+    title: 'Hidden Bible Names',
+    summary: 'A made-up sentence hides a Bible name across two words. Spaces do not count.',
+    categoryId: 'words',
+  ),
+  LocalGameInfo(
+    id: 'bible-taboo',
+    title: 'Bible Taboo',
+    summary: 'Describe the term without the forbidden words. The app does not listen.',
+    categoryId: 'people',
+  ),
 ];
 
 final localGameIds = <String>[for (final game in localGames) game.id];
@@ -167,6 +197,16 @@ class LocalRoundPack {
   final String rightsStatus;
   final List<Map<String, String>> blocked;
   final List<LocalGame> games;
+
+  LocalRoundPack merge(LocalRoundPack other) {
+    return LocalRoundPack(
+      practiceOnly: practiceOnly && other.practiceOnly,
+      independentReview: independentReview || other.independentReview,
+      rightsStatus: rightsStatus,
+      blocked: blocked,
+      games: [...games, ...other.games],
+    );
+  }
 
   LocalGame? tryGame(String id) {
     for (final game in games) {

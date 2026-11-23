@@ -6,7 +6,9 @@ import 'package:bible_games/features/progress/progress_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final pack = LocalRoundPack.fromJsonString(File('assets/packs/remaining_p1_v1.json').readAsStringSync());
+  final pack = LocalRoundPack.fromJsonString(
+    File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
+  ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync()));
 
   test('blocked modes are named and not playable', () {
     expect(pack.independentReview, isFalse);
@@ -63,6 +65,28 @@ void main() {
     await grid.submit();
     expect(grid.state.pending!.correct, isTrue);
     expect(await store.totalXp(), 300);
+  });
+
+  test('a hidden name ignores the space and a reference asks for the chapter', () async {
+    final hidden = pack.tryGame('hidden-bible-names')!;
+    expect(hidden.items.single.prompt.contains('not scripture'), isTrue);
+    expect(
+      localAnswerMatches(hidden.kind, hidden.items.single, typed: 'jonah'),
+      isTrue,
+    );
+    final reference = pack.tryGame('verse-reference')!;
+    expect(reference.items.single.answer, 'Psalm 23');
+    expect(reference.items.single.prompt.contains('Psalm'), isFalse);
+    expect(reference.items.single.options, contains('Psalm 23'));
+
+    final store = MemoryProgressStore();
+    final jigsaw = LocalRoundSession(pack: pack, store: store);
+    await jigsaw.start('passage-jigsaw');
+    for (final step in jigsaw.state.current!.options) {
+      jigsaw.toggleOrder(step);
+    }
+    await jigsaw.submit();
+    expect(jigsaw.state.pending!.correct, isTrue);
   });
 
   test('charades can be skipped without a camera', () async {

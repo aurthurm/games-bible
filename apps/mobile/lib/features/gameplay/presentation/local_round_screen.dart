@@ -187,7 +187,11 @@ class LocalRoundScreen extends ConsumerWidget {
       case LocalKind.act:
         if (!state.revealed) {
           return [
-            const Text('Pass the phone to the actor. No camera. No timer.'),
+            Text(
+              item.prompt.startsWith('Term:')
+                  ? 'Pass the phone to the speaker. The app does not listen. A person in the room judges the forbidden words. No timer.'
+                  : 'Pass the phone to the actor. No camera. No timer.',
+            ),
             const SizedBox(height: 12),
             FilledButton(
               key: const Key('show-prompt'),

@@ -159,6 +159,7 @@ void main() {
       chapterGameId,
       nameThatBookGameId,
       'verse-repair',
+      'verse-reference',
     ]);
     expect(gamesForCategory(gameListings, categoryGroups).map((game) => game.id), contains(connectionsGameId));
     expect(gamesForCategory(gameListings, categoryWords), isNotEmpty);
@@ -193,6 +194,7 @@ void main() {
       chapterGameId,
       nameThatBookGameId,
       'verse-repair',
+      'verse-reference',
       'who-said-it',
     ]);
   });
