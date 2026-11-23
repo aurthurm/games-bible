@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Play now'), findsOneWidget);
-    expect(find.text('A short mix of the four games.'), findsOneWidget);
+    expect(find.text('Step 1 of 5 · Finish the Verse'), findsOneWidget);
     await reveal(tester, find.textContaining('Public release is off'));
     expect(find.textContaining('Public release is off'), findsOneWidget);
     await reveal(tester, find.byKey(const Key('play-now')));

@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../scripture/marked_verse.dart';
 import '../../together/room_api.dart';
 import '../../../design_system/bible_theme.dart';
 import '../application/local_round_session.dart';
 import '../domain/local_round.dart';
+import '../domain/round_rhythm.dart';
 
 class LocalRoundScreen extends ConsumerWidget {
   const LocalRoundScreen({super.key});
@@ -68,12 +70,17 @@ class LocalRoundScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
           Text('${state.index + 1} of ${state.items.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          const SizedBox(height: 4),
+          Text(item.evidence.first.reference, key: const Key('round-verse'), style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 4),
+          Text(localRoundRule(game.kind), key: const Key('round-rule'), style: const TextStyle(fontSize: 15, height: 1.35)),
+          if (game.id == 'journey-through-the-bible') ...[
+            const SizedBox(height: 12),
+            _JourneyPath(stops: item.options, placed: state.order),
+          ],
           const SizedBox(height: 8),
           if (item.image.isNotEmpty) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: Image.asset(item.image, key: const Key('scene-image'), height: 168, width: double.infinity, fit: BoxFit.cover),
-            ),
+            _SceneStill(image: item.image),
             if (item.caption.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(item.caption, key: const Key('scene-caption'), style: const TextStyle(fontSize: 14, height: 1.35, color: BibleColors.muted)),
@@ -108,10 +115,27 @@ class LocalRoundScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(item.note),
-            for (final evidence in item.evidence) ...[
+            for (var evidenceIndex = 0; evidenceIndex < item.evidence.length; evidenceIndex++) ...[
               const SizedBox(height: 6),
-              Text(evidence.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
-              Text(evidence.text, key: Key('local-verse-${evidence.verseId}'), style: scriptureStyle),
+              Text(item.evidence[evidenceIndex].reference, style: const TextStyle(fontWeight: FontWeight.w700)),
+              if (pending.correct)
+                MarkedVerse(
+                  key: Key(evidenceIndex == 0 ? 'verse-focus' : 'local-verse-${item.evidence[evidenceIndex].verseId}'),
+                  text: item.evidence[evidenceIndex].text,
+                  mark: supportingSpan(
+                    text: item.evidence[evidenceIndex].text,
+                    spanStart: item.evidence[evidenceIndex].spanStart,
+                    spanEnd: item.evidence[evidenceIndex].spanEnd,
+                    answer: item.answer,
+                  ),
+                  spanKey: Key(evidenceIndex == 0 ? 'marked-span' : 'marked-span-$evidenceIndex'),
+                )
+              else
+                Text(
+                  item.evidence[evidenceIndex].text,
+                  key: Key('local-verse-${item.evidence[evidenceIndex].verseId}'),
+                  style: scriptureStyle,
+                ),
             ],
           ],
           const SizedBox(height: 12),
@@ -127,19 +151,28 @@ class LocalRoundScreen extends ConsumerWidget {
     switch (kind) {
       case LocalKind.choose:
         return [
-          for (var index = 0; index < item.options.length; index++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
-                key: Key('local-choice-$index'),
-                onPressed: locked ? null : () => notifier.select(item.options[index]),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  backgroundColor: state.selected == item.options[index] ? BibleColors.primarySoft : null,
-                ),
-                child: Text(item.options[index]),
-              ),
+          Semantics(
+            container: true,
+            label: 'Choices',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var index = 0; index < item.options.length; index++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: OutlinedButton(
+                      key: Key('local-choice-$index'),
+                      onPressed: locked ? null : () => notifier.select(item.options[index]),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                        backgroundColor: state.selected == item.options[index] ? BibleColors.primarySoft : null,
+                      ),
+                      child: Text(item.options[index]),
+                    ),
+                  ),
+              ],
             ),
+          ),
         ];
       case LocalKind.order:
         final bank = _shuffled(item.options, state.seed + state.index).where((option) => !state.order.contains(option));
@@ -264,6 +297,101 @@ class LocalRoundScreen extends ConsumerWidget {
       copy[swap] = current;
     }
     return copy;
+  }
+}
+
+class _SceneStill extends StatefulWidget {
+  const _SceneStill({required this.image});
+
+  final String image;
+
+  @override
+  State<_SceneStill> createState() => _SceneStillState();
+}
+
+class _SceneStillState extends State<_SceneStill> {
+  int? _spot;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: SizedBox(
+            height: 168,
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(widget.image, key: const Key('scene-image'), fit: BoxFit.cover),
+                Positioned(left: 8, top: 8, child: _spotButton(1)),
+                Positioned(right: 8, top: 60, child: _spotButton(2)),
+                Positioned(left: 64, bottom: 8, child: _spotButton(3)),
+              ],
+            ),
+          ),
+        ),
+        if (_spot != null) ...[
+          const SizedBox(height: 8),
+          Text('Spot $_spot opens this question.', key: const Key('scene-spot'), style: const TextStyle(fontWeight: FontWeight.w700)),
+        ],
+      ],
+    );
+  }
+
+  Widget _spotButton(int number) {
+    return SizedBox(
+      width: 48,
+      height: 48,
+      child: FilledButton(
+        key: Key('spot-$number'),
+        style: FilledButton.styleFrom(
+          padding: EdgeInsets.zero,
+          backgroundColor: _spot == number ? BibleColors.accent : BibleColors.primary,
+        ),
+        onPressed: () => setState(() => _spot = number),
+        child: FittedBox(child: Text('$number')),
+      ),
+    );
+  }
+}
+
+class _JourneyPath extends StatelessWidget {
+  const _JourneyPath({required this.stops, required this.placed});
+
+  final List<String> stops;
+  final List<String> placed;
+
+  @override
+  Widget build(BuildContext context) {
+    final marks = journeyMarks(count: stops.length, correctPrefix: correctPrefixLength(stops, placed));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var index = 0; index < stops.length; index++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              '${_markLabel(marks[index])} · ${stops[index]}',
+              key: Key('journey-step-$index'),
+              style: TextStyle(
+                fontWeight: marks[index] == StepMark.current ? FontWeight.w700 : FontWeight.w500,
+                color: marks[index] == StepMark.locked ? BibleColors.muted : BibleColors.ink,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  String _markLabel(StepMark mark) {
+    return switch (mark) {
+      StepMark.finished => 'Finished',
+      StepMark.current => 'Current',
+      StepMark.locked => 'Locked',
+    };
   }
 }
 

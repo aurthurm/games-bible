@@ -21,6 +21,7 @@ import '../gameplay/domain/local_round.dart';
 import '../gameplay/domain/name_that_book.dart';
 import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/daily_five.dart';
+import '../gameplay/domain/round_rhythm.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
@@ -38,6 +39,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   var _exactMemory = false;
   var _busy = false;
   var _category = allGamesCategory;
+  var _query = '';
 
   Future<void> _startWho({required bool resume}) async {
     if (_busy) return;
@@ -172,34 +174,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     context.go('/round');
   }
 
-  Future<void> _openSuggestion(NextPlay next) async {
-    if (localGameIds.contains(next.gameId)) {
-      await _startLocal(next.gameId, resume: next.resume);
-      return;
-    }
-    switch (next.gameId) {
-      case dailyFiveGameId:
-        if (!mounted) return;
-        context.go('/daily');
-      case finishTheVerseGameId:
-        await _start(resume: next.resume);
-      case whoAmIGameId:
-        await _startWho(resume: next.resume);
-      case verseScrambleGameId:
-        await _startScramble(resume: next.resume);
-      case findTheEvidenceGameId:
-        await _startEvidence(resume: next.resume);
-      case connectionsGameId:
-        await _startConnections(resume: next.resume);
-      case chapterGameId:
-        await _startChapter(resume: next.resume);
-      case whoSaidItGameId:
-        await _startWhoSaid(resume: next.resume);
-      case nameThatBookGameId:
-        await _startBook(resume: next.resume);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final home = ref.watch(homeSnapshotProvider);
@@ -234,16 +208,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               today: today,
             );
             final open = _openIds(snapshot, dailyOpen);
-            final suggestion = suggestNextPlay(
-              playCounts: snapshot.playCounts,
-              lastPlayedAt: snapshot.lastPlayedAt,
-              inProgress: open,
-              dailyDoneToday: dailyIsDoneToday(
-                trailDate: trail?.date,
-                completed: trail?.completed,
-                today: today,
-              ),
-            );
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
@@ -262,10 +226,20 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   style: TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
                 ),
                 const SizedBox(height: 14),
-                _SuggestionCard(
-                  suggestion: suggestion,
+                _TrailCard(
+                  step: trailStepName(trail),
                   busy: _busy,
-                  onPlay: () => _openSuggestion(suggestion),
+                  open: dailyOpen,
+                  onPlay: () {
+                    if (!mounted) return;
+                    context.go('/daily');
+                  },
+                ),
+                const SizedBox(height: 10),
+                _CaseCard(
+                  open: open.contains('bible-detective'),
+                  busy: _busy,
+                  onPlay: () => _startLocal('bible-detective', resume: open.contains('bible-detective')),
                 ),
                 const SizedBox(height: 18),
                 const Text(
@@ -273,6 +247,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
                 ),
                 const SizedBox(height: 8),
+                TextField(
+                  key: const Key('game-search'),
+                  decoration: const InputDecoration(hintText: 'Search games'),
+                  onChanged: (value) => setState(() => _query = value),
+                ),
+                const SizedBox(height: 10),
                 _CategoryBar(
                   selected: _category,
                   categories: categoriesOnOffer(gameListings),
@@ -316,7 +296,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         : [_category];
     final widgets = <Widget>[];
     for (final categoryId in blocks) {
-      final games = gamesForCategory(gameListings, categoryId);
+      final query = _query.trim().toLowerCase();
+      final games = [
+        for (final game in gamesForCategory(gameListings, categoryId))
+          if (query.isEmpty || '${game.title} ${game.summary}'.toLowerCase().contains(query)) game,
+      ];
       if (games.isEmpty) continue;
       final title = headings[categoryId];
       if (title != null) {
@@ -463,15 +447,17 @@ bool _finished(String id, HomeSnapshot snapshot) {
   }
 }
 
-class _SuggestionCard extends StatelessWidget {
-  const _SuggestionCard({
-    required this.suggestion,
+class _TrailCard extends StatelessWidget {
+  const _TrailCard({
+    required this.step,
     required this.busy,
+    required this.open,
     required this.onPlay,
   });
 
-  final NextPlay suggestion;
+  final String step;
   final bool busy;
+  final bool open;
   final VoidCallback onPlay;
 
   @override
@@ -489,19 +475,19 @@ class _SuggestionCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Suggested',
+                  'Today\'s trail',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  suggestion.title,
-                  key: const Key('suggestion-title'),
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
+                const Text(
+                  'Daily Bible Five',
+                  key: Key('suggestion-title'),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  suggestion.reason,
-                  key: const Key('suggestion-reason'),
+                  step,
+                  key: const Key('trail-step'),
                   style: const TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
                 ),
                 const SizedBox(height: 12),
@@ -510,13 +496,56 @@ class _SuggestionCard extends StatelessWidget {
                   child: FilledButton(
                     key: const Key('suggestion-play'),
                     onPressed: busy ? null : onPlay,
-                    child: Text(suggestion.resume ? 'Resume' : 'Play'),
+                    child: Text(open ? 'Continue' : 'Open'),
                   ),
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CaseCard extends StatelessWidget {
+  const _CaseCard({required this.open, required this.busy, required this.onPlay});
+
+  final bool open;
+  final bool busy;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Open case',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+            ),
+            const SizedBox(height: 4),
+            const Text('Bible Detective', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+            const SizedBox(height: 4),
+            const Text(
+              'One courtyard question. The verse is the case.',
+              style: TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                key: const Key('open-case'),
+                onPressed: busy ? null : onPlay,
+                child: Text(open ? 'Resume' : 'Open'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

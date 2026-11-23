@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
+import '../home/household.dart';
 import 'room_api.dart';
 
 class TogetherScreen extends ConsumerStatefulWidget {
@@ -24,6 +25,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
   String? _message;
   String? _roomId;
   Map<String, Object?>? _question;
+  List<HouseholdProfile> _profiles = const [];
+  String _activeId = '';
 
   @override
   void initState() {
@@ -35,11 +38,15 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final store = ref.read(progressStoreProvider);
     final url = await roomServerUrl(store);
     final token = await store.readMeta('server_token') ?? '';
+    final profiles = await householdProfiles(store);
+    final active = await store.readMeta('active_profile') ?? '';
     if (!mounted) return;
     _urlField.text = url;
     setState(() {
       _url = url;
       _token = token;
+      _profiles = profiles;
+      _activeId = active;
     });
   }
 
@@ -64,6 +71,22 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
+          const Text('Household', style: TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          const SizedBox(height: 4),
+          Text(_householdLine, key: const Key('household-line')),
+          const SizedBox(height: 8),
+          Text('Active profile', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          const SizedBox(height: 4),
+          Text(_activeName, key: const Key('active-profile')),
+          const SizedBox(height: 8),
+          const Text(
+            'Answers stay hidden until the round closes. There is no chat.',
+            key: Key('together-rule'),
+            style: TextStyle(height: 1.35),
+          ),
+          const SizedBox(height: 8),
+          Text(_code.isEmpty ? 'No room PIN yet.' : 'PIN $_code', key: const Key('together-code')),
+          const SizedBox(height: 12),
           const Text('Practice on this phone does not need a server. These rooms do. There are no prizes.'),
           const SizedBox(height: 12),
           TextField(
@@ -76,7 +99,6 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
           FilledButton(key: const Key('save-server'), onPressed: _saveUrl, child: const Text('Save address')),
           const SizedBox(height: 12),
           FilledButton(key: const Key('together-create'), onPressed: _create, child: Text(_createLabel)),
-          if (_code.isNotEmpty) Text('Code $_code', key: const Key('together-code')),
           const SizedBox(height: 8),
           TextField(
             key: const Key('join-code'),
@@ -96,14 +118,15 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
           if (_question != null) ...[
             const SizedBox(height: 12),
             Text(_question!['prompt'] as String? ?? '', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-            for (final option in (_question!['options'] as List<Object?>? ?? const []))
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: OutlinedButton(
-                  onPressed: () => _answer(option as String),
-                  child: Text(option as String),
+            for (final option in (_question!['options'] as List<Object?>? ?? const <Object?>[]))
+              if (option is String)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: OutlinedButton(
+                    onPressed: () => _answer(option),
+                    child: Text(option),
+                  ),
                 ),
-              ),
           ],
           if (_message != null) ...[
             const SizedBox(height: 12),
@@ -112,6 +135,18 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
         ],
       ),
     );
+  }
+
+  String get _activeName {
+    for (final profile in _profiles) {
+      if (profile.id == _activeId) return profile.name;
+    }
+    return 'This phone';
+  }
+
+  String get _householdLine {
+    if (_profiles.isEmpty) return 'No other profiles on this phone.';
+    return _profiles.map((profile) => profile.name).join(', ');
   }
 
   String get _createLabel => switch (widget.mode) {
@@ -248,12 +283,12 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     if (api == null || _roomId == null || _question == null) return;
     final path = widget.mode == 'live-quiz' ? '/v1/rooms/$_roomId/answers' : '/v1/challenges/$_roomId/answers';
     try {
-      final result = await api.send('POST', path, token: _token, body: {
+      await api.send('POST', path, token: _token, body: {
         'itemId': _question!['itemId'],
         'answer': option,
         'requestId': 'phone-${DateTime.now().millisecondsSinceEpoch}',
       });
-      setState(() => _message = result['correct'] == true ? 'Recorded.' : 'Recorded. Not this answer.');
+      setState(() => _message = 'Recorded. Answers stay hidden until the round closes.');
     } on RoomApiException catch (error) {
       setState(() => _message = error.message);
     }

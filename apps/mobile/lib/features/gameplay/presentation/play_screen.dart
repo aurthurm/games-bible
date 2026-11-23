@@ -7,6 +7,8 @@ import '../application/daily_five_session.dart';
 import '../../../design_system/bible_theme.dart';
 import '../../progress/progress_store.dart';
 import '../../scripture/evidence_sheet.dart';
+import '../../scripture/marked_verse.dart';
+import '../domain/round_rhythm.dart';
 import '../application/play_session.dart';
 import '../domain/finish_the_verse.dart';
 
@@ -70,7 +72,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                     ? FilledButton(
                         key: const Key('submit-answer'),
                         onPressed: () => ref.read(playControllerProvider.notifier).submit(),
-                        child: const Text('Submit answer'),
+                        child: const Text('Check'),
                       )
                     : DailyContinueButton(
                         correct: state.pending!.correct,
@@ -370,9 +372,16 @@ class _Reveal extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
+            if (outcome.correct)
+              MarkedVerse(
+                key: const Key('verse-focus'),
+                text: question.text,
+                mark: supportingSpan(text: question.text, answer: question.blanks.map((blank) => blank.answer).join(' ')),
+              )
+            else
+              Text(question.text, key: const Key('verse-focus'), style: scriptureStyle),
+            const SizedBox(height: 8),
             Text(xpLine, style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 12),
-            Text(question.text, style: scriptureStyle),
             const SizedBox(height: 8),
             TextButton(
               key: const Key('evidence'),

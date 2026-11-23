@@ -234,11 +234,19 @@ const localGames = <LocalGameInfo>[
 final localGameIds = <String>[for (final game in localGames) game.id];
 
 class LocalEvidence {
-  const LocalEvidence({required this.reference, required this.verseId, required this.text});
+  const LocalEvidence({
+    required this.reference,
+    required this.verseId,
+    required this.text,
+    this.spanStart,
+    this.spanEnd,
+  });
 
   final String reference;
   final String verseId;
   final String text;
+  final int? spanStart;
+  final int? spanEnd;
 }
 
 class LocalItem {
@@ -445,6 +453,8 @@ LocalItem _item(LocalKind kind, Map<String, Object?> json) {
         reference: entry['reference'] as String,
         verseId: entry['verseId'] as String,
         text: entry['text'] as String,
+        spanStart: entry['spanStart'] is int ? entry['spanStart'] as int : null,
+        spanEnd: entry['spanEnd'] is int ? entry['spanEnd'] as int : null,
       ),
     );
   }
