@@ -16,6 +16,8 @@ Future<void> main() async {
     final evidencePack = await loadFindTheEvidencePack();
     final connectionsPack = await loadConnectionsPack();
     final chapterPack = await loadChapterPack();
+    final whoSaidPack = await loadWhoSaidPack();
+    final nameThatBookPack = await loadNameThatBookPack();
     final store = await SqliteProgressStore.openDefault();
     runApp(
       ProviderScope(
@@ -26,6 +28,8 @@ Future<void> main() async {
           evidencePackProvider.overrideWithValue(evidencePack),
           connectionsPackProvider.overrideWithValue(connectionsPack),
           chapterPackProvider.overrideWithValue(chapterPack),
+          whoSaidPackProvider.overrideWithValue(whoSaidPack),
+          nameThatBookPackProvider.overrideWithValue(nameThatBookPack),
           progressStoreProvider.overrideWithValue(store),
         ],
         child: const BibleGamesApp(),

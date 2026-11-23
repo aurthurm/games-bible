@@ -2,6 +2,8 @@ import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
+import '../gameplay/domain/name_that_book.dart';
+import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
@@ -75,6 +77,18 @@ const gameListings = <GameListing>[
     summary: 'Read one chapter, then answer from it. The chapter stays on screen.',
     categoryId: categoryRecall,
   ),
+  GameListing(
+    id: whoSaidItGameId,
+    title: 'Who Said It?',
+    summary: 'Read the words, then name the speaker. No portrait.',
+    categoryId: categoryPeople,
+  ),
+  GameListing(
+    id: nameThatBookGameId,
+    title: 'Name That Book',
+    summary: 'Read a line that does not name its book, then choose the book.',
+    categoryId: categoryRecall,
+  ),
 ];
 
 const _engineIds = <String>[
@@ -84,6 +98,8 @@ const _engineIds = <String>[
   findTheEvidenceGameId,
   connectionsGameId,
   chapterGameId,
+  whoSaidItGameId,
+  nameThatBookGameId,
 ];
 
 class GameCategory {

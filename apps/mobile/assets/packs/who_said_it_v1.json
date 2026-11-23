@@ -1,0 +1,153 @@
+{
+  "packId": "who-said-it-starter",
+  "revision": 1,
+  "gameId": "g02-who-said-it",
+  "engine": "answer",
+  "ruleVersion": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "language": "en",
+  "offline": true,
+  "practiceOnly": true,
+  "independentReview": false,
+  "portraits": false,
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-23",
+  "scoring": {
+    "correct": 100,
+    "incorrect": 0
+  },
+  "items": [
+    {
+      "id": "said-let-my-people-go",
+      "quotation": "Let my people go, that they may hold a feast unto me in the wilderness.",
+      "speech": "narration",
+      "note": "Narration says these words were told to Pharaoh.",
+      "options": [
+        "Pharaoh",
+        "Moses and Aaron",
+        "Joshua",
+        "Joseph"
+      ],
+      "answer": "Moses and Aaron",
+      "speakerNote": "The verse names Moses and Aaron as the ones who told Pharaoh. They are reporting what the LORD saith.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Exodus 5:1",
+        "verseId": "kjv-pce-source-v1:EXO.5.1",
+        "book": "Exodus",
+        "chapter": 5,
+        "verse": 1,
+        "text": "And afterward Moses and Aaron went in, and told Pharaoh, Thus saith the LORD God of Israel, Let my people go, that they may hold a feast unto me in the wilderness.",
+        "spanStart": 92,
+        "spanEnd": 163
+      }
+    },
+    {
+      "id": "said-thou-art-the-christ",
+      "quotation": "Thou art the Christ, the Son of the living God.",
+      "speech": "direct",
+      "note": "The verse says the speaker answered with these words.",
+      "options": [
+        "Jesus",
+        "John",
+        "Judas",
+        "Simon Peter"
+      ],
+      "answer": "Simon Peter",
+      "speakerNote": "Simon Peter speaks. The verse says he answered and said this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Matthew 16:16",
+        "verseId": "kjv-pce-source-v1:MAT.16.16",
+        "book": "Matthew",
+        "chapter": 16,
+        "verse": 16,
+        "text": "And Simon Peter answered and said, Thou art the Christ, the Son of the living God.",
+        "spanStart": 35,
+        "spanEnd": 82
+      }
+    },
+    {
+      "id": "said-lamb-of-god",
+      "quotation": "Behold the Lamb of God, which taketh away the sin of the world.",
+      "speech": "direct",
+      "note": "The verse says the speaker saith these words while seeing Jesus.",
+      "options": [
+        "Jesus",
+        "Peter",
+        "Andrew",
+        "John"
+      ],
+      "answer": "John",
+      "speakerNote": "John speaks. Jesus is the one he sees, not the speaker.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "John 1:29",
+        "verseId": "kjv-pce-source-v1:JHN.1.29",
+        "book": "John",
+        "chapter": 1,
+        "verse": 29,
+        "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.",
+        "spanStart": 58,
+        "spanEnd": 121
+      }
+    },
+    {
+      "id": "said-magnify-the-lord",
+      "quotation": "My soul doth magnify the Lord",
+      "speech": "direct",
+      "note": "The verse says the speaker said these words.",
+      "options": [
+        "Elisabeth",
+        "Mary",
+        "Zacharias",
+        "Anna"
+      ],
+      "answer": "Mary",
+      "speakerNote": "Mary speaks. The verse says Mary said this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Luke 1:46",
+        "verseId": "kjv-pce-source-v1:LUK.1.46",
+        "book": "Luke",
+        "chapter": 1,
+        "verse": 46,
+        "text": "And Mary said, My soul doth magnify the Lord,",
+        "spanStart": 15,
+        "spanEnd": 44
+      }
+    },
+    {
+      "id": "said-she-believes",
+      "quotation": "I believe that thou art the Christ, the Son of God, which should come into the world.",
+      "speech": "direct",
+      "note": "The verse says she saith these words.",
+      "options": [
+        "Mary",
+        "Martha",
+        "Peter",
+        "John"
+      ],
+      "answer": "Martha",
+      "speakerNote": "This verse only says she. It does not name the speaker.",
+      "withdrawn": true,
+      "withdrawnReason": "The verse says she and does not name the speaker.",
+      "evidence": {
+        "reference": "John 11:27",
+        "verseId": "kjv-pce-source-v1:JHN.11.27",
+        "book": "John",
+        "chapter": 11,
+        "verse": 27,
+        "text": "She saith unto him, Yea, Lord: I believe that thou art the Christ, the Son of God, which should come into the world.",
+        "spanStart": 31,
+        "spanEnd": 116
+      }
+    }
+  ]
+}

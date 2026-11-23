@@ -6,6 +6,8 @@ import '../features/gameplay/domain/chapter_challenge.dart';
 import '../features/gameplay/domain/connections.dart';
 import '../features/gameplay/domain/daily_five.dart';
 import '../features/gameplay/domain/find_the_evidence.dart';
+import '../features/gameplay/domain/name_that_book.dart';
+import '../features/gameplay/domain/who_said_it.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
 import '../features/gameplay/domain/verse_scramble.dart';
 import '../features/gameplay/domain/who_am_i.dart';
@@ -40,6 +42,14 @@ final chapterPackProvider = Provider<ChapterPack>((ref) {
   throw StateError('ChapterPack was not loaded');
 });
 
+final whoSaidPackProvider = Provider<WhoSaidPack>((ref) {
+  throw StateError('WhoSaidPack was not loaded');
+});
+
+final nameThatBookPackProvider = Provider<NameThatBookPack>((ref) {
+  throw StateError('NameThatBookPack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   final summary = summarizePlays(await store.plays());
@@ -50,6 +60,8 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
     evidenceHome: evidenceHomeFrom(await store.loadGameCheckpoint(findTheEvidenceGameId)),
     connectionsHome: connectionsHomeFrom(await store.loadGameCheckpoint(connectionsGameId)),
     chapterHome: chapterHomeFrom(await store.loadGameCheckpoint(chapterGameId)),
+    whoSaidHome: whoSaidHomeFrom(await store.loadGameCheckpoint(whoSaidItGameId)),
+    bookHome: bookHomeFrom(await store.loadGameCheckpoint(nameThatBookGameId)),
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
     playCounts: summary.counts,
@@ -66,6 +78,8 @@ class HomeSnapshot {
     required this.evidenceHome,
     required this.connectionsHome,
     required this.chapterHome,
+    required this.whoSaidHome,
+    required this.bookHome,
     required this.totalXp,
     required this.mastered,
     required this.playCounts,
@@ -79,6 +93,8 @@ class HomeSnapshot {
   final EvidenceHome evidenceHome;
   final ConnectionsHome connectionsHome;
   final ChapterHome chapterHome;
+  final WhoSaidHome whoSaidHome;
+  final BookHome bookHome;
   final int totalXp;
   final int mastered;
   final Map<String, int> playCounts;
@@ -181,4 +197,14 @@ Future<ConnectionsPack> loadConnectionsPack() async {
 Future<ChapterPack> loadChapterPack() async {
   final raw = await rootBundle.loadString('assets/packs/who_knows_the_chapter_v1.json');
   return ChapterPack.fromJsonString(raw);
+}
+
+Future<WhoSaidPack> loadWhoSaidPack() async {
+  final raw = await rootBundle.loadString('assets/packs/who_said_it_v1.json');
+  return WhoSaidPack.fromJsonString(raw);
+}
+
+Future<NameThatBookPack> loadNameThatBookPack() async {
+  final raw = await rootBundle.loadString('assets/packs/name_that_book_v1.json');
+  return NameThatBookPack.fromJsonString(raw);
 }

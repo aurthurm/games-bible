@@ -72,6 +72,8 @@ flutter:
     - assets/packs/find_the_evidence_v1.json
     - assets/packs/bible_connections_v1.json
     - assets/packs/who_knows_the_chapter_v1.json
+    - assets/packs/who_said_it_v1.json
+    - assets/packs/name_that_book_v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

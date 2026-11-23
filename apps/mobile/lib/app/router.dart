@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/about/about_screen.dart';
 import '../features/gameplay/presentation/chapter_screen.dart';
+import '../features/gameplay/presentation/who_said_it_screen.dart';
 import '../features/gameplay/presentation/connections_screen.dart';
 import '../features/gameplay/presentation/daily_five_screen.dart';
 import '../features/gameplay/presentation/find_the_evidence_screen.dart';
@@ -28,6 +29,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/daily', builder: (context, state) => const DailyFiveScreen()),
       GoRoute(path: '/connections', builder: (context, state) => const ConnectionsScreen()),
       GoRoute(path: '/chapter', builder: (context, state) => const ChapterScreen()),
+      GoRoute(path: '/who-said-it', builder: (context, state) => const WhoSaidItScreen()),
+      GoRoute(path: '/name-that-book', builder: (context, state) => const NameThatBookScreen()),
       GoRoute(path: '/progress', builder: (context, state) => const ProgressScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
     ],

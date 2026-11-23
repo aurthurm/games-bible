@@ -131,6 +131,8 @@ Bible Connections and Who Knows the Chapter? are playable offline. Bible Detecti
 | P1-4 | Who Knows the Chapter? stays open book and says so | Pack flag and the chapter screen |
 | P1-5 | A correct chapter answer is 100 XP. A miss is 0. A second success adds 0. Pause returns to the open question | Chapter engine test |
 | P1-6 | Bible Detective, friend challenges, and live quizzes are not playable | About screen |
+| P1-7 | Who Said It? hides the speaker until the answer, shows no portrait, and skips a verse that does not name the speaker | Pack test, engine test, and widget test |
+| P1-8 | Name That Book shows words that do not contain the book name and that occur in only one book | Pack test, engine test, and widget test |
 
 ## Negative tests
 Malformed pack; forged score; tampered client time; repeated words in scrambled verse; multiple valid aliases; child purchase attempt; another user's progress request; duplicate sync event; duplicate store callback; cross-tenant family/profile access; AI-generated unsupported citation; expiring download; poor connection and app restart.

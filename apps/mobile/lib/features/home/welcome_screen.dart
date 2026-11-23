@@ -6,6 +6,8 @@ import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
 import '../gameplay/application/chapter_session.dart';
 import '../gameplay/application/connections_session.dart';
+import '../gameplay/application/name_that_book_session.dart';
+import '../gameplay/application/who_said_it_session.dart';
 import '../gameplay/application/daily_five_session.dart';
 import '../gameplay/application/find_the_evidence_session.dart';
 import '../gameplay/application/play_session.dart';
@@ -13,6 +15,8 @@ import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
 import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
+import '../gameplay/domain/name_that_book.dart';
+import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
@@ -107,6 +111,30 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     context.go('/chapter');
   }
 
+  Future<void> _startWhoSaid({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(whoSaidControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    context.go('/who-said-it');
+  }
+
+  Future<void> _startBook({required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(nameThatBookControllerProvider.notifier);
+    final restored = resume ? await controller.resume() : false;
+    if (!resume || !restored) await controller.startNew();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    context.go('/name-that-book');
+  }
+
   Future<void> _start({required bool resume}) async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -143,6 +171,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         await _startConnections(resume: next.resume);
       case chapterGameId:
         await _startChapter(resume: next.resume);
+      case whoSaidItGameId:
+        await _startWhoSaid(resume: next.resume);
+      case nameThatBookGameId:
+        await _startBook(resume: next.resume);
     }
   }
 
@@ -313,6 +345,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         return _startConnections(resume: open);
       case chapterGameId:
         return _startChapter(resume: open);
+      case whoSaidItGameId:
+        return _startWhoSaid(resume: open);
+      case nameThatBookGameId:
+        return _startBook(resume: open);
       default:
         return Future.value();
     }
@@ -332,6 +368,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         return _startConnections(resume: !open && finished);
       case chapterGameId:
         return _startChapter(resume: !open && finished);
+      case whoSaidItGameId:
+        return _startWhoSaid(resume: !open && finished);
+      case nameThatBookGameId:
+        return _startBook(resume: !open && finished);
       default:
         return Future.value();
     }
@@ -355,6 +395,8 @@ Set<String> _openIds(HomeSnapshot snapshot, bool dailyOpen) {
     if (snapshot.evidenceHome == EvidenceHome.playing) findTheEvidenceGameId,
     if (snapshot.connectionsHome == ConnectionsHome.playing) connectionsGameId,
     if (snapshot.chapterHome == ChapterHome.playing) chapterGameId,
+    if (snapshot.whoSaidHome == WhoSaidHome.playing) whoSaidItGameId,
+    if (snapshot.bookHome == BookHome.playing) nameThatBookGameId,
     if (dailyOpen) dailyFiveGameId,
   };
 }
@@ -374,6 +416,10 @@ bool _finished(String id, HomeSnapshot snapshot) {
       return snapshot.connectionsHome == ConnectionsHome.complete;
     case chapterGameId:
       return snapshot.chapterHome == ChapterHome.complete;
+    case whoSaidItGameId:
+      return snapshot.whoSaidHome == WhoSaidHome.complete;
+    case nameThatBookGameId:
+      return snapshot.bookHome == BookHome.complete;
     default:
       return false;
   }
@@ -527,6 +573,12 @@ class _GameCard extends StatelessWidget {
       case chapterGameId:
         if (open) return const _Action(Key('chapter-resume'), 'Resume');
         return const _Action(Key('chapter'), 'Play');
+      case whoSaidItGameId:
+        if (open) return const _Action(Key('who-said-resume'), 'Resume');
+        return const _Action(Key('who-said-it'), 'Play');
+      case nameThatBookGameId:
+        if (open) return const _Action(Key('book-resume'), 'Resume');
+        return const _Action(Key('name-that-book'), 'Play');
       default:
         return const _Action(Key('unknown-game'), 'Play');
     }
@@ -612,6 +664,10 @@ Key _restartKey(String id) {
       return const Key('connections');
     case chapterGameId:
       return const Key('chapter');
+    case whoSaidItGameId:
+      return const Key('who-said-it');
+    case nameThatBookGameId:
+      return const Key('name-that-book');
     default:
       return const Key('start-over');
   }
@@ -629,6 +685,10 @@ Key _summaryKey(String id) {
       return const Key('connections-summary');
     case chapterGameId:
       return const Key('chapter-summary');
+    case whoSaidItGameId:
+      return const Key('who-said-summary');
+    case nameThatBookGameId:
+      return const Key('book-summary');
     default:
       return const Key('round-summary');
   }
