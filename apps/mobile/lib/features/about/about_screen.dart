@@ -38,6 +38,10 @@ class AboutScreen extends StatelessWidget {
           const _OffRow('Private live quizzes', FeatureFlags.multiplayer, 'Needs a host, a room, and a server.'),
           const _OffRow('Family mixed-level play', FeatureFlags.childSocial, 'Needs parent-managed profiles.'),
           const _OffRow('Voice, AI, and creator payouts', FeatureFlags.aiScripture, 'Voice, generated scripture, and payouts stay off.'),
+          const _OffRow('Scene art and object hunts', false, 'Escape rooms, journeys, character quests, and artifact boards need reviewed art.'),
+          const _OffRow('Open answers', false, 'The app does not grade an explanation or a retelling in your own words.'),
+          const _OffRow('Clue Creator', false, 'A player cannot publish a clue as scored scripture.'),
+          const _OffRow('Live tournaments', FeatureFlags.multiplayer, 'A church tournament needs a host, a roster, and a server.'),
           const SizedBox(height: 16),
           const Text(
             'The placeholder name VerseQuest is not used. It is not a cleared trademark.',

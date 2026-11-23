@@ -190,6 +190,8 @@ class LocalRoundScreen extends ConsumerWidget {
             Text(
               item.prompt.startsWith('Term:')
                   ? 'Pass the phone to the speaker. The app does not listen. A person in the room judges the forbidden words. No timer.'
+                  : item.prompt.startsWith('Draw on paper')
+                  ? 'Draw on paper. The app has no canvas. No camera. No timer.'
                   : 'Pass the phone to the actor. No camera. No timer.',
             ),
             const SizedBox(height: 12),

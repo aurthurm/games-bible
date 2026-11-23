@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bible_games/app/providers.dart';
+import 'package:bible_games/features/gameplay/domain/local_round.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
 import 'package:bible_games/features/home/play_suggestion.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
@@ -165,6 +166,42 @@ void main() {
     expect(find.byKey(const Key('daily-five')), findsOneWidget);
     await reveal(tester, find.byKey(const Key('who-am-i')));
     expect(find.byKey(const Key('who-am-i')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('theme trail answers and pauses on a small phone', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final local = LocalRoundPack.fromJsonString(
+      File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
+    ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          packProvider.overrideWithValue(pack),
+          localRoundPackProvider.overrideWithValue(local),
+          progressStoreProvider.overrideWithValue(MemoryProgressStore()),
+        ],
+        child: const BibleGamesApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await reveal(tester, find.byKey(const Key('theme-trail')));
+    await tester.tap(find.byKey(const Key('theme-trail')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('does not decide a doctrine'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('local-choice-0')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('local-submit')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Jesus wept'), findsWidgets);
+    await tester.tap(find.byKey(const Key('local-pause')));
+    await tester.pumpAndSettle();
+    await reveal(tester, find.byKey(const Key('theme-trail-resume')));
+    expect(find.byKey(const Key('theme-trail-resume')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

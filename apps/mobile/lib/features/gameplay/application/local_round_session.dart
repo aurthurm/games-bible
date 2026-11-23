@@ -42,6 +42,7 @@ class LocalState {
     required this.notice,
     required this.pending,
     required this.sessionXp,
+    this.lastCorrect,
   });
 
   factory LocalState.idle() {
@@ -79,6 +80,7 @@ class LocalState {
   final String? notice;
   final LocalOutcome? pending;
   final int sessionXp;
+  final bool? lastCorrect;
 
   LocalItem? get current => index >= 0 && index < items.length ? items[index] : null;
 
@@ -115,6 +117,7 @@ class LocalState {
       notice: clearNotice ? null : (notice ?? this.notice),
       pending: clearPending ? null : (pending ?? this.pending),
       sessionXp: sessionXp ?? this.sessionXp,
+      lastCorrect: lastCorrect,
     );
   }
 
@@ -134,6 +137,7 @@ class LocalState {
     'notice': notice,
     'pending': pending?.toJson(),
     'sessionXp': sessionXp,
+    'lastCorrect': lastCorrect,
   };
 }
 
@@ -148,7 +152,7 @@ class LocalRoundSession {
     final game = pack.tryGame(gameId);
     if (game == null) return;
     final seed = await store.takeNamedSeed(gameId);
-    final items = localSessionForSeed(game, seed);
+    final items = gameId == 'adaptive-duel' ? await _duelItem(game) : localSessionForSeed(game, seed);
     state = _fresh(game: game, seed: seed, items: items, index: 0, sessionXp: 0);
     await _persist();
   }
@@ -291,6 +295,7 @@ class LocalRoundSession {
         notice: null,
         pending: null,
         sessionXp: state.sessionXp,
+        lastCorrect: state.pending!.correct,
       );
     } else {
       state = _fresh(
@@ -360,6 +365,7 @@ class LocalRoundSession {
       notice: json['notice'] as String?,
       pending: pending is Map<String, Object?> ? LocalOutcome.fromJson(pending) : null,
       sessionXp: json['sessionXp'] as int,
+      lastCorrect: json['lastCorrect'] as bool?,
     );
   }
 
@@ -395,6 +401,17 @@ class LocalRoundSession {
       buffer.write(item.grid[int.parse(parts[0])][int.parse(parts[1])]);
     }
     return buffer.toString();
+  }
+
+  Future<List<LocalItem>> _duelItem(LocalGame game) async {
+    final raw = await store.loadGameCheckpoint(game.id);
+    var harder = false;
+    if (raw != null) {
+      final saved = jsonDecode(raw);
+      if (saved is Map<String, Object?> && saved['lastCorrect'] == true) harder = true;
+    }
+    final wanted = harder ? 'duel-next' : 'duel-practice';
+    return [game.active.firstWhere((item) => item.id == wanted)];
   }
 
   Future<void> _persist() async {

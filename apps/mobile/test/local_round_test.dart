@@ -100,4 +100,37 @@ void main() {
     expect(session.state.pending!.correct, isFalse);
     expect(session.state.pending!.xpGranted, 0);
   });
+
+  test('a correct practice duel opens the next level on the next visit', () async {
+    final store = MemoryProgressStore();
+    final first = LocalRoundSession(pack: pack, store: store);
+    await first.start('adaptive-duel');
+    expect(first.state.current!.id, 'duel-practice');
+    expect(first.state.current!.prompt, contains('no other player'));
+    first.select('the heaven and the earth');
+    await first.submit();
+    await first.continueRound();
+    expect(first.state.phase, LocalPhase.complete);
+
+    final second = LocalRoundSession(pack: pack, store: store);
+    await second.start('adaptive-duel');
+    expect(second.state.current!.id, 'duel-next');
+    second.select('the heaven and the earth');
+    await second.submit();
+    await second.continueRound();
+
+    final third = LocalRoundSession(pack: pack, store: store);
+    await third.start('adaptive-duel');
+    expect(third.state.current!.id, 'duel-practice');
+  });
+
+  test('the relay is three questions on one phone', () async {
+    final relay = pack.tryGame('team-relay')!;
+    expect(relay.roundSize, 3);
+    expect(relay.items.every((item) => item.prompt.contains('No live room')), isTrue);
+    final store = MemoryProgressStore();
+    final session = LocalRoundSession(pack: pack, store: store);
+    await session.start('team-relay');
+    expect(session.state.items.map((item) => item.id).toSet(), {'relay-sold', 'relay-wept', 'relay-created'});
+  });
 }

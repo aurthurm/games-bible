@@ -34,7 +34,7 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Name That Book: the shown line does not contain the book name, and it occurs in only one book.
 - [x] Remaining local P1: True/False/Not Stated, Odd One Out, Before or After, Missing Name, Verse Repair, What Happens Next, Build the Timeline, Spot the Invented Detail, Word Guess, Name Unscrambler, Word Search, and untimed Bible Charades.
 - [x] Bible Detective, Challenge a Friend, private live quizzes, family profiles, voice, AI, and payouts stay off.
-- [x] Local P2: Verse Reference Challenge, a one-across Bible Crossword, Passage Jigsaw, Hidden Bible Names, and Bible Taboo.
+- [x] Local P2: Verse Reference Challenge, a one-across Bible Crossword, Passage Jigsaw, Hidden Bible Names, Bible Taboo, Theme Trail, Bible Treasure Hunt, Teach the Confused Scholar, a packed Reviewed Bible Riddle, Yes/No/Unknown, paper Draw and Guess, a one-device Adaptive Bible Duel, and a three-question Pass and Play Relay.
 
 ## P1 pending for later
 These P1 modes are not playable yet. Do not treat them as dropped.
@@ -42,6 +42,16 @@ These P1 modes are not playable yet. Do not treat them as dropped.
 - Challenge a Friend: needs another player and a server.
 - Private live quizzes: needs a host, a room, and a server.
 - Family mixed-level play: needs parent-managed profiles.
+
+## P2 pending for later
+These P2 modes are not playable yet. Do not treat them as dropped.
+- Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure: need reviewed art. No invented illustration.
+- Explain It Simply and Retell the Story: the app does not grade your own words.
+- Clue Creator: a player cannot publish a clue as scored scripture.
+- Church Tournament: needs a host, a roster, and a server.
+- Voice, generated scripture, and creator payouts stay off.
+
+The local P2 rounds that did ship stay inside these limits: Theme Trail matches a phrase and does not rank a doctrine. Yes, No, or Unknown is not a twenty-question chat. The riddle is packed and is not written on the device. The duel has no other player and changes level only on the next visit after a correct answer. The relay is three questions on one phone. Draw and Guess is paper only, with no canvas and no saved picture.
 - [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, the play screen, and the suggestion rules.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
@@ -61,7 +71,11 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:07 +88: All tests passed!
+00:13 +91: All tests passed!
+
+python3 -m unittest tests.test_local_p2_pack
+Ran 1 test
+OK
 
 python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack
 Ran 5 tests in 0.224s

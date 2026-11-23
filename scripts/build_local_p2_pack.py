@@ -18,7 +18,7 @@ from kjv_md import parse_kjv_markdown, unique_span  # noqa: E402
 
 SOURCE = ROOT / "research" / "content" / "source" / "bible-kjv-full.md"
 OUTPUT = ROOT / "apps" / "mobile" / "assets" / "packs" / "local_p2_v1.json"
-BOOK_IDS = {"Genesis": "GEN", "Psalm": "PSA", "Ruth": "RUT", "Jonah": "JON"}
+BOOK_IDS = {"Genesis": "GEN", "Psalm": "PSA", "Ruth": "RUT", "Jonah": "JON", "John": "JHN"}
 FICTION = "Call Jon ahead of the others."
 
 
@@ -57,6 +57,8 @@ def build() -> dict:
     ruth = cite(verses, "Ruth", 1, 16, "Ruth")
     shepherd = cite(verses, "Psalm", 23, 1, want)
     ark = cite(verses, "Genesis", 6, 14, "an ark of gopher wood")
+    wept = cite(verses, "John", 11, 35, "Jesus wept")
+    sold = cite(verses, "Genesis", 37, 28, "sold Joseph to the Ishmeelites")
     return {
         "packId": "local-p2",
         "revision": 1,
@@ -161,6 +163,178 @@ def build() -> dict:
                         "prompt": "Term: shepherd. Do not say: LORD, sheep, want.",
                         "note": "A person in the room judges the forbidden words. The app does not listen. Psalm 23:1 is the passage.",
                         "evidence": [shepherd],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    },
+                ],
+            },
+            {
+                "id": "theme-trail",
+                "title": "Theme Trail",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "theme-wept",
+                        "prompt": "Which passage contains the words Jesus wept? This matches the words. It does not decide a doctrine.",
+                        "options": ["John 11:35", "Genesis 1:1", "Psalm 23:1"],
+                        "answer": "John 11:35",
+                        "note": "John 11:35 is the sentence Jesus wept. The other passages do not contain those words.",
+                        "evidence": [wept],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "treasure-hunt",
+                "title": "Bible Treasure Hunt",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "hunt-wept",
+                        "prompt": "Clue: find the reference whose whole verse is Jesus wept.",
+                        "options": ["John 11:35", "John 3:16", "Genesis 1:1", "Ruth 1:16"],
+                        "answer": "John 11:35",
+                        "note": "The clue uses the verse words. John 11:35 is that verse.",
+                        "evidence": [wept],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "teach-the-scholar",
+                "title": "Teach the Confused Scholar",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "scholar-joseph",
+                        "prompt": "A note says Moses was sold to the Ishmeelites. Who does Genesis 37:28 say was sold?",
+                        "options": ["Joseph", "Moses", "Aaron", "Jacob"],
+                        "answer": "Joseph",
+                        "note": "The verse is the correction. It says sold Joseph to the Ishmeelites. This is not a comment on a group of people.",
+                        "evidence": [sold],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "reviewed-riddle",
+                "title": "Reviewed Bible Riddle",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "riddle-jonah",
+                        "prompt": "A great fish swallows this person. This riddle is stored in the pack. This device did not write it.",
+                        "options": ["Jonah", "Noah", "Moses", "Ruth"],
+                        "answer": "Jonah",
+                        "note": "Jonah 1:17 names Jonah. Nothing was generated while you played.",
+                        "evidence": [cite(verses, "Jonah", 1, 17, "a great fish to swallow up Jonah")],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "yes-no-unknown",
+                "title": "Yes, No, or Unknown",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "unknown-sun",
+                        "prompt": "Using only Genesis 1:1, was the sun created in that verse? Unknown means the verse does not say.",
+                        "options": ["Yes", "No", "Unknown"],
+                        "answer": "Unknown",
+                        "note": "Genesis 1:1 does not mention the sun. A full twenty-question conversation is not on this device.",
+                        "evidence": [created],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "draw-and-guess",
+                "title": "Draw and Guess",
+                "kind": "act",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "draw-fish",
+                        "prompt": "Draw on paper: a great fish. The app has no canvas.",
+                        "note": "Others guess in the room. Jonah 1:17 is the passage. No camera and no saved drawing.",
+                        "evidence": [cite(verses, "Jonah", 1, 17, "a great fish to swallow up Jonah")],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    }
+                ],
+            },
+            {
+                "id": "adaptive-duel",
+                "title": "Adaptive Bible Duel",
+                "kind": "choose",
+                "roundSize": 1,
+                "items": [
+                    {
+                        "id": "duel-practice",
+                        "prompt": "Level: Practice. There is no other player. This question does not change after you answer. Which words are in Genesis 1:1?",
+                        "options": ["the heaven and the earth", "Jesus wept", "I shall not want"],
+                        "answer": "the heaven and the earth",
+                        "note": "A correct Practice answer opens Next on the next visit. A miss stays on Practice. Nobody else is playing.",
+                        "evidence": [created],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    },
+                    {
+                        "id": "duel-next",
+                        "prompt": "Level: Next. There is no other player. This question does not change after you answer. Which words are the whole of John 11:35?",
+                        "options": ["Jesus wept", "the heaven and the earth", "I shall not want"],
+                        "answer": "Jesus wept",
+                        "note": "Next is used because the last duel answer on this device was correct. A miss returns to Practice next time.",
+                        "evidence": [wept],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    },
+                ],
+            },
+            {
+                "id": "team-relay",
+                "title": "Pass and Play Relay",
+                "kind": "choose",
+                "roundSize": 3,
+                "items": [
+                    {
+                        "id": "relay-sold",
+                        "prompt": "Pass the phone. No live room. Who does Genesis 37:28 say was sold?",
+                        "options": ["Joseph", "Moses", "Aaron"],
+                        "answer": "Joseph",
+                        "note": "Hand the phone to the next person. There is no second device.",
+                        "evidence": [sold],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    },
+                    {
+                        "id": "relay-wept",
+                        "prompt": "Pass the phone. No live room. Which passage contains the words Jesus wept?",
+                        "options": ["John 11:35", "Genesis 1:1", "Psalm 23:1"],
+                        "answer": "John 11:35",
+                        "note": "Hand the phone to the next person. There is no second device.",
+                        "evidence": [wept],
+                        "withdrawn": False,
+                        "withdrawnReason": None,
+                    },
+                    {
+                        "id": "relay-created",
+                        "prompt": "Pass the phone. No live room. Which words are in Genesis 1:1?",
+                        "options": ["the heaven and the earth", "Jesus wept", "sold Joseph"],
+                        "answer": "the heaven and the earth",
+                        "note": "Hand the phone to the next person. There is no second device.",
+                        "evidence": [created],
                         "withdrawn": False,
                         "withdrawnReason": None,
                     },

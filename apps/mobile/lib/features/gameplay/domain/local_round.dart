@@ -127,6 +127,54 @@ const localGames = <LocalGameInfo>[
     summary: 'Describe the term without the forbidden words. The app does not listen.',
     categoryId: 'people',
   ),
+  LocalGameInfo(
+    id: 'theme-trail',
+    title: 'Theme Trail',
+    summary: 'Find the passage that contains the words. This is not a doctrine.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'treasure-hunt',
+    title: 'Bible Treasure Hunt',
+    summary: 'Follow a clue to the reference.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'teach-the-scholar',
+    title: 'Teach the Confused Scholar',
+    summary: 'Correct a mixed-up name with the verse.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'reviewed-riddle',
+    title: 'Reviewed Bible Riddle',
+    summary: 'The riddle is in the pack. This device did not write it.',
+    categoryId: 'words',
+  ),
+  LocalGameInfo(
+    id: 'yes-no-unknown',
+    title: 'Yes, No, or Unknown',
+    summary: 'Unknown means the verse does not say. A long chat is not included.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'draw-and-guess',
+    title: 'Draw and Guess',
+    summary: 'Draw on paper. The app has no canvas and does not save a picture.',
+    categoryId: 'people',
+  ),
+  LocalGameInfo(
+    id: 'adaptive-duel',
+    title: 'Adaptive Bible Duel',
+    summary: 'Practice on this device. There is no other player. A correct answer opens the next level later.',
+    categoryId: 'recall',
+  ),
+  LocalGameInfo(
+    id: 'team-relay',
+    title: 'Pass and Play Relay',
+    summary: 'Three questions on one phone. There is no live room.',
+    categoryId: 'groups',
+  ),
 ];
 
 final localGameIds = <String>[for (final game in localGames) game.id];
