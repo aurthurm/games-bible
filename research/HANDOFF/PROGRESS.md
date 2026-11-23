@@ -38,14 +38,14 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 
 ## P1 pending for later
 These P1 modes are not playable yet. Do not treat them as dropped.
-- Bible Detective: needs reviewed scene art. No invented illustration.
+- Bible Detective: a draft courtyard picture is in `apps/mobile/assets/illustrations/`. It is not reviewed, not licensed, and the case is not playable.
 - Challenge a Friend: the room server can score a two-player challenge. The phone does not call it yet.
 - Private live quizzes: the room server can run a private room. The phone does not call it yet.
 - Family mixed-level play: needs parent-managed profiles.
 
 ## P2 pending for later
 These P2 modes are not playable yet. Do not treat them as dropped.
-- Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure: need reviewed art. No invented illustration.
+- Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure: draft pictures are in `apps/mobile/assets/illustrations/`. They are not reviewed or licensed, and the modes are not playable.
 - Explain It Simply and Retell the Story: the app does not grade your own words.
 - Clue Creator: a player cannot publish a clue as scored scripture.
 - Church Tournament: an organization can host rooms. Brackets, appeals, and certificates are not built.

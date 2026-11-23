@@ -1,0 +1,112 @@
+{
+  "rightsStatus": "unresolved-ai-draft-not-for-public-distribution",
+  "licensed": false,
+  "independentReview": false,
+  "publicRelease": false,
+  "historicalAccuracyClaimed": false,
+  "generatedBy": "codex-cli image generation",
+  "generatedAt": "2026-11-23",
+  "note": "Unreviewed drafts. They are not a licence, not an editorial approval, and not a public release. No Bible verse is drawn into the pictures.",
+  "files": [
+    {
+      "path": "detective/acts-12-courtyard.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "03342865e4e0a60aced958284094250613d21b425b59373853924acd1b40f399",
+      "mode": "bible-detective",
+      "role": "scene",
+      "fiction": "Fictional courtyard scenery for an Acts 12 case. Not a reconstruction of the prison."
+    },
+    {
+      "path": "escape/joseph-archive-room.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "f458039520e5c18c57268a05f45cfbe01a498dd4aa27e06934caaba9bb5ed639",
+      "mode": "escape-the-bible-room",
+      "role": "scene",
+      "fiction": "Invented archive room for a Joseph-story puzzle. Not a real building."
+    },
+    {
+      "path": "journey/genesis-story-route.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "7a2358a04ab760513a8ad479894752af94d028f72b971bd7608753c3ffef567d",
+      "mode": "journey-through-the-bible",
+      "role": "story-path",
+      "fiction": "Stylised story path for creation, the boat, a tent, and grain. Not a map and not licensed geography."
+    },
+    {
+      "path": "character-quest/ruth-portrait-square.png",
+      "width": 1254,
+      "height": 1254,
+      "colorType": "rgb",
+      "sha256": "ce963c7d929f8b3a25b51c9851762e6151477fae611bdd638d8e1930e1f65fc5",
+      "mode": "character-quest",
+      "role": "portrait-square",
+      "fiction": "Illustrative portrait. Not a claim about how Ruth looked."
+    },
+    {
+      "path": "character-quest/ruth-portrait-wide.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "fcd0319927dada1be6fa3e79a84e996b304ec3a994f1fe1b48309d0336317fd8",
+      "mode": "character-quest",
+      "role": "portrait-wide",
+      "fiction": "Wider crop of the same illustrative portrait. Not a claim about how Ruth looked."
+    },
+    {
+      "path": "character-quest/ruth-chapter-1.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "90e0dcf86f30d3ab58d1c3cd293a8dbd7a289bc5224162ecbc1a58b758b76c9f",
+      "mode": "character-quest",
+      "role": "story-panel",
+      "fiction": "Story panel for Ruth chapter 1. Illustrative, not a historical likeness."
+    },
+    {
+      "path": "character-quest/ruth-chapter-2.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "ee6cdc2a96c5935aea41feed0fc8e61de6e08a86f53e8f4818b8a80e7b93f359",
+      "mode": "character-quest",
+      "role": "story-panel",
+      "fiction": "Story panel for Ruth chapter 2. Illustrative, not a historical likeness."
+    },
+    {
+      "path": "character-quest/ruth-chapter-3.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "4a3184b741a07aaed12c32b71b2d75860126a7ee89ea451ac9a9ec031db800d8",
+      "mode": "character-quest",
+      "role": "story-panel",
+      "fiction": "Story panel for Ruth chapter 3. Modest threshing floor. Not a historical likeness."
+    },
+    {
+      "path": "character-quest/ruth-chapter-4.png",
+      "width": 1536,
+      "height": 1024,
+      "colorType": "rgb",
+      "sha256": "90e1202e79c794c42501d21e5eb6793856ffb8e5644fa94c4f009b0c5aa8f676",
+      "mode": "character-quest",
+      "role": "story-panel",
+      "fiction": "Story panel for Ruth chapter 4. The scroll is blank. Not a historical likeness."
+    },
+    {
+      "path": "artifact/sling.png",
+      "width": 1254,
+      "height": 1254,
+      "colorType": "rgba",
+      "sha256": "cb4307876d88292bd8d70aa52b2196b676b81d9a8b04af3f29e63e7d2d890994",
+      "mode": "artifact-adventure",
+      "role": "object",
+      "fiction": "Generic reconstructed sling for 1 Samuel 17. Not an archaeological artefact."
+    }
+  ]
+}

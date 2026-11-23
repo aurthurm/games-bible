@@ -12,6 +12,7 @@
 | D08 | Subscriptions after reliable free core | Proposed | Merchant eligibility, platform billing, local jurisdiction |
 | D09 | AI used to draft reviewed content, not source scripture | Proposed | Human editorial review and cost/privacy tests |
 | D10 | No public free-text chat at launch | Proposed | Moderation capacity, child risk and platform policies |
+| D13 | Codex draft art is not clearance | Confirmed 2026-11-23 | Ten PNGs in `apps/mobile/assets/illustrations/`. `licensed` and `publicRelease` are false. Modes stay unplayable. |
 
 For each changed entry, capture date, reasoning, alternatives, approvals, affected systems and rollback path. Avoid treating price and revenue scenarios as market facts.
 
@@ -32,3 +33,7 @@ Tradeoff accepted: we do not get Expo's over-the-air JavaScript updates or a Jav
 The phone remains the authority for practice XP. Room points are a separate score for that room. The server does not send verse text. It sends a reference and a verse id after an answer or a reveal, and the phone shows the verse it already stored.
 
 One process hosts every tenant. `global` is the shared tenant and its rooms are still private by code. An organization tenant only answers to its members. SQLite holds the durable event log for this process. A second process would need a shared database and a shared fan-out bus; Redis was not added ahead of that. Payments, child profiles, generated scripture, and public scripture distribution stay out of this service.
+
+## 2026-11-23 — draft illustrations
+
+**D13 — draft art is not clearance.** Codex CLI generated ten PNGs for Bible Detective, Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure. They live in `apps/mobile/assets/illustrations/` with `licensed: false` and `publicRelease: false`. The pictures are not a licence, not an editorial review, and not a claim about how a person looked. The modes stay unplayable until a person reviews them and the scene, journey, and object rules exist. Payments, accounts, and generated scripture stay off.
