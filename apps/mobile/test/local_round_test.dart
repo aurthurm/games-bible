@@ -1,0 +1,79 @@
+import 'dart:io';
+
+import 'package:bible_games/features/gameplay/application/local_round_session.dart';
+import 'package:bible_games/features/gameplay/domain/local_round.dart';
+import 'package:bible_games/features/progress/progress_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  final pack = LocalRoundPack.fromJsonString(File('assets/packs/remaining_p1_v1.json').readAsStringSync());
+
+  test('blocked modes are named and not playable', () {
+    expect(pack.independentReview, isFalse);
+    expect(pack.blocked.map((entry) => entry['id']), [
+      'bible-detective',
+      'challenge-a-friend',
+      'live-quiz',
+      'family-mixed',
+    ]);
+    expect(pack.games.map((game) => game.id), localGameIds);
+    expect(pack.tryGame('bible-detective'), isNull);
+  });
+
+  test('a disputable claim is not dealt and not stated means the verse is silent', () {
+    final game = pack.tryGame('true-false')!;
+    final round = localSessionForSeed(game, 1);
+    expect(round.map((item) => item.id), isNot(contains('tf-shepherd-dispute')));
+    final sun = game.items.firstWhere((item) => item.id == 'tf-sun');
+    expect(sun.answer, 'Not stated');
+    expect(sun.evidence.single.text.contains('sun'), isFalse);
+  });
+
+  test('timeline order, a typed word, and a found grid word score once', () async {
+    final store = MemoryProgressStore();
+    final timeline = LocalRoundSession(pack: pack, store: store);
+    await timeline.start('build-the-timeline');
+    final item = timeline.state.current!;
+    for (final step in item.options) {
+      timeline.toggleOrder(step);
+    }
+    await timeline.submit();
+    expect(timeline.state.pending!.correct, isTrue);
+    expect(await store.totalXp(), 100);
+
+    await timeline.start('build-the-timeline');
+    for (final step in timeline.state.current!.options.reversed) {
+      timeline.toggleOrder(step);
+    }
+    await timeline.submit();
+    expect(timeline.state.pending!.correct, isFalse);
+
+    final guess = LocalRoundSession(pack: pack, store: store);
+    await guess.start('word-guess');
+    guess.type('WANT');
+    await guess.submit();
+    expect(guess.state.pending!.xpGranted, 100);
+
+    final grid = LocalRoundSession(pack: pack, store: store);
+    await grid.start('word-search');
+    grid.tapCell(0, 0);
+    grid.tapCell(0, 1);
+    grid.tapCell(0, 2);
+    grid.tapCell(0, 3);
+    await grid.submit();
+    expect(grid.state.pending!.correct, isTrue);
+    expect(await store.totalXp(), 300);
+  });
+
+  test('charades can be skipped without a camera', () async {
+    final store = MemoryProgressStore();
+    final session = LocalRoundSession(pack: pack, store: store);
+    await session.start('charades');
+    session.revealPrompt();
+    expect(session.state.revealed, isTrue);
+    session.select('skip');
+    await session.submit();
+    expect(session.state.pending!.correct, isFalse);
+    expect(session.state.pending!.xpGranted, 0);
+  });
+}

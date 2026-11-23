@@ -1,7 +1,6 @@
 import 'package:bible_games/features/gameplay/domain/chapter_challenge.dart';
 import 'package:bible_games/features/gameplay/domain/connections.dart';
 import 'package:bible_games/features/gameplay/domain/name_that_book.dart';
-import 'package:bible_games/features/gameplay/domain/who_said_it.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
@@ -97,25 +96,10 @@ void main() {
 
   test('equal counts go to the game left longest', () {
     final next = suggestNextPlay(
-      playCounts: const {
-        finishTheVerseGameId: 2,
-        whoAmIGameId: 2,
-        verseScrambleGameId: 2,
-        findTheEvidenceGameId: 2,
-        connectionsGameId: 2,
-        chapterGameId: 2,
-        whoSaidItGameId: 2,
-        nameThatBookGameId: 2,
-      },
-      lastPlayedAt: const {
-        finishTheVerseGameId: '2026-11-22T12:00:00.000Z',
+      playCounts: {for (final id in suggestionEngineIds) id: 2},
+      lastPlayedAt: {
+        for (final id in suggestionEngineIds) id: '2026-11-22T12:00:00.000Z',
         whoAmIGameId: '2026-11-20T12:00:00.000Z',
-        verseScrambleGameId: '2026-11-22T09:00:00.000Z',
-        findTheEvidenceGameId: '2026-11-21T12:00:00.000Z',
-        connectionsGameId: '2026-11-22T12:00:00.000Z',
-        chapterGameId: '2026-11-22T12:00:00.000Z',
-        whoSaidItGameId: '2026-11-22T12:00:00.000Z',
-        nameThatBookGameId: '2026-11-22T12:00:00.000Z',
       },
       inProgress: const {},
       dailyDoneToday: true,
@@ -126,26 +110,8 @@ void main() {
 
   test('the least played engine is suggested when every engine has a play', () {
     final next = suggestNextPlay(
-      playCounts: const {
-        finishTheVerseGameId: 5,
-        whoAmIGameId: 2,
-        verseScrambleGameId: 4,
-        findTheEvidenceGameId: 3,
-        connectionsGameId: 6,
-        chapterGameId: 6,
-        whoSaidItGameId: 6,
-        nameThatBookGameId: 6,
-      },
-      lastPlayedAt: const {
-        finishTheVerseGameId: '2026-11-22T12:00:00.000Z',
-        whoAmIGameId: '2026-11-22T11:00:00.000Z',
-        verseScrambleGameId: '2026-11-22T10:00:00.000Z',
-        findTheEvidenceGameId: '2026-11-22T09:00:00.000Z',
-        connectionsGameId: '2026-11-22T12:00:00.000Z',
-        chapterGameId: '2026-11-22T12:00:00.000Z',
-        whoSaidItGameId: '2026-11-22T12:00:00.000Z',
-        nameThatBookGameId: '2026-11-22T12:00:00.000Z',
-      },
+      playCounts: {for (final id in suggestionEngineIds) id: id == whoAmIGameId ? 2 : 6},
+      lastPlayedAt: {for (final id in suggestionEngineIds) id: '2026-11-22T12:00:00.000Z'},
       inProgress: const {},
       dailyDoneToday: true,
     );
@@ -182,8 +148,9 @@ void main() {
       categoryOrder,
       categoryEvidence,
       categoryGroups,
+      categoryWords,
     ]);
-    expect(offered.map((category) => category.id), isNot(contains(categoryWords)));
+    expect(offered.map((category) => category.id), contains(categoryWords));
   });
 
   test('a category shows its games and All keeps catalogue order', () {
@@ -191,24 +158,25 @@ void main() {
       finishTheVerseGameId,
       chapterGameId,
       nameThatBookGameId,
+      'verse-repair',
     ]);
-    expect(gamesForCategory(gameListings, categoryGroups).single.id, connectionsGameId);
-    expect(gamesForCategory(gameListings, categoryWords), isEmpty);
-    expect(gamesForCategory(gameListings, allGamesCategory).map((game) => game.id), [
-      dailyFiveGameId,
-      finishTheVerseGameId,
-      whoAmIGameId,
-      verseScrambleGameId,
-      findTheEvidenceGameId,
-      connectionsGameId,
-      chapterGameId,
-      whoSaidItGameId,
-      nameThatBookGameId,
-    ]);
+    expect(gamesForCategory(gameListings, categoryGroups).map((game) => game.id), contains(connectionsGameId));
+    expect(gamesForCategory(gameListings, categoryWords), isNotEmpty);
+    expect(
+      gamesForCategory(gameListings, allGamesCategory).map((game) => game.id),
+      gameListings.map((game) => game.id),
+    );
   });
 
   test('a heading appears once a category has more than one game', () {
-    expect(categoryHeadings(gameListings).map((category) => category.id), [categoryRecall, categoryPeople]);
+    expect(categoryHeadings(gameListings).map((category) => category.id), [
+      categoryRecall,
+      categoryPeople,
+      categoryOrder,
+      categoryEvidence,
+      categoryGroups,
+      categoryWords,
+    ]);
     final withAnother = [
       ...gameListings,
       const GameListing(
@@ -224,6 +192,7 @@ void main() {
       finishTheVerseGameId,
       chapterGameId,
       nameThatBookGameId,
+      'verse-repair',
       'who-said-it',
     ]);
   });

@@ -6,6 +6,7 @@ import '../features/gameplay/domain/chapter_challenge.dart';
 import '../features/gameplay/domain/connections.dart';
 import '../features/gameplay/domain/daily_five.dart';
 import '../features/gameplay/domain/find_the_evidence.dart';
+import '../features/gameplay/domain/local_round.dart';
 import '../features/gameplay/domain/name_that_book.dart';
 import '../features/gameplay/domain/who_said_it.dart';
 import '../features/gameplay/domain/finish_the_verse.dart';
@@ -50,6 +51,10 @@ final nameThatBookPackProvider = Provider<NameThatBookPack>((ref) {
   throw StateError('NameThatBookPack was not loaded');
 });
 
+final localRoundPackProvider = Provider<LocalRoundPack>((ref) {
+  throw StateError('LocalRoundPack was not loaded');
+});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   final summary = summarizePlays(await store.plays());
@@ -62,6 +67,9 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
     chapterHome: chapterHomeFrom(await store.loadGameCheckpoint(chapterGameId)),
     whoSaidHome: whoSaidHomeFrom(await store.loadGameCheckpoint(whoSaidItGameId)),
     bookHome: bookHomeFrom(await store.loadGameCheckpoint(nameThatBookGameId)),
+    localHomes: {
+      for (final id in localGameIds) id: localHomePhase(await store.loadGameCheckpoint(id)),
+    },
     totalXp: await store.totalXp(),
     mastered: await store.masteredCount(),
     playCounts: summary.counts,
@@ -80,6 +88,7 @@ class HomeSnapshot {
     required this.chapterHome,
     required this.whoSaidHome,
     required this.bookHome,
+    required this.localHomes,
     required this.totalXp,
     required this.mastered,
     required this.playCounts,
@@ -95,6 +104,7 @@ class HomeSnapshot {
   final ChapterHome chapterHome;
   final WhoSaidHome whoSaidHome;
   final BookHome bookHome;
+  final Map<String, String> localHomes;
   final int totalXp;
   final int mastered;
   final Map<String, int> playCounts;
@@ -207,4 +217,9 @@ Future<WhoSaidPack> loadWhoSaidPack() async {
 Future<NameThatBookPack> loadNameThatBookPack() async {
   final raw = await rootBundle.loadString('assets/packs/name_that_book_v1.json');
   return NameThatBookPack.fromJsonString(raw);
+}
+
+Future<LocalRoundPack> loadLocalRoundPack() async {
+  final raw = await rootBundle.loadString('assets/packs/remaining_p1_v1.json');
+  return LocalRoundPack.fromJsonString(raw);
 }

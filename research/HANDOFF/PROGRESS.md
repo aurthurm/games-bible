@@ -32,7 +32,8 @@ Status: **G01 FINISH THE VERSE IS PLAYABLE LOCALLY. NO API. PUBLIC RELEASE STILL
 - [x] Who Knows the Chapter?: open-book Psalm 23, local practice, pause and resume.
 - [x] Who Said It?: quotation first, speaker named by the verse, no portrait.
 - [x] Name That Book: the shown line does not contain the book name, and it occurs in only one book.
-- [x] Bible Detective, Challenge a Friend, and private live quizzes stay off.
+- [x] Remaining local P1: True/False/Not Stated, Odd One Out, Before or After, Missing Name, Verse Repair, What Happens Next, Build the Timeline, Spot the Invented Detail, Word Guess, Name Unscrambler, Word Search, and untimed Bible Charades.
+- [x] Bible Detective, Challenge a Friend, private live quizzes, family profiles, voice, AI, and payouts stay off.
 - [x] Automated tests for scoring, aliases, exact mode, duplicate XP, withdrawn items, contrast, the play screen, and the suggestion rules.
 - [ ] FastAPI, PostgreSQL, Redis, and sync. Not required for this game.
 - [ ] Public store release of the Pure Cambridge Edition source. Rights remain unresolved.
@@ -52,7 +53,7 @@ cd apps/mobile && flutter analyze
 No issues found!
 
 cd apps/mobile && flutter test
-00:07 +83: All tests passed!
+00:07 +87: All tests passed!
 
 python3 -m unittest tests.test_g01_pack tests.test_who_am_i_pack tests.test_verse_scramble_pack tests.test_find_the_evidence_pack
 Ran 5 tests in 0.224s

@@ -2,6 +2,7 @@ import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
+import '../gameplay/domain/local_round.dart';
 import '../gameplay/domain/name_that_book.dart';
 import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/finish_the_verse.dart';
@@ -34,7 +35,7 @@ const gameCategories = <GameCategory>[
 /// A suggestion never names a mode that is not in this list. Locked, preview,
 /// and unreleased catalogue entries are not offered. Empty categories are
 /// hidden until a game is added to them.
-const gameListings = <GameListing>[
+final gameListings = <GameListing>[
   GameListing(
     id: dailyFiveGameId,
     title: 'Daily Bible Five',
@@ -89,9 +90,11 @@ const gameListings = <GameListing>[
     summary: 'Read a line that does not name its book, then choose the book.',
     categoryId: categoryRecall,
   ),
+  for (final game in localGames)
+    GameListing(id: game.id, title: game.title, summary: game.summary, categoryId: game.categoryId),
 ];
 
-const _engineIds = <String>[
+final suggestionEngineIds = <String>[
   finishTheVerseGameId,
   whoAmIGameId,
   verseScrambleGameId,
@@ -100,6 +103,7 @@ const _engineIds = <String>[
   chapterGameId,
   whoSaidItGameId,
   nameThatBookGameId,
+  ...localGameIds,
 ];
 
 class GameCategory {
@@ -216,7 +220,7 @@ NextPlay suggestNextPlay({
       resume: false,
     );
   }
-  final ranked = [..._engineIds]..sort((a, b) {
+  final ranked = [...suggestionEngineIds]..sort((a, b) {
     final count = (playCounts[a] ?? 0).compareTo(playCounts[b] ?? 0);
     if (count != 0) return count;
     final older = _olderFirst(lastPlayedAt[a], lastPlayedAt[b]);
@@ -225,7 +229,7 @@ NextPlay suggestNextPlay({
   });
   final chosen = ranked.first;
   final count = playCounts[chosen] ?? 0;
-  final others = _engineIds.where((id) => id != chosen).map((id) => playCounts[id] ?? 0);
+  final others = suggestionEngineIds.where((id) => id != chosen).map((id) => playCounts[id] ?? 0);
   final leastOther = others.reduce((left, right) => left < right ? left : right);
   final reason = count == 0
       ? 'You have not tried this one yet.'

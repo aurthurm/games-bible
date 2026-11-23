@@ -1,0 +1,236 @@
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/providers.dart';
+import '../../../design_system/bible_theme.dart';
+import '../application/local_round_session.dart';
+import '../domain/local_round.dart';
+
+class LocalRoundScreen extends ConsumerWidget {
+  const LocalRoundScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(localRoundControllerProvider);
+    final pack = ref.watch(localRoundPackProvider);
+    final game = pack.tryGame(state.gameId);
+    final item = state.current;
+    if (state.phase == LocalPhase.complete) {
+      return Scaffold(
+        appBar: AppBar(title: Text(game?.title ?? 'Bible Games')),
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text('${state.sessionXp} practice XP on this device.', style: const TextStyle(fontSize: 16)),
+              const SizedBox(height: 16),
+              FilledButton(key: const Key('local-home'), onPressed: () => context.go('/'), child: const Text('Back home')),
+            ],
+          ),
+        ),
+      );
+    }
+    if (game == null || item == null) {
+      return const Scaffold(body: SafeArea(child: Padding(padding: EdgeInsets.all(20), child: Text('Loading…'))));
+    }
+    final pending = state.pending;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(game.title),
+        actions: [
+          TextButton(
+            key: const Key('local-pause'),
+            onPressed: () async {
+              await ref.read(localRoundControllerProvider.notifier).pause();
+              if (context.mounted) context.go('/');
+            },
+            child: const Text('Pause'),
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton(
+            key: Key(pending == null ? 'local-submit' : 'local-continue'),
+            onPressed: () => pending == null
+                ? ref.read(localRoundControllerProvider.notifier).submit()
+                : ref.read(localRoundControllerProvider.notifier).continueRound(),
+            child: Text(pending == null ? 'Check' : 'Next'),
+          ),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        children: [
+          Text('${state.index + 1} of ${state.items.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          const SizedBox(height: 8),
+          if (item.prompt.isNotEmpty) Text(item.prompt, style: const TextStyle(fontSize: 18, height: 1.35, fontWeight: FontWeight.w700)),
+          if (state.notice != null) ...[
+            const SizedBox(height: 8),
+            Text(state.notice!, key: const Key('local-notice'), style: const TextStyle(color: BibleColors.error)),
+          ],
+          if (pending != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              pending.correct ? 'Correct' : (game.kind == LocalKind.act ? 'Skipped' : 'Not this answer.'),
+              key: const Key('local-result'),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: pending.correct ? BibleColors.success : BibleColors.error),
+            ),
+            const SizedBox(height: 4),
+            Text(item.note),
+            for (final evidence in item.evidence) ...[
+              const SizedBox(height: 6),
+              Text(evidence.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(evidence.text, key: Key('local-verse-${evidence.verseId}'), style: scriptureStyle),
+            ],
+          ],
+          const SizedBox(height: 12),
+          ..._body(context, ref, game.kind, item, state),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _body(BuildContext context, WidgetRef ref, LocalKind kind, LocalItem item, LocalState state) {
+    final notifier = ref.read(localRoundControllerProvider.notifier);
+    final locked = state.pending != null;
+    switch (kind) {
+      case LocalKind.choose:
+        return [
+          for (var index = 0; index < item.options.length; index++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton(
+                key: Key('local-choice-$index'),
+                onPressed: locked ? null : () => notifier.select(item.options[index]),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  backgroundColor: state.selected == item.options[index] ? BibleColors.primarySoft : null,
+                ),
+                child: Text(item.options[index]),
+              ),
+            ),
+        ];
+      case LocalKind.order:
+        final bank = _shuffled(item.options, state.seed + state.index).where((option) => !state.order.contains(option));
+        return [
+          Text(state.order.isEmpty ? 'Tap the earliest event first.' : state.order.join(' · ')),
+          const SizedBox(height: 8),
+          for (final option in bank)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton(
+                key: Key('local-order-$option'),
+                onPressed: locked ? null : () => notifier.toggleOrder(option),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                child: Text(option),
+              ),
+            ),
+        ];
+      case LocalKind.type:
+        return [
+          TextField(
+            key: const Key('local-typed'),
+            enabled: !locked,
+            onChanged: notifier.type,
+            decoration: const InputDecoration(labelText: 'Missing word'),
+          ),
+        ];
+      case LocalKind.spell:
+        return [
+          Text(state.spelled.join(), key: const Key('local-spelled'), style: const TextStyle(fontSize: 28, letterSpacing: 4)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var index = 0; index < state.letters.length; index++)
+                if (state.letters[index].isNotEmpty)
+                  OutlinedButton(
+                    key: Key('local-letter-$index'),
+                    onPressed: locked ? null : () => notifier.tapLetter(index),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+                    child: Text(state.letters[index]),
+                  ),
+            ],
+          ),
+          TextButton(onPressed: locked ? null : notifier.undoLetter, child: const Text('Undo letter')),
+        ];
+      case LocalKind.grid:
+        return [
+          Text('Find ${item.answer}', style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          for (var row = 0; row < item.grid.length; row++)
+            Row(
+              children: [
+                for (var column = 0; column < item.grid[row].length; column++)
+                  SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: OutlinedButton(
+                      key: Key('cell-$row-$column'),
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        backgroundColor: state.path.contains('$row,$column') ? BibleColors.primarySoft : null,
+                      ),
+                      onPressed: locked ? null : () => notifier.tapCell(row, column),
+                      child: Text(item.grid[row][column]),
+                    ),
+                  ),
+              ],
+            ),
+        ];
+      case LocalKind.act:
+        if (!state.revealed) {
+          return [
+            const Text('Pass the phone to the actor. No camera. No timer.'),
+            const SizedBox(height: 12),
+            FilledButton(
+              key: const Key('show-prompt'),
+              onPressed: locked ? null : notifier.revealPrompt,
+              child: const Text('Show the prompt'),
+            ),
+          ];
+        }
+        return [
+          Text(item.prompt, key: const Key('act-prompt'), style: const TextStyle(fontSize: 28, height: 1.3, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('act-got-it'),
+            onPressed: locked ? null : () => notifier.select('got-it'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              backgroundColor: state.selected == 'got-it' ? BibleColors.primarySoft : null,
+            ),
+            child: const Text('They got it'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            key: const Key('act-skip'),
+            onPressed: locked ? null : () => notifier.select('skip'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              backgroundColor: state.selected == 'skip' ? BibleColors.primarySoft : null,
+            ),
+            child: const Text('Skip'),
+          ),
+        ];
+    }
+  }
+
+  List<String> _shuffled(List<String> options, int seed) {
+    final copy = [...options];
+    final random = Random(seed);
+    for (var index = copy.length - 1; index > 0; index--) {
+      final swap = random.nextInt(index + 1);
+      final current = copy[index];
+      copy[index] = copy[swap];
+      copy[swap] = current;
+    }
+    return copy;
+  }
+}

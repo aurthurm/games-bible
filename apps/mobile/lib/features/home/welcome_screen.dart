@@ -6,6 +6,7 @@ import '../../app/providers.dart';
 import '../../design_system/bible_theme.dart';
 import '../gameplay/application/chapter_session.dart';
 import '../gameplay/application/connections_session.dart';
+import '../gameplay/application/local_round_session.dart';
 import '../gameplay/application/name_that_book_session.dart';
 import '../gameplay/application/who_said_it_session.dart';
 import '../gameplay/application/daily_five_session.dart';
@@ -15,6 +16,7 @@ import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
 import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
+import '../gameplay/domain/local_round.dart';
 import '../gameplay/domain/name_that_book.dart';
 import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/daily_five.dart';
@@ -154,7 +156,23 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     }
   }
 
+  Future<void> _startLocal(String id, {required bool resume}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final controller = ref.read(localRoundControllerProvider.notifier);
+    final restored = resume ? await controller.resume(id) : false;
+    if (!resume || !restored) await controller.start(id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!mounted) return;
+    context.go('/round');
+  }
+
   Future<void> _openSuggestion(NextPlay next) async {
+    if (localGameIds.contains(next.gameId)) {
+      await _startLocal(next.gameId, resume: next.resume);
+      return;
+    }
     switch (next.gameId) {
       case dailyFiveGameId:
         if (!mounted) return;
@@ -329,6 +347,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _primary(String id, bool open) {
+    if (localGameIds.contains(id)) return _startLocal(id, resume: open);
     switch (id) {
       case dailyFiveGameId:
         context.go('/daily');
@@ -355,6 +374,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _secondary(String id, bool open, bool finished) {
+    if (localGameIds.contains(id)) return _startLocal(id, resume: !open && finished);
     switch (id) {
       case finishTheVerseGameId:
         return _start(resume: !open && finished);
@@ -397,6 +417,8 @@ Set<String> _openIds(HomeSnapshot snapshot, bool dailyOpen) {
     if (snapshot.chapterHome == ChapterHome.playing) chapterGameId,
     if (snapshot.whoSaidHome == WhoSaidHome.playing) whoSaidItGameId,
     if (snapshot.bookHome == BookHome.playing) nameThatBookGameId,
+    for (final id in localGameIds)
+      if (snapshot.localHomes[id] == 'playing') id,
     if (dailyOpen) dailyFiveGameId,
   };
 }
@@ -421,7 +443,7 @@ bool _finished(String id, HomeSnapshot snapshot) {
     case nameThatBookGameId:
       return snapshot.bookHome == BookHome.complete;
     default:
-      return false;
+      return snapshot.localHomes[id] == 'complete';
   }
 }
 
@@ -580,6 +602,9 @@ class _GameCard extends StatelessWidget {
         if (open) return const _Action(Key('book-resume'), 'Resume');
         return const _Action(Key('name-that-book'), 'Play');
       default:
+        if (localGameIds.contains(game.id)) {
+          return open ? _Action(Key('${game.id}-resume'), 'Resume') : _Action(Key(game.id), 'Play');
+        }
         return const _Action(Key('unknown-game'), 'Play');
     }
   }
@@ -653,6 +678,7 @@ class _Action {
 }
 
 Key _restartKey(String id) {
+  if (localGameIds.contains(id)) return Key(id);
   switch (id) {
     case whoAmIGameId:
       return const Key('who-am-i');

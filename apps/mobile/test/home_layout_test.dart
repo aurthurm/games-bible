@@ -156,7 +156,7 @@ void main() {
     expect(find.byKey(const Key('connections')), findsNothing);
     expect(find.byKey(const Key('who-am-i')), findsNothing);
     expect(find.byKey(const Key('daily-five')), findsNothing);
-    expect(find.byKey(const Key('category-$categoryWords')), findsNothing);
+    expect(find.byKey(const Key('category-$categoryWords')), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(const Key('category-$allGamesCategory')));
     await tester.tap(find.byKey(const Key('category-$allGamesCategory')));
