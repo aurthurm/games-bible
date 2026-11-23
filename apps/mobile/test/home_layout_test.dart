@@ -204,4 +204,38 @@ void main() {
     expect(find.byKey(const Key('theme-trail-resume')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the detective draft picture fits a small phone', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final local = LocalRoundPack.fromJsonString(
+      File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
+    ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync())).merge(
+      LocalRoundPack.fromJsonString(File('assets/packs/draft_scenes_v1.json').readAsStringSync()),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          packProvider.overrideWithValue(pack),
+          localRoundPackProvider.overrideWithValue(local),
+          progressStoreProvider.overrideWithValue(MemoryProgressStore()),
+        ],
+        child: const BibleGamesApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await reveal(tester, find.byKey(const Key('bible-detective')));
+    await tester.tap(find.byKey(const Key('bible-detective')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('scene-image')), findsOneWidget);
+    expect(find.textContaining('Unreviewed draft'), findsOneWidget);
+    expect(find.textContaining('Fictional courtyard'), findsOneWidget);
+    final image = tester.getRect(find.byKey(const Key('scene-image')));
+    expect(image.width, lessThanOrEqualTo(360));
+    expect(image.height, greaterThanOrEqualTo(48));
+    expect(tester.takeException(), isNull);
+  });
 }

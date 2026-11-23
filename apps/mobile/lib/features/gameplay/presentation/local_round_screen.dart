@@ -68,6 +68,17 @@ class LocalRoundScreen extends ConsumerWidget {
         children: [
           Text('${state.index + 1} of ${state.items.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
           const SizedBox(height: 8),
+          if (item.image.isNotEmpty) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Image.asset(item.image, key: const Key('scene-image'), height: 168, width: double.infinity, fit: BoxFit.cover),
+            ),
+            if (item.caption.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(item.caption, key: const Key('scene-caption'), style: const TextStyle(fontSize: 14, height: 1.35, color: BibleColors.muted)),
+            ],
+            const SizedBox(height: 8),
+          ],
           if (item.prompt.isNotEmpty) Text(item.prompt, style: const TextStyle(fontSize: 18, height: 1.35, fontWeight: FontWeight.w700)),
           if (state.notice != null) ...[
             const SizedBox(height: 8),

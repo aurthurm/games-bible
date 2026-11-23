@@ -84,7 +84,6 @@ def build() -> dict:
         "reviewedBy": "local-engineering-pack",
         "reviewedAt": "2026-11-23",
         "blocked": [
-            {"id": "bible-detective", "reason": "Needs reviewed scene art."},
             {"id": "challenge-a-friend", "reason": "Needs another player and a server."},
             {"id": "live-quiz", "reason": "Needs a host, a room, and a server."},
             {"id": "family-mixed", "reason": "Needs parent-managed profiles."},

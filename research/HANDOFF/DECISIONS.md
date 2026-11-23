@@ -12,7 +12,7 @@
 | D08 | Subscriptions after reliable free core | Proposed | Merchant eligibility, platform billing, local jurisdiction |
 | D09 | AI used to draft reviewed content, not source scripture | Proposed | Human editorial review and cost/privacy tests |
 | D10 | No public free-text chat at launch | Proposed | Moderation capacity, child risk and platform policies |
-| D13 | Codex draft art is not clearance | Confirmed 2026-11-23 | Ten PNGs in `apps/mobile/assets/illustrations/`. `licensed` and `publicRelease` are false. Modes stay unplayable. |
+| D13 | Codex draft art is not clearance | Confirmed 2026-11-23 | Ten PNGs in `apps/mobile/assets/illustrations/`. `licensed` and `publicRelease` are false. The five modes are playable as drafts. |
 
 For each changed entry, capture date, reasoning, alternatives, approvals, affected systems and rollback path. Avoid treating price and revenue scenarios as market facts.
 
@@ -36,4 +36,4 @@ One process hosts every tenant. `global` is the shared tenant and its rooms are 
 
 ## 2026-11-23 — draft illustrations
 
-**D13 — draft art is not clearance.** Codex CLI generated ten PNGs for Bible Detective, Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure. They live in `apps/mobile/assets/illustrations/` with `licensed: false` and `publicRelease: false`. The pictures are not a licence, not an editorial review, and not a claim about how a person looked. The modes stay unplayable until a person reviews them and the scene, journey, and object rules exist. Payments, accounts, and generated scripture stay off.
+**D13 — draft art is not clearance.** Codex CLI generated ten PNGs for Bible Detective, Escape the Bible Room, Journey Through the Bible, Character Quest, and Artifact Adventure. They live in `apps/mobile/assets/illustrations/` with `licensed: false` and `publicRelease: false`. The pictures are not a licence, not an editorial review, and not a claim about how a person looked. The five modes can be played on the phone with those drafts. A reviewer has still not approved the pictures. Payments, accounts, and generated scripture stay off.

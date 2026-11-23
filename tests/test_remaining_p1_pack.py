@@ -27,7 +27,7 @@ class RemainingP1PackTest(unittest.TestCase):
         blocked = {entry["id"] for entry in self.pack["blocked"]}
         self.assertEqual(
             blocked,
-            {"bible-detective", "challenge-a-friend", "live-quiz", "family-mixed"},
+            {"challenge-a-friend", "live-quiz", "family-mixed"},
         )
         ids = {game["id"] for game in self.pack["games"]}
         self.assertTrue(blocked.isdisjoint(ids))

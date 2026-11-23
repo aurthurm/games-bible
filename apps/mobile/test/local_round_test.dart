@@ -8,18 +8,19 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final pack = LocalRoundPack.fromJsonString(
     File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
-  ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync()));
+  ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync())).merge(
+    LocalRoundPack.fromJsonString(File('assets/packs/draft_scenes_v1.json').readAsStringSync()),
+  );
 
   test('blocked modes are named and not playable', () {
     expect(pack.independentReview, isFalse);
     expect(pack.blocked.map((entry) => entry['id']), [
-      'bible-detective',
       'challenge-a-friend',
       'live-quiz',
       'family-mixed',
     ]);
     expect(pack.games.map((game) => game.id), localGameIds);
-    expect(pack.tryGame('bible-detective'), isNull);
+    expect(pack.tryGame('challenge-a-friend'), isNull);
   });
 
   test('a disputable claim is not dealt and not stated means the verse is silent', () {
@@ -132,5 +133,41 @@ void main() {
     final session = LocalRoundSession(pack: pack, store: store);
     await session.start('team-relay');
     expect(session.state.items.map((item) => item.id).toSet(), {'relay-sold', 'relay-wept', 'relay-created'});
+  });
+
+  test('draft scenes show an unreviewed picture and score the verse', () async {
+    final detective = pack.tryGame('bible-detective')!;
+    expect(detective.items.every((item) => item.image.endsWith('acts-12-courtyard.png')), isTrue);
+    expect(detective.items.first.caption, contains('Unreviewed draft'));
+    expect(detective.items.first.caption, contains('Fictional'));
+    final lamp = detective.items.firstWhere((item) => item.id == 'detective-lamp');
+    expect(lamp.answer, 'Not stated');
+    expect(lamp.evidence.single.text.toLowerCase().contains('lamp'), isFalse);
+
+    final session = LocalRoundSession(pack: pack, store: MemoryProgressStore());
+    await session.start('bible-detective');
+    while (session.state.phase == LocalPhase.playing && session.state.current != null) {
+      final item = session.state.current!;
+      session.select(item.id == 'detective-lamp' ? 'Not stated' : 'His chains fell off from his hands.');
+      await session.submit();
+      expect(session.state.pending!.correct, isTrue);
+      if (item.id == 'detective-chains') expect(session.state.pending!.xpGranted, 100);
+      await session.continueRound();
+    }
+    expect(session.state.phase, LocalPhase.complete);
+
+    final journey = LocalRoundSession(pack: pack, store: MemoryProgressStore());
+    await journey.start('journey-through-the-bible');
+    expect(journey.state.current!.caption, contains('not a map'));
+    for (final step in journey.state.current!.options) {
+      journey.toggleOrder(step);
+    }
+    await journey.submit();
+    expect(journey.state.pending!.correct, isTrue);
+
+    final sling = pack.tryGame('artifact-adventure')!.items.single;
+    expect(sling.image, endsWith('sling.png'));
+    expect(sling.caption, contains('not an archaeological artefact'));
+    expect(sling.prompt.contains('1 Samuel 17:40'), isFalse);
   });
 }

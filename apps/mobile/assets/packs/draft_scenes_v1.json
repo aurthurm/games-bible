@@ -1,0 +1,367 @@
+{
+  "packId": "draft-scenes",
+  "revision": 1,
+  "translationId": "kjv-pce-source-v1",
+  "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
+  "rightsStatus": "unresolved-not-for-public-distribution",
+  "practiceOnly": true,
+  "independentReview": false,
+  "licensed": false,
+  "publicRelease": false,
+  "scoring": {
+    "correct": 100,
+    "incorrect": 0
+  },
+  "reviewedBy": "local-engineering-pack",
+  "reviewedAt": "2026-11-23",
+  "blocked": [],
+  "games": [
+    {
+      "id": "bible-detective",
+      "title": "Bible Detective",
+      "kind": "choose",
+      "roundSize": 2,
+      "items": [
+        {
+          "id": "detective-chains",
+          "prompt": "The courtyard is fictional. Which line is in Acts 12:7?",
+          "options": [
+            "An olive tree stood in the yard.",
+            "His chains fell off from his hands.",
+            "A lamp hung on the wall."
+          ],
+          "answer": "His chains fell off from his hands.",
+          "note": "Acts 12:7 says his chains fell off. The tree and the lamp are only in the picture.",
+          "evidence": [
+            {
+              "reference": "Acts 12:7",
+              "verseId": "kjv-pce-source-v1:ACT.12.7",
+              "book": "Acts",
+              "chapter": 12,
+              "verse": 7,
+              "text": "And, behold, the angel of the Lord came upon [him], and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from [his] hands.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/detective/acts-12-courtyard.png",
+          "caption": "Unreviewed draft. Fictional courtyard, not a reconstruction.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "detective-lamp",
+          "prompt": "The picture shows a lamp. Using only Acts 12:7, does the verse mention a lamp?",
+          "options": [
+            "Yes",
+            "No",
+            "Not stated"
+          ],
+          "answer": "Not stated",
+          "note": "Not stated means Acts 12:7 does not mention a lamp. The lamp is scenery.",
+          "evidence": [
+            {
+              "reference": "Acts 12:7",
+              "verseId": "kjv-pce-source-v1:ACT.12.7",
+              "book": "Acts",
+              "chapter": 12,
+              "verse": 7,
+              "text": "And, behold, the angel of the Lord came upon [him], and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from [his] hands.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/detective/acts-12-courtyard.png",
+          "caption": "Unreviewed draft. Fictional courtyard, not a reconstruction.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "escape-the-bible-room",
+      "title": "Escape the Bible Room",
+      "kind": "choose",
+      "roundSize": 2,
+      "items": [
+        {
+          "id": "escape-sold",
+          "prompt": "The wooden lock is a prop. Who does Genesis 37:28 say was sold?",
+          "options": [
+            "Moses",
+            "Joseph",
+            "Aaron"
+          ],
+          "answer": "Joseph",
+          "note": "The verse says Joseph was sold. The lock does not open the room.",
+          "evidence": [
+            {
+              "reference": "Genesis 37:28",
+              "verseId": "kjv-pce-source-v1:GEN.37.28",
+              "book": "Genesis",
+              "chapter": 37,
+              "verse": 28,
+              "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty [pieces] of silver: and they brought Joseph into Egypt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/escape/joseph-archive-room.png",
+          "caption": "Unreviewed draft. This room is invented.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "escape-verse",
+          "prompt": "Which words are in Genesis 37:28, rather than only in the picture?",
+          "options": [
+            "a wooden lock",
+            "sold Joseph to the Ishmeelites",
+            "a clay seal"
+          ],
+          "answer": "sold Joseph to the Ishmeelites",
+          "note": "The lock and the seal are props. The verse names Joseph and the Ishmeelites.",
+          "evidence": [
+            {
+              "reference": "Genesis 37:28",
+              "verseId": "kjv-pce-source-v1:GEN.37.28",
+              "book": "Genesis",
+              "chapter": 37,
+              "verse": 28,
+              "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty [pieces] of silver: and they brought Joseph into Egypt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/escape/joseph-archive-room.png",
+          "caption": "Unreviewed draft. This room is invented.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "journey-through-the-bible",
+      "title": "Journey Through the Bible",
+      "kind": "order",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "journey-genesis",
+          "prompt": "Put these stops in the order Genesis tells them. This picture is not a map.",
+          "options": [
+            "Dawn: the heaven and the earth",
+            "A boat: an ark of gopher wood",
+            "A tent: Abram pitched his tent",
+            "Grain: Joseph gathered corn"
+          ],
+          "answer": [
+            "Dawn: the heaven and the earth",
+            "A boat: an ark of gopher wood",
+            "A tent: Abram pitched his tent",
+            "Grain: Joseph gathered corn"
+          ],
+          "note": "The path follows Genesis 1, then 6, then 12, then 41. It does not show a country.",
+          "evidence": [
+            {
+              "reference": "Genesis 1:1",
+              "verseId": "kjv-pce-source-v1:GEN.1.1",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 1,
+              "text": "In the beginning God created the heaven and the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 6:14",
+              "verseId": "kjv-pce-source-v1:GEN.6.14",
+              "book": "Genesis",
+              "chapter": 6,
+              "verse": 14,
+              "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 12:8",
+              "verseId": "kjv-pce-source-v1:GEN.12.8",
+              "book": "Genesis",
+              "chapter": 12,
+              "verse": 8,
+              "text": "And he removed from thence unto a mountain on the east of Bethel, and pitched his tent, [having] Bethel on the west, and Hai on the east: and there he builded an altar unto the LORD, and called upon the name of the LORD.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 41:49",
+              "verseId": "kjv-pce-source-v1:GEN.41.49",
+              "book": "Genesis",
+              "chapter": 41,
+              "verse": 49,
+              "text": "And Joseph gathered corn as the sand of the sea, very much, until he left numbering; for [it was] without number.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/journey/genesis-story-route.png",
+          "caption": "Unreviewed draft. A story path, not a map.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "character-quest",
+      "title": "Character Quest",
+      "kind": "choose",
+      "roundSize": 4,
+      "items": [
+        {
+          "id": "ruth-1",
+          "prompt": "Who says, whither thou goest, I will go?",
+          "options": [
+            "Naomi",
+            "Ruth",
+            "Boaz",
+            "Orpah"
+          ],
+          "answer": "Ruth",
+          "note": "Ruth 1:16 names Ruth as the speaker. The picture is not her face.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/character-quest/ruth-chapter-1.png",
+          "caption": "Unreviewed draft. Not a claim about how Ruth looked.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ruth-2",
+          "prompt": "In Ruth 2:2, what does she ask to gather in the field?",
+          "options": [
+            "a tent",
+            "ears of corn",
+            "a sling"
+          ],
+          "answer": "ears of corn",
+          "note": "Ruth 2:2 says glean ears of corn. The field in the picture is a drawing.",
+          "evidence": [
+            {
+              "reference": "Ruth 2:2",
+              "verseId": "kjv-pce-source-v1:RUT.2.2",
+              "book": "Ruth",
+              "chapter": 2,
+              "verse": 2,
+              "text": "And Ruth the Moabitess said unto Naomi, Let me now go to the field, and glean ears of corn after [him] in whose sight I shall find grace. And she said unto her, Go, my daughter.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/character-quest/ruth-chapter-2.png",
+          "caption": "Unreviewed draft. Not a claim about how Ruth looked.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ruth-3",
+          "prompt": "Where does Ruth 3:2 say Boaz winnows barley tonight?",
+          "options": [
+            "at the town gate",
+            "in the threshingfloor",
+            "on the road"
+          ],
+          "answer": "in the threshingfloor",
+          "note": "Ruth 3:2 names the threshingfloor. The night picture is a drawing.",
+          "evidence": [
+            {
+              "reference": "Ruth 3:2",
+              "verseId": "kjv-pce-source-v1:RUT.3.2",
+              "book": "Ruth",
+              "chapter": 3,
+              "verse": 2,
+              "text": "And now [is] not Boaz of our kindred, with whose maidens thou wast? Behold, he winnoweth barley to night in the threshingfloor.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/character-quest/ruth-chapter-3.png",
+          "caption": "Unreviewed draft. Not a claim about how Ruth looked.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ruth-4",
+          "prompt": "Where does Ruth 4:1 say Boaz sat down?",
+          "options": [
+            "in the field",
+            "in the threshingfloor",
+            "at the gate"
+          ],
+          "answer": "at the gate",
+          "note": "Ruth 4:1 says Boaz went up to the gate and sat down. The scroll in the picture has no verse on it.",
+          "evidence": [
+            {
+              "reference": "Ruth 4:1",
+              "verseId": "kjv-pce-source-v1:RUT.4.1",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 1,
+              "text": "Then went Boaz up to the gate, and sat him down there: and, behold, the kinsman of whom Boaz spake came by; unto whom he said, Ho, such a one! turn aside, sit down here. And he turned aside, and sat down.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/character-quest/ruth-chapter-4.png",
+          "caption": "Unreviewed draft. Not a claim about how Ruth looked.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    },
+    {
+      "id": "artifact-adventure",
+      "title": "Artifact Adventure",
+      "kind": "choose",
+      "roundSize": 1,
+      "items": [
+        {
+          "id": "sling-david",
+          "prompt": "This drawing is a generic sling. Which passage says his sling was in his hand?",
+          "options": [
+            "Genesis 1:1",
+            "1 Samuel 17:40",
+            "Ruth 1:16"
+          ],
+          "answer": "1 Samuel 17:40",
+          "note": "1 Samuel 17:40 says his sling was in his hand. The drawing is not an archaeological artefact.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:40",
+              "verseId": "kjv-pce-source-v1:1SA.17.40",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "image": "assets/illustrations/artifact/sling.png",
+          "caption": "Unreviewed draft. A generic sling, not an archaeological artefact.",
+          "withdrawn": false,
+          "withdrawnReason": null
+        }
+      ]
+    }
+  ]
+}

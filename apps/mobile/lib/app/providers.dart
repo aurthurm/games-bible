@@ -222,5 +222,6 @@ Future<NameThatBookPack> loadNameThatBookPack() async {
 Future<LocalRoundPack> loadLocalRoundPack() async {
   final first = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/remaining_p1_v1.json'));
   final second = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/local_p2_v1.json'));
-  return first.merge(second);
+  final scenes = LocalRoundPack.fromJsonString(await rootBundle.loadString('assets/packs/draft_scenes_v1.json'));
+  return first.merge(second).merge(scenes);
 }

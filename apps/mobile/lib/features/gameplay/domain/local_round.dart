@@ -175,6 +175,36 @@ const localGames = <LocalGameInfo>[
     summary: 'Three questions on one phone. There is no live room.',
     categoryId: 'groups',
   ),
+  LocalGameInfo(
+    id: 'bible-detective',
+    title: 'Bible Detective',
+    summary: 'A draft courtyard. The picture is fictional. The verse is the case.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'escape-the-bible-room',
+    title: 'Escape the Bible Room',
+    summary: 'An invented archive. The verse, not the lock, is the way out.',
+    categoryId: 'evidence',
+  ),
+  LocalGameInfo(
+    id: 'journey-through-the-bible',
+    title: 'Journey Through the Bible',
+    summary: 'A story path with four stops. It is not a map.',
+    categoryId: 'order',
+  ),
+  LocalGameInfo(
+    id: 'character-quest',
+    title: 'Character Quest',
+    summary: 'Ruth, chapter by chapter. The pictures are not a portrait of a real face.',
+    categoryId: 'people',
+  ),
+  LocalGameInfo(
+    id: 'artifact-adventure',
+    title: 'Artifact Adventure',
+    summary: 'A drawn sling. It is not an archaeological artefact.',
+    categoryId: 'evidence',
+  ),
 ];
 
 final localGameIds = <String>[for (final game in localGames) game.id];
@@ -199,6 +229,8 @@ class LocalItem {
     required this.evidence,
     required this.withdrawn,
     this.withdrawnReason,
+    this.image = '',
+    this.caption = '',
   });
 
   final String id;
@@ -211,6 +243,8 @@ class LocalItem {
   final List<LocalEvidence> evidence;
   final bool withdrawn;
   final String? withdrawnReason;
+  final String image;
+  final String caption;
 }
 
 class LocalGame {
@@ -400,5 +434,7 @@ LocalItem _item(LocalKind kind, Map<String, Object?> json) {
     evidence: evidence,
     withdrawn: json['withdrawn'] as bool? ?? false,
     withdrawnReason: json['withdrawnReason'] as String?,
+    image: json['image'] as String? ?? '',
+    caption: json['caption'] as String? ?? '',
   );
 }

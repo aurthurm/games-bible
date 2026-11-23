@@ -14,10 +14,6 @@
   "reviewedAt": "2026-11-23",
   "blocked": [
     {
-      "id": "bible-detective",
-      "reason": "Needs reviewed scene art."
-    },
-    {
       "id": "challenge-a-friend",
       "reason": "Needs another player and a server."
     },

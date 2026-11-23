@@ -76,6 +76,12 @@ flutter:
     - assets/packs/name_that_book_v1.json
     - assets/packs/remaining_p1_v1.json
     - assets/packs/local_p2_v1.json
+    - assets/packs/draft_scenes_v1.json
+    - assets/illustrations/detective/
+    - assets/illustrations/escape/
+    - assets/illustrations/journey/
+    - assets/illustrations/character-quest/
+    - assets/illustrations/artifact/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
