@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app/providers.dart';
 import 'app/router.dart';
 import 'design_system/bible_theme.dart';
+import 'features/home/game_shelves.dart';
 import 'features/progress/progress_store.dart';
 
 Future<void> main() async {
@@ -32,6 +33,19 @@ Future<void> main() async {
           whoSaidPackProvider.overrideWithValue(whoSaidPack),
           nameThatBookPackProvider.overrideWithValue(nameThatBookPack),
           localRoundPackProvider.overrideWithValue(localRoundPack),
+          questionCountsProvider.overrideWithValue(
+            questionCounts(
+              finish: pack,
+              who: whoPack,
+              scramble: scramblePack,
+              evidence: evidencePack,
+              connections: connectionsPack,
+              chapter: chapterPack,
+              whoSaid: whoSaidPack,
+              books: nameThatBookPack,
+              local: localRoundPack,
+            ),
+          ),
           progressStoreProvider.overrideWithValue(store),
         ],
         child: const BibleGamesApp(),

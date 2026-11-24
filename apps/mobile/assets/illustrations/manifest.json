@@ -99,6 +99,76 @@
       "fiction": "Story panel for Ruth chapter 4. The scroll is blank. Not a historical likeness."
     },
     {
+      "path": "shelves/shelf-today.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "a9d024cb46a13d9b4e1d6f77a83f0ebcf028bf851b834781f049c88865437805",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "Blank cards and a ribbon for the Today shelf. No verse text."
+    },
+    {
+      "path": "shelves/shelf-recall.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "c60fa8e39afb45787b9baaa137a0d010b9204c2efb48f6961579cacfabb57a2c",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "A blank page with empty gaps for the Recall shelf. No verse text."
+    },
+    {
+      "path": "shelves/shelf-people.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "cde7f07e06e6770ce1930c5ff2f78a40a92448b699162f8e676de5ba8c3eb317",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "A cloak and a staff for the People shelf. Not a portrait and not a likeness."
+    },
+    {
+      "path": "shelves/shelf-order.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "a40a1314fb52bef74830bd20543eeed679023eb795606d70d4c8a2b019d49285",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "Blank tiles in a line for the Order shelf. No letters."
+    },
+    {
+      "path": "shelves/shelf-evidence.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "74b1c43cb1801ef2dc6548ac8900f24f71192abb17d78d26acb02d0d962c0cc9",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "A blank book and a glass for the Evidence shelf. No verse text."
+    },
+    {
+      "path": "shelves/shelf-groups.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "3441e5c7fa570c0179308d5cf9557268ecedf69d921095bb5dda0d7f4fc3b9e3",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "Four bowls of tokens for the Groups shelf. No labels."
+    },
+    {
+      "path": "shelves/shelf-words.jpg",
+      "width": 1152,
+      "height": 864,
+      "colorType": "rgb",
+      "sha256": "4184dfc98d00bd05bc67a6be727ee72b03269660719f9f82786517dc396c91ab",
+      "mode": "home-shelf",
+      "role": "category-card",
+      "fiction": "An empty grid for the Words shelf. No letters."
+    },
+    {
       "path": "artifact/sling.png",
       "width": 1254,
       "height": 1254,

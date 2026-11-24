@@ -6,6 +6,8 @@ import '../../../app/providers.dart';
 import '../application/daily_five_session.dart';
 import '../../../design_system/bible_theme.dart';
 import '../../scripture/evidence_sheet.dart';
+import '../../scripture/teaching_line.dart';
+import 'practice_results.dart';
 import '../application/who_am_i_session.dart';
 import '../domain/finish_the_verse.dart';
 import '../domain/who_am_i.dart';
@@ -205,6 +207,7 @@ class _WhoReveal extends StatelessWidget {
             Text(question.identity, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(question.disambiguation, style: const TextStyle(fontSize: 16, height: 1.4)),
+            TeachingLine(question.teaching),
             const SizedBox(height: 8),
             Text(xpLine),
             const SizedBox(height: 12),
@@ -282,7 +285,24 @@ class WhoAmIResultsScreen extends ConsumerWidget {
             'Earlier correct names score more. This XP stays on this device and is not a ranked score.',
             style: TextStyle(fontSize: 16, height: 1.45),
           ),
+          const SizedBox(height: 8),
+          const Text(
+            'This XP stays on this device. It is practice progress, not a ranked score, and paying cannot change it.',
+            style: TextStyle(fontSize: 16, height: 1.45),
+          ),
           const SizedBox(height: 16),
+          ...learningSummary(
+            rounds: [
+              for (final round in state.rounds)
+                RoundScore(
+                  questionId: round.questionId,
+                  verse: round.verse,
+                  correct: round.correct,
+                  hintUsed: round.hintUsed,
+                ),
+            ],
+            book: state.book,
+          ),
           for (final round in state.rounds)
             Card(
               child: ListTile(
@@ -295,12 +315,24 @@ class WhoAmIResultsScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          if (state.rounds.any((round) => !(round.correct && !round.hintUsed))) ...[
+            ReviewTheseButton(
+              onPressed: () async {
+                final ids = [
+                  for (final round in state.rounds)
+                    if (!(round.correct && !round.hintUsed)) round.questionId,
+                ];
+                final started = await ref.read(whoAmIControllerProvider.notifier).startReview(ids, book: state.book);
+                if (started && context.mounted) context.go('/who');
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+          PlaySameBookButton(
             onPressed: () async {
-              await ref.read(whoAmIControllerProvider.notifier).startNew();
+              await ref.read(whoAmIControllerProvider.notifier).startNew(book: state.book);
               if (context.mounted) context.go('/who');
             },
-            child: const Text('Play again'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(

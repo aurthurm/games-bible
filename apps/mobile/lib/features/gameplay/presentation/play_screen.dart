@@ -8,6 +8,7 @@ import '../../../design_system/bible_theme.dart';
 import '../../progress/progress_store.dart';
 import '../../scripture/evidence_sheet.dart';
 import '../../scripture/marked_verse.dart';
+import '../../scripture/teaching_line.dart';
 import '../domain/round_rhythm.dart';
 import '../application/play_session.dart';
 import '../domain/finish_the_verse.dart';
@@ -380,6 +381,7 @@ class _Reveal extends StatelessWidget {
               )
             else
               Text(question.text, key: const Key('verse-focus'), style: scriptureStyle),
+            TeachingLine(question.teaching),
             const SizedBox(height: 8),
             Text(xpLine, style: const TextStyle(fontSize: 16)),
             const SizedBox(height: 8),

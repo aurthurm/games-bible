@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design_system/bible_theme.dart';
 import '../application/daily_five_session.dart';
 import '../application/find_the_evidence_session.dart';
+import '../../scripture/teaching_line.dart';
 import '../domain/find_the_evidence.dart';
+import 'practice_results.dart';
 
 class FindTheEvidenceScreen extends ConsumerWidget {
   const FindTheEvidenceScreen({super.key});
@@ -245,6 +247,7 @@ class _EvidenceReveal extends StatelessWidget {
             Text(item.correct.reference, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text('Supporting words: $span', key: const Key('evidence-span')),
+            TeachingLine(item.teaching),
             const SizedBox(height: 8),
             Text(xpLine),
             const SizedBox(height: 8),
@@ -281,10 +284,22 @@ class FindTheEvidenceResultsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            'This XP stays on this device. It is practice progress, not a ranked score.',
+            'This XP stays on this device. It is practice progress, not a ranked score, and paying cannot change it.',
             style: TextStyle(fontSize: 16, height: 1.45),
           ),
           const SizedBox(height: 16),
+          ...learningSummary(
+            rounds: [
+              for (final round in state.rounds)
+                RoundScore(
+                  questionId: round.questionId,
+                  verse: round.verse,
+                  correct: round.correct,
+                  hintUsed: round.hintUsed,
+                ),
+            ],
+            book: state.book,
+          ),
           for (final round in state.rounds)
             Card(
               child: ListTile(
@@ -297,12 +312,26 @@ class FindTheEvidenceResultsScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          if (state.rounds.any((round) => !(round.correct && !round.hintUsed))) ...[
+            ReviewTheseButton(
+              onPressed: () async {
+                final ids = [
+                  for (final round in state.rounds)
+                    if (!(round.correct && !round.hintUsed)) round.questionId,
+                ];
+                final started = await ref
+                    .read(findTheEvidenceControllerProvider.notifier)
+                    .startReview(ids, book: state.book);
+                if (started && context.mounted) context.go('/evidence');
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+          PlaySameBookButton(
             onPressed: () async {
-              await ref.read(findTheEvidenceControllerProvider.notifier).startNew();
+              await ref.read(findTheEvidenceControllerProvider.notifier).startNew(book: state.book);
               if (context.mounted) context.go('/evidence');
             },
-            child: const Text('Play again'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(onPressed: () => context.go('/'), child: const Text('Home')),

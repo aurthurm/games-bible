@@ -26,7 +26,11 @@ import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
+import 'book_choice.dart';
+import 'book_chooser.dart';
+import 'game_shelves.dart';
 import 'play_suggestion.dart';
+import 'review_queue.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -38,7 +42,6 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   var _exactMemory = false;
   var _busy = false;
-  var _category = allGamesCategory;
   var _query = '';
 
   Future<void> _startWho({required bool resume}) async {
@@ -46,7 +49,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     setState(() => _busy = true);
     final controller = ref.read(whoAmIControllerProvider.notifier);
     final restored = resume ? await controller.resume() : false;
-    if (!resume || !restored) await controller.startNew();
+    if (!resume || !restored) {
+      final pack = ref.read(whoPackProvider);
+      final chosen = await _askBook(
+        pack.items.where((item) => !item.withdrawn).map((item) => item.book),
+      );
+      if (!mounted || chosen == null) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
+      await controller.startNew(book: _engineBook(chosen));
+    }
     if (!mounted) return;
     final phase = ref.read(whoAmIControllerProvider).phase;
     setState(() => _busy = false);
@@ -63,7 +76,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     setState(() => _busy = true);
     final controller = ref.read(verseScrambleControllerProvider.notifier);
     final restored = resume ? await controller.resume() : false;
-    if (!resume || !restored) await controller.startNew();
+    if (!resume || !restored) {
+      final pack = ref.read(scramblePackProvider);
+      final chosen = await _askBook(
+        pack.items.where((item) => !item.withdrawn).map((item) => item.book),
+      );
+      if (!mounted || chosen == null) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
+      await controller.startNew(book: _engineBook(chosen));
+    }
     if (!mounted) return;
     final phase = ref.read(verseScrambleControllerProvider).phase;
     setState(() => _busy = false);
@@ -80,7 +103,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     setState(() => _busy = true);
     final controller = ref.read(findTheEvidenceControllerProvider.notifier);
     final restored = resume ? await controller.resume() : false;
-    if (!resume || !restored) await controller.startNew();
+    if (!resume || !restored) {
+      final pack = ref.read(evidencePackProvider);
+      final chosen = await _askBook(
+        pack.items.where((item) => !item.withdrawn).map((item) => item.book),
+      );
+      if (!mounted || chosen == null) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
+      await controller.startNew(book: _engineBook(chosen));
+    }
     if (!mounted) return;
     final phase = ref.read(findTheEvidenceControllerProvider).phase;
     setState(() => _busy = false);
@@ -89,6 +122,62 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       context.go('/evidence/results');
     } else {
       context.go('/evidence');
+    }
+  }
+
+  Future<String?> _askBook(Iterable<String?> books) {
+    return showBookChooser(context, booksOnOffer(books));
+  }
+
+  String? _engineBook(String chosen) => chosen.isEmpty ? null : chosen;
+
+  Future<void> _startReview(List<QueuedReview> queue) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final order = <String>[];
+    for (final item in queue) {
+      if (!order.contains(item.gameId)) order.add(item.gameId);
+    }
+    for (final gameId in order) {
+      final ids = [
+        for (final item in queue)
+          if (item.gameId == gameId) item.questionId,
+      ];
+      final route = await _openReview(gameId, ids);
+      if (route == null) continue;
+      if (!mounted) return;
+      setState(() => _busy = false);
+      if (!mounted) return;
+      context.go(route);
+      return;
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  Future<String?> _openReview(String gameId, List<String> ids) async {
+    switch (gameId) {
+      case finishTheVerseGameId:
+        final started = await ref
+            .read(playControllerProvider.notifier)
+            .startReview(ids);
+        return started ? '/play' : null;
+      case whoAmIGameId:
+        final started = await ref
+            .read(whoAmIControllerProvider.notifier)
+            .startReview(ids);
+        return started ? '/who' : null;
+      case verseScrambleGameId:
+        final started = await ref
+            .read(verseScrambleControllerProvider.notifier)
+            .startReview(ids);
+        return started ? '/scramble' : null;
+      case findTheEvidenceGameId:
+        final started = await ref
+            .read(findTheEvidenceControllerProvider.notifier)
+            .startReview(ids);
+        return started ? '/evidence' : null;
+      default:
+        return null;
     }
   }
 
@@ -146,7 +235,18 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final controller = ref.read(playControllerProvider.notifier);
     final restored = resume ? await controller.resume() : false;
     if (!resume || !restored) {
-      await controller.startNew(exactMemory: _exactMemory);
+      final pack = ref.read(packProvider);
+      final chosen = await _askBook(
+        pack.items.where((item) => !item.withdrawn).map((item) => item.book),
+      );
+      if (!mounted || chosen == null) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
+      await controller.startNew(
+        exactMemory: _exactMemory,
+        book: _engineBook(chosen),
+      );
     }
     if (!mounted) return;
     final phase = ref.read(playControllerProvider).phase;
@@ -208,6 +308,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               today: today,
             );
             final open = _openIds(snapshot, dailyOpen);
+            final next = suggestNextPlay(
+              playCounts: snapshot.playCounts,
+              lastPlayedAt: snapshot.lastPlayedAt,
+              inProgress: open,
+              dailyDoneToday: dailyIsDoneToday(
+                trailDate: trail?.date,
+                completed: trail?.completed,
+                today: today,
+              ),
+              queued: snapshot.reviewQueue,
+            );
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
@@ -215,36 +326,52 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 const SizedBox(height: 10),
                 Text(
                   'Bible Games',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    height: 1.15,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.w700, height: 1.15),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Choose a game, or take the suggestion.',
-                  style: TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.35,
+                    color: BibleColors.muted,
+                  ),
                 ),
                 const SizedBox(height: 14),
-                _TrailCard(
-                  step: trailStepName(trail),
-                  busy: _busy,
-                  open: dailyOpen,
-                  onPlay: () {
-                    if (!mounted) return;
-                    context.go('/daily');
-                  },
-                ),
+                if (next.gameId == reviewPlayId)
+                  _ReviewCard(
+                    reason: next.reason,
+                    busy: _busy,
+                    onReview: () => _startReview(snapshot.reviewQueue),
+                  )
+                else
+                  _TrailCard(
+                    step: trailStepName(trail),
+                    busy: _busy,
+                    open: dailyOpen,
+                    onPlay: () {
+                      if (!mounted) return;
+                      context.go('/daily');
+                    },
+                  ),
                 const SizedBox(height: 10),
                 _CaseCard(
                   open: open.contains('bible-detective'),
                   busy: _busy,
-                  onPlay: () => _startLocal('bible-detective', resume: open.contains('bible-detective')),
+                  onPlay: () => _startLocal(
+                    'bible-detective',
+                    resume: open.contains('bible-detective'),
+                  ),
                 ),
                 const SizedBox(height: 18),
                 const Text(
                   'Games',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: BibleColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -252,26 +379,43 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   decoration: const InputDecoration(hintText: 'Search games'),
                   onChanged: (value) => setState(() => _query = value),
                 ),
-                const SizedBox(height: 10),
-                _CategoryBar(
-                  selected: _category,
-                  categories: categoriesOnOffer(gameListings),
-                  onSelected: (id) => setState(() => _category = id),
+                const SizedBox(height: 14),
+                GameShelves(
+                  games: [
+                    for (final game in gameListings)
+                      ShelfGame(
+                        game: game,
+                        open: open.contains(game.id),
+                        finished: _finished(game.id, snapshot),
+                        plays: snapshot.playCounts[game.id] ?? 0,
+                        questions: ref.watch(questionCountsProvider)[game.id],
+                      ),
+                  ],
+                  query: _query,
+                  busy: _busy,
+                  exactMemory: _exactMemory,
+                  onExactMemory: (value) =>
+                      setState(() => _exactMemory = value),
+                  onPrimary: (tile) => _primary(tile.game.id, tile.open),
+                  onSecondary: (tile) =>
+                      _secondary(tile.game.id, tile.open, tile.finished),
                 ),
-                const SizedBox(height: 10),
-                ..._listedGames(snapshot, open),
                 const SizedBox(height: 8),
                 Text(
                   '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
-                  style: const TextStyle(fontSize: 13, height: 1.4, color: BibleColors.muted),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: BibleColors.muted,
+                  ),
                 ),
                 TextButton(
                   key: const Key('progress-link'),
                   onPressed: () => context.push('/progress'),
                   child: Text(
-                    snapshot.mastered == 0
+                    snapshot.cleanRecalls == 0 && snapshot.totalXp == 0
                         ? 'Your progress'
-                        : '${snapshot.mastered} verses practiced · ${snapshot.totalXp} XP',
+                        : '${snapshot.cleanRecalls} recalled cleanly · ${snapshot.totalXp} XP',
                   ),
                 ),
                 TextButton(
@@ -287,53 +431,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     );
   }
 
-  List<Widget> _listedGames(HomeSnapshot snapshot, Set<String> open) {
-    final headings = _category == allGamesCategory
-        ? {for (final heading in categoryHeadings(gameListings)) heading.id: heading.title}
-        : const <String, String>{};
-    final blocks = _category == allGamesCategory
-        ? [for (final category in categoriesOnOffer(gameListings)) category.id]
-        : [_category];
-    final widgets = <Widget>[];
-    for (final categoryId in blocks) {
-      final query = _query.trim().toLowerCase();
-      final games = [
-        for (final game in gamesForCategory(gameListings, categoryId))
-          if (query.isEmpty || '${game.title} ${game.summary}'.toLowerCase().contains(query)) game,
-      ];
-      if (games.isEmpty) continue;
-      final title = headings[categoryId];
-      if (title != null) {
-        widgets.add(
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              title,
-              key: Key('heading-$categoryId'),
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
-            ),
-          ),
-        );
-      }
-      for (final game in games) {
-        widgets.add(
-          _GameCard(
-            game: game,
-            open: open.contains(game.id),
-            finished: _finished(game.id, snapshot),
-            plays: snapshot.playCounts[game.id] ?? 0,
-            busy: _busy,
-            exactMemory: _exactMemory,
-            onExactMemory: (value) => setState(() => _exactMemory = value),
-            onPrimary: () => _primary(game.id, open.contains(game.id)),
-            onSecondary: () => _secondary(game.id, open.contains(game.id), _finished(game.id, snapshot)),
-          ),
-        );
-      }
-    }
-    return widgets;
-  }
-
   Future<void> _primary(String id, bool open) {
     if (id == 'clue-creator') {
       context.go('/clues');
@@ -343,7 +440,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       context.go('/family');
       return Future.value();
     }
-    if (id == 'challenge-a-friend' || id == 'live-quiz' || id == 'church-tournament') {
+    if (id == 'challenge-a-friend' ||
+        id == 'live-quiz' ||
+        id == 'church-tournament') {
       context.go('/together?mode=$id');
       return Future.value();
     }
@@ -374,7 +473,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _secondary(String id, bool open, bool finished) {
-    if (localGameIds.contains(id)) return _startLocal(id, resume: !open && finished);
+    if (localGameIds.contains(id)) {
+      return _startLocal(id, resume: !open && finished);
+    }
     switch (id) {
       case finishTheVerseGameId:
         return _start(resume: !open && finished);
@@ -409,7 +510,8 @@ DailyTrail? _trail(String? raw) {
 
 Set<String> _openIds(HomeSnapshot snapshot, bool dailyOpen) {
   return {
-    if (snapshot.checkpoint != null && !snapshot.checkpoint!.completed) finishTheVerseGameId,
+    if (snapshot.checkpoint != null && !snapshot.checkpoint!.completed)
+      finishTheVerseGameId,
     if (snapshot.whoHome == WhoHome.playing) whoAmIGameId,
     if (snapshot.scrambleHome == ScrambleHome.playing) verseScrambleGameId,
     if (snapshot.evidenceHome == EvidenceHome.playing) findTheEvidenceGameId,
@@ -468,7 +570,10 @@ class _TrailCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 4, child: ColoredBox(color: BibleColors.accent)),
+          const SizedBox(
+            height: 4,
+            child: ColoredBox(color: BibleColors.accent),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
             child: Column(
@@ -476,19 +581,31 @@ class _TrailCard extends StatelessWidget {
               children: [
                 const Text(
                   'Today\'s trail',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: BibleColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Daily Bible Five',
                   key: Key('suggestion-title'),
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   step,
                   key: const Key('trail-step'),
-                  style: const TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.35,
+                    color: BibleColors.muted,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
@@ -508,8 +625,86 @@ class _TrailCard extends StatelessWidget {
   }
 }
 
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({
+    required this.reason,
+    required this.busy,
+    required this.onReview,
+  });
+
+  final String reason;
+  final bool busy;
+  final VoidCallback onReview;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(
+            height: 4,
+            child: ColoredBox(color: BibleColors.accent),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Waiting',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: BibleColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Review',
+                  key: Key('suggestion-title'),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  reason,
+                  key: const Key('trail-step'),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.35,
+                    color: BibleColors.muted,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const Key('suggestion-play'),
+                    onPressed: busy ? null : onReview,
+                    child: const Text('Review'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _CaseCard extends StatelessWidget {
-  const _CaseCard({required this.open, required this.busy, required this.onPlay});
+  const _CaseCard({
+    required this.open,
+    required this.busy,
+    required this.onPlay,
+  });
 
   final bool open;
   final bool busy;
@@ -526,14 +721,29 @@ class _CaseCard extends StatelessWidget {
           children: [
             const Text(
               'Open case',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: BibleColors.primary,
+              ),
             ),
             const SizedBox(height: 4),
-            const Text('Bible Detective', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+            const Text(
+              'Bible Detective',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                height: 1.2,
+              ),
+            ),
             const SizedBox(height: 4),
             const Text(
               'One courtyard question. The verse is the case.',
-              style: TextStyle(fontSize: 15, height: 1.35, color: BibleColors.muted),
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.35,
+                color: BibleColors.muted,
+              ),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -551,273 +761,6 @@ class _CaseCard extends StatelessWidget {
   }
 }
 
-class _GameCard extends StatelessWidget {
-  const _GameCard({
-    required this.game,
-    required this.open,
-    required this.finished,
-    required this.plays,
-    required this.busy,
-    required this.exactMemory,
-    required this.onExactMemory,
-    required this.onPrimary,
-    required this.onSecondary,
-  });
-
-  final GameListing game;
-  final bool open;
-  final bool finished;
-  final int plays;
-  final bool busy;
-  final bool exactMemory;
-  final ValueChanged<bool> onExactMemory;
-  final VoidCallback onPrimary;
-  final VoidCallback onSecondary;
-
-  @override
-  Widget build(BuildContext context) {
-    final status = open ? 'Open round' : (plays == 0 ? '' : (plays == 1 ? '1 play' : '$plays plays'));
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Card(
-        margin: EdgeInsets.zero,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(game.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
-              if (status.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(
-                  status,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BibleColors.primary),
-                ),
-              ],
-              const SizedBox(height: 4),
-              Text(
-                game.summary,
-                style: const TextStyle(fontSize: 14, height: 1.35, color: BibleColors.muted),
-              ),
-              const SizedBox(height: 10),
-              SizedBox(width: double.infinity, child: _primaryButton()),
-              ..._secondary(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _primaryButton() {
-    final action = _primaryAction();
-    return OutlinedButton(
-      key: action.key,
-      onPressed: busy ? null : onPrimary,
-      child: Text(action.label),
-    );
-  }
-
-  _Action _primaryAction() {
-    switch (game.id) {
-      case dailyFiveGameId:
-        return _Action(const Key('daily-five'), open ? 'Continue' : 'Open');
-      case finishTheVerseGameId:
-        if (open) return const _Action(Key('resume'), 'Resume this round');
-        return _Action(const Key('play-now'), finished ? 'Play again' : 'Play now');
-      case whoAmIGameId:
-        if (open) return const _Action(Key('who-resume'), 'Resume');
-        return const _Action(Key('who-am-i'), 'Play');
-      case verseScrambleGameId:
-        if (open) return const _Action(Key('scramble-resume'), 'Resume');
-        return const _Action(Key('verse-scramble'), 'Play');
-      case findTheEvidenceGameId:
-        if (open) return const _Action(Key('evidence-resume'), 'Resume');
-        return const _Action(Key('find-the-evidence'), 'Play');
-      case connectionsGameId:
-        if (open) return const _Action(Key('connections-resume'), 'Resume');
-        return const _Action(Key('connections'), 'Play');
-      case chapterGameId:
-        if (open) return const _Action(Key('chapter-resume'), 'Resume');
-        return const _Action(Key('chapter'), 'Play');
-      case whoSaidItGameId:
-        if (open) return const _Action(Key('who-said-resume'), 'Resume');
-        return const _Action(Key('who-said-it'), 'Play');
-      case nameThatBookGameId:
-        if (open) return const _Action(Key('book-resume'), 'Resume');
-        return const _Action(Key('name-that-book'), 'Play');
-      default:
-        if (localGameIds.contains(game.id)) {
-          return open ? _Action(Key('${game.id}-resume'), 'Resume') : _Action(Key(game.id), 'Play');
-        }
-        return const _Action(Key('unknown-game'), 'Play');
-    }
-  }
-
-  List<Widget> _secondary() {
-    if (game.id == finishTheVerseGameId) {
-      return [
-        const SizedBox(height: 4),
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                exactMemory ? 'Exact memory is on.' : 'Exact memory is off.',
-                style: const TextStyle(fontSize: 13, height: 1.3, color: BibleColors.muted),
-              ),
-            ),
-            Switch(
-              key: const Key('exact-memory'),
-              value: exactMemory,
-              onChanged: busy ? null : onExactMemory,
-            ),
-          ],
-        ),
-        Text(
-          exactMemory
-              ? 'Capitals and punctuation count. The play screen shows the full rule.'
-              : 'Practice ignores capitals and punctuation.',
-          style: const TextStyle(fontSize: 13, height: 1.35, color: BibleColors.muted),
-        ),
-        if (open)
-          TextButton(
-            key: const Key('start-over'),
-            onPressed: busy ? null : onSecondary,
-            child: const Text('Start over'),
-          )
-        else if (finished)
-          TextButton(
-            key: const Key('round-summary'),
-            onPressed: busy ? null : onSecondary,
-            child: const Text('Round summary'),
-          ),
-      ];
-    }
-    if (open && game.id != dailyFiveGameId) {
-      return [
-        TextButton(
-          key: _restartKey(game.id),
-          onPressed: busy ? null : onSecondary,
-          child: const Text('Start over'),
-        ),
-      ];
-    }
-    if (finished) {
-      return [
-        TextButton(
-          key: _summaryKey(game.id),
-          onPressed: busy ? null : onSecondary,
-          child: const Text('Summary'),
-        ),
-      ];
-    }
-    return const [];
-  }
-}
-
-class _Action {
-  const _Action(this.key, this.label);
-
-  final Key key;
-  final String label;
-}
-
-Key _restartKey(String id) {
-  if (localGameIds.contains(id)) return Key(id);
-  switch (id) {
-    case whoAmIGameId:
-      return const Key('who-am-i');
-    case verseScrambleGameId:
-      return const Key('verse-scramble');
-    case findTheEvidenceGameId:
-      return const Key('find-the-evidence');
-    case connectionsGameId:
-      return const Key('connections');
-    case chapterGameId:
-      return const Key('chapter');
-    case whoSaidItGameId:
-      return const Key('who-said-it');
-    case nameThatBookGameId:
-      return const Key('name-that-book');
-    default:
-      return const Key('start-over');
-  }
-}
-
-Key _summaryKey(String id) {
-  switch (id) {
-    case whoAmIGameId:
-      return const Key('who-summary');
-    case verseScrambleGameId:
-      return const Key('scramble-summary');
-    case findTheEvidenceGameId:
-      return const Key('evidence-summary');
-    case connectionsGameId:
-      return const Key('connections-summary');
-    case chapterGameId:
-      return const Key('chapter-summary');
-    case whoSaidItGameId:
-      return const Key('who-said-summary');
-    case nameThatBookGameId:
-      return const Key('book-summary');
-    default:
-      return const Key('round-summary');
-  }
-}
-
-class _CategoryBar extends StatelessWidget {
-  const _CategoryBar({
-    required this.selected,
-    required this.categories,
-    required this.onSelected,
-  });
-
-  final String selected;
-  final List<GameCategory> categories;
-  final ValueChanged<String> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final chips = <Widget>[
-      _chip(allGamesCategory, 'All'),
-      for (final category in categories) _chip(category.id, category.title),
-    ];
-    return SingleChildScrollView(
-      key: const Key('category-bar'),
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (var index = 0; index < chips.length; index++) ...[
-            if (index > 0) const SizedBox(width: 8),
-            chips[index],
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _chip(String id, String label) {
-    final chosen = id == selected;
-    return ChoiceChip(
-      key: Key('category-$id'),
-      label: Text(label),
-      selected: chosen,
-      showCheckmark: false,
-      onSelected: (_) => onSelected(id),
-      selectedColor: BibleColors.primary,
-      backgroundColor: BibleColors.surface,
-      labelStyle: TextStyle(
-        color: chosen ? BibleColors.surface : BibleColors.ink,
-        fontWeight: FontWeight.w700,
-        fontSize: 14,
-      ),
-      side: BorderSide(color: chosen ? BibleColors.primary : BibleColors.border),
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.padded,
-    );
-  }
-}
-
 class _OfflineLine extends StatelessWidget {
   const _OfflineLine();
 
@@ -830,7 +773,10 @@ class _OfflineLine extends StatelessWidget {
         Expanded(
           child: Text(
             'On this device',
-            style: TextStyle(color: BibleColors.primary, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              color: BibleColors.primary,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],

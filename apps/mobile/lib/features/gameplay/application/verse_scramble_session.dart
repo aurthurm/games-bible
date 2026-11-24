@@ -45,6 +45,7 @@ class ScrambleRound {
     required this.correct,
     required this.xpGranted,
     required this.duplicate,
+    this.hintUsed = false,
   });
 
   final String questionId;
@@ -52,6 +53,7 @@ class ScrambleRound {
   final bool correct;
   final int xpGranted;
   final bool duplicate;
+  final bool hintUsed;
 
   Map<String, Object?> toJson() => {
     'questionId': questionId,
@@ -59,6 +61,7 @@ class ScrambleRound {
     'correct': correct,
     'xpGranted': xpGranted,
     'duplicate': duplicate,
+    'hintUsed': hintUsed,
   };
 
   factory ScrambleRound.fromJson(Map<String, Object?> json) {
@@ -68,6 +71,7 @@ class ScrambleRound {
       correct: json['correct'] as bool,
       xpGranted: json['xpGranted'] as int,
       duplicate: json['duplicate'] as bool,
+      hintUsed: json['hintUsed'] as bool? ?? false,
     );
   }
 }
@@ -85,6 +89,7 @@ class ScrambleState {
     required this.pending,
     required this.sessionXp,
     required this.rounds,
+    this.book,
   });
 
   factory ScrambleState.idle() {
@@ -114,6 +119,7 @@ class ScrambleState {
   final ScrambleOutcome? pending;
   final int sessionXp;
   final List<ScrambleRound> rounds;
+  final String? book;
 
   ScrambleVerse? get current {
     if (phase != ScramblePhase.playing || index < 0 || index >= verses.length) return null;
@@ -132,6 +138,7 @@ class ScrambleState {
     Object? pending = _keep,
     int? sessionXp,
     List<ScrambleRound>? rounds,
+    String? book,
   }) {
     return ScrambleState(
       phase: phase ?? this.phase,
@@ -145,6 +152,7 @@ class ScrambleState {
       pending: pending == _keep ? this.pending : pending as ScrambleOutcome?,
       sessionXp: sessionXp ?? this.sessionXp,
       rounds: rounds ?? this.rounds,
+      book: book ?? this.book,
     );
   }
 
@@ -160,6 +168,7 @@ class ScrambleState {
     'pending': pending?.toJson(),
     'sessionXp': sessionXp,
     'rounds': [for (final round in rounds) round.toJson()],
+    'book': book,
   };
 
   static ScrambleState? fromJson(VerseScramblePack pack, Map<String, Object?> json) {
@@ -186,6 +195,7 @@ class ScrambleState {
         for (final round in json['rounds'] as List<Object?>)
           ScrambleRound.fromJson(round as Map<String, Object?>),
       ],
+      book: json['book'] as String?,
     );
   }
 }
@@ -200,17 +210,32 @@ class VerseScrambleSession {
   ScrambleState state = ScrambleState.idle();
   bool retainCheckpoint = true;
 
-  Future<void> startNew() async {
+  Future<void> startNew({String? book}) async {
     retainCheckpoint = true;
     final seed = await store.takeNamedSeed(verseScrambleGameId);
-    final verses = scrambleSessionForSeed(pack, seed);
-    state = _fresh(seed: seed, verses: verses, sessionXp: 0, rounds: const []);
+    final verses = scrambleSessionForSeed(pack, seed, book: book);
+    state = _fresh(seed: seed, verses: verses, sessionXp: 0, rounds: const [], book: book);
     await _persist();
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final verses = <ScrambleVerse>[];
+    for (final id in questionIds) {
+      final verse = pack.tryById(id);
+      if (verse == null || verse.withdrawn) continue;
+      verses.add(verse);
+    }
+    if (verses.isEmpty) return false;
+    retainCheckpoint = true;
+    final seed = await store.takeNamedSeed('$verseScrambleGameId-review');
+    state = _fresh(seed: seed, verses: verses, sessionXp: 0, rounds: const [], book: book);
+    await _persist();
+    return true;
   }
 
   void beginPlaylist(ScrambleVerse verse, {required int seed}) {
     retainCheckpoint = false;
-    state = _fresh(seed: seed, verses: [verse], sessionXp: 0, rounds: const []);
+    state = _fresh(seed: seed, verses: [verse], sessionXp: 0, rounds: const [], book: null);
   }
 
   Future<bool> resume() async {
@@ -274,6 +299,12 @@ class VerseScrambleSession {
       seed: state.seed,
       mode: 'verse-scramble',
     );
+    await store.recordAttempt(
+      questionId: verse.id,
+      gameId: verseScrambleGameId,
+      correct: correct,
+      hintUsed: state.hintUsed,
+    );
     await store.recordPlay(gameId: verseScrambleGameId, xp: decision.granted);
     state = state.copyWith(
       pending: ScrambleOutcome(
@@ -300,6 +331,7 @@ class VerseScrambleSession {
         correct: pending.correct,
         xpGranted: pending.xpGranted,
         duplicate: pending.duplicate,
+        hintUsed: state.hintUsed,
       ),
     ];
     final next = state.index + 1;
@@ -318,6 +350,7 @@ class VerseScrambleSession {
         index: next,
         sessionXp: state.sessionXp,
         rounds: rounds,
+        book: state.book,
       );
     }
     await _persist();
@@ -331,6 +364,7 @@ class VerseScrambleSession {
     int index = 0,
     required int sessionXp,
     required List<ScrambleRound> rounds,
+    String? book,
   }) {
     final verse = verses[index];
     return ScrambleState(
@@ -345,6 +379,7 @@ class VerseScrambleSession {
       pending: null,
       sessionXp: sessionXp,
       rounds: rounds,
+      book: book,
     );
   }
 
@@ -367,10 +402,17 @@ class VerseScrambleController extends Notifier<ScrambleState> {
   @override
   ScrambleState build() => ScrambleState.idle();
 
-  Future<void> startNew() async {
-    await _live.startNew();
+  Future<void> startNew({String? book}) async {
+    await _live.startNew(book: book);
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final started = await _live.startReview(questionIds, book: book);
+    state = _live.state;
+    if (started) ref.invalidate(homeSnapshotProvider);
+    return started;
   }
 
   void beginPlaylist(ScrambleVerse verse, {required int seed}) {

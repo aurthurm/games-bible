@@ -28,6 +28,7 @@ BOOK_IDS = {
     "Jonah": "JON",
     "Matthew": "MAT",
     "Luke": "LUK",
+    "John": "JHN",
     "Acts": "ACT",
 }
 
@@ -59,6 +60,7 @@ def item(
     clues: list[dict],
     withdrawn: bool = False,
     withdrawn_reason: str | None = None,
+    teaching: str | None = None,
 ) -> dict:
     blocked = [identity, *aliases]
     for entry in clues:
@@ -67,16 +69,24 @@ def item(
                 raise SystemExit(f"{item_id} clue leaks {name!r}: {entry['text']}")
     if len(clues) != 5:
         raise SystemExit(f"{item_id} needs 5 clues")
-    return {
+    line = (teaching or "").strip()
+    if withdrawn:
+        line = ""
+    elif not line:
+        raise SystemExit(f"{item_id} needs a teaching line")
+    built = {
         "id": item_id,
         "identity": identity,
         "aliases": aliases,
         "rejected": rejected,
         "disambiguation": disambiguation,
         "clues": clues,
-        "withdrawn": withdrawn,
-        "withdrawnReason": withdrawn_reason,
     }
+    if line:
+        built["teaching"] = line
+    built["withdrawn"] = withdrawn
+    built["withdrawnReason"] = withdrawn_reason
+    return built
 
 
 def build() -> dict:
@@ -96,6 +106,7 @@ def build() -> dict:
                 clue(verses, "Genesis", 41, 41, "Pharaoh set him over all the land of Egypt."),
                 clue(verses, "Genesis", 45, 4, "He told his brothers that he was the one they had sold into Egypt."),
             ],
+            teaching="These verses follow Joseph from the coat of many colours his father gave him to Pharaoh setting him over Egypt, and to Joseph telling his brothers they sold him there.",
         ),
         item(
             verses,
@@ -111,6 +122,7 @@ def build() -> dict:
                 clue(verses, "Exodus", 3, 10, "God sent him to Pharaoh to bring the children of Israel out of Egypt."),
                 clue(verses, "Exodus", 14, 21, "He stretched out his hand over the sea, and the waters were divided."),
             ],
+            teaching="These verses name Moses as the child drawn out of the water and the one God sent to Pharaoh, who stretched out his hand over the sea.",
         ),
         item(
             verses,
@@ -126,6 +138,7 @@ def build() -> dict:
                 clue(verses, "1 Samuel", 17, 50, "He defeated that Philistine with a sling and a stone, and there was no sword in his hand."),
                 clue(verses, "2 Samuel", 5, 3, "At Hebron the elders anointed him king over Israel."),
             ],
+            teaching="These verses follow David, Jesse's youngest son, from keeping the sheep to the stone that struck the Philistine and the day he was anointed king over Israel.",
         ),
         item(
             verses,
@@ -141,6 +154,7 @@ def build() -> dict:
                 clue(verses, "Ruth", 1, 16, "She told Naomi that Naomi's people would be her people, and Naomi's God her God."),
                 clue(verses, "Ruth", 4, 13, "Boaz took her as his wife, and she bore a son."),
             ],
+            teaching="These verses follow Ruth the Moabitess as she stays with Naomi, asks a near kinsman to spread his skirt over her, and bears Boaz a son.",
         ),
         item(
             verses,
@@ -156,6 +170,7 @@ def build() -> dict:
                 clue(verses, "Luke", 1, 27, "She was a virgin espoused to a man of the house of David."),
                 clue(verses, "Matthew", 1, 16, "A genealogy says Jesus, who is called Christ, was born of her."),
             ],
+            teaching="These verses say Mary, a virgin espoused to Joseph, was told she would bring forth a son named Jesus, and that her firstborn was laid in a manger.",
         ),
         item(
             verses,
@@ -171,6 +186,7 @@ def build() -> dict:
                 clue(verses, "Acts", 22, 3, "He said he was a Jew, born in Tarsus, and brought up at the feet of Gamaliel."),
                 clue(verses, "Acts", 13, 9, "One sentence in the account gives him two names."),
             ],
+            teaching="These verses follow Saul, also called Paul, from the light near Damascus and the voice that asked why he was persecuting the speaker, to the sentence that gives him both names.",
         ),
         item(
             verses,
@@ -190,6 +206,9 @@ def build() -> dict:
             ],
         ),
     ]
+    from john_gospel import who_am_i_items  # noqa: E402
+
+    items.extend(who_am_i_items(verses))
     return {
         "packId": "who-am-i-starter",
         "revision": 1,

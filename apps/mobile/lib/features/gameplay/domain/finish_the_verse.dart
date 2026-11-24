@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../../home/book_choice.dart';
+import 'pack_note.dart';
+
 /// Local practice rules for Finish the Verse.
 ///
 /// A correct answer without a hint scores 100 practice XP. A correct answer
@@ -48,6 +51,8 @@ class VerseQuestion {
     required this.blanks,
     required this.withdrawn,
     this.withdrawnReason,
+    this.book,
+    this.teaching,
   });
 
   final String id;
@@ -58,6 +63,8 @@ class VerseQuestion {
   final List<Blank> blanks;
   final bool withdrawn;
   final String? withdrawnReason;
+  final String? book;
+  final String? teaching;
 }
 
 class FinishTheVersePack {
@@ -287,8 +294,11 @@ List<VerseSpan> presentVerse({
   return spans;
 }
 
-List<VerseQuestion> sessionForSeed(FinishTheVersePack pack, int seed) {
-  final active = pack.items.where((item) => !item.withdrawn).toList();
+List<VerseQuestion> sessionForSeed(FinishTheVersePack pack, int seed, {String? book}) {
+  final active = [
+    for (final item in pack.items)
+      if (!item.withdrawn && inChosenBook(item.book, book)) item,
+  ];
   List<VerseQuestion> ofKind(PromptKind kind) {
     return active.where((item) => item.kind == kind).toList();
   }
@@ -297,7 +307,17 @@ List<VerseQuestion> sessionForSeed(FinishTheVersePack pack, int seed) {
   final multiples = ofKind(PromptKind.selectMultiple);
   final typed = ofKind(PromptKind.typedRecall);
   if (selects.length < 2 || multiples.length < 2 || typed.length < 2) {
-    throw StateError('Pack needs two active items of each Finish the Verse kind');
+    if (book == null || book.isEmpty) {
+      throw StateError('Pack needs two active items of each Finish the Verse kind');
+    }
+    if (active.length < minItemsInBook) {
+      throw StateError('This book needs at least $minItemsInBook Finish the Verse items');
+    }
+    final count = active.length < 6 ? active.length : 6;
+    final start = seed.abs() % active.length;
+    return [
+      for (var offset = 0; offset < count; offset++) active[(start + offset) % active.length],
+    ];
   }
   final start = seed.abs() % selects.length;
   VerseQuestion at(List<VerseQuestion> items, int offset) {
@@ -357,6 +377,8 @@ VerseQuestion _question(Map<String, Object?> json) {
     blanks: blanks,
     withdrawn: withdrawn,
     withdrawnReason: reason,
+    book: readPackBook(json),
+    teaching: readPackTeaching(json),
   );
 }
 

@@ -30,6 +30,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('play-now')));
     await tester.tap(find.byKey(const Key('play-now')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'play-now');
     debugPrint('SHOT finish');
     await tester.pump(const Duration(milliseconds: 400));
     await _answerFinish(tester, verse);
@@ -42,6 +43,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('resume')));
     await tester.tap(find.byKey(const Key('resume')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'resume');
     expect(find.text(verse.reference), findsOneWidget);
     await tester.tap(find.byKey(const Key('pause')));
     await tester.pumpAndSettle();
@@ -51,9 +53,13 @@ void main() {
     await reveal(tester, find.byKey(const Key('who-am-i')));
     await tester.tap(find.byKey(const Key('who-am-i')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'who-am-i');
     debugPrint('SHOT who-clue');
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.enterText(find.byKey(const Key('guess-field')), person.identity);
+    await tester.enterText(
+      find.byKey(const Key('guess-field')),
+      person.identity,
+    );
     await tester.tap(find.byKey(const Key('submit-guess')));
     await tester.pumpAndSettle();
     expect(find.text('Correct'), findsOneWidget);
@@ -62,6 +68,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('who-resume')));
     await tester.tap(find.byKey(const Key('who-resume')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'who-resume');
     expect(find.text(person.identity), findsWidgets);
     await tester.tap(find.byKey(const Key('who-pause')));
     await tester.pumpAndSettle();
@@ -71,6 +78,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('verse-scramble')));
     await tester.tap(find.byKey(const Key('verse-scramble')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'verse-scramble');
     debugPrint('SHOT scramble');
     await tester.pump(const Duration(milliseconds: 400));
     for (final token in scrambled.tokens) {
@@ -87,6 +95,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('scramble-resume')));
     await tester.tap(find.byKey(const Key('scramble-resume')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'scramble-resume');
     expect(find.text(scrambled.reference), findsOneWidget);
     await tester.tap(find.byKey(const Key('scramble-pause')));
     await tester.pumpAndSettle();
@@ -96,6 +105,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('find-the-evidence')));
     await tester.tap(find.byKey(const Key('find-the-evidence')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'find-the-evidence');
     debugPrint('SHOT evidence');
     await tester.pump(const Duration(milliseconds: 400));
     final passage = find.byKey(Key('passage-${claim.correctPassageId}'));
@@ -105,12 +115,16 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('submit-evidence')));
     await tester.tap(find.byKey(const Key('submit-evidence')));
     await tester.pumpAndSettle();
-    expect(find.text('Supporting words: ${claim.correct.span}'), findsOneWidget);
+    expect(
+      find.text('Supporting words: ${claim.correct.span}'),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('evidence-pause')));
     await tester.pumpAndSettle();
     await reveal(tester, find.byKey(const Key('evidence-resume')));
     await tester.tap(find.byKey(const Key('evidence-resume')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'evidence-resume');
     expect(find.text(claim.claim), findsOneWidget);
     await tester.tap(find.byKey(const Key('evidence-pause')));
     await tester.pumpAndSettle();
@@ -127,6 +141,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('daily-five')));
     await tester.tap(find.byKey(const Key('daily-five')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'daily-five');
     debugPrint('SHOT daily');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.textContaining('not for sale'), findsOneWidget);
@@ -150,7 +165,10 @@ void main() {
 
 Future<void> _answerFinish(WidgetTester tester, VerseQuestion question) async {
   if (question.kind == PromptKind.typedRecall) {
-    await tester.enterText(find.byKey(const Key('typed-answer')), question.blanks.single.answer);
+    await tester.enterText(
+      find.byKey(const Key('typed-answer')),
+      question.blanks.single.answer,
+    );
   } else {
     for (final blank in question.blanks) {
       final option = find.byKey(Key('option-${blank.index}-${blank.answer}'));

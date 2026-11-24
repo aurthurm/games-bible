@@ -25,7 +25,9 @@ void main() {
     File('assets/packs/verse_scramble_v1.json').readAsStringSync(),
   );
 
-  testWidgets('a guest orders the tiles and then reads the verse', (tester) async {
+  testWidgets('a guest orders the tiles and then reads the verse', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -47,9 +49,8 @@ void main() {
 
     final verse = scrambleSessionForSeed(scramblePack, 1).first;
     expect(find.text(verse.text), findsNothing);
-    await reveal(tester, find.byKey(const Key('verse-scramble')));
-    await tester.tap(find.byKey(const Key('verse-scramble')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'verse-scramble');
+    await chooseAll(tester);
     expect(find.text(verse.text), findsNothing);
 
     for (final token in verse.tokens) {

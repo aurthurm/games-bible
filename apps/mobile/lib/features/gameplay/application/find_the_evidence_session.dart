@@ -49,6 +49,8 @@ class EvidenceRound {
     required this.correct,
     required this.xpGranted,
     required this.duplicate,
+    this.hintUsed = false,
+    this.reference = '',
   });
 
   final String questionId;
@@ -56,6 +58,10 @@ class EvidenceRound {
   final bool correct;
   final int xpGranted;
   final bool duplicate;
+  final bool hintUsed;
+  final String reference;
+
+  String get verse => reference.isEmpty ? claim : reference;
 
   Map<String, Object?> toJson() => {
     'questionId': questionId,
@@ -63,6 +69,8 @@ class EvidenceRound {
     'correct': correct,
     'xpGranted': xpGranted,
     'duplicate': duplicate,
+    'hintUsed': hintUsed,
+    'reference': reference,
   };
 
   factory EvidenceRound.fromJson(Map<String, Object?> json) {
@@ -72,6 +80,8 @@ class EvidenceRound {
       correct: json['correct'] as bool,
       xpGranted: json['xpGranted'] as int,
       duplicate: json['duplicate'] as bool,
+      hintUsed: json['hintUsed'] as bool? ?? false,
+      reference: json['reference'] as String? ?? '',
     );
   }
 }
@@ -87,6 +97,7 @@ class EvidenceState {
     required this.pending,
     required this.sessionXp,
     required this.rounds,
+    this.book,
   });
 
   factory EvidenceState.idle() {
@@ -112,6 +123,7 @@ class EvidenceState {
   final EvidenceOutcome? pending;
   final int sessionXp;
   final List<EvidenceRound> rounds;
+  final String? book;
 
   EvidenceItem? get current {
     if (phase != EvidencePhase.playing || index < 0 || index >= items.length) return null;
@@ -128,6 +140,7 @@ class EvidenceState {
     Object? pending = _keep,
     int? sessionXp,
     List<EvidenceRound>? rounds,
+    String? book,
   }) {
     return EvidenceState(
       phase: phase ?? this.phase,
@@ -141,6 +154,7 @@ class EvidenceState {
       pending: pending == _keep ? this.pending : pending as EvidenceOutcome?,
       sessionXp: sessionXp ?? this.sessionXp,
       rounds: rounds ?? this.rounds,
+      book: book ?? this.book,
     );
   }
 
@@ -154,6 +168,7 @@ class EvidenceState {
     'pending': pending?.toJson(),
     'sessionXp': sessionXp,
     'rounds': [for (final round in rounds) round.toJson()],
+    'book': book,
   };
 
   static EvidenceState? fromJson(FindTheEvidencePack pack, Map<String, Object?> json) {
@@ -178,6 +193,7 @@ class EvidenceState {
         for (final round in json['rounds'] as List<Object?>)
           EvidenceRound.fromJson(round as Map<String, Object?>),
       ],
+      book: json['book'] as String?,
     );
   }
 }
@@ -192,21 +208,48 @@ class FindTheEvidenceSession {
   EvidenceState state = EvidenceState.idle();
   bool retainCheckpoint = true;
 
-  Future<void> startNew() async {
+  Future<void> startNew({String? book}) async {
     retainCheckpoint = true;
     final seed = await store.takeNamedSeed(findTheEvidenceGameId);
     state = EvidenceState(
       phase: EvidencePhase.playing,
       seed: seed,
-      items: evidenceSessionForSeed(pack, seed),
+      items: evidenceSessionForSeed(pack, seed, book: book),
       index: 0,
       selectedPassageId: null,
       notice: null,
       pending: null,
       sessionXp: 0,
       rounds: const [],
+      book: book,
     );
     await _persist();
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final items = <EvidenceItem>[];
+    for (final id in questionIds) {
+      final item = pack.tryById(id);
+      if (item == null || item.withdrawn) continue;
+      items.add(item);
+    }
+    if (items.isEmpty) return false;
+    retainCheckpoint = true;
+    final seed = await store.takeNamedSeed('$findTheEvidenceGameId-review');
+    state = EvidenceState(
+      phase: EvidencePhase.playing,
+      seed: seed,
+      items: items,
+      index: 0,
+      selectedPassageId: null,
+      notice: null,
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+      book: book,
+    );
+    await _persist();
+    return true;
   }
 
   void beginPlaylist(EvidenceItem item, {required int seed}) {
@@ -260,6 +303,12 @@ class FindTheEvidenceSession {
       seed: state.seed,
       mode: 'find-the-evidence',
     );
+    await store.recordAttempt(
+      questionId: item.id,
+      gameId: findTheEvidenceGameId,
+      correct: correct,
+      hintUsed: false,
+    );
     await store.recordPlay(gameId: findTheEvidenceGameId, xp: decision.granted);
     state = state.copyWith(
       pending: EvidenceOutcome(
@@ -287,6 +336,8 @@ class FindTheEvidenceSession {
         correct: pending.correct,
         xpGranted: pending.xpGranted,
         duplicate: pending.duplicate,
+        hintUsed: false,
+        reference: item.correct.reference,
       ),
     ];
     final next = state.index + 1;
@@ -323,10 +374,17 @@ class FindTheEvidenceController extends Notifier<EvidenceState> {
   @override
   EvidenceState build() => EvidenceState.idle();
 
-  Future<void> startNew() async {
-    await _live.startNew();
+  Future<void> startNew({String? book}) async {
+    await _live.startNew(book: book);
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final started = await _live.startReview(questionIds, book: book);
+    state = _live.state;
+    if (started) ref.invalidate(homeSnapshotProvider);
+    return started;
   }
 
   void beginPlaylist(EvidenceItem item, {required int seed}) {

@@ -46,13 +46,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Play now'), findsOneWidget);
+    expect(find.byKey(const Key('play-now')), findsOneWidget);
     expect(find.text('Step 1 of 5 · Finish the Verse'), findsOneWidget);
     await reveal(tester, find.textContaining('Public release is off'));
     expect(find.textContaining('Public release is off'), findsOneWidget);
-    await reveal(tester, find.byKey(const Key('play-now')));
-    await tester.tap(find.byKey(const Key('play-now')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'play-now');
+    await chooseAll(tester);
 
     expect(find.byKey(const Key('reference')), findsOneWidget);
     expect(find.text('Genesis 1:1'), findsOneWidget);
@@ -67,7 +66,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Correct'), findsOneWidget);
     expect(find.byKey(const Key('verse-reveal')), findsOneWidget);
-    expect(find.textContaining('In the beginning God created the heaven and the earth.'), findsWidgets);
+    expect(
+      find.textContaining(
+        'In the beginning God created the heaven and the earth.',
+      ),
+      findsWidgets,
+    );
 
     await tester.tap(find.byKey(const Key('continue')));
     await tester.pumpAndSettle();
@@ -77,9 +81,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('resume')), findsOneWidget);
 
-    await reveal(tester, find.byKey(const Key('resume')));
-    await tester.tap(find.byKey(const Key('resume')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'resume');
     expect(find.text('Philippians 4:13'), findsOneWidget);
     expect(await store.totalXp(), 100);
   });
@@ -90,7 +92,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() => tester.platformDispatcher.clearTextScaleFactorTestValue());
+    addTearDown(
+      () => tester.platformDispatcher.clearTextScaleFactorTestValue(),
+    );
 
     await tester.pumpWidget(
       ProviderScope(

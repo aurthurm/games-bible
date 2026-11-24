@@ -17,6 +17,7 @@ void main() {
     expect(pack.rightsStatus, 'unresolved-not-for-public-distribution');
     expect(pack.xpCorrect, evidenceXpCorrect);
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);
+    expect(pack.items.where((item) => !item.withdrawn).every((item) => item.book != null), isTrue);
   });
 
   test('each active span is unique to the correct passage', () {
@@ -64,6 +65,12 @@ void main() {
     expect(session.state.pending!.correct, isFalse);
     expect(session.state.pending!.xpGranted, 0);
     expect(await store.totalXp(), 0);
+    final attempts = await store.attempts();
+    expect(attempts.single.questionId, item.id);
+    expect(attempts.single.gameId, findTheEvidenceGameId);
+    expect(attempts.single.correct, isFalse);
+    expect(attempts.single.hintUsed, isFalse);
+    expect(await store.cleanRecallCount(), 0);
   });
 
   test('the supporting passage scores 100, and a second success adds nothing', () async {
@@ -104,6 +111,10 @@ void main() {
     retry.select(retry.state.current!.correctPassageId);
     await retry.submit();
     expect(retry.state.pending!.xpGranted, 100);
+    final attempts = await store.attempts();
+    expect(attempts.map((attempt) => attempt.correct), [false, true]);
+    expect(attempts.every((attempt) => attempt.questionId == itemId && !attempt.hintUsed), isTrue);
+    expect(await store.cleanRecallCount(), 1);
   });
 
   test('resume keeps the selected passage', () async {

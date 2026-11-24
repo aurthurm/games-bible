@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../../home/book_choice.dart';
+import 'pack_note.dart';
+
 /// Verse Scramble practice scoring.
 ///
 /// Tiles keep the source case and punctuation. Repeated words are separate
@@ -32,6 +35,8 @@ class ScrambleVerse {
     required this.tokens,
     required this.withdrawn,
     this.withdrawnReason,
+    this.book,
+    this.teaching,
   });
 
   final String id;
@@ -42,6 +47,8 @@ class ScrambleVerse {
   final List<ScrambleToken> tokens;
   final bool withdrawn;
   final String? withdrawnReason;
+  final String? book;
+  final String? teaching;
 }
 
 class VerseScramblePack {
@@ -170,8 +177,11 @@ List<String> hintedPlacement({
   return next;
 }
 
-List<ScrambleVerse> scrambleSessionForSeed(VerseScramblePack pack, int seed) {
-  final active = pack.items.where((item) => !item.withdrawn).toList();
+List<ScrambleVerse> scrambleSessionForSeed(VerseScramblePack pack, int seed, {String? book}) {
+  final active = [
+    for (final item in pack.items)
+      if (!item.withdrawn && inChosenBook(item.book, book)) item,
+  ];
   if (active.length < scrambleRoundSize) {
     throw StateError('Verse Scramble needs at least $scrambleRoundSize active verses');
   }
@@ -232,6 +242,8 @@ ScrambleVerse _verse(Map<String, Object?> json) {
     tokens: tokens,
     withdrawn: withdrawn,
     withdrawnReason: reason,
+    book: readPackBook(json),
+    teaching: readPackTeaching(json),
   );
 }
 

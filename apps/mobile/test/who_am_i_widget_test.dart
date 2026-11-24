@@ -21,7 +21,9 @@ void main() {
     File('assets/packs/who_am_i_v1.json').readAsStringSync(),
   );
 
-  testWidgets('a guest names the person and then reads the verse', (tester) async {
+  testWidgets('a guest names the person and then reads the verse', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -42,15 +44,17 @@ void main() {
 
     final person = whoSessionForSeed(whoPack, 1).first;
     expect(find.text(person.identity), findsNothing);
-    await reveal(tester, find.byKey(const Key('who-am-i')));
-    await tester.tap(find.byKey(const Key('who-am-i')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'who-am-i');
+    await chooseAll(tester);
 
     expect(find.text(person.clues.first.text), findsOneWidget);
     expect(find.text(person.identity), findsNothing);
     expect(find.text(person.clues.first.evidence), findsNothing);
 
-    await tester.enterText(find.byKey(const Key('guess-field')), person.identity);
+    await tester.enterText(
+      find.byKey(const Key('guess-field')),
+      person.identity,
+    );
     await tester.tap(find.byKey(const Key('submit-guess')));
     await tester.pumpAndSettle();
 

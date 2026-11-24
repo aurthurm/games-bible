@@ -84,6 +84,7 @@
           "evidence": "And Joseph said unto his brethren, Come near to me, I pray you. And they came near. And he said, I [am] Joseph your brother, whom ye sold into Egypt."
         }
       ],
+      "teaching": "These verses follow Joseph from the coat of many colours his father gave him to Pharaoh setting him over Egypt, and to Joseph telling his brothers they sold him there.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -142,6 +143,7 @@
           "evidence": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided."
         }
       ],
+      "teaching": "These verses name Moses as the child drawn out of the water and the one God sent to Pharaoh, who stretched out his hand over the sea.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -201,6 +203,7 @@
           "evidence": "So all the elders of Israel came to the king to Hebron; and king David made a league with them in Hebron before the LORD: and they anointed David king over Israel."
         }
       ],
+      "teaching": "These verses follow David, Jesse's youngest son, from keeping the sheep to the stone that struck the Philistine and the day he was anointed king over Israel.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -263,6 +266,7 @@
           "evidence": "So Boaz took Ruth, and she was his wife: and when he went in unto her, the LORD gave her conception, and she bare a son."
         }
       ],
+      "teaching": "These verses follow Ruth the Moabitess as she stays with Naomi, asks a near kinsman to spread his skirt over her, and bears Boaz a son.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -324,6 +328,7 @@
           "evidence": "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ."
         }
       ],
+      "teaching": "These verses say Mary, a virgin espoused to Joseph, was told she would bring forth a son named Jesus, and that her firstborn was laid in a manger.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -386,6 +391,7 @@
           "evidence": "Then Saul, (who also [is called] Paul,) filled with the Holy Ghost, set his eyes on him,"
         }
       ],
+      "teaching": "These verses follow Saul, also called Paul, from the light near Damascus and the voice that asked why he was persecuting the speaker, to the sentence that gives him both names.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -446,6 +452,785 @@
       ],
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication so an unpublished identity is never dealt in this practice set."
+    },
+    {
+      "id": "who-jhn-nicodemus",
+      "identity": "Nicodemus",
+      "aliases": [],
+      "rejected": [
+        "Joseph of Arimathaea",
+        "Caiaphas"
+      ],
+      "disambiguation": "Nicodemus, a Pharisee and a ruler of the Jews. He came to Jesus by night and later brought spices for the burial. Not Joseph of Arimathaea.",
+      "clues": [
+        {
+          "text": "He was a man of the Pharisees and a ruler of the Jews.",
+          "reference": "John 3:1",
+          "book": "John",
+          "chapter": 3,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JHN.3.1",
+          "evidence": "There was a man of the Pharisees, named Nicodemus, a ruler of the Jews:"
+        },
+        {
+          "text": "He came to Jesus by night and said that Jesus was a teacher come from God.",
+          "reference": "John 3:2",
+          "book": "John",
+          "chapter": 3,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.3.2",
+          "evidence": "The same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God: for no man can do these miracles that thou doest, except God be with him."
+        },
+        {
+          "text": "He asked how a man could be born when he is old, and whether he could enter his mother's womb a second time.",
+          "reference": "John 3:4",
+          "book": "John",
+          "chapter": 3,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:JHN.3.4",
+          "evidence": "Nicodemus saith unto him, How can a man be born when he is old? can he enter the second time into his mother’s womb, and be born?"
+        },
+        {
+          "text": "He asked whether the law judges a man before it hears him and knows what he does.",
+          "reference": "John 7:51",
+          "book": "John",
+          "chapter": 7,
+          "verse": 51,
+          "verseId": "kjv-pce-source-v1:JHN.7.51",
+          "evidence": "Doth our law judge [any] man, before it hear him, and know what he doeth?"
+        },
+        {
+          "text": "He brought a mixture of myrrh and aloes, about a hundred pounds, when Jesus was buried.",
+          "reference": "John 19:39",
+          "book": "John",
+          "chapter": 19,
+          "verse": 39,
+          "verseId": "kjv-pce-source-v1:JHN.19.39",
+          "evidence": "And there came also Nicodemus, which at the first came to Jesus by night, and brought a mixture of myrrh and aloes, about an hundred pound [weight]."
+        }
+      ],
+      "teaching": "John names Nicodemus, a Pharisee and a ruler of the Jews, who came to Jesus by night and later brought a mixture of myrrh and aloes.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-woman-of-samaria",
+      "identity": "The woman of Samaria",
+      "aliases": [
+        "Samaritan woman"
+      ],
+      "rejected": [
+        "Mary of Bethany",
+        "Mary Magdalene"
+      ],
+      "disambiguation": "The woman of Samaria who spoke with Jesus at the well. The chapter does not give her a personal name.",
+      "clues": [
+        {
+          "text": "She came to draw water, and Jesus asked her for a drink.",
+          "reference": "John 4:7",
+          "book": "John",
+          "chapter": 4,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JHN.4.7",
+          "evidence": "There cometh a woman of Samaria to draw water: Jesus saith unto her, Give me to drink."
+        },
+        {
+          "text": "She was told that if she had known the gift of God and had asked, she would have been given living water.",
+          "reference": "John 4:10",
+          "book": "John",
+          "chapter": 4,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:JHN.4.10",
+          "evidence": "Jesus answered and said unto her, If thou knewest the gift of God, and who it is that saith to thee, Give me to drink; thou wouldest have asked of him, and he would have given thee living water."
+        },
+        {
+          "text": "She was told she had had five husbands, and that the man she now had was not her husband.",
+          "reference": "John 4:18",
+          "book": "John",
+          "chapter": 4,
+          "verse": 18,
+          "verseId": "kjv-pce-source-v1:JHN.4.18",
+          "evidence": "For thou hast had five husbands; and he whom thou now hast is not thy husband: in that saidst thou truly."
+        },
+        {
+          "text": "She said she perceived that the one speaking to her was a prophet.",
+          "reference": "John 4:19",
+          "book": "John",
+          "chapter": 4,
+          "verse": 19,
+          "verseId": "kjv-pce-source-v1:JHN.4.19",
+          "evidence": "The woman saith unto him, Sir, I perceive that thou art a prophet."
+        },
+        {
+          "text": "She called the city to come see a man who had told her all things she ever did, and she asked if he could be the Christ.",
+          "reference": "John 4:29",
+          "book": "John",
+          "chapter": 4,
+          "verse": 29,
+          "verseId": "kjv-pce-source-v1:JHN.4.29",
+          "evidence": "Come, see a man, which told me all things that ever I did: is not this the Christ?"
+        }
+      ],
+      "teaching": "John tells of a woman of Samaria who came to draw water, was told she had had five husbands, and said to come see a man who told her all things she ever did.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "Samaria",
+        "Samaritan"
+      ]
+    },
+    {
+      "id": "who-jhn-man-born-blind",
+      "identity": "The man born blind",
+      "aliases": [],
+      "rejected": [
+        "Lazarus",
+        "Bartimaeus"
+      ],
+      "disambiguation": "The man born blind in Jerusalem. Jesus sent him to wash in the pool of Siloam. He is not Lazarus.",
+      "clues": [
+        {
+          "text": "As Jesus passed by, he saw a man who was blind from birth.",
+          "reference": "John 9:1",
+          "book": "John",
+          "chapter": 9,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JHN.9.1",
+          "evidence": "And as [Jesus] passed by, he saw a man which was blind from [his] birth."
+        },
+        {
+          "text": "The disciples asked whether this man or his parents had sinned.",
+          "reference": "John 9:2",
+          "book": "John",
+          "chapter": 9,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.9.2",
+          "evidence": "And his disciples asked him, saying, Master, who did sin, this man, or his parents, that he was born blind?"
+        },
+        {
+          "text": "Jesus spat on the ground, made clay of the spittle, and anointed the man's eyes.",
+          "reference": "John 9:6",
+          "book": "John",
+          "chapter": 9,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:JHN.9.6",
+          "evidence": "When he had thus spoken, he spat on the ground, and made clay of the spittle, and he anointed the eyes of the blind man with the clay,"
+        },
+        {
+          "text": "He was sent to wash in the pool of Siloam, and he came back seeing.",
+          "reference": "John 9:7",
+          "book": "John",
+          "chapter": 9,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JHN.9.7",
+          "evidence": "And said unto him, Go, wash in the pool of Siloam, (which is by interpretation, Sent.) He went his way therefore, and washed, and came seeing."
+        },
+        {
+          "text": "He said he did not know whether the man was a sinner, but that he had been blind and now he could see.",
+          "reference": "John 9:25",
+          "book": "John",
+          "chapter": 9,
+          "verse": 25,
+          "verseId": "kjv-pce-source-v1:JHN.9.25",
+          "evidence": "He answered and said, Whether he be a sinner [or no], I know not: one thing I know, that, whereas I was blind, now I see."
+        }
+      ],
+      "teaching": "John tells of the man born blind, who washed in the pool of Siloam and came back seeing, and who said that he had been blind and now could see.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "born blind"
+      ]
+    },
+    {
+      "id": "who-jhn-lazarus",
+      "identity": "Lazarus",
+      "aliases": [],
+      "rejected": [
+        "Jesus",
+        "the man born blind"
+      ],
+      "disambiguation": "Lazarus of Bethany, the brother of Mary and Martha, whom Jesus called out of the tomb.",
+      "clues": [
+        {
+          "text": "He was sick in Bethany, the town of Mary and her sister Martha.",
+          "reference": "John 11:1",
+          "book": "John",
+          "chapter": 11,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JHN.11.1",
+          "evidence": "Now a certain [man] was sick, [named] Lazarus, of Bethany, the town of Mary and her sister Martha."
+        },
+        {
+          "text": "His sisters sent word that the one Jesus loved was sick.",
+          "reference": "John 11:3",
+          "book": "John",
+          "chapter": 11,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JHN.11.3",
+          "evidence": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
+        },
+        {
+          "text": "Jesus told the disciples plainly that he was dead.",
+          "reference": "John 11:14",
+          "book": "John",
+          "chapter": 11,
+          "verse": 14,
+          "verseId": "kjv-pce-source-v1:JHN.11.14",
+          "evidence": "Then said Jesus unto them plainly, Lazarus is dead."
+        },
+        {
+          "text": "Jesus cried with a loud voice for him to come forth.",
+          "reference": "John 11:43",
+          "book": "John",
+          "chapter": 11,
+          "verse": 43,
+          "verseId": "kjv-pce-source-v1:JHN.11.43",
+          "evidence": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth."
+        },
+        {
+          "text": "He came out bound hand and foot with graveclothes, and Jesus said to loose him and let him go.",
+          "reference": "John 11:44",
+          "book": "John",
+          "chapter": 11,
+          "verse": 44,
+          "verseId": "kjv-pce-source-v1:JHN.11.44",
+          "evidence": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go."
+        }
+      ],
+      "teaching": "John tells of Lazarus of Bethany, whom Jesus said was dead and then called to come forth, and who came out bound in graveclothes.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-martha",
+      "identity": "Martha of Bethany",
+      "aliases": [
+        "Martha"
+      ],
+      "rejected": [
+        "Mary of Bethany",
+        "Lazarus",
+        "Mary Magdalene"
+      ],
+      "disambiguation": "Martha of Bethany, sister of Mary and Lazarus. She went out to meet Jesus, confessed him as the Christ, and served at the supper. Not Mary of Bethany.",
+      "clues": [
+        {
+          "text": "When she heard that Jesus was coming, she went and met him, but her sister stayed in the house.",
+          "reference": "John 11:20",
+          "book": "John",
+          "chapter": 11,
+          "verse": 20,
+          "verseId": "kjv-pce-source-v1:JHN.11.20",
+          "evidence": "Then Martha, as soon as she heard that Jesus was coming, went and met him: but Mary sat [still] in the house."
+        },
+        {
+          "text": "She said she knew her brother would rise again in the resurrection at the last day.",
+          "reference": "John 11:24",
+          "book": "John",
+          "chapter": 11,
+          "verse": 24,
+          "verseId": "kjv-pce-source-v1:JHN.11.24",
+          "evidence": "Martha saith unto him, I know that he shall rise again in the resurrection at the last day."
+        },
+        {
+          "text": "She said she believed that Jesus is the Christ, the Son of God, who should come into the world.",
+          "reference": "John 11:27",
+          "book": "John",
+          "chapter": 11,
+          "verse": 27,
+          "verseId": "kjv-pce-source-v1:JHN.11.27",
+          "evidence": "She saith unto him, Yea, Lord: I believe that thou art the Christ, the Son of God, which should come into the world."
+        },
+        {
+          "text": "She said that by this time the body would stink, because he had been dead four days.",
+          "reference": "John 11:39",
+          "book": "John",
+          "chapter": 11,
+          "verse": 39,
+          "verseId": "kjv-pce-source-v1:JHN.11.39",
+          "evidence": "Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto him, Lord, by this time he stinketh: for he hath been [dead] four days."
+        },
+        {
+          "text": "She served at a supper while her brother sat at the table.",
+          "reference": "John 12:2",
+          "book": "John",
+          "chapter": 12,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.12.2",
+          "evidence": "There they made him a supper; and Martha served: but Lazarus was one of them that sat at the table with him."
+        }
+      ],
+      "teaching": "John tells of Martha of Bethany, who went to meet Jesus, said she believed he is the Christ, the Son of God, and served at the supper.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-mary-bethany",
+      "identity": "Mary of Bethany",
+      "aliases": [
+        "Mary the sister of Martha"
+      ],
+      "rejected": [
+        "Mary",
+        "Mary Magdalene",
+        "Mary the mother of Jesus",
+        "Martha of Bethany"
+      ],
+      "disambiguation": "Mary of Bethany, sister of Martha and Lazarus, who anointed Jesus' feet and wiped them with her hair. The name Mary alone is not enough. Not Mary Magdalene, and not Mary the mother of Jesus.",
+      "clues": [
+        {
+          "text": "She had anointed the Lord with ointment and wiped his feet with her hair, and her brother was sick.",
+          "reference": "John 11:2",
+          "book": "John",
+          "chapter": 11,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.11.2",
+          "evidence": "(It was [that] Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
+        },
+        {
+          "text": "When she reached Jesus she fell at his feet and said that if he had been there her brother would not have died.",
+          "reference": "John 11:32",
+          "book": "John",
+          "chapter": 11,
+          "verse": 32,
+          "verseId": "kjv-pce-source-v1:JHN.11.32",
+          "evidence": "Then when Mary was come where Jesus was, and saw him, she fell down at his feet, saying unto him, Lord, if thou hadst been here, my brother had not died."
+        },
+        {
+          "text": "She took a pound of very costly ointment of spikenard, anointed Jesus' feet, and wiped them with her hair, and the house was filled with the odour.",
+          "reference": "John 12:3",
+          "book": "John",
+          "chapter": 12,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JHN.12.3",
+          "evidence": "Then took Mary a pound of ointment of spikenard, very costly, and anointed the feet of Jesus, and wiped his feet with her hair: and the house was filled with the odour of the ointment."
+        },
+        {
+          "text": "Jesus said to let her alone, because she had kept this for the day of his burying.",
+          "reference": "John 12:7",
+          "book": "John",
+          "chapter": 12,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JHN.12.7",
+          "evidence": "Then said Jesus, Let her alone: against the day of my burying hath she kept this."
+        },
+        {
+          "text": "The people comforting her in the house followed when she rose hastily, thinking she was going to the grave to weep.",
+          "reference": "John 11:31",
+          "book": "John",
+          "chapter": 11,
+          "verse": 31,
+          "verseId": "kjv-pce-source-v1:JHN.11.31",
+          "evidence": "The Jews then which were with her in the house, and comforted her, when they saw Mary, that she rose up hastily and went out, followed her, saying, She goeth unto the grave to weep there."
+        }
+      ],
+      "teaching": "John tells of Mary of Bethany, who anointed Jesus' feet with ointment and wiped them with her hair, which Jesus said she had kept for the day of his burying.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "Mary"
+      ]
+    },
+    {
+      "id": "who-jhn-thomas",
+      "identity": "Thomas",
+      "aliases": [
+        "Didymus"
+      ],
+      "rejected": [
+        "Peter",
+        "Nathanael"
+      ],
+      "disambiguation": "Thomas, also called Didymus. He was absent when Jesus first came to the disciples, and then said, My Lord and my God.",
+      "clues": [
+        {
+          "text": "He told the other disciples that they should go too, so they might die with Jesus.",
+          "reference": "John 11:16",
+          "book": "John",
+          "chapter": 11,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:JHN.11.16",
+          "evidence": "Then said Thomas, which is called Didymus, unto his fellowdisciples, Let us also go, that we may die with him."
+        },
+        {
+          "text": "He said they did not know where Jesus was going, and asked how they could know the way.",
+          "reference": "John 14:5",
+          "book": "John",
+          "chapter": 14,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:JHN.14.5",
+          "evidence": "Thomas saith unto him, Lord, we know not whither thou goest; and how can we know the way?"
+        },
+        {
+          "text": "He was one of the twelve, and he was not with the others when Jesus came.",
+          "reference": "John 20:24",
+          "book": "John",
+          "chapter": 20,
+          "verse": 24,
+          "verseId": "kjv-pce-source-v1:JHN.20.24",
+          "evidence": "But Thomas, one of the twelve, called Didymus, was not with them when Jesus came."
+        },
+        {
+          "text": "He said that unless he saw the print of the nails and put his hand into the side, he would not believe.",
+          "reference": "John 20:25",
+          "book": "John",
+          "chapter": 20,
+          "verse": 25,
+          "verseId": "kjv-pce-source-v1:JHN.20.25",
+          "evidence": "The other disciples therefore said unto him, We have seen the Lord. But he said unto them, Except I shall see in his hands the print of the nails, and put my finger into the print of the nails, and thrust my hand into his side, I will not believe."
+        },
+        {
+          "text": "He answered, My Lord and my God.",
+          "reference": "John 20:28",
+          "book": "John",
+          "chapter": 20,
+          "verse": 28,
+          "verseId": "kjv-pce-source-v1:JHN.20.28",
+          "evidence": "And Thomas answered and said unto him, My Lord and my God."
+        }
+      ],
+      "teaching": "John tells of Thomas, called Didymus, who was absent when Jesus came, said he would not believe unless he saw the print of the nails, and then answered, My Lord and my God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-nathanael",
+      "identity": "Nathanael",
+      "aliases": [],
+      "rejected": [
+        "Philip",
+        "Andrew",
+        "Bartholomew"
+      ],
+      "disambiguation": "Nathanael of Cana in Galilee. Jesus saw him under the fig tree and called him an Israelite indeed. John does not call him Bartholomew, so that name is not accepted here.",
+      "clues": [
+        {
+          "text": "He asked whether any good thing could come out of Nazareth.",
+          "reference": "John 1:46",
+          "book": "John",
+          "chapter": 1,
+          "verse": 46,
+          "verseId": "kjv-pce-source-v1:JHN.1.46",
+          "evidence": "And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see."
+        },
+        {
+          "text": "Jesus called him an Israelite indeed, in whom is no guile.",
+          "reference": "John 1:47",
+          "book": "John",
+          "chapter": 1,
+          "verse": 47,
+          "verseId": "kjv-pce-source-v1:JHN.1.47",
+          "evidence": "Jesus saw Nathanael coming to him, and saith of him, Behold an Israelite indeed, in whom is no guile!"
+        },
+        {
+          "text": "Before Philip called him, he was under a fig tree, and Jesus had seen him there.",
+          "reference": "John 1:48",
+          "book": "John",
+          "chapter": 1,
+          "verse": 48,
+          "verseId": "kjv-pce-source-v1:JHN.1.48",
+          "evidence": "Nathanael saith unto him, Whence knowest thou me? Jesus answered and said unto him, Before that Philip called thee, when thou wast under the fig tree, I saw thee."
+        },
+        {
+          "text": "He said, Rabbi, thou art the Son of God; thou art the King of Israel.",
+          "reference": "John 1:49",
+          "book": "John",
+          "chapter": 1,
+          "verse": 49,
+          "verseId": "kjv-pce-source-v1:JHN.1.49",
+          "evidence": "Nathanael answered and saith unto him, Rabbi, thou art the Son of God; thou art the King of Israel."
+        },
+        {
+          "text": "He was of Cana in Galilee and was together with the other disciples.",
+          "reference": "John 21:2",
+          "book": "John",
+          "chapter": 21,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.21.2",
+          "evidence": "There were together Simon Peter, and Thomas called Didymus, and Nathanael of Cana in Galilee, and the [sons] of Zebedee, and two other of his disciples."
+        }
+      ],
+      "teaching": "John tells of Nathanael of Cana in Galilee, whom Jesus saw under the fig tree and called an Israelite indeed, in whom is no guile.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-judas",
+      "identity": "Judas Iscariot",
+      "aliases": [],
+      "rejected": [
+        "Judas",
+        "Judas not Iscariot",
+        "Jude",
+        "Peter"
+      ],
+      "disambiguation": "Judas Iscariot, one of the twelve, who kept the bag and betrayed Jesus. Bare Judas is not enough, because John 14:22 names another Judas.",
+      "clues": [
+        {
+          "text": "He was one of the twelve, and he was the one who would betray Jesus.",
+          "reference": "John 6:71",
+          "book": "John",
+          "chapter": 6,
+          "verse": 71,
+          "verseId": "kjv-pce-source-v1:JHN.6.71",
+          "evidence": "He spake of Judas Iscariot [the son] of Simon: for he it was that should betray him, being one of the twelve."
+        },
+        {
+          "text": "He said what he said not because he cared for the poor, but because he was a thief and had the bag.",
+          "reference": "John 12:6",
+          "book": "John",
+          "chapter": 12,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:JHN.12.6",
+          "evidence": "This he said, not that he cared for the poor; but because he was a thief, and had the bag, and bare what was put therein."
+        },
+        {
+          "text": "Jesus dipped a sop and gave it to him.",
+          "reference": "John 13:26",
+          "book": "John",
+          "chapter": 13,
+          "verse": 26,
+          "verseId": "kjv-pce-source-v1:JHN.13.26",
+          "evidence": "Jesus answered, He it is, to whom I shall give a sop, when I have dipped [it]. And when he had dipped the sop, he gave [it] to Judas Iscariot, [the son] of Simon."
+        },
+        {
+          "text": "After the sop, Satan entered into him, and Jesus told him to do quickly what he was going to do.",
+          "reference": "John 13:27",
+          "book": "John",
+          "chapter": 13,
+          "verse": 27,
+          "verseId": "kjv-pce-source-v1:JHN.13.27",
+          "evidence": "And after the sop Satan entered into him. Then said Jesus unto him, That thou doest, do quickly."
+        },
+        {
+          "text": "He came with a band of men and officers, carrying lanterns, torches, and weapons.",
+          "reference": "John 18:3",
+          "book": "John",
+          "chapter": 18,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JHN.18.3",
+          "evidence": "Judas then, having received a band [of men] and officers from the chief priests and Pharisees, cometh thither with lanterns and torches and weapons."
+        }
+      ],
+      "teaching": "John tells of Judas Iscariot, one of the twelve, who would betray Jesus, had the bag, and came with lanterns, torches, and weapons.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "Judas",
+        "Iscariot"
+      ]
+    },
+    {
+      "id": "who-jhn-pilate",
+      "identity": "Pontius Pilate",
+      "aliases": [
+        "Pilate"
+      ],
+      "rejected": [
+        "Caiaphas",
+        "the chief priests"
+      ],
+      "disambiguation": "Pontius Pilate, the governor who questioned Jesus and wrote the title on the cross. The Gospel of John calls him Pilate.",
+      "clues": [
+        {
+          "text": "He called Jesus into the judgment hall and asked whether he was the King of the Jews.",
+          "reference": "John 18:33",
+          "book": "John",
+          "chapter": 18,
+          "verse": 33,
+          "verseId": "kjv-pce-source-v1:JHN.18.33",
+          "evidence": "Then Pilate entered into the judgment hall again, and called Jesus, and said unto him, Art thou the King of the Jews?"
+        },
+        {
+          "text": "He asked, What is truth? and then told the crowd he found no fault in Jesus.",
+          "reference": "John 18:38",
+          "book": "John",
+          "chapter": 18,
+          "verse": 38,
+          "verseId": "kjv-pce-source-v1:JHN.18.38",
+          "evidence": "Pilate saith unto him, What is truth? And when he had said this, he went out again unto the Jews, and saith unto them, I find in him no fault [at all]."
+        },
+        {
+          "text": "He asked whether he should crucify their king.",
+          "reference": "John 19:15",
+          "book": "John",
+          "chapter": 19,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:JHN.19.15",
+          "evidence": "But they cried out, Away with [him], away with [him], crucify him. Pilate saith unto them, Shall I crucify your King? The chief priests answered, We have no king but Caesar."
+        },
+        {
+          "text": "He wrote a title and put it on the cross: Jesus of Nazareth the King of the Jews.",
+          "reference": "John 19:19",
+          "book": "John",
+          "chapter": 19,
+          "verse": 19,
+          "verseId": "kjv-pce-source-v1:JHN.19.19",
+          "evidence": "And Pilate wrote a title, and put [it] on the cross. And the writing was, JESUS OF NAZARETH THE KING OF THE JEWS."
+        },
+        {
+          "text": "He refused to change that title, and said that what he had written, he had written.",
+          "reference": "John 19:22",
+          "book": "John",
+          "chapter": 19,
+          "verse": 22,
+          "verseId": "kjv-pce-source-v1:JHN.19.22",
+          "evidence": "Pilate answered, What I have written I have written."
+        }
+      ],
+      "teaching": "John tells of Pilate, who asked Jesus if he was the King of the Jews, said he found no fault in him, and wrote the title on the cross.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": []
+    },
+    {
+      "id": "who-jhn-baptist",
+      "identity": "John the Baptist",
+      "aliases": [],
+      "rejected": [
+        "John",
+        "John the apostle",
+        "the disciple whom Jesus loved"
+      ],
+      "disambiguation": "John the Baptist, sent to bear witness of the Light. He said he was not the Christ and called Jesus the Lamb of God. The name John alone is not enough, and he is not the apostle.",
+      "clues": [
+        {
+          "text": "He came for a witness, to bear witness of the Light, so that all might believe through him.",
+          "reference": "John 1:7",
+          "book": "John",
+          "chapter": 1,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JHN.1.7",
+          "evidence": "The same came for a witness, to bear witness of the Light, that all [men] through him might believe."
+        },
+        {
+          "text": "He was not that Light, but was sent to bear witness of that Light.",
+          "reference": "John 1:8",
+          "book": "John",
+          "chapter": 1,
+          "verse": 8,
+          "verseId": "kjv-pce-source-v1:JHN.1.8",
+          "evidence": "He was not that Light, but [was sent] to bear witness of that Light."
+        },
+        {
+          "text": "He confessed, and did not deny it: he was not the Christ.",
+          "reference": "John 1:20",
+          "book": "John",
+          "chapter": 1,
+          "verse": 20,
+          "verseId": "kjv-pce-source-v1:JHN.1.20",
+          "evidence": "And he confessed, and denied not; but confessed, I am not the Christ."
+        },
+        {
+          "text": "He said he was the voice of one crying in the wilderness, Make straight the way of the Lord, as the prophet Esaias had said.",
+          "reference": "John 1:23",
+          "book": "John",
+          "chapter": 1,
+          "verse": 23,
+          "verseId": "kjv-pce-source-v1:JHN.1.23",
+          "evidence": "He said, I [am] the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias."
+        },
+        {
+          "text": "He saw Jesus coming and said, Behold the Lamb of God, which taketh away the sin of the world.",
+          "reference": "John 1:29",
+          "book": "John",
+          "chapter": 1,
+          "verse": 29,
+          "verseId": "kjv-pce-source-v1:JHN.1.29",
+          "evidence": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."
+        }
+      ],
+      "teaching": "These verses say John the Baptist came to bear witness of the Light, confessed he was not the Christ, and called Jesus the Lamb of God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "John",
+        "Baptist"
+      ]
+    },
+    {
+      "id": "who-jhn-mary-magdalene",
+      "identity": "Mary Magdalene",
+      "aliases": [
+        "Magdalene"
+      ],
+      "rejected": [
+        "Mary",
+        "Mary of Bethany",
+        "Mary the mother of Jesus"
+      ],
+      "disambiguation": "Mary Magdalene, who came to the sepulchre while it was still dark and then told the disciples she had seen the Lord. The name Mary alone is not enough. Not Mary of Bethany, and not Mary the mother of Jesus.",
+      "clues": [
+        {
+          "text": "Early on the first day of the week, while it was still dark, she came to the sepulchre and saw that the stone had been taken away.",
+          "reference": "John 20:1",
+          "book": "John",
+          "chapter": 20,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:JHN.20.1",
+          "evidence": "The first [day] of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre."
+        },
+        {
+          "text": "She stood outside the sepulchre weeping and stooped to look inside.",
+          "reference": "John 20:11",
+          "book": "John",
+          "chapter": 20,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:JHN.20.11",
+          "evidence": "But Mary stood without at the sepulchre weeping: and as she wept, she stooped down, [and looked] into the sepulchre,"
+        },
+        {
+          "text": "She said they had taken away her Lord, and she did not know where they had laid him.",
+          "reference": "John 20:13",
+          "book": "John",
+          "chapter": 20,
+          "verse": 13,
+          "verseId": "kjv-pce-source-v1:JHN.20.13",
+          "evidence": "And they say unto her, Woman, why weepest thou? She saith unto them, Because they have taken away my Lord, and I know not where they have laid him."
+        },
+        {
+          "text": "She supposed the one speaking to her was the gardener and asked where the body had been laid.",
+          "reference": "John 20:15",
+          "book": "John",
+          "chapter": 20,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:JHN.20.15",
+          "evidence": "Jesus saith unto her, Woman, why weepest thou? whom seekest thou? She, supposing him to be the gardener, saith unto him, Sir, if thou have borne him hence, tell me where thou hast laid him, and I will take him away."
+        },
+        {
+          "text": "She came and told the disciples that she had seen the Lord.",
+          "reference": "John 20:18",
+          "book": "John",
+          "chapter": 20,
+          "verse": 18,
+          "verseId": "kjv-pce-source-v1:JHN.20.18",
+          "evidence": "Mary Magdalene came and told the disciples that she had seen the Lord, and [that] he had spoken these things unto her."
+        }
+      ],
+      "teaching": "John tells of Mary Magdalene, who came to the sepulchre while it was still dark, stood there weeping, and then told the disciples she had seen the Lord.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "hidden": [
+        "Mary"
+      ]
     }
   ]
 }

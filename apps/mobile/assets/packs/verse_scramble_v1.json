@@ -70,6 +70,7 @@
           "text": "earth."
         }
       ],
+      "teaching": "This verse says that in the beginning God created the heaven and the earth.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -128,6 +129,7 @@
           "text": "light."
         }
       ],
+      "teaching": "This verse says God said, Let there be light, and there was light.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -150,6 +152,7 @@
           "text": "wept."
         }
       ],
+      "teaching": "This verse says that Jesus wept.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -176,6 +179,7 @@
           "text": "him, all ye people."
         }
       ],
+      "teaching": "This verse calls all nations and all people to praise the LORD.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -210,6 +214,7 @@
           "text": "be hid."
         }
       ],
+      "teaching": "This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -248,6 +253,7 @@
           "text": "by me."
         }
       ],
+      "teaching": "This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -280,6 +286,888 @@
       ],
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication so an unpublished scramble is never dealt."
+    },
+    {
+      "id": "scramble-jhn-1-1",
+      "reference": "John 1:1",
+      "verseId": "kjv-pce-source-v1:JHN.1.1",
+      "book": "John",
+      "chapter": 1,
+      "verse": 1,
+      "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-1-1-0",
+          "text": "In the beginning was"
+        },
+        {
+          "id": "scramble-jhn-1-1-1",
+          "text": "the Word, and the"
+        },
+        {
+          "id": "scramble-jhn-1-1-2",
+          "text": "Word was with God,"
+        },
+        {
+          "id": "scramble-jhn-1-1-3",
+          "text": "and the Word was"
+        },
+        {
+          "id": "scramble-jhn-1-1-4",
+          "text": "God."
+        }
+      ],
+      "teaching": "This verse says that in the beginning the Word was with God, and the Word was God.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-1-14",
+      "reference": "John 1:14",
+      "verseId": "kjv-pce-source-v1:JHN.1.14",
+      "book": "John",
+      "chapter": 1,
+      "verse": 14,
+      "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-1-14-0",
+          "text": "And the Word was"
+        },
+        {
+          "id": "scramble-jhn-1-14-1",
+          "text": "made flesh, and dwelt"
+        },
+        {
+          "id": "scramble-jhn-1-14-2",
+          "text": "among us, (and we"
+        },
+        {
+          "id": "scramble-jhn-1-14-3",
+          "text": "beheld his glory, the"
+        },
+        {
+          "id": "scramble-jhn-1-14-4",
+          "text": "glory as of the"
+        },
+        {
+          "id": "scramble-jhn-1-14-5",
+          "text": "only begotten of the"
+        },
+        {
+          "id": "scramble-jhn-1-14-6",
+          "text": "Father,) full of grace"
+        },
+        {
+          "id": "scramble-jhn-1-14-7",
+          "text": "and truth."
+        }
+      ],
+      "teaching": "This verse says the Word was made flesh and dwelt among us, full of grace and truth.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-1-29",
+      "reference": "John 1:29",
+      "verseId": "kjv-pce-source-v1:JHN.1.29",
+      "book": "John",
+      "chapter": 1,
+      "verse": 29,
+      "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-1-29-0",
+          "text": "The next day John"
+        },
+        {
+          "id": "scramble-jhn-1-29-1",
+          "text": "seeth Jesus coming unto"
+        },
+        {
+          "id": "scramble-jhn-1-29-2",
+          "text": "him, and saith, Behold"
+        },
+        {
+          "id": "scramble-jhn-1-29-3",
+          "text": "the Lamb of God,"
+        },
+        {
+          "id": "scramble-jhn-1-29-4",
+          "text": "which taketh away the"
+        },
+        {
+          "id": "scramble-jhn-1-29-5",
+          "text": "sin of the world."
+        }
+      ],
+      "teaching": "This verse says John called Jesus the Lamb of God, which taketh away the sin of the world.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-3-3",
+      "reference": "John 3:3",
+      "verseId": "kjv-pce-source-v1:JHN.3.3",
+      "book": "John",
+      "chapter": 3,
+      "verse": 3,
+      "text": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-3-3-0",
+          "text": "Jesus answered and said"
+        },
+        {
+          "id": "scramble-jhn-3-3-1",
+          "text": "unto him, Verily, verily,"
+        },
+        {
+          "id": "scramble-jhn-3-3-2",
+          "text": "I say unto thee,"
+        },
+        {
+          "id": "scramble-jhn-3-3-3",
+          "text": "Except a man be"
+        },
+        {
+          "id": "scramble-jhn-3-3-4",
+          "text": "born again, he cannot"
+        },
+        {
+          "id": "scramble-jhn-3-3-5",
+          "text": "see the kingdom of"
+        },
+        {
+          "id": "scramble-jhn-3-3-6",
+          "text": "God."
+        }
+      ],
+      "teaching": "This verse says a man cannot see the kingdom of God unless he is born again.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-3-16",
+      "reference": "John 3:16",
+      "verseId": "kjv-pce-source-v1:JHN.3.16",
+      "book": "John",
+      "chapter": 3,
+      "verse": 16,
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-3-16-0",
+          "text": "For God so loved"
+        },
+        {
+          "id": "scramble-jhn-3-16-1",
+          "text": "the world, that he"
+        },
+        {
+          "id": "scramble-jhn-3-16-2",
+          "text": "gave his only begotten"
+        },
+        {
+          "id": "scramble-jhn-3-16-3",
+          "text": "Son, that whosoever believeth"
+        },
+        {
+          "id": "scramble-jhn-3-16-4",
+          "text": "in him should not"
+        },
+        {
+          "id": "scramble-jhn-3-16-5",
+          "text": "perish, but have everlasting"
+        },
+        {
+          "id": "scramble-jhn-3-16-6",
+          "text": "life."
+        }
+      ],
+      "teaching": "This verse says God loved the world and gave his only begotten Son so that believers would have everlasting life.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-3-17",
+      "reference": "John 3:17",
+      "verseId": "kjv-pce-source-v1:JHN.3.17",
+      "book": "John",
+      "chapter": 3,
+      "verse": 17,
+      "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-3-17-0",
+          "text": "For God sent not"
+        },
+        {
+          "id": "scramble-jhn-3-17-1",
+          "text": "his Son into the"
+        },
+        {
+          "id": "scramble-jhn-3-17-2",
+          "text": "world to condemn the"
+        },
+        {
+          "id": "scramble-jhn-3-17-3",
+          "text": "world; but that the"
+        },
+        {
+          "id": "scramble-jhn-3-17-4",
+          "text": "world through him might"
+        },
+        {
+          "id": "scramble-jhn-3-17-5",
+          "text": "be saved."
+        }
+      ],
+      "teaching": "This verse says God sent his Son not to condemn the world, but that the world through him might be saved.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-4-14",
+      "reference": "John 4:14",
+      "verseId": "kjv-pce-source-v1:JHN.4.14",
+      "book": "John",
+      "chapter": 4,
+      "verse": 14,
+      "text": "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-4-14-0",
+          "text": "But whosoever drinketh of"
+        },
+        {
+          "id": "scramble-jhn-4-14-1",
+          "text": "the water that I"
+        },
+        {
+          "id": "scramble-jhn-4-14-2",
+          "text": "shall give him shall"
+        },
+        {
+          "id": "scramble-jhn-4-14-3",
+          "text": "never thirst; but the"
+        },
+        {
+          "id": "scramble-jhn-4-14-4",
+          "text": "water that I shall"
+        },
+        {
+          "id": "scramble-jhn-4-14-5",
+          "text": "give him shall be"
+        },
+        {
+          "id": "scramble-jhn-4-14-6",
+          "text": "in him a well"
+        },
+        {
+          "id": "scramble-jhn-4-14-7",
+          "text": "of water springing up"
+        },
+        {
+          "id": "scramble-jhn-4-14-8",
+          "text": "into everlasting life."
+        }
+      ],
+      "teaching": "This verse says whoever drinks the water Jesus gives shall never thirst, and that this water shall be in him a well springing up into everlasting life.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-6-35",
+      "reference": "John 6:35",
+      "verseId": "kjv-pce-source-v1:JHN.6.35",
+      "book": "John",
+      "chapter": 6,
+      "verse": 35,
+      "text": "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-6-35-0",
+          "text": "And Jesus said unto"
+        },
+        {
+          "id": "scramble-jhn-6-35-1",
+          "text": "them, I am the"
+        },
+        {
+          "id": "scramble-jhn-6-35-2",
+          "text": "bread of life: he"
+        },
+        {
+          "id": "scramble-jhn-6-35-3",
+          "text": "that cometh to me"
+        },
+        {
+          "id": "scramble-jhn-6-35-4",
+          "text": "shall never hunger; and"
+        },
+        {
+          "id": "scramble-jhn-6-35-5",
+          "text": "he that believeth on"
+        },
+        {
+          "id": "scramble-jhn-6-35-6",
+          "text": "me shall never thirst."
+        }
+      ],
+      "teaching": "This verse says Jesus is the bread of life, and that the one who comes to him shall never hunger.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-8-12",
+      "reference": "John 8:12",
+      "verseId": "kjv-pce-source-v1:JHN.8.12",
+      "book": "John",
+      "chapter": 8,
+      "verse": 12,
+      "text": "Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-8-12-0",
+          "text": "Then spake Jesus again"
+        },
+        {
+          "id": "scramble-jhn-8-12-1",
+          "text": "unto them, saying, I"
+        },
+        {
+          "id": "scramble-jhn-8-12-2",
+          "text": "am the light of"
+        },
+        {
+          "id": "scramble-jhn-8-12-3",
+          "text": "the world: he that"
+        },
+        {
+          "id": "scramble-jhn-8-12-4",
+          "text": "followeth me shall not"
+        },
+        {
+          "id": "scramble-jhn-8-12-5",
+          "text": "walk in darkness, but"
+        },
+        {
+          "id": "scramble-jhn-8-12-6",
+          "text": "shall have the light"
+        },
+        {
+          "id": "scramble-jhn-8-12-7",
+          "text": "of life."
+        }
+      ],
+      "teaching": "This verse says Jesus is the light of the world, and that whoever follows him shall have the light of life.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-8-32",
+      "reference": "John 8:32",
+      "verseId": "kjv-pce-source-v1:JHN.8.32",
+      "book": "John",
+      "chapter": 8,
+      "verse": 32,
+      "text": "And ye shall know the truth, and the truth shall make you free.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-8-32-0",
+          "text": "And ye shall know"
+        },
+        {
+          "id": "scramble-jhn-8-32-1",
+          "text": "the truth, and the"
+        },
+        {
+          "id": "scramble-jhn-8-32-2",
+          "text": "truth shall make you"
+        },
+        {
+          "id": "scramble-jhn-8-32-3",
+          "text": "free."
+        }
+      ],
+      "teaching": "This verse says that knowing the truth shall make the hearers free.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-8-58",
+      "reference": "John 8:58",
+      "verseId": "kjv-pce-source-v1:JHN.8.58",
+      "book": "John",
+      "chapter": 8,
+      "verse": 58,
+      "text": "Jesus said unto them, Verily, verily, I say unto you, Before Abraham was, I am.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-8-58-0",
+          "text": "Jesus said unto them,"
+        },
+        {
+          "id": "scramble-jhn-8-58-1",
+          "text": "Verily, verily, I say"
+        },
+        {
+          "id": "scramble-jhn-8-58-2",
+          "text": "unto you, Before Abraham"
+        },
+        {
+          "id": "scramble-jhn-8-58-3",
+          "text": "was, I am."
+        }
+      ],
+      "teaching": "This verse says Jesus told them that before Abraham was, he is.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-10-11",
+      "reference": "John 10:11",
+      "verseId": "kjv-pce-source-v1:JHN.10.11",
+      "book": "John",
+      "chapter": 10,
+      "verse": 11,
+      "text": "I am the good shepherd: the good shepherd giveth his life for the sheep.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-10-11-0",
+          "text": "I am the good"
+        },
+        {
+          "id": "scramble-jhn-10-11-1",
+          "text": "shepherd: the good shepherd"
+        },
+        {
+          "id": "scramble-jhn-10-11-2",
+          "text": "giveth his life for"
+        },
+        {
+          "id": "scramble-jhn-10-11-3",
+          "text": "the sheep."
+        }
+      ],
+      "teaching": "This verse says the good shepherd gives his life for the sheep.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-11-25",
+      "reference": "John 11:25",
+      "verseId": "kjv-pce-source-v1:JHN.11.25",
+      "book": "John",
+      "chapter": 11,
+      "verse": 25,
+      "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-11-25-0",
+          "text": "Jesus said unto her,"
+        },
+        {
+          "id": "scramble-jhn-11-25-1",
+          "text": "I am the resurrection,"
+        },
+        {
+          "id": "scramble-jhn-11-25-2",
+          "text": "and the life: he"
+        },
+        {
+          "id": "scramble-jhn-11-25-3",
+          "text": "that believeth in me,"
+        },
+        {
+          "id": "scramble-jhn-11-25-4",
+          "text": "though he were dead,"
+        },
+        {
+          "id": "scramble-jhn-11-25-5",
+          "text": "yet shall he live:"
+        }
+      ],
+      "teaching": "This verse says Jesus is the resurrection and the life, and that the one who believes in him shall live even though he were dead.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-13-34",
+      "reference": "John 13:34",
+      "verseId": "kjv-pce-source-v1:JHN.13.34",
+      "book": "John",
+      "chapter": 13,
+      "verse": 34,
+      "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-13-34-0",
+          "text": "A new commandment I"
+        },
+        {
+          "id": "scramble-jhn-13-34-1",
+          "text": "give unto you, That"
+        },
+        {
+          "id": "scramble-jhn-13-34-2",
+          "text": "ye love one another;"
+        },
+        {
+          "id": "scramble-jhn-13-34-3",
+          "text": "as I have loved"
+        },
+        {
+          "id": "scramble-jhn-13-34-4",
+          "text": "you, that ye also"
+        },
+        {
+          "id": "scramble-jhn-13-34-5",
+          "text": "love one another."
+        }
+      ],
+      "teaching": "This verse gives a new commandment that the hearers love one another as Jesus has loved them.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-14-27",
+      "reference": "John 14:27",
+      "verseId": "kjv-pce-source-v1:JHN.14.27",
+      "book": "John",
+      "chapter": 14,
+      "verse": 27,
+      "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-14-27-0",
+          "text": "Peace I leave with"
+        },
+        {
+          "id": "scramble-jhn-14-27-1",
+          "text": "you, my peace I"
+        },
+        {
+          "id": "scramble-jhn-14-27-2",
+          "text": "give unto you: not"
+        },
+        {
+          "id": "scramble-jhn-14-27-3",
+          "text": "as the world giveth,"
+        },
+        {
+          "id": "scramble-jhn-14-27-4",
+          "text": "give I unto you."
+        },
+        {
+          "id": "scramble-jhn-14-27-5",
+          "text": "Let not your heart"
+        },
+        {
+          "id": "scramble-jhn-14-27-6",
+          "text": "be troubled, neither let"
+        },
+        {
+          "id": "scramble-jhn-14-27-7",
+          "text": "it be afraid."
+        }
+      ],
+      "teaching": "This verse says Jesus leaves his peace with the hearers and tells them not to let their heart be afraid.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-15-5",
+      "reference": "John 15:5",
+      "verseId": "kjv-pce-source-v1:JHN.15.5",
+      "book": "John",
+      "chapter": 15,
+      "verse": 5,
+      "text": "I am the vine, ye [are] the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-15-5-0",
+          "text": "I am the vine,"
+        },
+        {
+          "id": "scramble-jhn-15-5-1",
+          "text": "ye [are] the branches:"
+        },
+        {
+          "id": "scramble-jhn-15-5-2",
+          "text": "He that abideth in"
+        },
+        {
+          "id": "scramble-jhn-15-5-3",
+          "text": "me, and I in"
+        },
+        {
+          "id": "scramble-jhn-15-5-4",
+          "text": "him, the same bringeth"
+        },
+        {
+          "id": "scramble-jhn-15-5-5",
+          "text": "forth much fruit: for"
+        },
+        {
+          "id": "scramble-jhn-15-5-6",
+          "text": "without me ye can"
+        },
+        {
+          "id": "scramble-jhn-15-5-7",
+          "text": "do nothing."
+        }
+      ],
+      "teaching": "This verse says Jesus is the vine and the hearers are the branches, and that without him they can do nothing.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-15-13",
+      "reference": "John 15:13",
+      "verseId": "kjv-pce-source-v1:JHN.15.13",
+      "book": "John",
+      "chapter": 15,
+      "verse": 13,
+      "text": "Greater love hath no man than this, that a man lay down his life for his friends.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-15-13-0",
+          "text": "Greater love hath no"
+        },
+        {
+          "id": "scramble-jhn-15-13-1",
+          "text": "man than this, that"
+        },
+        {
+          "id": "scramble-jhn-15-13-2",
+          "text": "a man lay down"
+        },
+        {
+          "id": "scramble-jhn-15-13-3",
+          "text": "his life for his"
+        },
+        {
+          "id": "scramble-jhn-15-13-4",
+          "text": "friends."
+        }
+      ],
+      "teaching": "This verse says the greater love is that a man lay down his life for his friends.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-16-33",
+      "reference": "John 16:33",
+      "verseId": "kjv-pce-source-v1:JHN.16.33",
+      "book": "John",
+      "chapter": 16,
+      "verse": 33,
+      "text": "These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-16-33-0",
+          "text": "These things I have"
+        },
+        {
+          "id": "scramble-jhn-16-33-1",
+          "text": "spoken unto you, that"
+        },
+        {
+          "id": "scramble-jhn-16-33-2",
+          "text": "in me ye might"
+        },
+        {
+          "id": "scramble-jhn-16-33-3",
+          "text": "have peace. In the"
+        },
+        {
+          "id": "scramble-jhn-16-33-4",
+          "text": "world ye shall have"
+        },
+        {
+          "id": "scramble-jhn-16-33-5",
+          "text": "tribulation: but be of"
+        },
+        {
+          "id": "scramble-jhn-16-33-6",
+          "text": "good cheer; I have"
+        },
+        {
+          "id": "scramble-jhn-16-33-7",
+          "text": "overcome the world."
+        }
+      ],
+      "teaching": "This verse says the hearers shall have tribulation in the world, and the speaker tells them to be of good cheer: he has overcome the world.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-17-3",
+      "reference": "John 17:3",
+      "verseId": "kjv-pce-source-v1:JHN.17.3",
+      "book": "John",
+      "chapter": 17,
+      "verse": 3,
+      "text": "And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-17-3-0",
+          "text": "And this is life"
+        },
+        {
+          "id": "scramble-jhn-17-3-1",
+          "text": "eternal, that they might"
+        },
+        {
+          "id": "scramble-jhn-17-3-2",
+          "text": "know thee the only"
+        },
+        {
+          "id": "scramble-jhn-17-3-3",
+          "text": "true God, and Jesus"
+        },
+        {
+          "id": "scramble-jhn-17-3-4",
+          "text": "Christ, whom thou hast"
+        },
+        {
+          "id": "scramble-jhn-17-3-5",
+          "text": "sent."
+        }
+      ],
+      "teaching": "This verse says eternal life is knowing the only true God, and Jesus Christ, whom he sent.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-19-30",
+      "reference": "John 19:30",
+      "verseId": "kjv-pce-source-v1:JHN.19.30",
+      "book": "John",
+      "chapter": 19,
+      "verse": 30,
+      "text": "When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-19-30-0",
+          "text": "When Jesus therefore had"
+        },
+        {
+          "id": "scramble-jhn-19-30-1",
+          "text": "received the vinegar, he"
+        },
+        {
+          "id": "scramble-jhn-19-30-2",
+          "text": "said, It is finished:"
+        },
+        {
+          "id": "scramble-jhn-19-30-3",
+          "text": "and he bowed his"
+        },
+        {
+          "id": "scramble-jhn-19-30-4",
+          "text": "head, and gave up"
+        },
+        {
+          "id": "scramble-jhn-19-30-5",
+          "text": "the ghost."
+        }
+      ],
+      "teaching": "This verse says Jesus received the vinegar, said it was finished, and gave up the ghost.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-20-28",
+      "reference": "John 20:28",
+      "verseId": "kjv-pce-source-v1:JHN.20.28",
+      "book": "John",
+      "chapter": 20,
+      "verse": 28,
+      "text": "And Thomas answered and said unto him, My Lord and my God.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-20-28-0",
+          "text": "And Thomas answered and"
+        },
+        {
+          "id": "scramble-jhn-20-28-1",
+          "text": "said unto him, My"
+        },
+        {
+          "id": "scramble-jhn-20-28-2",
+          "text": "Lord and my God."
+        }
+      ],
+      "teaching": "This verse says Thomas answered Jesus, My Lord and my God.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jhn-20-31",
+      "reference": "John 20:31",
+      "verseId": "kjv-pce-source-v1:JHN.20.31",
+      "book": "John",
+      "chapter": 20,
+      "verse": 31,
+      "text": "But these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jhn-20-31-0",
+          "text": "But these are written,"
+        },
+        {
+          "id": "scramble-jhn-20-31-1",
+          "text": "that ye might believe"
+        },
+        {
+          "id": "scramble-jhn-20-31-2",
+          "text": "that Jesus is the"
+        },
+        {
+          "id": "scramble-jhn-20-31-3",
+          "text": "Christ, the Son of"
+        },
+        {
+          "id": "scramble-jhn-20-31-4",
+          "text": "God; and that believing"
+        },
+        {
+          "id": "scramble-jhn-20-31-5",
+          "text": "ye might have life"
+        },
+        {
+          "id": "scramble-jhn-20-31-6",
+          "text": "through his name."
+        }
+      ],
+      "teaching": "This verse says these things are written so the readers might believe that Jesus is the Christ, the Son of God, and have life through his name.",
+      "withdrawn": false,
+      "withdrawnReason": null
     }
   ]
 }

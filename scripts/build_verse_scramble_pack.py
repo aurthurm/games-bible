@@ -51,10 +51,16 @@ def item(
     verse: int,
     withdrawn: bool = False,
     withdrawn_reason: str | None = None,
+    teaching: str | None = None,
 ) -> dict:
     text = verses[(book, chapter, verse)]
     kind, chunks = tiles_for(text)
-    return {
+    line = (teaching or "").strip()
+    if withdrawn:
+        line = ""
+    elif not line:
+        raise SystemExit(f"{item_id} needs a teaching line")
+    built = {
         "id": item_id,
         "reference": f"{book} {chapter}:{verse}",
         "verseId": f"kjv-pce-source-v1:{BOOK_IDS[book]}.{chapter}.{verse}",
@@ -66,13 +72,78 @@ def item(
         "tokens": [
             {"id": f"{item_id}-{index}", "text": chunk} for index, chunk in enumerate(chunks)
         ],
-        "withdrawn": withdrawn,
-        "withdrawnReason": withdrawn_reason,
     }
+    if line:
+        built["teaching"] = line
+    built["withdrawn"] = withdrawn
+    built["withdrawnReason"] = withdrawn_reason
+    return built
 
 
 def build() -> dict:
     verses = parse_kjv_markdown(SOURCE)
+    from john_gospel import verse_scramble_items  # noqa: E402
+
+    items = [
+        item(
+            verses,
+            item_id="scramble-gen-1-1",
+            book="Genesis",
+            chapter=1,
+            verse=1,
+            teaching="This verse says that in the beginning God created the heaven and the earth.",
+        ),
+        item(
+            verses,
+            item_id="scramble-gen-1-3",
+            book="Genesis",
+            chapter=1,
+            verse=3,
+            teaching="This verse says God said, Let there be light, and there was light.",
+        ),
+        item(
+            verses,
+            item_id="scramble-jhn-11-35",
+            book="John",
+            chapter=11,
+            verse=35,
+            teaching="This verse says that Jesus wept.",
+        ),
+        item(
+            verses,
+            item_id="scramble-psa-117-1",
+            book="Psalm",
+            chapter=117,
+            verse=1,
+            teaching="This verse calls all nations and all people to praise the LORD.",
+        ),
+        item(
+            verses,
+            item_id="scramble-mat-5-14",
+            book="Matthew",
+            chapter=5,
+            verse=14,
+            teaching="This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
+        ),
+        item(
+            verses,
+            item_id="scramble-jhn-14-6",
+            book="John",
+            chapter=14,
+            verse=6,
+            teaching="This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
+        ),
+        item(
+            verses,
+            item_id="scramble-psa-23-1-withdrawn",
+            book="Psalm",
+            chapter=23,
+            verse=1,
+            withdrawn=True,
+            withdrawn_reason="Withdrawn before publication so an unpublished scramble is never dealt.",
+        ),
+    ]
+    items.extend(verse_scramble_items(verses))
     return {
         "packId": "verse-scramble-starter",
         "revision": 1,
@@ -89,23 +160,7 @@ def build() -> dict:
         "reviewedBy": "local-engineering-pack",
         "reviewedAt": "2026-11-22",
         "scoring": {"correct": 100, "correctWithHint": 60, "incorrect": 0},
-        "items": [
-            item(verses, item_id="scramble-gen-1-1", book="Genesis", chapter=1, verse=1),
-            item(verses, item_id="scramble-gen-1-3", book="Genesis", chapter=1, verse=3),
-            item(verses, item_id="scramble-jhn-11-35", book="John", chapter=11, verse=35),
-            item(verses, item_id="scramble-psa-117-1", book="Psalm", chapter=117, verse=1),
-            item(verses, item_id="scramble-mat-5-14", book="Matthew", chapter=5, verse=14),
-            item(verses, item_id="scramble-jhn-14-6", book="John", chapter=14, verse=6),
-            item(
-                verses,
-                item_id="scramble-psa-23-1-withdrawn",
-                book="Psalm",
-                chapter=23,
-                verse=1,
-                withdrawn=True,
-                withdrawn_reason="Withdrawn before publication so an unpublished scramble is never dealt.",
-            ),
-        ],
+        "items": items,
     }
 
 

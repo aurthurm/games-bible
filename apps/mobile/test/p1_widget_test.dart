@@ -44,9 +44,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await reveal(tester, find.byKey(const Key('connections')));
-    await tester.tap(find.byKey(const Key('connections')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'connections');
     final board = connectionsSessionForSeed(connections, 1).first;
     final group = board.groups.first;
     expect(find.text(group.label), findsOneWidget);
@@ -69,9 +67,7 @@ void main() {
     await reveal(tester, find.byKey(const Key('connections-resume')));
     expect(find.byKey(const Key('connections-resume')), findsOneWidget);
 
-    await reveal(tester, find.byKey(const Key('chapter')));
-    await tester.tap(find.byKey(const Key('chapter')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'chapter');
     expect(find.byKey(const Key('chapter-open-book')), findsOneWidget);
     expect(find.byKey(const Key('chapter-verse-1')), findsOneWidget);
     final question = chapter.tryById('psa-23')!.questions.first;
@@ -81,7 +77,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Correct'), findsOneWidget);
     expect(find.textContaining(question.evidence.text), findsWidgets);
-    expect(tester.getRect(find.byKey(const Key('chapter-continue'))).bottom, lessThanOrEqualTo(640));
+    expect(
+      tester.getRect(find.byKey(const Key('chapter-continue'))).bottom,
+      lessThanOrEqualTo(640),
+    );
 
     await tester.tap(find.byKey(const Key('chapter-pause')));
     await tester.pumpAndSettle();
@@ -95,7 +94,10 @@ Future<void> _tapAboveBar(WidgetTester tester, Finder finder) async {
   await reveal(tester, finder);
   final rect = tester.getRect(finder);
   if (rect.center.dy > 540) {
-    await tester.drag(find.byType(ListView).first, Offset(0, 540 - rect.center.dy));
+    await tester.drag(
+      find.byType(ListView).first,
+      Offset(0, 540 - rect.center.dy),
+    );
     await tester.pumpAndSettle();
   }
   await tester.tap(finder);

@@ -134,6 +134,43 @@ class FinishTheVersePackTest(unittest.TestCase):
         self.assertGreaterEqual(active_kinds.get("select-multiple", 0), 2)
         self.assertGreaterEqual(active_kinds.get("typed-recall", 0), 2)
 
+    def test_john_set_has_a_full_round_of_each_kind(self) -> None:
+        active = [
+            item
+            for item in self.pack["items"]
+            if item["book"] == "John" and not item["withdrawn"]
+        ]
+        self.assertGreaterEqual(len(active), 24)
+        kinds: dict[str, int] = {}
+        seen: set[str] = set()
+        for item in active:
+            self.assertTrue(item["verseId"].startswith("kjv-pce-source-v1:JHN."))
+            self.assertEqual(item["reference"].split(" ", 1)[0], "John")
+            self.assertNotIn(item["id"], seen)
+            seen.add(item["id"])
+            kinds[item["kind"]] = kinds.get(item["kind"], 0) + 1
+        self.assertGreaterEqual(kinds.get("select-one", 0), 8)
+        self.assertGreaterEqual(kinds.get("select-multiple", 0), 8)
+        self.assertGreaterEqual(kinds.get("typed-recall", 0), 8)
+        withdrawn = next(item for item in self.pack["items"] if item["id"] == "jhn-1-1-withdrawn")
+        self.assertTrue(withdrawn["withdrawn"])
+        self.assertEqual(withdrawn["book"], "John")
+
+    def test_active_items_have_teaching_and_withdrawn_items_stay_out(self) -> None:
+        active = 0
+        for item in self.pack["items"]:
+            self.assertNotIn("learned", item)
+            if item["withdrawn"]:
+                self.assertTrue(item["withdrawnReason"])
+                self.assertNotIn("teaching", item)
+                continue
+            active += 1
+            teaching = item["teaching"]
+            self.assertIsInstance(teaching, str)
+            self.assertTrue(teaching.strip())
+            self.assertNotEqual(teaching, item["text"])
+        self.assertGreaterEqual(active, 33)
+
 
 if __name__ == "__main__":
     unittest.main()

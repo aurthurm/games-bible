@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../../home/book_choice.dart';
+import 'pack_note.dart';
+
 /// Find the Evidence practice scoring.
 ///
 /// The player chooses the one passage that contains the claim's supporting
@@ -21,6 +24,7 @@ class EvidencePassage {
     required this.text,
     required this.spanStart,
     required this.spanEnd,
+    this.book,
   });
 
   final String passageId;
@@ -29,6 +33,7 @@ class EvidencePassage {
   final String text;
   final int? spanStart;
   final int? spanEnd;
+  final String? book;
 
   String? get span {
     if (spanStart == null || spanEnd == null) return null;
@@ -44,6 +49,8 @@ class EvidenceItem {
     required this.passages,
     required this.withdrawn,
     this.withdrawnReason,
+    this.book,
+    this.teaching,
   });
 
   final String id;
@@ -52,6 +59,8 @@ class EvidenceItem {
   final List<EvidencePassage> passages;
   final bool withdrawn;
   final String? withdrawnReason;
+  final String? book;
+  final String? teaching;
 
   EvidencePassage get correct {
     return passages.firstWhere((passage) => passage.passageId == correctPassageId);
@@ -144,8 +153,11 @@ List<EvidencePassage> orderedPassages(EvidenceItem item, int seed) {
   return copy;
 }
 
-List<EvidenceItem> evidenceSessionForSeed(FindTheEvidencePack pack, int seed) {
-  final active = pack.items.where((item) => !item.withdrawn).toList();
+List<EvidenceItem> evidenceSessionForSeed(FindTheEvidencePack pack, int seed, {String? book}) {
+  final active = [
+    for (final item in pack.items)
+      if (!item.withdrawn && inChosenBook(item.book, book)) item,
+  ];
   if (active.length < evidenceRoundSize) {
     throw StateError('Find the Evidence needs at least $evidenceRoundSize active claims');
   }
@@ -213,6 +225,8 @@ EvidenceItem _item(Map<String, Object?> json) {
     passages: passages,
     withdrawn: withdrawn,
     withdrawnReason: reason,
+    book: readPackBook(json) ?? correct.single.book,
+    teaching: readPackTeaching(json),
   );
 }
 
@@ -233,6 +247,7 @@ EvidencePassage _passage(Map<String, Object?> json) {
     text: text,
     spanStart: start,
     spanEnd: end,
+    book: readPackBook(json),
   );
 }
 

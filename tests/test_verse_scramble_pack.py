@@ -51,6 +51,32 @@ class VerseScramblePackTest(unittest.TestCase):
         self.assertIn("light:", texts)
         self.assertIn("light.", texts)
         self.assertGreaterEqual(active, 3)
+        john = [
+            item
+            for item in self.pack["items"]
+            if item["book"] == "John" and not item["withdrawn"]
+        ]
+        self.assertGreaterEqual(len(john), 24)
+        verses = {(item["chapter"], item["verse"]) for item in john}
+        self.assertEqual(len(verses), len(john))
+        for item in john:
+            self.assertTrue(item["verseId"].startswith("kjv-pce-source-v1:JHN."))
+            self.assertIn(item["tileKind"], {"word", "phrase"})
+
+    def test_active_items_have_teaching_and_withdrawn_items_stay_out(self) -> None:
+        active = 0
+        for item in self.pack["items"]:
+            self.assertNotIn("learned", item)
+            if item["withdrawn"]:
+                self.assertTrue(item["withdrawnReason"])
+                self.assertNotIn("teaching", item)
+                continue
+            active += 1
+            teaching = item["teaching"]
+            self.assertIsInstance(teaching, str)
+            self.assertTrue(teaching.strip())
+            self.assertNotEqual(teaching, item["text"])
+        self.assertGreaterEqual(active, 28)
 
 
 if __name__ == "__main__":

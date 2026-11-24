@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bible_games/app/providers.dart';
 import 'package:bible_games/features/gameplay/domain/local_round.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
+import 'package:bible_games/features/home/game_shelves.dart';
 import 'package:bible_games/features/home/play_suggestion.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
@@ -45,21 +46,42 @@ void main() {
     expect(button.bottom, lessThanOrEqualTo(640));
     expect(button.width, greaterThanOrEqualTo(48));
     expect(button.height, greaterThanOrEqualTo(48));
-    expect(tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data, 'Daily Bible Five');
-    expect(tester.widget<Text>(find.byKey(const Key('trail-step'))).data, 'Step 1 of 5 · Finish the Verse');
+    expect(
+      tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data,
+      'Daily Bible Five',
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('trail-step'))).data,
+      'Step 1 of 5 · Finish the Verse',
+    );
     expect(find.byKey(const Key('open-case')), findsOneWidget);
 
-    final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
-    for (final key in const ['play-now', 'who-am-i', 'verse-scramble', 'find-the-evidence', 'daily-five']) {
+    final height =
+        tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    for (final key in const [
+      'play-now',
+      'who-am-i',
+      'verse-scramble',
+      'find-the-evidence',
+      'daily-five',
+    ]) {
       final finder = find.byKey(Key(key));
       await reveal(tester, finder);
       final rect = tester.getRect(finder);
-      expect(rect.width, greaterThanOrEqualTo(48), reason: key);
+      expect(rect.width, gameTileWidth, reason: key);
       expect(rect.height, greaterThanOrEqualTo(48), reason: key);
       expect(rect.right, lessThanOrEqualTo(360), reason: key);
       expect(rect.top, greaterThanOrEqualTo(0), reason: key);
       expect(rect.bottom, lessThanOrEqualTo(height), reason: key);
     }
+    await reveal(tester, find.byKey(const Key('play-now')));
+    final first = tester.getRect(find.byKey(const Key('play-now')));
+    final second = tester.getRect(find.byKey(const Key('chapter')));
+    final peek = tester.getRect(find.byKey(const Key('name-that-book')));
+    expect(second.left, greaterThan(first.right));
+    expect(second.right, lessThanOrEqualTo(360));
+    expect(peek.left, lessThan(360));
+    expect(peek.right, greaterThan(360));
     expect(tester.takeException(), isNull);
   });
 
@@ -69,7 +91,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() => tester.platformDispatcher.clearTextScaleFactorTestValue());
+    addTearDown(
+      () => tester.platformDispatcher.clearTextScaleFactorTestValue(),
+    );
 
     await tester.pumpWidget(
       ProviderScope(
@@ -82,11 +106,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    await reveal(tester, find.byKey(const Key('shelf-words')));
+    expect(tester.takeException(), isNull);
     await reveal(tester, find.byKey(const Key('about-link')));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the home suggestion follows games already played', (tester) async {
+  testWidgets('the home suggestion follows games already played', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -100,7 +128,13 @@ void main() {
         date: today,
         seed: 1,
         steps: [
-          for (final kind in [DailyKind.finish, DailyKind.who, DailyKind.scramble, DailyKind.evidence, DailyKind.who])
+          for (final kind in [
+            DailyKind.finish,
+            DailyKind.who,
+            DailyKind.scramble,
+            DailyKind.evidence,
+            DailyKind.who,
+          ])
             DailyStep(
               kind: kind,
               itemId: kind.name,
@@ -129,18 +163,31 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data, 'Daily Bible Five');
-    expect(tester.widget<Text>(find.byKey(const Key('trail-step'))).data, 'Finished for today');
+    expect(
+      tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data,
+      'Daily Bible Five',
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('trail-step'))).data,
+      'Finished for today',
+    );
     expect(find.byKey(const Key('open-case')), findsOneWidget);
     await tester.enterText(find.byKey(const Key('game-search')), 'Who Am I');
     await tester.pumpAndSettle();
     await reveal(tester, find.byKey(const Key('who-am-i')));
     expect(find.byKey(const Key('who-am-i')), findsOneWidget);
     expect(find.byKey(const Key('play-now')), findsNothing);
+    expect(find.byKey(const Key('shelf-recall')), findsNothing);
+    expect(
+      tester
+          .widget<SingleChildScrollView>(find.byKey(const Key('shelf-people')))
+          .scrollDirection,
+      Axis.horizontal,
+    );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a category shows only its games', (tester) async {
+  testWidgets('category shelves stay on screen together', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -157,36 +204,80 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await reveal(tester, find.byKey(const Key('category-$categoryRecall')));
-    await tester.tap(find.byKey(const Key('category-$categoryRecall')));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('category-bar')), findsNothing);
+    expect(find.byKey(const Key('category-$categoryRecall')), findsNothing);
+    expect(find.byKey(const Key('category-$allGamesCategory')), findsNothing);
+
+    await reveal(tester, find.byKey(const Key('play-now')));
     expect(find.byKey(const Key('play-now')), findsOneWidget);
     await reveal(tester, find.byKey(const Key('chapter')));
     expect(find.byKey(const Key('chapter')), findsOneWidget);
-    expect(find.byKey(const Key('connections')), findsNothing);
-    expect(find.byKey(const Key('who-am-i')), findsNothing);
-    expect(find.byKey(const Key('daily-five')), findsNothing);
-    expect(find.byKey(const Key('category-$categoryWords')), findsOneWidget);
-
-    await reveal(tester, find.byKey(const Key('category-$allGamesCategory')));
-    await tester.tap(find.byKey(const Key('category-$allGamesCategory')));
-    await tester.pumpAndSettle();
-    await reveal(tester, find.byKey(const Key('daily-five')));
-    expect(find.byKey(const Key('daily-five')), findsOneWidget);
+    await reveal(tester, find.byKey(const Key('connections')));
+    expect(find.byKey(const Key('connections')), findsOneWidget);
     await reveal(tester, find.byKey(const Key('who-am-i')));
     expect(find.byKey(const Key('who-am-i')), findsOneWidget);
+    await reveal(tester, find.byKey(const Key('daily-five')));
+    expect(find.byKey(const Key('daily-five')), findsOneWidget);
+    expect(
+      tester
+          .widget<SingleChildScrollView>(find.byKey(const Key('shelf-recall')))
+          .scrollDirection,
+      Axis.horizontal,
+    );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('theme trail answers and pauses on a small phone', (tester) async {
+  testWidgets('a shelf tile opens a start sheet', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final local = LocalRoundPack.fromJsonString(
-      File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
-    ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          packProvider.overrideWithValue(pack),
+          progressStoreProvider.overrideWithValue(MemoryProgressStore()),
+        ],
+        child: const BibleGamesApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('exact-memory')), findsNothing);
+    await reveal(tester, find.byKey(const Key('play-now')));
+    await tester.tap(find.byKey(const Key('play-now')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Fill the missing words, then read the verse.'),
+      findsOneWidget,
+    );
+    expect(find.text('Play now'), findsOneWidget);
+    expect(find.byKey(const Key('exact-memory')), findsOneWidget);
+    expect(find.byKey(const Key('play-now')), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    await confirmGameSheet(tester, 'play-now');
+    await chooseAll(tester);
+    expect(find.byKey(const Key('reference')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('theme trail answers and pauses on a small phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final local =
+        LocalRoundPack.fromJsonString(
+          File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
+        ).merge(
+          LocalRoundPack.fromJsonString(
+            File('assets/packs/local_p2_v1.json').readAsStringSync(),
+          ),
+        );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -198,9 +289,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await reveal(tester, find.byKey(const Key('theme-trail')));
-    await tester.tap(find.byKey(const Key('theme-trail')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'theme-trail');
     expect(find.textContaining('does not decide a doctrine'), findsOneWidget);
     await tester.tap(find.byKey(const Key('local-choice-0')));
     await tester.pump();
@@ -220,11 +309,20 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final local = LocalRoundPack.fromJsonString(
-      File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
-    ).merge(LocalRoundPack.fromJsonString(File('assets/packs/local_p2_v1.json').readAsStringSync())).merge(
-      LocalRoundPack.fromJsonString(File('assets/packs/draft_scenes_v1.json').readAsStringSync()),
-    );
+    final local =
+        LocalRoundPack.fromJsonString(
+              File('assets/packs/remaining_p1_v1.json').readAsStringSync(),
+            )
+            .merge(
+              LocalRoundPack.fromJsonString(
+                File('assets/packs/local_p2_v1.json').readAsStringSync(),
+              ),
+            )
+            .merge(
+              LocalRoundPack.fromJsonString(
+                File('assets/packs/draft_scenes_v1.json').readAsStringSync(),
+              ),
+            );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -236,9 +334,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await reveal(tester, find.byKey(const Key('bible-detective')));
-    await tester.tap(find.byKey(const Key('bible-detective')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'bible-detective');
     expect(find.byKey(const Key('scene-image')), findsOneWidget);
     expect(find.byKey(const Key('spot-1')), findsOneWidget);
     expect(find.byKey(const Key('spot-2')), findsOneWidget);

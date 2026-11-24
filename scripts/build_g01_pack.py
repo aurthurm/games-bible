@@ -80,9 +80,15 @@ def item(
     verses: dict,
     withdrawn: bool = False,
     withdrawn_reason: str | None = None,
+    teaching: str | None = None,
 ) -> dict:
     text = verses[(book, chapter, verse)]
-    return {
+    line = (teaching or "").strip()
+    if withdrawn:
+        line = ""
+    elif not line:
+        raise SystemExit(f"{item_id} needs a teaching line")
+    built = {
         "id": item_id,
         "reference": f"{book} {chapter}:{verse}",
         "verseId": f"kjv-pce-source-v1:{BOOK_IDS[book]}.{chapter}.{verse}",
@@ -92,9 +98,12 @@ def item(
         "text": text,
         "kind": kind,
         "blanks": blanks,
-        "withdrawn": withdrawn,
-        "withdrawnReason": withdrawn_reason,
     }
+    if line:
+        built["teaching"] = line
+    built["withdrawn"] = withdrawn
+    built["withdrawnReason"] = withdrawn_reason
+    return built
 
 
 def build() -> dict:
@@ -118,6 +127,7 @@ def build() -> dict:
                     ["begotten", "beloved", "righteous", "holy"],
                 )
             ],
+            teaching="This verse says God loved the world and gave his only begotten Son so that believers would not perish, but have everlasting life.",
         ),
         item(
             item_id="gen-1-1-created",
@@ -133,6 +143,7 @@ def build() -> dict:
                     ["created", "imagined", "copied", "borrowed"],
                 )
             ],
+            teaching="This verse says that in the beginning God created the heaven and the earth.",
         ),
         item(
             item_id="php-4-13-strengtheneth",
@@ -148,6 +159,7 @@ def build() -> dict:
                     ["strengtheneth", "weakeneth", "forsaketh", "hideth"],
                 )
             ],
+            teaching="This verse says the speaker can do all things through Christ, who strengtheneth him.",
         ),
         item(
             item_id="pro-3-5-heart",
@@ -163,6 +175,7 @@ def build() -> dict:
                     ["heart", "mind", "soul", "hands"],
                 )
             ],
+            teaching="This verse says to trust in the LORD with all the heart, and not to lean on one's own understanding.",
         ),
         item(
             item_id="jhn-14-6-way-truth",
@@ -183,6 +196,7 @@ def build() -> dict:
                     ["truth", "light", "law", "hope"],
                 ),
             ],
+            teaching="This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
         ),
         item(
             item_id="psa-23-1-shepherd-want",
@@ -203,6 +217,7 @@ def build() -> dict:
                     ["want", "fear", "hunger", "wander"],
                 ),
             ],
+            teaching="This verse calls the LORD the speaker's shepherd and says the speaker shall not want.",
         ),
         item(
             item_id="mic-6-8-justly-mercy",
@@ -223,6 +238,7 @@ def build() -> dict:
                     ["mercy", "gold", "power", "fame"],
                 ),
             ],
+            teaching="This verse says what the LORD requires: to do justly, to love mercy, and to walk humbly with thy God.",
         ),
         item(
             item_id="mat-5-14-light-city",
@@ -243,6 +259,7 @@ def build() -> dict:
                     ["city", "river", "mountain", "garden"],
                 ),
             ],
+            teaching="This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
         ),
         item(
             item_id="jhn-3-16-only-begotten",
@@ -259,6 +276,7 @@ def build() -> dict:
                     ["only-begotten"],
                 )
             ],
+            teaching="This verse says God gave his only begotten Son so that whoever believes in him should have everlasting life.",
         ),
         item(
             item_id="php-4-13-type-strengtheneth",
@@ -268,6 +286,7 @@ def build() -> dict:
             kind="typed-recall",
             verses=verses,
             blanks=[blank(text_of("Philippians", 4, 13), "strengtheneth", [])],
+            teaching="This verse ties what the speaker can do to Christ, who strengtheneth him.",
         ),
         item(
             item_id="jos-1-9-dismayed",
@@ -277,6 +296,7 @@ def build() -> dict:
             kind="typed-recall",
             verses=verses,
             blanks=[blank(text_of("Joshua", 1, 9), "dismayed", [])],
+            teaching="This verse says to be strong and of a good courage, and not dismayed, because the LORD is with the hearer wherever he goes.",
         ),
         item(
             item_id="psa-119-105-lamp",
@@ -286,6 +306,7 @@ def build() -> dict:
             kind="typed-recall",
             verses=verses,
             blanks=[blank(text_of("Psalm", 119, 105), "lamp", [])],
+            teaching="This verse calls the word a lamp unto the feet and a light unto the path.",
         ),
         item(
             item_id="jhn-1-1-withdrawn",
@@ -308,6 +329,9 @@ def build() -> dict:
             ],
         ),
     ]
+    from john_gospel import finish_the_verse_items  # noqa: E402
+
+    items.extend(finish_the_verse_items(verses))
     return {
         "packId": "finish-the-verse-starter",
         "revision": 1,

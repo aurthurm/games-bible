@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:bible_games/features/gameplay/application/play_session.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
+import 'package:bible_games/features/gameplay/domain/pack_note.dart';
+import 'package:bible_games/features/home/book_choice.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +35,40 @@ void main() {
         isFalse,
       );
     }
+  });
+
+  test('the same seed deals the same questions inside one book', () {
+    expect(booksOnOffer(pack.items.where((item) => !item.withdrawn).map((item) => item.book)), contains('John'));
+    final first = sessionForSeed(pack, 3, book: 'John').map((item) => item.id).toList();
+    final second = sessionForSeed(pack, 3, book: 'John').map((item) => item.id).toList();
+    expect(second, first);
+    expect(first.length, inInclusiveRange(3, 6));
+    expect(sessionForSeed(pack, 3, book: 'John').map((item) => item.book), everyElement('John'));
+    expect(sessionForSeed(pack, 4, book: 'John').map((item) => item.id), isNot(first));
+  });
+
+  test('a teaching line is read only when the pack supplies one', () {
+    expect(readPackTeaching(const {}), isNull);
+    expect(readPackTeaching(const {'teaching': '  '}), isNull);
+    expect(readPackTeaching(const {'learned': 'The verse names what God made.'}), 'The verse names what God made.');
+    expect(
+      readPackTeaching(const {'teaching': 'God gives his Son.', 'learned': 'Unused.'}),
+      'God gives his Son.',
+    );
+    final source = File('assets/packs/finish_the_verse_v1.json').readAsStringSync();
+    final withoutLines = source.replaceAll(RegExp(r'\n +"teaching": "[^"]*",'), '');
+    final taught = FinishTheVersePack.fromJsonString(
+      withoutLines.replaceFirst(
+        '"withdrawn": false',
+        '"teaching": "This verse says what God gave.", "learned": "Unused.", "withdrawn": false',
+      ),
+    );
+    expect(taught.items.first.teaching, 'This verse says what God gave.');
+    expect(taught.items[1].teaching, isNull);
+    expect(
+      pack.items.first.teaching,
+      'This verse says God loved the world and gave his only begotten Son so that believers would not perish, but have everlasting life.',
+    );
   });
 
   test('option order is a stable permutation that still contains the answer', () {
@@ -184,6 +220,35 @@ void main() {
     final plays = await store.plays();
     expect(plays.map((play) => play.gameId), everyElement(finishTheVerseGameId));
     expect(plays.map((play) => play.xp), [0, 100, 0]);
+    final attempts = await store.attempts();
+    expect(attempts.map((attempt) => attempt.questionId), everyElement(questionId));
+    expect(attempts.map((attempt) => attempt.gameId), everyElement(finishTheVerseGameId));
+    expect(attempts.map((attempt) => attempt.correct), [false, true, true]);
+    expect(attempts.map((attempt) => attempt.hintUsed), everyElement(isFalse));
+    expect(await store.cleanRecallCount(), 1);
+  });
+
+  test('a book deal stays inside that book and review replays the question', () async {
+    final store = MemoryProgressStore();
+    final session = PlaySession(pack: pack, store: store);
+    await session.startNew(exactMemory: false, book: 'John');
+    expect(session.state.book, 'John');
+    expect(session.state.questions.map((item) => item.id), sessionForSeed(pack, 1, book: 'John').map((item) => item.id));
+    expect(session.state.questions.map((item) => item.book), everyElement('John'));
+
+    final review = PlaySession(pack: pack, store: store);
+    expect(await review.startReview(const ['jhn-3-16-begotten'], book: 'John'), isTrue);
+    expect(review.state.book, 'John');
+    expect(review.state.questions.single.id, 'jhn-3-16-begotten');
+    review.selectOption(0, 'beloved');
+    await review.submit();
+    expect(review.state.pending!.correct, isFalse);
+    expect(review.state.pending!.xpGranted, 0);
+    await review.continueRound();
+    expect(review.state.phase, PlayPhase.complete);
+    expect(review.state.rounds.single.cleanRecall, isFalse);
+    expect(review.state.rounds.single.reference, 'John 3:16');
+    expect(await store.totalXp(), 0);
   });
 
   test('XP cannot be negative', () {

@@ -58,6 +58,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says Joseph was sold to the Ishmeelites and brought into Egypt.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -100,6 +101,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says she called him Moses because she drew him out of the water.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -142,6 +144,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says David slung a stone and smote the Philistine in his forehead.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -184,6 +187,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says Ruth told Naomi that Naomi's people would be her people.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -226,6 +230,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says she laid her firstborn son in a manger because there was no room in the inn.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -268,6 +273,7 @@
           "spanEnd": null
         }
       ],
+      "teaching": "The supporting verse says they cast Daniel into the den of lions.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -312,6 +318,577 @@
       ],
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication. Noah enters an ark and the child is laid in an ark of bulrushes, so this claim is not a single passage."
+    },
+    {
+      "id": "evidence-jhn-word-was-god",
+      "claim": "The Word was God.",
+      "correctPassageId": "JHN.1.1",
+      "passages": [
+        {
+          "passageId": "JHN.1.1",
+          "reference": "John 1:1",
+          "verseId": "kjv-pce-source-v1:JHN.1.1",
+          "book": "John",
+          "chapter": 1,
+          "verse": 1,
+          "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+          "spanStart": 62,
+          "spanEnd": 78
+        },
+        {
+          "passageId": "JHN.1.14",
+          "reference": "John 1:14",
+          "verseId": "kjv-pce-source-v1:JHN.1.14",
+          "book": "John",
+          "chapter": 1,
+          "verse": 14,
+          "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.3.16",
+          "reference": "John 3:16",
+          "verseId": "kjv-pce-source-v1:JHN.3.16",
+          "book": "John",
+          "chapter": 3,
+          "verse": 16,
+          "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says the Word was with God, and the Word was God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-born-again",
+      "claim": "A man must be born again to see the kingdom of God.",
+      "correctPassageId": "JHN.3.3",
+      "passages": [
+        {
+          "passageId": "JHN.3.3",
+          "reference": "John 3:3",
+          "verseId": "kjv-pce-source-v1:JHN.3.3",
+          "book": "John",
+          "chapter": 3,
+          "verse": 3,
+          "text": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+          "spanStart": 67,
+          "spanEnd": 93
+        },
+        {
+          "passageId": "JHN.3.5",
+          "reference": "John 3:5",
+          "verseId": "kjv-pce-source-v1:JHN.3.5",
+          "book": "John",
+          "chapter": 3,
+          "verse": 5,
+          "text": "Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and [of] the Spirit, he cannot enter into the kingdom of God.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.3.16",
+          "reference": "John 3:16",
+          "verseId": "kjv-pce-source-v1:JHN.3.16",
+          "book": "John",
+          "chapter": 3,
+          "verse": 16,
+          "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says that except a man be born again, he cannot see the kingdom of God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-god-so-loved",
+      "claim": "God so loved the world that he gave his only begotten Son.",
+      "correctPassageId": "JHN.3.16",
+      "passages": [
+        {
+          "passageId": "JHN.3.16",
+          "reference": "John 3:16",
+          "verseId": "kjv-pce-source-v1:JHN.3.16",
+          "book": "John",
+          "chapter": 3,
+          "verse": 16,
+          "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+          "spanStart": 4,
+          "spanEnd": 26
+        },
+        {
+          "passageId": "JHN.3.17",
+          "reference": "John 3:17",
+          "verseId": "kjv-pce-source-v1:JHN.3.17",
+          "book": "John",
+          "chapter": 3,
+          "verse": 17,
+          "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.1.1",
+          "reference": "John 1:1",
+          "verseId": "kjv-pce-source-v1:JHN.1.1",
+          "book": "John",
+          "chapter": 1,
+          "verse": 1,
+          "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says God so loved the world that he gave his only begotten Son.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-five-husbands",
+      "claim": "A woman was told that she had had five husbands.",
+      "correctPassageId": "JHN.4.18",
+      "passages": [
+        {
+          "passageId": "JHN.4.18",
+          "reference": "John 4:18",
+          "verseId": "kjv-pce-source-v1:JHN.4.18",
+          "book": "John",
+          "chapter": 4,
+          "verse": 18,
+          "text": "For thou hast had five husbands; and he whom thou now hast is not thy husband: in that saidst thou truly.",
+          "spanStart": 4,
+          "spanEnd": 31
+        },
+        {
+          "passageId": "JHN.4.17",
+          "reference": "John 4:17",
+          "verseId": "kjv-pce-source-v1:JHN.4.17",
+          "book": "John",
+          "chapter": 4,
+          "verse": 17,
+          "text": "The woman answered and said, I have no husband. Jesus said unto her, Thou hast well said, I have no husband:",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.4.7",
+          "reference": "John 4:7",
+          "verseId": "kjv-pce-source-v1:JHN.4.7",
+          "book": "John",
+          "chapter": 4,
+          "verse": 7,
+          "text": "There cometh a woman of Samaria to draw water: Jesus saith unto her, Give me to drink.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says she was told she had had five husbands.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-never-hunger",
+      "claim": "Jesus said that whoever comes to him shall never hunger.",
+      "correctPassageId": "JHN.6.35",
+      "passages": [
+        {
+          "passageId": "JHN.6.35",
+          "reference": "John 6:35",
+          "verseId": "kjv-pce-source-v1:JHN.6.35",
+          "book": "John",
+          "chapter": 6,
+          "verse": 35,
+          "text": "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.",
+          "spanStart": 71,
+          "spanEnd": 89
+        },
+        {
+          "passageId": "JHN.6.48",
+          "reference": "John 6:48",
+          "verseId": "kjv-pce-source-v1:JHN.6.48",
+          "book": "John",
+          "chapter": 6,
+          "verse": 48,
+          "text": "I am that bread of life.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.4.14",
+          "reference": "John 4:14",
+          "verseId": "kjv-pce-source-v1:JHN.4.14",
+          "book": "John",
+          "chapter": 4,
+          "verse": 14,
+          "text": "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says that he who comes to Jesus shall never hunger.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-spat-clay",
+      "claim": "Jesus spat on the ground and made clay of the spittle.",
+      "correctPassageId": "JHN.9.6",
+      "passages": [
+        {
+          "passageId": "JHN.9.6",
+          "reference": "John 9:6",
+          "verseId": "kjv-pce-source-v1:JHN.9.6",
+          "book": "John",
+          "chapter": 9,
+          "verse": 6,
+          "text": "When he had thus spoken, he spat on the ground, and made clay of the spittle, and he anointed the eyes of the blind man with the clay,",
+          "spanStart": 25,
+          "spanEnd": 76
+        },
+        {
+          "passageId": "JHN.9.1",
+          "reference": "John 9:1",
+          "verseId": "kjv-pce-source-v1:JHN.9.1",
+          "book": "John",
+          "chapter": 9,
+          "verse": 1,
+          "text": "And as [Jesus] passed by, he saw a man which was blind from [his] birth.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.9.7",
+          "reference": "John 9:7",
+          "verseId": "kjv-pce-source-v1:JHN.9.7",
+          "book": "John",
+          "chapter": 9,
+          "verse": 7,
+          "text": "And said unto him, Go, wash in the pool of Siloam, (which is by interpretation, Sent.) He went his way therefore, and washed, and came seeing.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says he spat on the ground and made clay of the spittle.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-jesus-wept",
+      "claim": "Jesus wept.",
+      "correctPassageId": "JHN.11.35",
+      "passages": [
+        {
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "book": "John",
+          "chapter": 11,
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": 0,
+          "spanEnd": 11
+        },
+        {
+          "passageId": "JHN.11.25",
+          "reference": "John 11:25",
+          "verseId": "kjv-pce-source-v1:JHN.11.25",
+          "book": "John",
+          "chapter": 11,
+          "verse": 25,
+          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.43",
+          "reference": "John 11:43",
+          "verseId": "kjv-pce-source-v1:JHN.11.43",
+          "book": "John",
+          "chapter": 11,
+          "verse": 43,
+          "text": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says that Jesus wept.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-resurrection",
+      "claim": "Jesus said that he is the resurrection and the life.",
+      "correctPassageId": "JHN.11.25",
+      "passages": [
+        {
+          "passageId": "JHN.11.25",
+          "reference": "John 11:25",
+          "verseId": "kjv-pce-source-v1:JHN.11.25",
+          "book": "John",
+          "chapter": 11,
+          "verse": 25,
+          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+          "spanStart": 21,
+          "spanEnd": 56
+        },
+        {
+          "passageId": "JHN.11.24",
+          "reference": "John 11:24",
+          "verseId": "kjv-pce-source-v1:JHN.11.24",
+          "book": "John",
+          "chapter": 11,
+          "verse": 24,
+          "text": "Martha saith unto him, I know that he shall rise again in the resurrection at the last day.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "book": "John",
+          "chapter": 11,
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Jesus told her, I am the resurrection, and the life.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-new-commandment",
+      "claim": "Jesus gave a new commandment to love one another.",
+      "correctPassageId": "JHN.13.34",
+      "passages": [
+        {
+          "passageId": "JHN.13.34",
+          "reference": "John 13:34",
+          "verseId": "kjv-pce-source-v1:JHN.13.34",
+          "book": "John",
+          "chapter": 13,
+          "verse": 34,
+          "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+          "spanStart": 0,
+          "spanEnd": 33
+        },
+        {
+          "passageId": "JHN.15.12",
+          "reference": "John 15:12",
+          "verseId": "kjv-pce-source-v1:JHN.15.12",
+          "book": "John",
+          "chapter": 15,
+          "verse": 12,
+          "text": "This is my commandment, That ye love one another, as I have loved you.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.13.35",
+          "reference": "John 13:35",
+          "verseId": "kjv-pce-source-v1:JHN.13.35",
+          "book": "John",
+          "chapter": 13,
+          "verse": 35,
+          "text": "By this shall all [men] know that ye are my disciples, if ye have love one to another.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Jesus gave a new commandment, that they love one another as he had loved them.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-way-truth-life",
+      "claim": "Jesus said that he is the way, the truth, and the life.",
+      "correctPassageId": "JHN.14.6",
+      "passages": [
+        {
+          "passageId": "JHN.14.6",
+          "reference": "John 14:6",
+          "verseId": "kjv-pce-source-v1:JHN.14.6",
+          "book": "John",
+          "chapter": 14,
+          "verse": 6,
+          "text": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.",
+          "spanStart": 22,
+          "spanEnd": 59
+        },
+        {
+          "passageId": "JHN.14.2",
+          "reference": "John 14:2",
+          "verseId": "kjv-pce-source-v1:JHN.14.2",
+          "book": "John",
+          "chapter": 14,
+          "verse": 2,
+          "text": "In my Father’s house are many mansions: if [it were] not [so], I would have told you. I go to prepare a place for you.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.25",
+          "reference": "John 11:25",
+          "verseId": "kjv-pce-source-v1:JHN.11.25",
+          "book": "John",
+          "chapter": 11,
+          "verse": 25,
+          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Jesus said he is the way, the truth, and the life.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-it-is-finished",
+      "claim": "Jesus said, It is finished.",
+      "correctPassageId": "JHN.19.30",
+      "passages": [
+        {
+          "passageId": "JHN.19.30",
+          "reference": "John 19:30",
+          "verseId": "kjv-pce-source-v1:JHN.19.30",
+          "book": "John",
+          "chapter": 19,
+          "verse": 30,
+          "text": "When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.",
+          "spanStart": 56,
+          "spanEnd": 70
+        },
+        {
+          "passageId": "JHN.19.28",
+          "reference": "John 19:28",
+          "verseId": "kjv-pce-source-v1:JHN.19.28",
+          "book": "John",
+          "chapter": 19,
+          "verse": 28,
+          "text": "After this, Jesus knowing that all things were now accomplished, that the scripture might be fulfilled, saith, I thirst.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.17.4",
+          "reference": "John 17:4",
+          "verseId": "kjv-pce-source-v1:JHN.17.4",
+          "book": "John",
+          "chapter": 17,
+          "verse": 4,
+          "text": "I have glorified thee on the earth: I have finished the work which thou gavest me to do.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says that after Jesus received the vinegar, he said, It is finished.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-my-lord",
+      "claim": "Thomas said, My Lord and my God.",
+      "correctPassageId": "JHN.20.28",
+      "passages": [
+        {
+          "passageId": "JHN.20.28",
+          "reference": "John 20:28",
+          "verseId": "kjv-pce-source-v1:JHN.20.28",
+          "book": "John",
+          "chapter": 20,
+          "verse": 28,
+          "text": "And Thomas answered and said unto him, My Lord and my God.",
+          "spanStart": 39,
+          "spanEnd": 57
+        },
+        {
+          "passageId": "JHN.20.16",
+          "reference": "John 20:16",
+          "verseId": "kjv-pce-source-v1:JHN.20.16",
+          "book": "John",
+          "chapter": 20,
+          "verse": 16,
+          "text": "Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.20.13",
+          "reference": "John 20:13",
+          "verseId": "kjv-pce-source-v1:JHN.20.13",
+          "book": "John",
+          "chapter": 20,
+          "verse": 13,
+          "text": "And they say unto her, Woman, why weepest thou? She saith unto them, Because they have taken away my Lord, and I know not where they have laid him.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Thomas answered, My Lord and my God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John"
+    },
+    {
+      "id": "evidence-jhn-cana-wine",
+      "claim": "Jesus made water into wine at Cana.",
+      "correctPassageId": "JHN.2.9",
+      "passages": [
+        {
+          "passageId": "JHN.2.9",
+          "reference": "John 2:9",
+          "verseId": "kjv-pce-source-v1:JHN.2.9",
+          "book": "John",
+          "chapter": 2,
+          "verse": 9,
+          "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,",
+          "spanStart": 39,
+          "spanEnd": 67
+        },
+        {
+          "passageId": "JHN.4.46",
+          "reference": "John 4:46",
+          "verseId": "kjv-pce-source-v1:JHN.4.46",
+          "book": "John",
+          "chapter": 4,
+          "verse": 46,
+          "text": "So Jesus came again into Cana of Galilee, where he made the water wine. And there was a certain nobleman, whose son was sick at Capernaum.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "book": "John",
+          "chapter": 11,
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "withdrawn": true,
+      "withdrawnReason": "Withdrawn before publication. John 2:9 says the water was made wine at the wedding in Cana, and John 4:46 says Jesus made the water wine at Cana of Galilee. More than one passage supports this claim, so it is not dealt.",
+      "book": "John"
     }
   ]
 }

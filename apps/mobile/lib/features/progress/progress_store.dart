@@ -34,6 +34,39 @@ class PlayRecord {
   final String playedAt;
 }
 
+/// One settled answer, kept apart from the XP award map.
+///
+/// A miss is stored with [correct] false. It grants no XP and does not
+/// stop a later correct answer from earning XP once.
+class SettledAttempt {
+  const SettledAttempt({
+    required this.questionId,
+    required this.gameId,
+    required this.correct,
+    required this.hintUsed,
+    required this.attemptedAt,
+  });
+
+  final String questionId;
+  final String gameId;
+  final bool correct;
+  final bool hintUsed;
+  final String attemptedAt;
+
+  /// Correct, and the player did not use a hint.
+  bool get cleanRecall => correct && !hintUsed;
+}
+
+/// Distinct questions with at least one [SettledAttempt.cleanRecall].
+/// A later miss does not remove a question that was already recalled cleanly.
+int countCleanRecalls(Iterable<SettledAttempt> attempts) {
+  final recalled = <String>{};
+  for (final attempt in attempts) {
+    if (attempt.cleanRecall) recalled.add(attempt.questionId);
+  }
+  return recalled.length;
+}
+
 XpDecision decideXp({
   required bool alreadyAwarded,
   required int proposed,
@@ -90,6 +123,7 @@ class RoundResult {
     required this.correct,
     required this.xpGranted,
     required this.duplicate,
+    this.hintUsed = false,
   });
 
   final String questionId;
@@ -97,6 +131,9 @@ class RoundResult {
   final bool correct;
   final int xpGranted;
   final bool duplicate;
+  final bool hintUsed;
+
+  bool get cleanRecall => correct && !hintUsed;
 
   Map<String, Object?> toJson() => {
     'questionId': questionId,
@@ -104,6 +141,7 @@ class RoundResult {
     'correct': correct,
     'xpGranted': xpGranted,
     'duplicate': duplicate,
+    'hintUsed': hintUsed,
   };
 
   factory RoundResult.fromJson(Map<String, Object?> json) {
@@ -113,6 +151,7 @@ class RoundResult {
       correct: json['correct'] as bool,
       xpGranted: json['xpGranted'] as int,
       duplicate: json['duplicate'] as bool,
+      hintUsed: json['hintUsed'] as bool? ?? false,
     );
   }
 }
@@ -129,6 +168,7 @@ class SessionCheckpoint {
     required this.sessionXp,
     required this.completed,
     required this.rounds,
+    this.book,
   });
 
   final int seed;
@@ -141,6 +181,7 @@ class SessionCheckpoint {
   final int sessionXp;
   final bool completed;
   final List<RoundResult> rounds;
+  final String? book;
 
   Map<String, Object?> toJson() => {
     'seed': seed,
@@ -153,6 +194,7 @@ class SessionCheckpoint {
     'sessionXp': sessionXp,
     'completed': completed,
     'rounds': [for (final round in rounds) round.toJson()],
+    'book': book,
   };
 
   factory SessionCheckpoint.fromJson(Map<String, Object?> json) {
@@ -174,6 +216,7 @@ class SessionCheckpoint {
         for (final round in json['rounds'] as List<Object?>)
           RoundResult.fromJson(round as Map<String, Object?>),
       ],
+      book: json['book'] as String?,
     );
   }
 
@@ -199,10 +242,17 @@ abstract class ProgressStore {
     required int seed,
     required String mode,
   });
+  Future<void> recordAttempt({
+    required String questionId,
+    required String gameId,
+    required bool correct,
+    required bool hintUsed,
+  });
+  Future<List<SettledAttempt>> attempts();
+  Future<int> cleanRecallCount();
   Future<void> recordPlay({required String gameId, required int xp});
   Future<List<PlayRecord>> plays();
   Future<int> totalXp();
-  Future<int> masteredCount();
   Future<String?> readMeta(String key);
   Future<void> writeMeta(String key, String value);
 }
@@ -215,6 +265,7 @@ class MemoryProgressStore implements ProgressStore {
   final Map<String, int> namedSeeds = {};
   final Map<String, String> gameCheckpoints = {};
   final Map<String, _Award> _awards = {};
+  final List<SettledAttempt> attemptLog = [];
   final List<PlayRecord> playLog = [];
   final Map<String, String> meta = {};
   DateTime Function()? clock;
@@ -280,6 +331,32 @@ class MemoryProgressStore implements ProgressStore {
   }
 
   @override
+  Future<void> recordAttempt({
+    required String questionId,
+    required String gameId,
+    required bool correct,
+    required bool hintUsed,
+  }) async {
+    if (questionId.trim().isEmpty) throw ArgumentError('An attempt needs a question');
+    if (gameId.trim().isEmpty) throw ArgumentError('An attempt needs a game');
+    attemptLog.add(
+      SettledAttempt(
+        questionId: questionId,
+        gameId: gameId,
+        correct: correct,
+        hintUsed: hintUsed,
+        attemptedAt: (clock ?? DateTime.now)().toUtc().toIso8601String(),
+      ),
+    );
+  }
+
+  @override
+  Future<List<SettledAttempt>> attempts() async => List.unmodifiable(attemptLog);
+
+  @override
+  Future<int> cleanRecallCount() async => countCleanRecalls(attemptLog);
+
+  @override
   Future<void> recordPlay({required String gameId, required int xp}) async {
     if (xp < 0) throw ArgumentError('XP cannot be negative');
     if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
@@ -303,9 +380,6 @@ class MemoryProgressStore implements ProgressStore {
     }
     return total;
   }
-
-  @override
-  Future<int> masteredCount() async => _awards.length;
 
   @override
   Future<String?> readMeta(String key) async => meta[key];
@@ -336,6 +410,17 @@ CREATE TABLE IF NOT EXISTS plays (
   game_id TEXT NOT NULL,
   xp INTEGER NOT NULL CHECK (xp >= 0),
   played_at TEXT NOT NULL
+);
+''';
+
+const attemptsSql = '''
+CREATE TABLE IF NOT EXISTS attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  question_id TEXT NOT NULL,
+  game_id TEXT NOT NULL,
+  correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+  hint_used INTEGER NOT NULL CHECK (hint_used IN (0, 1)),
+  attempted_at TEXT NOT NULL
 );
 ''';
 
@@ -382,7 +467,7 @@ class SqliteProgressStore implements ProgressStore {
   }) async {
     final db = await openDatabase(
       path,
-      version: 3,
+      version: 4,
       onCreate: (db, version) async {
         await db.execute('PRAGMA foreign_keys = ON');
         for (final statement in schemaV1.split(';')) {
@@ -391,11 +476,13 @@ class SqliteProgressStore implements ProgressStore {
         }
         await db.execute(gameCheckpointSql);
         await db.execute(playsSql);
+        await db.execute(attemptsSql);
         await db.insert('meta', {'key': 'next_seed', 'value': '1'});
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) await db.execute(gameCheckpointSql);
         if (oldVersion < 3) await db.execute(playsSql);
+        if (oldVersion < 4) await db.execute(attemptsSql);
       },
     );
     return SqliteProgressStore(db, now: now);
@@ -517,6 +604,47 @@ class SqliteProgressStore implements ProgressStore {
   }
 
   @override
+  Future<void> recordAttempt({
+    required String questionId,
+    required String gameId,
+    required bool correct,
+    required bool hintUsed,
+  }) async {
+    if (questionId.trim().isEmpty) throw ArgumentError('An attempt needs a question');
+    if (gameId.trim().isEmpty) throw ArgumentError('An attempt needs a game');
+    await _db.insert('attempts', {
+      'question_id': questionId,
+      'game_id': gameId,
+      'correct': correct ? 1 : 0,
+      'hint_used': hintUsed ? 1 : 0,
+      'attempted_at': _now().toUtc().toIso8601String(),
+    });
+  }
+
+  @override
+  Future<List<SettledAttempt>> attempts() async {
+    final rows = await _db.query('attempts', orderBy: 'id ASC');
+    return [
+      for (final row in rows)
+        SettledAttempt(
+          questionId: row['question_id'] as String,
+          gameId: row['game_id'] as String,
+          correct: (row['correct'] as int) == 1,
+          hintUsed: (row['hint_used'] as int) == 1,
+          attemptedAt: row['attempted_at'] as String,
+        ),
+    ];
+  }
+
+  @override
+  Future<int> cleanRecallCount() async {
+    final rows = await _db.rawQuery(
+      'SELECT COUNT(DISTINCT question_id) AS count FROM attempts WHERE correct = 1 AND hint_used = 0',
+    );
+    return (rows.single['count'] as int?) ?? 0;
+  }
+
+  @override
   Future<void> recordPlay({required String gameId, required int xp}) async {
     if (xp < 0) throw ArgumentError('XP cannot be negative');
     if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
@@ -544,12 +672,6 @@ class SqliteProgressStore implements ProgressStore {
   Future<int> totalXp() async {
     final rows = await _db.rawQuery('SELECT COALESCE(SUM(xp), 0) AS total FROM xp_awards');
     return (rows.single['total'] as int?) ?? 0;
-  }
-
-  @override
-  Future<int> masteredCount() async {
-    final rows = await _db.rawQuery('SELECT COUNT(*) AS count FROM xp_awards');
-    return (rows.single['count'] as int?) ?? 0;
   }
 
   @override

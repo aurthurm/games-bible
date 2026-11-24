@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design_system/bible_theme.dart';
 import '../application/daily_five_session.dart';
 import '../application/verse_scramble_session.dart';
+import '../../scripture/teaching_line.dart';
 import '../domain/verse_scramble.dart';
+import 'practice_results.dart';
 
 class VerseScrambleScreen extends ConsumerWidget {
   const VerseScrambleScreen({super.key});
@@ -245,6 +247,7 @@ class _ScrambleReveal extends StatelessWidget {
             Text(xpLine, style: const TextStyle(fontSize: 16)),
             const SizedBox(height: 12),
             Text(verse.text, key: const Key('scramble-verse'), style: scriptureStyle),
+            TeachingLine(verse.teaching),
             const SizedBox(height: 8),
             Text(verse.verseId, style: const TextStyle(fontSize: 14, color: BibleColors.muted)),
           ],
@@ -279,10 +282,22 @@ class VerseScrambleResultsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            'This XP stays on this device. It is practice progress, not a ranked score.',
+            'This XP stays on this device. It is practice progress, not a ranked score, and paying cannot change it.',
             style: TextStyle(fontSize: 16, height: 1.45),
           ),
           const SizedBox(height: 16),
+          ...learningSummary(
+            rounds: [
+              for (final round in state.rounds)
+                RoundScore(
+                  questionId: round.questionId,
+                  verse: round.reference,
+                  correct: round.correct,
+                  hintUsed: round.hintUsed,
+                ),
+            ],
+            book: state.book,
+          ),
           for (final round in state.rounds)
             Card(
               child: ListTile(
@@ -295,12 +310,26 @@ class VerseScrambleResultsScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          if (state.rounds.any((round) => !(round.correct && !round.hintUsed))) ...[
+            ReviewTheseButton(
+              onPressed: () async {
+                final ids = [
+                  for (final round in state.rounds)
+                    if (!(round.correct && !round.hintUsed)) round.questionId,
+                ];
+                final started = await ref
+                    .read(verseScrambleControllerProvider.notifier)
+                    .startReview(ids, book: state.book);
+                if (started && context.mounted) context.go('/scramble');
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+          PlaySameBookButton(
             onPressed: () async {
-              await ref.read(verseScrambleControllerProvider.notifier).startNew();
+              await ref.read(verseScrambleControllerProvider.notifier).startNew(book: state.book);
               if (context.mounted) context.go('/scramble');
             },
-            child: const Text('Play again'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(onPressed: () => context.go('/'), child: const Text('Home')),

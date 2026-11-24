@@ -41,13 +41,56 @@ class WhoAmIPackTest(unittest.TestCase):
                 self.assertTrue(item["withdrawnReason"])
             else:
                 active += 1
-            hidden = [item["identity"], *item["aliases"]]
+            hidden = [item["identity"], *item["aliases"], *item.get("hidden", [])]
             for entry in item["clues"]:
                 evidence = self.verses[(entry["book"], entry["chapter"], entry["verse"])]
                 self.assertEqual(entry["evidence"], evidence)
                 for name in hidden:
                     self.assertFalse(leaks(entry["text"], name), f"{item['id']} leaks {name}")
         self.assertGreaterEqual(active, 3)
+
+    def test_john_people_hide_ambiguous_names(self) -> None:
+        john = [
+            item
+            for item in self.pack["items"]
+            if item.get("book") == "John" and not item["withdrawn"]
+        ]
+        self.assertGreaterEqual(len(john), 12)
+        by_id = {item["id"]: item for item in john}
+        bare_names = {
+            "who-jhn-mary-bethany": "Mary",
+            "who-jhn-mary-magdalene": "Mary",
+            "who-jhn-baptist": "John",
+            "who-jhn-judas": "Judas",
+        }
+        for item in john:
+            self.assertEqual(len(item["clues"]), 5)
+            for entry in item["clues"]:
+                self.assertEqual(entry["book"], "John")
+                self.assertTrue(entry["verseId"].startswith("kjv-pce-source-v1:JHN."))
+        for item_id, bare in bare_names.items():
+            item = by_id[item_id]
+            self.assertNotIn(bare, [item["identity"], *item["aliases"]])
+            self.assertIn(bare, item["hidden"])
+            self.assertIn(bare, item["rejected"])
+
+    def test_active_items_have_teaching_and_withdrawn_items_stay_out(self) -> None:
+        active = 0
+        for item in self.pack["items"]:
+            self.assertNotIn("learned", item)
+            hidden = [item["identity"], *item["aliases"], *item.get("hidden", [])]
+            if item["withdrawn"]:
+                self.assertTrue(item["withdrawnReason"])
+                self.assertNotIn("teaching", item)
+                continue
+            active += 1
+            teaching = item["teaching"]
+            self.assertIsInstance(teaching, str)
+            self.assertTrue(teaching.strip())
+            for entry in item["clues"]:
+                for name in hidden:
+                    self.assertFalse(leaks(entry["text"], name), f"{item['id']} leaks {name}")
+        self.assertGreaterEqual(active, 18)
 
 
 if __name__ == "__main__":

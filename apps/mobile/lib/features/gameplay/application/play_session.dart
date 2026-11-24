@@ -16,6 +16,7 @@ class PlayViewState {
     required this.sessionXp,
     required this.rounds,
     required this.validationMessage,
+    this.book,
   });
 
   factory PlayViewState.idle() {
@@ -45,6 +46,7 @@ class PlayViewState {
   final int sessionXp;
   final List<RoundResult> rounds;
   final String? validationMessage;
+  final String? book;
 
   VerseQuestion? get current {
     if (phase != PlayPhase.playing || index < 0 || index >= questions.length) {
@@ -65,6 +67,7 @@ class PlayViewState {
     int? sessionXp,
     List<RoundResult>? rounds,
     Object? validationMessage = _keep,
+    String? book,
   }) {
     return PlayViewState(
       phase: phase ?? this.phase,
@@ -80,6 +83,7 @@ class PlayViewState {
       validationMessage: validationMessage == _keep
           ? this.validationMessage
           : validationMessage as String?,
+      book: book ?? this.book,
     );
   }
 }
@@ -94,10 +98,10 @@ class PlaySession {
   PlayViewState state = PlayViewState.idle();
   bool retainCheckpoint = true;
 
-  Future<void> startNew({required bool exactMemory}) async {
+  Future<void> startNew({required bool exactMemory, String? book}) async {
     retainCheckpoint = true;
     final seed = await store.takeNextSeed();
-    final questions = sessionForSeed(pack, seed);
+    final questions = sessionForSeed(pack, seed, book: book);
     state = PlayViewState(
       phase: PlayPhase.playing,
       seed: seed,
@@ -110,8 +114,37 @@ class PlaySession {
       sessionXp: 0,
       rounds: const [],
       validationMessage: null,
+      book: book,
     );
     await _persist();
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final questions = <VerseQuestion>[];
+    for (final id in questionIds) {
+      final question = pack.tryById(id);
+      if (question == null || question.withdrawn) continue;
+      questions.add(question);
+    }
+    if (questions.isEmpty) return false;
+    retainCheckpoint = true;
+    final seed = await store.takeNamedSeed('$finishTheVerseGameId-review');
+    state = PlayViewState(
+      phase: PlayPhase.playing,
+      seed: seed,
+      exactMemory: false,
+      questions: questions,
+      index: 0,
+      hintUsed: false,
+      responses: const {},
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+      validationMessage: null,
+      book: book,
+    );
+    await _persist();
+    return true;
   }
 
   void beginPlaylist(VerseQuestion question, {required int seed}) {
@@ -159,6 +192,7 @@ class PlaySession {
       sessionXp: saved.sessionXp,
       rounds: saved.rounds,
       validationMessage: null,
+      book: saved.book,
     );
     return true;
   }
@@ -220,6 +254,12 @@ class PlaySession {
       seed: state.seed,
       mode: state.exactMemory ? 'exact' : 'practice',
     );
+    await store.recordAttempt(
+      questionId: question.id,
+      gameId: finishTheVerseGameId,
+      correct: grade.correct,
+      hintUsed: state.hintUsed,
+    );
     await store.recordPlay(gameId: finishTheVerseGameId, xp: decision.granted);
     state = state.copyWith(
       pending: AttemptOutcome(
@@ -247,6 +287,7 @@ class PlaySession {
         correct: pending.correct,
         xpGranted: pending.xpGranted,
         duplicate: pending.duplicate,
+        hintUsed: state.hintUsed,
       ),
     ];
     final next = state.index + 1;
@@ -279,6 +320,7 @@ class PlaySession {
         sessionXp: state.sessionXp,
         completed: state.phase == PlayPhase.complete,
         rounds: state.rounds,
+        book: state.book,
       ),
     );
   }

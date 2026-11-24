@@ -7,6 +7,7 @@ import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/gameplay/domain/verse_scramble.dart';
 import 'package:bible_games/features/gameplay/domain/who_am_i.dart';
 import 'package:bible_games/features/home/play_suggestion.dart';
+import 'package:bible_games/features/home/review_queue.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,6 +25,35 @@ void main() {
     expect(next.resume, isFalse);
     expect(next.reason, 'A short mix of the four games.');
     expect(gameListings.map((game) => game.id), isNot(contains('locked-riddle')));
+  });
+
+  test('a review queue is offered before another catalogue game', () {
+    final next = suggestNextPlay(
+      playCounts: const {},
+      lastPlayedAt: const {},
+      inProgress: const {},
+      dailyDoneToday: false,
+      queued: const [QueuedReview(questionId: 'psa-23-1', gameId: finishTheVerseGameId)],
+    );
+    expect(next.gameId, reviewPlayId);
+    expect(next.resume, isFalse);
+    expect(next.title, 'Review');
+    expect(next.reason, '1 verse is waiting for another try.');
+  });
+
+  test('an open round is resumed ahead of review', () {
+    final next = suggestNextPlay(
+      playCounts: const {finishTheVerseGameId: 1},
+      lastPlayedAt: const {finishTheVerseGameId: '2026-11-22T10:00:00.000Z'},
+      inProgress: const {finishTheVerseGameId},
+      dailyDoneToday: false,
+      queued: const [
+        QueuedReview(questionId: 'psa-23-1', gameId: finishTheVerseGameId),
+        QueuedReview(questionId: 'jhn-1-1', gameId: whoAmIGameId),
+      ],
+    );
+    expect(next.gameId, finishTheVerseGameId);
+    expect(next.resume, isTrue);
   });
 
   test('an open round is resumed ahead of the daily trail', () {

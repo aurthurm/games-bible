@@ -42,6 +42,7 @@
           ]
         }
       ],
+      "teaching": "This verse says God loved the world and gave his only begotten Son so that believers would not perish, but have everlasting life.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -68,6 +69,7 @@
           ]
         }
       ],
+      "teaching": "This verse says that in the beginning God created the heaven and the earth.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -94,6 +96,7 @@
           ]
         }
       ],
+      "teaching": "This verse says the speaker can do all things through Christ, who strengtheneth him.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -120,6 +123,7 @@
           ]
         }
       ],
+      "teaching": "This verse says to trust in the LORD with all the heart, and not to lean on one's own understanding.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -158,6 +162,7 @@
           ]
         }
       ],
+      "teaching": "This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -196,6 +201,7 @@
           ]
         }
       ],
+      "teaching": "This verse calls the LORD the speaker's shepherd and says the speaker shall not want.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -234,6 +240,7 @@
           ]
         }
       ],
+      "teaching": "This verse says what the LORD requires: to do justly, to love mercy, and to walk humbly with thy God.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -272,6 +279,7 @@
           ]
         }
       ],
+      "teaching": "This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -295,6 +303,7 @@
           "options": []
         }
       ],
+      "teaching": "This verse says God gave his only begotten Son so that whoever believes in him should have everlasting life.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -316,6 +325,7 @@
           "options": []
         }
       ],
+      "teaching": "This verse ties what the speaker can do to Christ, who strengtheneth him.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -337,6 +347,7 @@
           "options": []
         }
       ],
+      "teaching": "This verse says to be strong and of a good courage, and not dismayed, because the LORD is with the hearer wherever he goes.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -358,6 +369,7 @@
           "options": []
         }
       ],
+      "teaching": "This verse calls the word a lamp unto the feet and a light unto the path.",
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -386,6 +398,622 @@
       ],
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication. This item is kept in the pack so the game can prove unpublished questions are never served."
+    },
+    {
+      "id": "jhn-3-3-again",
+      "reference": "John 3:3",
+      "verseId": "kjv-pce-source-v1:JHN.3.3",
+      "book": "John",
+      "chapter": 3,
+      "verse": 3,
+      "text": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 88,
+          "end": 93,
+          "answer": "again",
+          "aliases": [],
+          "options": [
+            "again",
+            "first",
+            "twice",
+            "never"
+          ]
+        }
+      ],
+      "teaching": "This verse says a man cannot see the kingdom of God unless he is born again.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-8-12-darkness",
+      "reference": "John 8:12",
+      "verseId": "kjv-pce-source-v1:JHN.8.12",
+      "book": "John",
+      "chapter": 8,
+      "verse": 12,
+      "text": "Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 110,
+          "end": 118,
+          "answer": "darkness",
+          "aliases": [],
+          "options": [
+            "darkness",
+            "silence",
+            "prison",
+            "water"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus is the light of the world, and that whoever follows him shall not walk in darkness.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-10-11-sheep",
+      "reference": "John 10:11",
+      "verseId": "kjv-pce-source-v1:JHN.10.11",
+      "book": "John",
+      "chapter": 10,
+      "verse": 11,
+      "text": "I am the good shepherd: the good shepherd giveth his life for the sheep.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 66,
+          "end": 71,
+          "answer": "sheep",
+          "aliases": [],
+          "options": [
+            "sheep",
+            "goats",
+            "oxen",
+            "wolves"
+          ]
+        }
+      ],
+      "teaching": "This verse says the good shepherd gives his life for the sheep.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-11-35-wept",
+      "reference": "John 11:35",
+      "verseId": "kjv-pce-source-v1:JHN.11.35",
+      "book": "John",
+      "chapter": 11,
+      "verse": 35,
+      "text": "Jesus wept.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 6,
+          "end": 10,
+          "answer": "wept",
+          "aliases": [],
+          "options": [
+            "wept",
+            "slept",
+            "sang",
+            "ran"
+          ]
+        }
+      ],
+      "teaching": "This verse says that Jesus wept.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-14-16-comforter",
+      "reference": "John 14:16",
+      "verseId": "kjv-pce-source-v1:JHN.14.16",
+      "book": "John",
+      "chapter": 14,
+      "verse": 16,
+      "text": "And I will pray the Father, and he shall give you another Comforter, that he may abide with you for ever;",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 58,
+          "end": 67,
+          "answer": "Comforter",
+          "aliases": [],
+          "options": [
+            "Comforter",
+            "messenger",
+            "prophet",
+            "priest"
+          ]
+        }
+      ],
+      "teaching": "This verse says the Father will give another Comforter to abide with the hearers for ever.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-19-28-thirst",
+      "reference": "John 19:28",
+      "verseId": "kjv-pce-source-v1:JHN.19.28",
+      "book": "John",
+      "chapter": 19,
+      "verse": 28,
+      "text": "After this, Jesus knowing that all things were now accomplished, that the scripture might be fulfilled, saith, I thirst.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 113,
+          "end": 119,
+          "answer": "thirst",
+          "aliases": [],
+          "options": [
+            "thirst",
+            "hunger",
+            "rest",
+            "leave"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus, knowing all things were accomplished, said that he thirsted.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-19-30-finished",
+      "reference": "John 19:30",
+      "verseId": "kjv-pce-source-v1:JHN.19.30",
+      "book": "John",
+      "chapter": 19,
+      "verse": 30,
+      "text": "When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 62,
+          "end": 70,
+          "answer": "finished",
+          "aliases": [],
+          "options": [
+            "finished",
+            "started",
+            "failed",
+            "fled"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus received the vinegar, said it was finished, and gave up the ghost.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-1-29-lamb-sin",
+      "reference": "John 1:29",
+      "verseId": "kjv-pce-source-v1:JHN.1.29",
+      "book": "John",
+      "chapter": 1,
+      "verse": 29,
+      "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 69,
+          "end": 73,
+          "answer": "Lamb",
+          "aliases": [],
+          "options": [
+            "Lamb",
+            "Lion",
+            "King",
+            "Priest"
+          ]
+        },
+        {
+          "start": 104,
+          "end": 107,
+          "answer": "sin",
+          "aliases": [],
+          "options": [
+            "sin",
+            "guilt",
+            "debt",
+            "fear"
+          ]
+        }
+      ],
+      "teaching": "This verse says John called Jesus the Lamb of God, which taketh away the sin of the world.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-4-14-thirst-well",
+      "reference": "John 4:14",
+      "verseId": "kjv-pce-source-v1:JHN.4.14",
+      "book": "John",
+      "chapter": 4,
+      "verse": 14,
+      "text": "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 70,
+          "end": 76,
+          "answer": "thirst",
+          "aliases": [],
+          "options": [
+            "thirst",
+            "hunger",
+            "sleep",
+            "faint"
+          ]
+        },
+        {
+          "start": 132,
+          "end": 136,
+          "answer": "well",
+          "aliases": [],
+          "options": [
+            "well",
+            "river",
+            "cup",
+            "fountain"
+          ]
+        }
+      ],
+      "teaching": "This verse says whoever drinks the water Jesus gives shall never thirst, and that this water shall be in him a well springing up into everlasting life.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-6-35-bread-hunger",
+      "reference": "John 6:35",
+      "verseId": "kjv-pce-source-v1:JHN.6.35",
+      "book": "John",
+      "chapter": 6,
+      "verse": 35,
+      "text": "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 35,
+          "end": 40,
+          "answer": "bread",
+          "aliases": [],
+          "options": [
+            "bread",
+            "meat",
+            "fish",
+            "manna"
+          ]
+        },
+        {
+          "start": 83,
+          "end": 89,
+          "answer": "hunger",
+          "aliases": [],
+          "options": [
+            "hunger",
+            "fear",
+            "shame",
+            "pain"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus is the bread of life, and that the one who comes to him shall never hunger.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-8-32-know-free",
+      "reference": "John 8:32",
+      "verseId": "kjv-pce-source-v1:JHN.8.32",
+      "book": "John",
+      "chapter": 8,
+      "verse": 32,
+      "text": "And ye shall know the truth, and the truth shall make you free.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 13,
+          "end": 17,
+          "answer": "know",
+          "aliases": [],
+          "options": [
+            "know",
+            "forget",
+            "sell",
+            "deny"
+          ]
+        },
+        {
+          "start": 58,
+          "end": 62,
+          "answer": "free",
+          "aliases": [],
+          "options": [
+            "free",
+            "rich",
+            "blind",
+            "captive"
+          ]
+        }
+      ],
+      "teaching": "This verse says that knowing the truth shall make the hearers free.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-11-25-resurrection-life",
+      "reference": "John 11:25",
+      "verseId": "kjv-pce-source-v1:JHN.11.25",
+      "book": "John",
+      "chapter": 11,
+      "verse": 25,
+      "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 30,
+          "end": 42,
+          "answer": "resurrection",
+          "aliases": [],
+          "options": [
+            "resurrection",
+            "judgment",
+            "temple",
+            "harvest"
+          ]
+        },
+        {
+          "start": 52,
+          "end": 56,
+          "answer": "life",
+          "aliases": [],
+          "options": [
+            "life",
+            "light",
+            "peace",
+            "rest"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus is the resurrection and the life, and that the one who believes in him shall live even though he were dead.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-14-27-peace-afraid",
+      "reference": "John 14:27",
+      "verseId": "kjv-pce-source-v1:JHN.14.27",
+      "book": "John",
+      "chapter": 14,
+      "verse": 27,
+      "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 5,
+          "answer": "Peace",
+          "aliases": [],
+          "options": [
+            "Peace",
+            "Gold",
+            "Silence",
+            "Power"
+          ]
+        },
+        {
+          "start": 142,
+          "end": 148,
+          "answer": "afraid",
+          "aliases": [],
+          "options": [
+            "afraid",
+            "angry",
+            "proud",
+            "asleep"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus leaves his peace with the hearers and tells them not to let their heart be afraid.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-15-5-vine-branches",
+      "reference": "John 15:5",
+      "verseId": "kjv-pce-source-v1:JHN.15.5",
+      "book": "John",
+      "chapter": 15,
+      "verse": 5,
+      "text": "I am the vine, ye [are] the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 9,
+          "end": 13,
+          "answer": "vine",
+          "aliases": [],
+          "options": [
+            "vine",
+            "cedar",
+            "oak",
+            "reed"
+          ]
+        },
+        {
+          "start": 28,
+          "end": 36,
+          "answer": "branches",
+          "aliases": [],
+          "options": [
+            "branches",
+            "leaves",
+            "roots",
+            "thorns"
+          ]
+        }
+      ],
+      "teaching": "This verse says Jesus is the vine and the hearers are the branches, and that without him they can do nothing.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-1-14-only-begotten",
+      "reference": "John 1:14",
+      "verseId": "kjv-pce-source-v1:JHN.1.14",
+      "book": "John",
+      "chapter": 1,
+      "verse": 14,
+      "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 95,
+          "end": 108,
+          "answer": "only begotten",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says the Word was made flesh and dwelt among us, full of grace and truth.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-3-16-everlasting",
+      "reference": "John 3:16",
+      "verseId": "kjv-pce-source-v1:JHN.3.16",
+      "book": "John",
+      "chapter": 3,
+      "verse": 16,
+      "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 124,
+          "end": 140,
+          "answer": "everlasting life",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says whoever believes in the Son should not perish, but have everlasting life.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-8-58-before-abraham",
+      "reference": "John 8:58",
+      "verseId": "kjv-pce-source-v1:JHN.8.58",
+      "book": "John",
+      "chapter": 8,
+      "verse": 58,
+      "text": "Jesus said unto them, Verily, verily, I say unto you, Before Abraham was, I am.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 54,
+          "end": 72,
+          "answer": "Before Abraham was",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says Jesus told them that before Abraham was, he is.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-10-30-are-one",
+      "reference": "John 10:30",
+      "verseId": "kjv-pce-source-v1:JHN.10.30",
+      "book": "John",
+      "chapter": 10,
+      "verse": 30,
+      "text": "I and [my] Father are one.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 18,
+          "end": 25,
+          "answer": "are one",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says Jesus and his Father are one.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-13-34-new-commandment",
+      "reference": "John 13:34",
+      "verseId": "kjv-pce-source-v1:JHN.13.34",
+      "book": "John",
+      "chapter": 13,
+      "verse": 34,
+      "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 2,
+          "end": 17,
+          "answer": "new commandment",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse gives a new commandment that the hearers love one another as Jesus has loved them.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-15-13-friends",
+      "reference": "John 15:13",
+      "verseId": "kjv-pce-source-v1:JHN.15.13",
+      "book": "John",
+      "chapter": 15,
+      "verse": 13,
+      "text": "Greater love hath no man than this, that a man lay down his life for his friends.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 65,
+          "end": 80,
+          "answer": "for his friends",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says the greater love is that a man lay down his life for his friends.",
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jhn-20-28-my-lord",
+      "reference": "John 20:28",
+      "verseId": "kjv-pce-source-v1:JHN.20.28",
+      "book": "John",
+      "chapter": 20,
+      "verse": 28,
+      "text": "And Thomas answered and said unto him, My Lord and my God.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 39,
+          "end": 57,
+          "answer": "My Lord and my God",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says Thomas answered Jesus, My Lord and my God.",
+      "withdrawn": false,
+      "withdrawnReason": null
     }
   ]
 }

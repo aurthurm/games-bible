@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import '../../home/book_choice.dart';
 import 'finish_the_verse.dart';
+import 'pack_note.dart';
 
 /// Who Am I? practice scoring.
 ///
@@ -19,12 +21,14 @@ class WhoClue {
     required this.reference,
     required this.verseId,
     required this.evidence,
+    this.book,
   });
 
   final String text;
   final String reference;
   final String verseId;
   final String evidence;
+  final String? book;
 }
 
 class WhoQuestion {
@@ -37,6 +41,8 @@ class WhoQuestion {
     required this.clues,
     required this.withdrawn,
     this.withdrawnReason,
+    this.book,
+    this.teaching,
   });
 
   final String id;
@@ -47,6 +53,8 @@ class WhoQuestion {
   final List<WhoClue> clues;
   final bool withdrawn;
   final String? withdrawnReason;
+  final String? book;
+  final String? teaching;
 
   List<String> get acceptedNames => [identity, ...aliases];
 }
@@ -159,8 +167,11 @@ bool nameMatches(WhoQuestion question, String guess) {
   return question.acceptedNames.map(normalizePractice).contains(got);
 }
 
-List<WhoQuestion> whoSessionForSeed(WhoAmIPack pack, int seed) {
-  final active = pack.items.where((item) => !item.withdrawn).toList();
+List<WhoQuestion> whoSessionForSeed(WhoAmIPack pack, int seed, {String? book}) {
+  final active = [
+    for (final item in pack.items)
+      if (!item.withdrawn && inChosenBook(item.book, book)) item,
+  ];
   if (active.length < whoAmIRoundSize) {
     throw StateError('Who Am I? needs at least $whoAmIRoundSize active people');
   }
@@ -196,6 +207,7 @@ WhoQuestion _question(Map<String, Object?> json) {
         reference: entry['reference'] as String,
         verseId: entry['verseId'] as String,
         evidence: evidence,
+        book: readPackBook(entry),
       ),
     );
   }
@@ -216,6 +228,8 @@ WhoQuestion _question(Map<String, Object?> json) {
     clues: clues,
     withdrawn: withdrawn,
     withdrawnReason: reason,
+    book: readPackBook(json) ?? (clues.isEmpty ? null : clues.first.book),
+    teaching: readPackTeaching(json),
   );
 }
 

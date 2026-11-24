@@ -49,6 +49,8 @@ class WhoRound {
     required this.correct,
     required this.xpGranted,
     required this.duplicate,
+    this.hintUsed = false,
+    this.reference = '',
   });
 
   final String questionId;
@@ -56,6 +58,10 @@ class WhoRound {
   final bool correct;
   final int xpGranted;
   final bool duplicate;
+  final bool hintUsed;
+  final String reference;
+
+  String get verse => reference.isEmpty ? identity : reference;
 
   Map<String, Object?> toJson() => {
     'questionId': questionId,
@@ -63,6 +69,8 @@ class WhoRound {
     'correct': correct,
     'xpGranted': xpGranted,
     'duplicate': duplicate,
+    'hintUsed': hintUsed,
+    'reference': reference,
   };
 
   factory WhoRound.fromJson(Map<String, Object?> json) {
@@ -72,6 +80,8 @@ class WhoRound {
       correct: json['correct'] as bool,
       xpGranted: json['xpGranted'] as int,
       duplicate: json['duplicate'] as bool,
+      hintUsed: json['hintUsed'] as bool? ?? false,
+      reference: json['reference'] as String? ?? '',
     );
   }
 }
@@ -89,6 +99,7 @@ class WhoAmIState {
     required this.pending,
     required this.sessionXp,
     required this.rounds,
+    this.book,
   });
 
   factory WhoAmIState.idle() {
@@ -118,6 +129,7 @@ class WhoAmIState {
   final WhoOutcome? pending;
   final int sessionXp;
   final List<WhoRound> rounds;
+  final String? book;
 
   WhoQuestion? get current {
     if (phase != WhoPhase.playing || index < 0 || index >= questions.length) return null;
@@ -138,6 +150,7 @@ class WhoAmIState {
     Object? pending = _keep,
     int? sessionXp,
     List<WhoRound>? rounds,
+    String? book,
   }) {
     return WhoAmIState(
       phase: phase ?? this.phase,
@@ -151,6 +164,7 @@ class WhoAmIState {
       pending: pending == _keep ? this.pending : pending as WhoOutcome?,
       sessionXp: sessionXp ?? this.sessionXp,
       rounds: rounds ?? this.rounds,
+      book: book ?? this.book,
     );
   }
 
@@ -166,6 +180,7 @@ class WhoAmIState {
     'pending': pending?.toJson(),
     'sessionXp': sessionXp,
     'rounds': [for (final round in rounds) round.toJson()],
+    'book': book,
   };
 
   static WhoAmIState? fromJson(WhoAmIPack pack, Map<String, Object?> json) {
@@ -193,6 +208,7 @@ class WhoAmIState {
         for (final round in json['rounds'] as List<Object?>)
           WhoRound.fromJson(round as Map<String, Object?>),
       ],
+      book: json['book'] as String?,
     );
   }
 }
@@ -207,13 +223,13 @@ class WhoAmISession {
   WhoAmIState state = WhoAmIState.idle();
   bool retainCheckpoint = true;
 
-  Future<void> startNew() async {
+  Future<void> startNew({String? book}) async {
     retainCheckpoint = true;
     final seed = await store.takeNamedSeed(whoAmIGameId);
     state = WhoAmIState(
       phase: WhoPhase.playing,
       seed: seed,
-      questions: whoSessionForSeed(pack, seed),
+      questions: whoSessionForSeed(pack, seed, book: book),
       index: 0,
       cluesRevealed: 1,
       guessesLeft: whoAmIMaxGuesses,
@@ -222,8 +238,37 @@ class WhoAmISession {
       pending: null,
       sessionXp: 0,
       rounds: const [],
+      book: book,
     );
     await _persist();
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final questions = <WhoQuestion>[];
+    for (final id in questionIds) {
+      final question = pack.tryById(id);
+      if (question == null || question.withdrawn) continue;
+      questions.add(question);
+    }
+    if (questions.isEmpty) return false;
+    retainCheckpoint = true;
+    final seed = await store.takeNamedSeed('$whoAmIGameId-review');
+    state = WhoAmIState(
+      phase: WhoPhase.playing,
+      seed: seed,
+      questions: questions,
+      index: 0,
+      cluesRevealed: 1,
+      guessesLeft: whoAmIMaxGuesses,
+      draft: '',
+      notice: null,
+      pending: null,
+      sessionXp: 0,
+      rounds: const [],
+      book: book,
+    );
+    await _persist();
+    return true;
   }
 
   void beginPlaylist(WhoQuestion question, {required int seed}) {
@@ -284,6 +329,12 @@ class WhoAmISession {
         seed: state.seed,
         mode: 'who-am-i',
       );
+      await store.recordAttempt(
+        questionId: question.id,
+        gameId: whoAmIGameId,
+        correct: true,
+        hintUsed: state.cluesRevealed > 1,
+      );
       await store.recordPlay(gameId: whoAmIGameId, xp: decision.granted);
       state = state.copyWith(
         pending: WhoOutcome(
@@ -301,6 +352,12 @@ class WhoAmISession {
     }
     final left = state.guessesLeft - 1;
     if (left <= 0) {
+      await store.recordAttempt(
+        questionId: question.id,
+        gameId: whoAmIGameId,
+        correct: false,
+        hintUsed: state.cluesRevealed > 1,
+      );
       await store.recordPlay(gameId: whoAmIGameId, xp: 0);
       state = state.copyWith(
         guessesLeft: 0,
@@ -336,6 +393,8 @@ class WhoAmISession {
         correct: pending.correct,
         xpGranted: pending.xpGranted,
         duplicate: pending.duplicate,
+        hintUsed: pending.cluesUsed > 1,
+        reference: question.clues.first.reference,
       ),
     ];
     final next = state.index + 1;
@@ -374,10 +433,17 @@ class WhoAmIController extends Notifier<WhoAmIState> {
   @override
   WhoAmIState build() => WhoAmIState.idle();
 
-  Future<void> startNew() async {
-    await _live.startNew();
+  Future<void> startNew({String? book}) async {
+    await _live.startNew(book: book);
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final started = await _live.startReview(questionIds, book: book);
+    state = _live.state;
+    if (started) ref.invalidate(homeSnapshotProvider);
+    return started;
   }
 
   void beginPlaylist(WhoQuestion question, {required int seed}) {

@@ -9,6 +9,7 @@ import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
 import '../progress/progress_store.dart';
+import 'review_queue.dart';
 
 const allGamesCategory = 'all';
 const categoryToday = 'today';
@@ -191,7 +192,10 @@ class NextPlay {
   final String reason;
   final bool resume;
 
-  String get title => gameListings.firstWhere((game) => game.id == gameId).title;
+  String get title {
+    if (gameId == reviewPlayId) return 'Review';
+    return gameListings.firstWhere((game) => game.id == gameId).title;
+  }
 }
 
 /// Counts settled plays and keeps the latest timestamp for each game.
@@ -223,14 +227,16 @@ bool dailyIsDoneToday({String? trailDate, bool? completed, required String today
 /// What to offer next from games already played on this device.
 ///
 /// An open round comes first, the most recently touched one if several are
-/// open. Otherwise today's five is offered until it is finished. After that,
-/// the engine with the fewest settled plays is offered. A tie goes to the one
-/// left longest, and a game that has never been played comes before one that has.
+/// open. A review queue comes before another catalogue game. Otherwise
+/// today's five is offered until it is finished. After that, the engine
+/// with the fewest settled plays is offered. A tie goes to the one left
+/// longest, and a game that has never been played comes before one that has.
 NextPlay suggestNextPlay({
   required Map<String, int> playCounts,
   required Map<String, String> lastPlayedAt,
   required Set<String> inProgress,
   required bool dailyDoneToday,
+  Iterable<QueuedReview> queued = const [],
 }) {
   final known = {for (final game in gameListings) game.id};
   final open = [for (final id in inProgress) if (known.contains(id)) id];
@@ -241,6 +247,13 @@ NextPlay suggestNextPlay({
       return _catalogIndex(a).compareTo(_catalogIndex(b));
     });
     return NextPlay(gameId: open.first, reason: 'This round is still open.', resume: true);
+  }
+  final waiting = queued.length;
+  if (waiting > 0) {
+    final reason = waiting == 1
+        ? '1 verse is waiting for another try.'
+        : '$waiting verses are waiting for another try.';
+    return NextPlay(gameId: reviewPlayId, reason: reason, resume: false);
   }
   if (!dailyDoneToday) {
     final anyPlay = playCounts.values.any((count) => count > 0);

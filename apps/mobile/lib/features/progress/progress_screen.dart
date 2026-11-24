@@ -33,12 +33,14 @@ class ProgressScreen extends ConsumerWidget {
             const Text('Practice XP on this device', style: TextStyle(fontSize: 16)),
             const SizedBox(height: 16),
             Text(
-              '${snapshot.mastered} verses have practice XP recorded.',
-              style: const TextStyle(fontSize: 16, height: 1.45),
+              '${snapshot.cleanRecalls}',
+              key: const Key('clean-recalls'),
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
+            const Text('Verses recalled cleanly', style: TextStyle(fontSize: 16)),
             const SizedBox(height: 12),
             const Text(
-              'A correct verse grants its XP once. A miss records nothing, so a later correct answer can still earn it. Playing a completed verse again keeps the feedback and does not add XP. Nothing here is synced to an account, and it cannot be spent.',
+              'A verse is recalled cleanly when it was answered correctly without a hint. Practice XP is still granted once per question. A hint lowers that XP, and a miss grants none. The miss is kept, and it does not block a later correct answer. Playing a completed question again keeps the feedback and does not add XP. Nothing here is synced to an account, and it cannot be spent.',
               style: TextStyle(fontSize: 16, height: 1.45, color: BibleColors.muted),
             ),
           ],

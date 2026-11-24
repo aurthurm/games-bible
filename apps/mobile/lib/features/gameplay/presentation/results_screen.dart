@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../../scripture/evidence_sheet.dart';
 import '../application/play_session.dart';
+import 'practice_results.dart';
 
 class ResultsScreen extends ConsumerWidget {
   const ResultsScreen({super.key});
@@ -36,6 +37,18 @@ class ResultsScreen extends ConsumerWidget {
             style: TextStyle(fontSize: 16, height: 1.45),
           ),
           const SizedBox(height: 16),
+          ...learningSummary(
+            rounds: [
+              for (final round in state.rounds)
+                RoundScore(
+                  questionId: round.questionId,
+                  verse: round.reference,
+                  correct: round.correct,
+                  hintUsed: round.hintUsed,
+                ),
+            ],
+            book: state.book,
+          ),
           for (final round in state.rounds)
             Card(
               child: ListTile(
@@ -54,13 +67,24 @@ class ResultsScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
-            key: const Key('play-again'),
+          if (state.rounds.any((round) => !round.cleanRecall)) ...[
+            ReviewTheseButton(
+              onPressed: () async {
+                final ids = [
+                  for (final round in state.rounds)
+                    if (!round.cleanRecall) round.questionId,
+                ];
+                final started = await ref.read(playControllerProvider.notifier).startReview(ids, book: state.book);
+                if (started && context.mounted) context.go('/play');
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+          PlaySameBookButton(
             onPressed: () async {
-              await ref.read(playControllerProvider.notifier).startNew(exactMemory: state.exactMemory);
+              await ref.read(playControllerProvider.notifier).startNew(exactMemory: state.exactMemory, book: state.book);
               if (context.mounted) context.go('/play');
             },
-            child: const Text('Play again'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(

@@ -17,6 +17,7 @@ void main() {
     expect(pack.rightsStatus, 'unresolved-not-for-public-distribution');
     expect(pack.xpByCluesRevealed, whoAmIXpByCluesRevealed);
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);
+    expect(pack.items.where((item) => !item.withdrawn).every((item) => item.book != null), isTrue);
   });
 
   test('the same seed deals the same people and skips withdrawn identities', () {
@@ -95,6 +96,13 @@ void main() {
     expect(session.state.pending!.xpGranted, 0);
     expect(session.state.current!.id, person.id);
     expect(await store.totalXp(), 0);
+    final attempts = await store.attempts();
+    expect(attempts, hasLength(1));
+    expect(attempts.single.questionId, person.id);
+    expect(attempts.single.gameId, whoAmIGameId);
+    expect(attempts.single.correct, isFalse);
+    expect(attempts.single.hintUsed, isFalse);
+    expect(await store.cleanRecallCount(), 0);
   });
 
   test('the next clue lowers the score, and a later success is not blocked by a miss', () async {
@@ -116,6 +124,10 @@ void main() {
     expect(again.state.pending!.duplicate, isTrue);
     expect(again.state.pending!.xpGranted, 0);
     expect(await store.totalXp(), 80);
+    final attempts = await store.attempts();
+    expect(attempts.map((attempt) => attempt.hintUsed), [true, false]);
+    expect(attempts.map((attempt) => attempt.correct), [true, true]);
+    expect(await store.cleanRecallCount(), 1);
   });
 
   test('a failed person can still earn XP on a later correct name', () async {
@@ -136,6 +148,10 @@ void main() {
     retry.setDraft('  ${retry.state.current!.aliases.isEmpty ? retry.state.current!.identity : retry.state.current!.aliases.first}  ');
     await retry.submit();
     expect(retry.state.pending!.xpGranted, 100);
+    final attempts = await store.attempts();
+    expect(attempts.map((attempt) => attempt.correct), [false, true]);
+    expect(attempts.every((attempt) => attempt.questionId == personId), isTrue);
+    expect(await store.cleanRecallCount(), 1);
   });
 
   test('resume returns to the same person and clue', () async {

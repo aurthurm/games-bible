@@ -13,6 +13,7 @@ import '../features/gameplay/domain/finish_the_verse.dart';
 import '../features/gameplay/domain/verse_scramble.dart';
 import '../features/gameplay/domain/who_am_i.dart';
 import '../features/home/play_suggestion.dart';
+import '../features/home/review_queue.dart';
 import '../features/progress/progress_store.dart';
 
 final packProvider = Provider<FinishTheVersePack>((ref) {
@@ -55,6 +56,9 @@ final localRoundPackProvider = Provider<LocalRoundPack>((ref) {
   throw StateError('LocalRoundPack was not loaded');
 });
 
+/// Active question counts for shelf tiles. Empty until the packs are loaded.
+final questionCountsProvider = Provider<Map<String, int>>((ref) => const {});
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
   final summary = summarizePlays(await store.plays());
@@ -71,7 +75,8 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
       for (final id in localGameIds) id: localHomePhase(await store.loadGameCheckpoint(id)),
     },
     totalXp: await store.totalXp(),
-    mastered: await store.masteredCount(),
+    cleanRecalls: await store.cleanRecallCount(),
+    reviewQueue: reviewQueueFrom(await store.attempts()),
     playCounts: summary.counts,
     lastPlayedAt: summary.lastPlayedAt,
     dailyCheckpoint: await store.loadGameCheckpoint(dailyFiveGameId),
@@ -90,7 +95,8 @@ class HomeSnapshot {
     required this.bookHome,
     required this.localHomes,
     required this.totalXp,
-    required this.mastered,
+    required this.cleanRecalls,
+    required this.reviewQueue,
     required this.playCounts,
     required this.lastPlayedAt,
     required this.dailyCheckpoint,
@@ -106,7 +112,8 @@ class HomeSnapshot {
   final BookHome bookHome;
   final Map<String, String> localHomes;
   final int totalXp;
-  final int mastered;
+  final int cleanRecalls;
+  final List<QueuedReview> reviewQueue;
   final Map<String, int> playCounts;
   final Map<String, String> lastPlayedAt;
   final String? dailyCheckpoint;
@@ -125,10 +132,17 @@ class PlayController extends Notifier<PlayViewState> {
   @override
   PlayViewState build() => PlayViewState.idle();
 
-  Future<void> startNew({required bool exactMemory}) async {
-    await _live.startNew(exactMemory: exactMemory);
+  Future<void> startNew({required bool exactMemory, String? book}) async {
+    await _live.startNew(exactMemory: exactMemory, book: book);
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
+  }
+
+  Future<bool> startReview(List<String> questionIds, {String? book}) async {
+    final started = await _live.startReview(questionIds, book: book);
+    state = _live.state;
+    if (started) ref.invalidate(homeSnapshotProvider);
+    return started;
   }
 
   void beginPlaylist(VerseQuestion question, {required int seed}) {

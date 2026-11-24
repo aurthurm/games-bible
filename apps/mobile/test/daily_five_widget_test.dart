@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'reveal.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -20,7 +22,9 @@ void main() {
   final finish = FinishTheVersePack.fromJsonString(
     File('assets/packs/finish_the_verse_v1.json').readAsStringSync(),
   );
-  final who = WhoAmIPack.fromJsonString(File('assets/packs/who_am_i_v1.json').readAsStringSync());
+  final who = WhoAmIPack.fromJsonString(
+    File('assets/packs/who_am_i_v1.json').readAsStringSync(),
+  );
   final scramble = VerseScramblePack.fromJsonString(
     File('assets/packs/verse_scramble_v1.json').readAsStringSync(),
   );
@@ -28,7 +32,9 @@ void main() {
     File('assets/packs/find_the_evidence_v1.json').readAsStringSync(),
   );
 
-  testWidgets('today opens Finish the Verse and returns to the trail', (tester) async {
+  testWidgets('today opens Finish the Verse and returns to the trail', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -60,10 +66,14 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('daily-five')));
     await tester.tap(find.byKey(const Key('daily-five')));
     await tester.pumpAndSettle();
+    await confirmGameSheet(tester, 'daily-five');
 
     expect(find.text(date), findsOneWidget);
     expect(find.text('Finish the Verse'), findsWidgets);
-    expect(find.textContaining('A missed day is not for sale.'), findsOneWidget);
+    expect(
+      find.textContaining('A missed day is not for sale.'),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('daily-play')));
     await tester.pumpAndSettle();
 

@@ -21,7 +21,9 @@ void main() {
     File('assets/packs/find_the_evidence_v1.json').readAsStringSync(),
   );
 
-  testWidgets('a guest chooses the supporting passage and sees the span', (tester) async {
+  testWidgets('a guest chooses the supporting passage and sees the span', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -42,9 +44,8 @@ void main() {
 
     final item = evidenceSessionForSeed(evidencePack, 1).first;
     expect(find.byKey(const Key('evidence-span')), findsNothing);
-    await reveal(tester, find.byKey(const Key('find-the-evidence')));
-    await tester.tap(find.byKey(const Key('find-the-evidence')));
-    await tester.pumpAndSettle();
+    await startListedGame(tester, 'find-the-evidence');
+    await chooseAll(tester);
 
     expect(find.text(item.claim), findsOneWidget);
     expect(find.byKey(const Key('evidence-span')), findsNothing);

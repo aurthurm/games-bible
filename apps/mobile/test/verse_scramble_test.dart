@@ -17,6 +17,7 @@ void main() {
     expect(pack.xpCorrect, scrambleXpCorrect);
     expect(pack.xpHinted, scrambleXpHinted);
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);
+    expect(pack.items.where((item) => !item.withdrawn).every((item) => item.book != null), isTrue);
     for (final verse in pack.items) {
       expect(verse.tokens.map((token) => token.text).join(' '), verse.text);
     }
@@ -90,6 +91,12 @@ void main() {
     await session.submit();
     expect(session.state.pending!.correct, isTrue);
     expect(session.state.pending!.xpGranted, 60);
+    final attempts = await store.attempts();
+    expect(attempts.single.correct, isTrue);
+    expect(attempts.single.hintUsed, isTrue);
+    expect(attempts.single.gameId, verseScrambleGameId);
+    expect(attempts.single.cleanRecall, isFalse);
+    expect(await store.cleanRecallCount(), 0);
   });
 
   test('an unfinished board is not graded, and a wrong board scores 0', () async {
@@ -108,6 +115,10 @@ void main() {
     expect(session.state.pending!.correct, isFalse);
     expect(session.state.pending!.xpGranted, 0);
     expect(await store.totalXp(), 0);
+    final attempts = await store.attempts();
+    expect(attempts.single.correct, isFalse);
+    expect(attempts.single.hintUsed, isFalse);
+    expect(await store.cleanRecallCount(), 0);
   });
 
   test('a miss does not block a later success, and a second success adds nothing', () async {
@@ -140,6 +151,10 @@ void main() {
     expect(again.state.pending!.duplicate, isTrue);
     expect(again.state.pending!.xpGranted, 0);
     expect(await store.totalXp(), 100);
+    final attempts = await store.attempts();
+    expect(attempts.map((attempt) => attempt.correct), [false, true, true]);
+    expect(attempts.every((attempt) => !attempt.hintUsed), isTrue);
+    expect(await store.cleanRecallCount(), 1);
   });
 
   test('resume restores the placed tiles', () async {
