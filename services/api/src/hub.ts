@@ -8,6 +8,7 @@ export interface LiveEvent {
 interface LiveSocket {
   playerId: string
   send: (data: string) => void
+  close?: (code?: number, reason?: string) => void
 }
 
 /** In-process fan-out. The event rows are the durable log; this map only reaches sockets on this process. */
@@ -22,6 +23,21 @@ export class Hub {
       room.delete(socket)
       if (room.size === 0) this.sockets.delete(roomId)
     }
+  }
+
+  drop(roomId: string, playerId: string) {
+    const room = this.sockets.get(roomId)
+    if (!room) return
+    for (const socket of [...room]) {
+      if (socket.playerId !== playerId) continue
+      room.delete(socket)
+      try {
+        socket.close?.(4403, 'You are no longer in this room.')
+      } catch {
+        continue
+      }
+    }
+    if (room.size === 0) this.sockets.delete(roomId)
   }
 
   connected(roomId: string, playerId: string) {

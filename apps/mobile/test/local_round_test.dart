@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bible_games/features/gameplay/application/local_round_session.dart';
 import 'package:bible_games/features/gameplay/domain/local_round.dart';
+import 'package:bible_games/features/gameplay/domain/word_search.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,6 +22,13 @@ void main() {
     ]);
     expect(pack.games.map((game) => game.id), localGameIds);
     expect(pack.tryGame('challenge-a-friend'), isNull);
+    // There is no padding. Every mode is offered and has at least six genuine items.
+    for (final game in pack.games) {
+      expect(game.hidden, isFalse, reason: game.id);
+      expect(game.active.length, greaterThanOrEqualTo(6), reason: game.id);
+      expect(game.items.every((item) => !item.id.contains('plus-')), isTrue, reason: game.id);
+      expect(game.items.every((item) => item.difficulty >= 1 && item.difficulty <= 3), isTrue, reason: game.id);
+    }
   });
 
   test('a disputable claim is not dealt and not stated means the verse is silent', () {
@@ -36,33 +44,42 @@ void main() {
     final store = MemoryProgressStore();
     final timeline = LocalRoundSession(pack: pack, store: store);
     await timeline.start('build-the-timeline');
+    timeline.openQuestion(0);
     final item = timeline.state.current!;
     for (final step in item.options) {
       timeline.toggleOrder(step);
     }
-    await timeline.submit();
-    expect(timeline.state.pending!.correct, isTrue);
+    await timeline.saveAnswer();
+    await timeline.review();
+    expect(timeline.state.marks.first.correct, isTrue);
     expect(await store.totalXp(), 100);
 
-    await timeline.start('build-the-timeline');
-    for (final step in timeline.state.current!.options.reversed) {
-      timeline.toggleOrder(step);
+    final again = LocalRoundSession(pack: pack, store: store);
+    await again.start('build-the-timeline');
+    again.openQuestion(0);
+    for (final step in again.state.current!.options.reversed) {
+      again.toggleOrder(step);
     }
-    await timeline.submit();
-    expect(timeline.state.pending!.correct, isFalse);
+    await again.saveAnswer();
+    await again.review();
+    expect(again.state.marks.first.correct, isFalse);
 
     final guess = LocalRoundSession(pack: pack, store: store);
     await guess.start('word-guess');
-    guess.type('WANT');
-    await guess.submit();
-    expect(guess.state.pending!.xpGranted, 100);
+    guess.openQuestion(0);
+    guess.type(guess.state.current!.answer);
+    await guess.saveAnswer();
+    await guess.review();
+    expect(guess.state.marks.first.correct, isTrue);
+    expect(await store.totalXp(), 200);
 
     final grid = LocalRoundSession(pack: pack, store: store);
     await grid.start('word-search');
-    grid.tapCell(0, 0);
-    grid.tapCell(0, 1);
-    grid.tapCell(0, 2);
-    grid.tapCell(0, 3);
+    final board = gridOfItem(grid.state.current!, grid.state.seed);
+    for (final placement in board.placements) {
+      final cells = placement.cells;
+      grid.selectLine(cells.first.$1, cells.first.$2, cells.last.$1, cells.last.$2);
+    }
     await grid.submit();
     expect(grid.state.pending!.correct, isTrue);
     expect(await store.totalXp(), 300);
@@ -70,119 +87,56 @@ void main() {
 
   test('a hidden name ignores the space and a reference asks for the chapter', () async {
     final hidden = pack.tryGame('hidden-bible-names')!;
-    expect(hidden.items.single.prompt.contains('not scripture'), isTrue);
-    expect(
-      localAnswerMatches(hidden.kind, hidden.items.single, typed: 'jonah'),
-      isTrue,
-    );
+    final jonah = hidden.items.firstWhere((item) => item.id == 'hidden-jonah');
+    expect(hidden.items.every((item) => item.prompt.contains('not scripture')), isTrue);
+    expect(localAnswerMatches(hidden.kind, jonah, typed: 'jonah'), isTrue);
     final reference = pack.tryGame('verse-reference')!;
-    expect(reference.items.single.answer, 'Psalm 23');
-    expect(reference.items.single.prompt.contains('Psalm'), isFalse);
-    expect(reference.items.single.options, contains('Psalm 23'));
+    final psalm = reference.items.firstWhere((item) => item.id == 'ref-psalm-23');
+    expect(psalm.answer, 'Psalm 23');
+    expect(psalm.prompt.contains('Psalm'), isFalse);
+    expect(psalm.options, contains('Psalm 23'));
 
     final store = MemoryProgressStore();
     final jigsaw = LocalRoundSession(pack: pack, store: store);
     await jigsaw.start('passage-jigsaw');
+    jigsaw.openQuestion(0);
     for (final step in jigsaw.state.current!.options) {
       jigsaw.toggleOrder(step);
     }
-    await jigsaw.submit();
-    expect(jigsaw.state.pending!.correct, isTrue);
+    await jigsaw.saveAnswer();
+    await jigsaw.review();
+    expect(jigsaw.state.marks.first.correct, isTrue);
   });
 
-  test('charades can be skipped without a camera', () async {
+  test('a saved set can be reviewed without checking each question first', () async {
     final store = MemoryProgressStore();
     final session = LocalRoundSession(pack: pack, store: store);
-    await session.start('charades');
-    session.revealPrompt();
-    expect(session.state.revealed, isTrue);
-    session.select('skip');
-    await session.submit();
-    expect(session.state.pending!.correct, isFalse);
-    expect(session.state.pending!.xpGranted, 0);
-  });
-
-  test('a correct practice duel opens the next level on the next visit', () async {
-    final store = MemoryProgressStore();
-    final first = LocalRoundSession(pack: pack, store: store);
-    await first.start('adaptive-duel');
-    expect(first.state.current!.id, 'duel-practice');
-    expect(first.state.current!.prompt, contains('no other player'));
-    first.select('the heaven and the earth');
-    await first.submit();
-    await first.continueRound();
-    expect(first.state.phase, LocalPhase.complete);
-
-    final second = LocalRoundSession(pack: pack, store: store);
-    await second.start('adaptive-duel');
-    expect(second.state.current!.id, 'duel-next');
-    second.select('the heaven and the earth');
-    await second.submit();
-    await second.continueRound();
-
-    final third = LocalRoundSession(pack: pack, store: store);
-    await third.start('adaptive-duel');
-    expect(third.state.current!.id, 'duel-practice');
-  });
-
-  test('the relay is three questions on one phone', () async {
-    final relay = pack.tryGame('team-relay')!;
-    expect(relay.roundSize, 3);
-    expect(relay.items.every((item) => item.prompt.contains('No live room')), isTrue);
-    final store = MemoryProgressStore();
-    final session = LocalRoundSession(pack: pack, store: store);
-    await session.start('team-relay');
-    expect(session.state.items.map((item) => item.id).toSet(), {'relay-sold', 'relay-wept', 'relay-created'});
-  });
-
-  test('draft scenes show an unreviewed picture and score the verse', () async {
-    final detective = pack.tryGame('bible-detective')!;
-    expect(detective.items.every((item) => item.image.endsWith('acts-12-courtyard.png')), isTrue);
-    expect(detective.items.first.caption, contains('Unreviewed draft'));
-    expect(detective.items.first.caption, contains('Fictional'));
-    final lamp = detective.items.firstWhere((item) => item.id == 'detective-lamp');
-    expect(lamp.answer, 'Not stated');
-    expect(lamp.evidence.single.text.toLowerCase().contains('lamp'), isFalse);
-
-    final session = LocalRoundSession(pack: pack, store: MemoryProgressStore());
     await session.start('bible-detective');
-    while (session.state.phase == LocalPhase.playing && session.state.current != null) {
-      final item = session.state.current!;
-      session.select(item.id == 'detective-lamp' ? 'Not stated' : 'His chains fell off from his hands.');
-      await session.submit();
-      expect(session.state.pending!.correct, isTrue);
-      if (item.id == 'detective-chains') expect(session.state.pending!.xpGranted, 100);
-      await session.continueRound();
+    for (var index = 0; index < session.state.items.length; index++) {
+      session.openQuestion(index);
+      session.select(session.state.current!.answer);
+      await session.saveAnswer();
     }
-    expect(session.state.phase, LocalPhase.complete);
-
-    final journey = LocalRoundSession(pack: pack, store: MemoryProgressStore());
-    await journey.start('journey-through-the-bible');
-    expect(journey.state.current!.caption, contains('not a map'));
-    for (final step in journey.state.current!.options) {
-      journey.toggleOrder(step);
-    }
-    await journey.submit();
-    expect(journey.state.pending!.correct, isTrue);
-
-    final sling = pack.tryGame('artifact-adventure')!.items.single;
-    expect(sling.image, endsWith('sling.png'));
-    expect(sling.caption, contains('not an archaeological artefact'));
-    expect(sling.prompt.contains('1 Samuel 17:40'), isFalse);
+    expect(session.state.pending, isNull);
+    await session.review();
+    expect(session.state.reviewed, isTrue);
+    expect(session.state.marks.every((mark) => mark.correct), isTrue);
   });
 
   test('own words are not the verse score', () async {
     final explain = pack.tryGame('explain-it-simply')!;
-    expect(explain.items.single.reflect, isTrue);
+    expect(explain.items.every((item) => item.reflect), isTrue);
     final session = LocalRoundSession(pack: pack, store: MemoryProgressStore());
     await session.start('explain-it-simply');
+    session.openQuestion(0);
     session.type('This is my own sentence and it is not the verse.');
-    session.select('Jonah preached from the ship.');
-    await session.submit();
-    expect(session.state.pending!.correct, isFalse);
-    expect(session.state.pending!.xpGranted, 0);
+    session.select(session.state.current!.options.firstWhere((option) => option != session.state.current!.answer));
+    await session.saveAnswer();
+    await session.review();
+    expect(session.state.marks.first.correct, isFalse);
+    expect(session.state.marks.first.xpGranted, 0);
     final analogy = pack.tryGame('bible-analogy')!;
-    expect(analogy.items.single.prompt, contains('made up'));
-    expect(analogy.items.single.reflect, isTrue);
+    expect(analogy.items.every((item) => item.prompt.contains('made up')), isTrue);
+    expect(analogy.items.every((item) => item.reflect), isTrue);
   });
 }

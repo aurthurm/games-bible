@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bible_games/app/providers.dart';
 import 'package:bible_games/features/gameplay/application/daily_five_session.dart';
 import 'package:bible_games/features/gameplay/domain/daily_five.dart';
+import 'package:bible_games/features/gameplay/domain/connections.dart';
 import 'package:bible_games/features/gameplay/domain/find_the_evidence.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/gameplay/domain/verse_scramble.dart';
@@ -32,6 +33,10 @@ void main() {
     File('assets/packs/find_the_evidence_v1.json').readAsStringSync(),
   );
 
+  final connections = ConnectionsPack.fromJsonString(
+    File('assets/packs/bible_connections_v1.json').readAsStringSync(),
+  );
+
   testWidgets('today opens Finish the Verse and returns to the trail', (
     tester,
   ) async {
@@ -57,6 +62,7 @@ void main() {
           whoPackProvider.overrideWithValue(who),
           scramblePackProvider.overrideWithValue(scramble),
           evidencePackProvider.overrideWithValue(evidence),
+          connectionsPackProvider.overrideWithValue(connections),
           progressStoreProvider.overrideWithValue(store),
         ],
         child: const BibleGamesApp(),
@@ -71,7 +77,7 @@ void main() {
     expect(find.text(date), findsOneWidget);
     expect(find.text('Finish the Verse'), findsWidgets);
     expect(
-      find.textContaining('A missed day is not for sale.'),
+      find.textContaining('A missed day is replaced by today.'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const Key('daily-play')));

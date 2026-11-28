@@ -17,7 +17,9 @@ import '../gameplay/application/verse_scramble_session.dart';
 import '../gameplay/application/who_am_i_session.dart';
 import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
+import '../gameplay/domain/heads_up.dart';
 import '../gameplay/domain/local_round.dart';
+import '../gameplay/domain/map_explorer.dart';
 import '../gameplay/domain/name_that_book.dart';
 import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/daily_five.dart';
@@ -31,6 +33,7 @@ import 'book_chooser.dart';
 import 'game_shelves.dart';
 import 'play_suggestion.dart';
 import 'review_queue.dart';
+import '../progress/progress_store.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -43,6 +46,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   var _exactMemory = false;
   var _busy = false;
   var _query = '';
+  final _search = TextEditingController();
+  final _shelves = GlobalKey();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _startWho({required bool resume}) async {
     if (_busy) return;
@@ -279,7 +290,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final home = ref.watch(homeSnapshotProvider);
     final pack = ref.watch(packProvider);
     final today = ref.watch(dailyDateProvider);
-    return Scaffold(
+    final hidden = ref.watch(hiddenGamesProvider);
+    return PopScope(
+      canPop: _query.isEmpty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || _query.isEmpty) return;
+        _search.clear();
+        setState(() => _query = '');
+      },
+      child: Scaffold(
       body: SafeArea(
         child: home.when(
           loading: () => const Padding(
@@ -302,6 +321,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           ),
           data: (snapshot) {
             final trail = _trail(snapshot.dailyCheckpoint);
+            final todayTrail = trail?.date == today ? trail : null;
             final dailyOpen = dailyRoundIsOpen(
               trailDate: trail?.date,
               completed: trail?.completed,
@@ -318,11 +338,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 today: today,
               ),
               queued: snapshot.reviewQueue,
+              hidden: hidden,
             );
             return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              key: const Key('home-list'),
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + MediaQuery.viewInsetsOf(context).bottom),
               children: [
-                const _OfflineLine(),
+                _OfflineLine(streak: snapshot.streak),
                 const SizedBox(height: 10),
                 Text(
                   'Bible Games',
@@ -339,32 +361,38 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                if (next.gameId == reviewPlayId)
-                  _ReviewCard(
-                    reason: next.reason,
-                    busy: _busy,
-                    onReview: () => _startReview(snapshot.reviewQueue),
-                  )
-                else
-                  _TrailCard(
-                    step: trailStepName(trail),
-                    busy: _busy,
-                    open: dailyOpen,
-                    onPlay: () {
-                      if (!mounted) return;
-                      context.go('/daily');
-                    },
+                if (_query.trim().isEmpty)
+                  if (next.gameId == reviewPlayId)
+                    _ReviewCard(
+                      reason: next.reason,
+                      busy: _busy,
+                      onReview: () => _startReview(snapshot.reviewQueue),
+                    )
+                  else if (next.gameId == dailyFiveGameId)
+                    _TrailCard(
+                      step: trailStepName(todayTrail),
+                      busy: _busy,
+                      open: dailyOpen,
+                      onPlay: () {
+                        if (!mounted) return;
+                        context.go('/daily');
+                      },
+                    )
+                  else
+                    _NextCard(
+                      title: next.title,
+                      reason: next.reason,
+                      resume: next.resume,
+                      busy: _busy,
+                      onPlay: () => _primary(next.gameId, next.resume),
+                    ),
+                if (_query.trim().isEmpty && next.gameId != dailyFiveGameId)
+                  TextButton(
+                    key: const Key('daily-link'),
+                    onPressed: () => context.go('/daily'),
+                    child: Text('Daily Bible Five · ${trailStepName(todayTrail)}'),
                   ),
-                const SizedBox(height: 10),
-                _CaseCard(
-                  open: open.contains('bible-detective'),
-                  busy: _busy,
-                  onPlay: () => _startLocal(
-                    'bible-detective',
-                    resume: open.contains('bible-detective'),
-                  ),
-                ),
-                const SizedBox(height: 18),
+                if (_query.trim().isEmpty) const SizedBox(height: 18),
                 const Text(
                   'Games',
                   style: TextStyle(
@@ -376,20 +404,32 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 const SizedBox(height: 8),
                 TextField(
                   key: const Key('game-search'),
+                  controller: _search,
                   decoration: const InputDecoration(hintText: 'Search games'),
-                  onChanged: (value) => setState(() => _query = value),
+                  textInputAction: TextInputAction.search,
+                  onChanged: (value) {
+                    setState(() => _query = value);
+                    if (value.trim().isEmpty) return;
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      final target = _shelves.currentContext;
+                      if (target == null) return;
+                      Scrollable.ensureVisible(target, alignment: 0.02, duration: const Duration(milliseconds: 180));
+                    });
+                  },
                 ),
                 const SizedBox(height: 14),
                 GameShelves(
+                  key: _shelves,
                   games: [
                     for (final game in gameListings)
-                      ShelfGame(
-                        game: game,
-                        open: open.contains(game.id),
-                        finished: _finished(game.id, snapshot),
-                        plays: snapshot.playCounts[game.id] ?? 0,
-                        questions: ref.watch(questionCountsProvider)[game.id],
-                      ),
+                      if (!hidden.contains(game.id))
+                        ShelfGame(
+                          game: game,
+                          open: open.contains(game.id),
+                          finished: _finished(game.id, snapshot),
+                          plays: snapshot.playCounts[game.id] ?? 0,
+                          questions: ref.watch(questionCountsProvider)[game.id],
+                        ),
                   ],
                   query: _query,
                   busy: _busy,
@@ -402,36 +442,65 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${pack.editionLabel}. Public release is off until the edition rights and a text check are cleared. ${pack.independentReview ? '' : 'This starter pack is local practice, not an independently reviewed question set.'}',
+                  '${pack.editionLabel}.',
                   style: const TextStyle(
                     fontSize: 13,
                     height: 1.4,
                     color: BibleColors.muted,
                   ),
                 ),
-                TextButton(
-                  key: const Key('progress-link'),
-                  onPressed: () => context.push('/progress'),
-                  child: Text(
-                    snapshot.cleanRecalls == 0 && snapshot.totalXp == 0
-                        ? 'Your progress'
-                        : '${snapshot.cleanRecalls} recalled cleanly · ${snapshot.totalXp} XP',
-                  ),
-                ),
-                TextButton(
-                  key: const Key('about-link'),
-                  onPressed: () => context.push('/about'),
-                  child: const Text('What is turned off'),
+                Wrap(
+                  children: [
+                    TextButton(
+                      key: const Key('progress-link'),
+                      onPressed: () => context.push('/progress'),
+                      child: Text(
+                        snapshot.cleanRecalls == 0 && snapshot.totalXp == 0
+                            ? 'Your progress'
+                            : '${snapshot.cleanRecalls} recalled cleanly · ${snapshot.totalXp} XP',
+                      ),
+                    ),
+                    TextButton(
+                      key: const Key('settings-link'),
+                      onPressed: () => context.push('/settings'),
+                      child: const Text('Settings'),
+                    ),
+                  ],
                 ),
               ],
             );
           },
         ),
       ),
+    ),
     );
   }
 
   Future<void> _primary(String id, bool open) {
+    if (id == 'memory-ladder') {
+      context.go('/memory');
+      return Future.value();
+    }
+    if (id == 'daily-reference') {
+      context.go('/daily-reference');
+      return Future.value();
+    }
+    if (id == 'section-guess') {
+      context.go('/section-guess');
+      return Future.value();
+    }
+    if (id == 'pair-match') {
+      context.go('/pair-match');
+      return Future.value();
+    }
+    if (id == mapExplorerGameId) {
+      context.go('/map-explorer');
+      return Future.value();
+    }
+    if (id == headsUpGameId) {
+      context.go('/heads-up');
+      return Future.value();
+    }
     if (id == 'clue-creator') {
       context.go('/clues');
       return Future.value();
@@ -625,6 +694,84 @@ class _TrailCard extends StatelessWidget {
   }
 }
 
+class _NextCard extends StatelessWidget {
+  const _NextCard({
+    required this.title,
+    required this.reason,
+    required this.resume,
+    required this.busy,
+    required this.onPlay,
+  });
+
+  final String title;
+  final String reason;
+  final bool resume;
+  final bool busy;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(
+            height: 4,
+            child: ColoredBox(color: BibleColors.accent),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  resume ? 'Pick up where you left off' : 'Suggested next',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: BibleColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  title,
+                  key: const Key('suggestion-title'),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  reason,
+                  key: const Key('trail-step'),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.35,
+                    color: BibleColors.muted,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const Key('suggestion-play'),
+                    onPressed: busy ? null : onPlay,
+                    child: Text(resume ? 'Continue' : 'Play'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ReviewCard extends StatelessWidget {
   const _ReviewCard({
     required this.reason,
@@ -699,86 +846,53 @@ class _ReviewCard extends StatelessWidget {
   }
 }
 
-class _CaseCard extends StatelessWidget {
-  const _CaseCard({
-    required this.open,
-    required this.busy,
-    required this.onPlay,
-  });
+class _OfflineLine extends StatelessWidget {
+  const _OfflineLine({required this.streak});
 
-  final bool open;
-  final bool busy;
-  final VoidCallback onPlay;
+  final StreakSummary streak;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Wrap(
+      spacing: 16,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Open case',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: BibleColors.primary,
-              ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              'Bible Detective',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              'One courtyard question. The verse is the case.',
-              style: TextStyle(
-                fontSize: 15,
-                height: 1.35,
-                color: BibleColors.muted,
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                key: const Key('open-case'),
-                onPressed: busy ? null : onPlay,
-                child: Text(open ? 'Resume' : 'Open'),
+            Icon(Icons.offline_pin, color: BibleColors.primary, size: 18),
+            SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                'On this device',
+                style: TextStyle(
+                  color: BibleColors.primary,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _OfflineLine extends StatelessWidget {
-  const _OfflineLine();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Row(
-      children: [
-        Icon(Icons.offline_pin, color: BibleColors.primary, size: 18),
-        SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            'On this device',
-            style: TextStyle(
-              color: BibleColors.primary,
-              fontWeight: FontWeight.w700,
+        if (streak.current > 0)
+          Semantics(
+            label: '${streak.current} day streak${streak.playedToday ? '' : '. Play today to keep it'}',
+            excludeSemantics: true,
+            child: Row(
+              key: const Key('home-streak'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.local_fire_department, color: streak.playedToday ? BibleColors.accent : BibleColors.muted, size: 20),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    '${streak.current}-day streak',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
       ],
     );
   }

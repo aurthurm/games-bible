@@ -1,6 +1,7 @@
-"""Build the remaining local modes from the supplied KJV.
+"""Build the open-answer and conversation modes from the supplied KJV.
 
-Open answers are marked for a separate word check. This pack does not grade them.
+Each mode has a scored pick-one or ordering part. Own words are not scored by
+this pack; the room server compares them with the supplied verses when it can.
 """
 
 from __future__ import annotations
@@ -13,126 +14,35 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from kjv_md import parse_kjv_markdown  # noqa: E402
+from pack_common import finalize  # noqa: E402
+from pack_items import take  # noqa: E402
+import content_conversation  # noqa: E402
+import content_open_answer  # noqa: E402
 
 SOURCE = ROOT / "research" / "content" / "source" / "bible-kjv-full.md"
 OUTPUT = ROOT / "apps" / "mobile" / "assets" / "packs" / "remaining_modes_v1.json"
-BOOK_IDS = {"Jonah": "JON", "Ruth": "RUT", "Genesis": "GEN", "Acts": "ACT"}
-
-
-def cite(verses: dict, book: str, chapter: int, verse: int) -> dict:
-    text = verses[(book, chapter, verse)]
-    return {
-        "reference": f"{book} {chapter}:{verse}",
-        "verseId": f"kjv-pce-source-v1:{BOOK_IDS[book]}.{chapter}.{verse}",
-        "book": book,
-        "chapter": chapter,
-        "verse": verse,
-        "text": text,
-        "spanStart": None,
-        "spanEnd": None,
-    }
 
 
 def build() -> dict:
     verses = parse_kjv_markdown(SOURCE)
-    fish = cite(verses, "Jonah", 1, 17)
-    died = cite(verses, "Ruth", 1, 3)
-    goes = cite(verses, "Ruth", 1, 16)
-    kissed = cite(verses, "Genesis", 45, 15)
-    chains = cite(verses, "Acts", 12, 7)
-    return {
+    authored = content_open_answer.games(verses) + content_conversation.games(verses)
+    pack = {
         "packId": "remaining-modes",
-        "revision": 1,
+        "revision": 2,
         "translationId": "kjv-pce-source-v1",
         "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-        "rightsStatus": "unresolved-not-for-public-distribution",
+        "rightsStatus": "public-domain",
         "practiceOnly": True,
         "independentReview": False,
-        "licensed": False,
-        "publicRelease": False,
+        "licensed": True,
+        "publicRelease": True,
         "scoring": {"correct": 100, "incorrect": 0},
         "reviewedBy": "local-engineering-pack",
-        "reviewedAt": "2026-11-23",
+        "reviewedAt": "2026-11-28",
         "blocked": [],
-        "games": [
-            {
-                "id": "explain-it-simply",
-                "title": "Explain It Simply",
-                "kind": "choose",
-                "roundSize": 1,
-                "items": [
-                    {
-                        "id": "explain-jonah",
-                        "prompt": "Which point does Jonah 1:17 make? Your own explanation is not a new verse.",
-                        "options": ["A great fish swallowed Jonah.", "Jonah preached from the ship.", "The fish was a boat."],
-                        "answer": "A great fish swallowed Jonah.",
-                        "note": "The choice is checked against Jonah 1:17. Your own words are checked only by the word check, against this supplied verse.",
-                        "evidence": [fish],
-                        "reflect": True,
-                        "withdrawn": False,
-                        "withdrawnReason": None,
-                    }
-                ],
-            },
-            {
-                "id": "retell-the-story",
-                "title": "Retell the Story",
-                "kind": "order",
-                "roundSize": 1,
-                "items": [
-                    {
-                        "id": "retell-ruth-1",
-                        "prompt": "Put these Ruth 1 events in the order the chapter tells them. A typed retelling is not graded by itself.",
-                        "options": ["Naomi's husband died", "Ruth says she will go"],
-                        "answer": ["Naomi's husband died", "Ruth says she will go"],
-                        "note": "Ruth 1:3 comes before Ruth 1:16. The order is the score. Your own words are a separate check.",
-                        "evidence": [died, goes],
-                        "reflect": True,
-                        "withdrawn": False,
-                        "withdrawnReason": None,
-                    }
-                ],
-            },
-            {
-                "id": "bible-analogy",
-                "title": "Bible Analogy Challenge",
-                "kind": "choose",
-                "roundSize": 1,
-                "items": [
-                    {
-                        "id": "analogy-meal",
-                        "prompt": "This scene is made up: two neighbours share a meal after a long silence. Which reviewed story was it written to match?",
-                        "options": ["Jonah and a great fish", "Joseph and his brothers", "The heaven and the earth"],
-                        "answer": "Joseph and his brothers",
-                        "note": "The made-up scene is not scripture. The match is Genesis 45:15. Another comparison is not scored.",
-                        "evidence": [kissed],
-                        "reflect": True,
-                        "withdrawn": False,
-                        "withdrawnReason": None,
-                    }
-                ],
-            },
-            {
-                "id": "witness-interview",
-                "title": "Witness Interview",
-                "kind": "choose",
-                "roundSize": 1,
-                "items": [
-                    {
-                        "id": "witness-chains",
-                        "prompt": "A fictional witness is asked what Acts 12:7 says happened to the chains. The witness has no other lines.",
-                        "options": ["His chains fell off from his hands.", "A lamp was lit in the yard.", "An olive tree stood by the gate."],
-                        "answer": "His chains fell off from his hands.",
-                        "note": "The witness does not speak generated scripture. The answer is the supplied verse.",
-                        "evidence": [chains],
-                        "reflect": False,
-                        "withdrawn": False,
-                        "withdrawnReason": None,
-                    }
-                ],
-            },
-        ],
+        "games": take(authored, "explain-it-simply", "retell-the-story", "bible-analogy", "witness-interview"),
     }
+    return finalize(pack)
 
 
 def main() -> None:

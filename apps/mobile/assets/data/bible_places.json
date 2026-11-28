@@ -1,0 +1,861 @@
+{
+  "dataset": "Bible places for Map Explorer",
+  "version": 1,
+  "source": "https://www.openbible.info/geo/",
+  "sourceData": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
+  "attribution": "Place coordinates from OpenBible.info Bible Geocoding Data, CC BY 4.0, https://www.openbible.info/geo/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "retrievedAt": "2026-11-28",
+  "confidenceScale": "0-100. OpenBible.info identification score (time_total, 0-1000+) of the chosen modern identification divided by 10 and capped at 100. 100 means the only or an undisputed candidate; below 70 means scholars disagree.",
+  "notes": "References only; no Scripture text is included. Coordinates for disputed sites are best scholarly guesses, not certainties. Clues are original wording.",
+  "places": [
+    {
+      "id": "jerusalem",
+      "name": "Jerusalem",
+      "lat": 31.77667,
+      "lon": 35.23417,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Joshua 10:1",
+          "verseId": null
+        },
+        {
+          "reference": "Judges 1:8",
+          "verseId": null
+        }
+      ],
+      "clue": "The hill city David made his capital, home of the temple.",
+      "openBibleId": "a15257a",
+      "openBibleName": "Jerusalem"
+    },
+    {
+      "id": "bethlehem",
+      "name": "Bethlehem",
+      "lat": 31.70431,
+      "lon": 35.20764,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Ruth 1:22",
+          "verseId": null
+        },
+        {
+          "reference": "Matthew 2:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Small town of Ruth and Boaz, and of David's family.",
+      "openBibleId": "a112427",
+      "openBibleName": "Bethlehem 1"
+    },
+    {
+      "id": "nazareth",
+      "name": "Nazareth",
+      "lat": 32.70214,
+      "lon": 35.29769,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Galilee",
+      "passages": [
+        {
+          "reference": "Luke 1:26",
+          "verseId": null
+        },
+        {
+          "reference": "Mark 1:9",
+          "verseId": null
+        }
+      ],
+      "clue": "Hill town where Jesus grew up.",
+      "openBibleId": "af5884f",
+      "openBibleName": "Nazareth"
+    },
+    {
+      "id": "capernaum",
+      "name": "Capernaum",
+      "lat": 32.88111,
+      "lon": 35.575,
+      "confidence": 84,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Galilee",
+      "passages": [
+        {
+          "reference": "Matthew 4:13",
+          "verseId": null
+        },
+        {
+          "reference": "Mark 2:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Lakeside town Jesus made his base in Galilee.",
+      "openBibleId": "af2161c",
+      "openBibleName": "Capernaum"
+    },
+    {
+      "id": "jericho",
+      "name": "Jericho",
+      "lat": 31.87172,
+      "lon": 35.44456,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Joshua 2:1",
+          "verseId": null
+        },
+        {
+          "reference": "Joshua 6:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Walled city near the Jordan that fell to Joshua.",
+      "openBibleId": "a231f80",
+      "openBibleName": "Jericho 1"
+    },
+    {
+      "id": "hebron",
+      "name": "Hebron",
+      "lat": 31.52509,
+      "lon": 35.10222,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Genesis 13:18",
+          "verseId": null
+        },
+        {
+          "reference": "Genesis 23:2",
+          "verseId": null
+        }
+      ],
+      "clue": "Where Abraham settled near the oaks and buried Sarah.",
+      "openBibleId": "a85151a",
+      "openBibleName": "Hebron"
+    },
+    {
+      "id": "beersheba",
+      "name": "Beersheba",
+      "lat": 31.24472,
+      "lon": 34.84083,
+      "confidence": 82,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Negev",
+      "passages": [
+        {
+          "reference": "Judges 20:1",
+          "verseId": null
+        },
+        {
+          "reference": "1 Kings 19:3",
+          "verseId": null
+        }
+      ],
+      "clue": "Southern border town in the phrase \"from Dan to ...\".",
+      "openBibleId": "ad2f6c2",
+      "openBibleName": "Beersheba 1"
+    },
+    {
+      "id": "bethel",
+      "name": "Bethel",
+      "lat": 31.92278,
+      "lon": 35.24139,
+      "confidence": 72,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Samaria",
+      "passages": [
+        {
+          "reference": "Genesis 28:19",
+          "verseId": null
+        },
+        {
+          "reference": "Genesis 35:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Where Jacob dreamed of a ladder to heaven.",
+      "openBibleId": "a64f355",
+      "openBibleName": "Bethel 1"
+    },
+    {
+      "id": "shechem",
+      "name": "Shechem",
+      "lat": 32.21361,
+      "lon": 35.28194,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Samaria",
+      "passages": [
+        {
+          "reference": "Genesis 12:6",
+          "verseId": null
+        },
+        {
+          "reference": "Joshua 24:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Valley city where Joshua renewed the covenant.",
+      "openBibleId": "adf74d4",
+      "openBibleName": "Shechem"
+    },
+    {
+      "id": "shiloh",
+      "name": "Shiloh",
+      "lat": 32.0557,
+      "lon": 35.28954,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Samaria",
+      "passages": [
+        {
+          "reference": "Joshua 18:1",
+          "verseId": null
+        },
+        {
+          "reference": "1 Samuel 1:3",
+          "verseId": null
+        }
+      ],
+      "clue": "Where the tabernacle stood in the days of Eli.",
+      "openBibleId": "aa4680a",
+      "openBibleName": "Shiloh"
+    },
+    {
+      "id": "mount-sinai",
+      "name": "Mount Sinai",
+      "lat": 28.53972,
+      "lon": 33.97333,
+      "confidence": 46,
+      "disputed": true,
+      "disputedNote": "Traditional Jebel Musa; other candidates exist in Sinai, Midian and the Negev.",
+      "region": "Sinai",
+      "passages": [
+        {
+          "reference": "Exodus 19:2",
+          "verseId": null
+        },
+        {
+          "reference": "Exodus 19:18",
+          "verseId": null
+        }
+      ],
+      "clue": "The mountain where the law was given to Israel.",
+      "openBibleId": "abfba2a",
+      "openBibleName": "Mount Sinai"
+    },
+    {
+      "id": "ararat",
+      "name": "Ararat",
+      "lat": 39.70276,
+      "lon": 44.30038,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Armenia",
+      "passages": [
+        {
+          "reference": "Genesis 8:4",
+          "verseId": null
+        },
+        {
+          "reference": "2 Kings 19:37",
+          "verseId": null
+        }
+      ],
+      "clue": "Mountainous land where the ark came to rest.",
+      "openBibleId": "ab89be9",
+      "openBibleName": "Ararat"
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus",
+      "lat": 33.51111,
+      "lon": 36.30639,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Syria",
+      "passages": [
+        {
+          "reference": "2 Kings 5:12",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 9:2",
+          "verseId": null
+        }
+      ],
+      "clue": "Ancient Syrian capital on the road Saul travelled.",
+      "openBibleId": "a69c1d4",
+      "openBibleName": "Damascus"
+    },
+    {
+      "id": "antioch",
+      "name": "Antioch",
+      "lat": 36.22669,
+      "lon": 36.17174,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Syria",
+      "passages": [
+        {
+          "reference": "Acts 11:26",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 13:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Where believers were first called Christians.",
+      "openBibleId": "ae41ab4",
+      "openBibleName": "Antioch 1"
+    },
+    {
+      "id": "ephesus",
+      "name": "Ephesus",
+      "lat": 37.93912,
+      "lon": 27.3407,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Asia Minor",
+      "passages": [
+        {
+          "reference": "Acts 19:35",
+          "verseId": null
+        },
+        {
+          "reference": "1 Corinthians 16:8",
+          "verseId": null
+        }
+      ],
+      "clue": "Port city of the silversmiths and a great temple of Artemis.",
+      "openBibleId": "a5feb15",
+      "openBibleName": "Ephesus"
+    },
+    {
+      "id": "corinth",
+      "name": "Corinth",
+      "lat": 37.90579,
+      "lon": 22.87874,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Greece",
+      "passages": [
+        {
+          "reference": "Acts 18:1",
+          "verseId": null
+        },
+        {
+          "reference": "1 Corinthians 1:2",
+          "verseId": null
+        }
+      ],
+      "clue": "Isthmus port where Paul stayed a year and a half.",
+      "openBibleId": "a6f437a",
+      "openBibleName": "Corinth"
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "lat": 37.97185,
+      "lon": 23.72674,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Greece",
+      "passages": [
+        {
+          "reference": "Acts 17:16",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 17:22",
+          "verseId": null
+        }
+      ],
+      "clue": "City where Paul spoke on the Areopagus.",
+      "openBibleId": "a1fe6e7",
+      "openBibleName": "Athens"
+    },
+    {
+      "id": "philippi",
+      "name": "Philippi",
+      "lat": 41.01207,
+      "lon": 24.28458,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Macedonia",
+      "passages": [
+        {
+          "reference": "Acts 16:12",
+          "verseId": null
+        },
+        {
+          "reference": "Philippians 1:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Roman colony where Paul and Silas were jailed.",
+      "openBibleId": "a49e1d0",
+      "openBibleName": "Philippi"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "lat": 41.8922,
+      "lon": 12.4852,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Italy",
+      "passages": [
+        {
+          "reference": "Acts 28:14",
+          "verseId": null
+        },
+        {
+          "reference": "Romans 1:7",
+          "verseId": null
+        }
+      ],
+      "clue": "Capital of the empire where Paul ended his journey.",
+      "openBibleId": "afc8e7a",
+      "openBibleName": "Rome"
+    },
+    {
+      "id": "tyre",
+      "name": "Tyre",
+      "lat": 33.27083,
+      "lon": 35.19611,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Phoenicia",
+      "passages": [
+        {
+          "reference": "1 Kings 5:1",
+          "verseId": null
+        },
+        {
+          "reference": "2 Samuel 5:11",
+          "verseId": null
+        }
+      ],
+      "clue": "Island port whose king Hiram sent cedar for the temple.",
+      "openBibleId": "a160272",
+      "openBibleName": "Tyre"
+    },
+    {
+      "id": "caesarea",
+      "name": "Caesarea Maritima",
+      "lat": 32.5,
+      "lon": 34.89167,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Coast",
+      "passages": [
+        {
+          "reference": "Acts 10:1",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 23:33",
+          "verseId": null
+        }
+      ],
+      "clue": "Harbour city where Cornelius lived and Paul was held.",
+      "openBibleId": "a58735e",
+      "openBibleName": "Caesarea"
+    },
+    {
+      "id": "joppa",
+      "name": "Joppa",
+      "lat": 32.05448,
+      "lon": 34.75304,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Coast",
+      "passages": [
+        {
+          "reference": "Jonah 1:3",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 10:5",
+          "verseId": null
+        }
+      ],
+      "clue": "Port where Jonah boarded a ship and Peter saw a vision.",
+      "openBibleId": "ae023a9",
+      "openBibleName": "Joppa"
+    },
+    {
+      "id": "gaza",
+      "name": "Gaza",
+      "lat": 31.504,
+      "lon": 34.4644,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Philistia",
+      "passages": [
+        {
+          "reference": "Judges 16:1",
+          "verseId": null
+        },
+        {
+          "reference": "Judges 16:21",
+          "verseId": null
+        }
+      ],
+      "clue": "Philistine city where Samson pulled down the pillars.",
+      "openBibleId": "aa8edd2",
+      "openBibleName": "Gaza"
+    },
+    {
+      "id": "sea-of-galilee",
+      "name": "Sea of Galilee",
+      "lat": 32.81891,
+      "lon": 35.59003,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Galilee",
+      "passages": [
+        {
+          "reference": "Matthew 4:18",
+          "verseId": null
+        },
+        {
+          "reference": "John 6:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Freshwater lake where Jesus called fishermen to follow him.",
+      "openBibleId": "a562fcc",
+      "openBibleName": "Sea of Galilee"
+    },
+    {
+      "id": "babylon",
+      "name": "Babylon",
+      "lat": 32.54333,
+      "lon": 44.42222,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Mesopotamia",
+      "passages": [
+        {
+          "reference": "2 Kings 24:10",
+          "verseId": null
+        },
+        {
+          "reference": "2 Kings 20:12",
+          "verseId": null
+        }
+      ],
+      "clue": "Capital that carried Judah into exile.",
+      "openBibleId": "a217d18",
+      "openBibleName": "Babylon 1"
+    },
+    {
+      "id": "nineveh",
+      "name": "Nineveh",
+      "lat": 36.3594,
+      "lon": 43.1528,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Mesopotamia",
+      "passages": [
+        {
+          "reference": "Jonah 1:2",
+          "verseId": null
+        },
+        {
+          "reference": "Nahum 1:1",
+          "verseId": null
+        }
+      ],
+      "clue": "Great Assyrian city to which Jonah was sent.",
+      "openBibleId": "a70fd5d",
+      "openBibleName": "Nineveh"
+    },
+    {
+      "id": "ur",
+      "name": "Ur of the Chaldeans",
+      "lat": 30.96222,
+      "lon": 46.10444,
+      "confidence": 70,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Mesopotamia",
+      "passages": [
+        {
+          "reference": "Genesis 11:28",
+          "verseId": null
+        },
+        {
+          "reference": "Genesis 11:31",
+          "verseId": null
+        }
+      ],
+      "clue": "Home city of Abraham before he set out.",
+      "openBibleId": "a6cf75c",
+      "openBibleName": "Ur 1"
+    },
+    {
+      "id": "haran",
+      "name": "Haran",
+      "lat": 36.86444,
+      "lon": 39.03278,
+      "confidence": 92,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Mesopotamia",
+      "passages": [
+        {
+          "reference": "Genesis 11:31",
+          "verseId": null
+        },
+        {
+          "reference": "Genesis 29:4",
+          "verseId": null
+        }
+      ],
+      "clue": "Northern stop where Terah died and Jacob worked for Laban.",
+      "openBibleId": "a6d9af3",
+      "openBibleName": "Haran"
+    },
+    {
+      "id": "mount-carmel",
+      "name": "Mount Carmel",
+      "lat": 32.6725,
+      "lon": 35.02333,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Samaria",
+      "passages": [
+        {
+          "reference": "1 Kings 18:19",
+          "verseId": null
+        },
+        {
+          "reference": "1 Kings 18:42",
+          "verseId": null
+        }
+      ],
+      "clue": "Ridge by the sea where Elijah faced the prophets of Baal.",
+      "openBibleId": "a3e21c6",
+      "openBibleName": "Mount Carmel"
+    },
+    {
+      "id": "mount-of-olives",
+      "name": "Mount of Olives",
+      "lat": 31.77795,
+      "lon": 35.24569,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Zechariah 14:4",
+          "verseId": null
+        },
+        {
+          "reference": "Matthew 24:3",
+          "verseId": null
+        }
+      ],
+      "clue": "Hill east of the city where Jesus taught about the end.",
+      "openBibleId": "ac2c4c5",
+      "openBibleName": "Mount of Olives"
+    },
+    {
+      "id": "emmaus",
+      "name": "Emmaus",
+      "lat": 31.79289,
+      "lon": 35.16419,
+      "confidence": 34,
+      "disputed": true,
+      "disputedNote": "Several sites compete (for example Qalunya, Emmaus-Nicopolis and Abu Ghosh); none is certain.",
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Luke 24:13",
+          "verseId": null
+        },
+        {
+          "reference": "Luke 24:35",
+          "verseId": null
+        }
+      ],
+      "clue": "Village where two travellers met the risen Lord on Easter evening.",
+      "openBibleId": "ae7274b",
+      "openBibleName": "Emmaus"
+    },
+    {
+      "id": "cana",
+      "name": "Cana",
+      "lat": 32.8222,
+      "lon": 35.30269,
+      "confidence": 69,
+      "disputed": true,
+      "disputedNote": "Horbat Qana (Khirbet Qana) is favoured by scholars; Kafr Kanna is the traditional site.",
+      "region": "Galilee",
+      "passages": [
+        {
+          "reference": "John 2:1",
+          "verseId": null
+        },
+        {
+          "reference": "John 4:46",
+          "verseId": null
+        }
+      ],
+      "clue": "Village where water became wine at a wedding.",
+      "openBibleId": "a031bda",
+      "openBibleName": "Cana"
+    },
+    {
+      "id": "bethsaida",
+      "name": "Bethsaida",
+      "lat": 32.91038,
+      "lon": 35.63096,
+      "confidence": 47,
+      "disputed": true,
+      "disputedNote": "Usually placed at et-Tell, but some scholars favour el-Araj or another site.",
+      "region": "Galilee",
+      "passages": [
+        {
+          "reference": "John 1:44",
+          "verseId": null
+        },
+        {
+          "reference": "Luke 10:13",
+          "verseId": null
+        }
+      ],
+      "clue": "Home town of Philip, Andrew and Peter, near the northern lake shore.",
+      "openBibleId": "a91b732",
+      "openBibleName": "Bethsaida 1"
+    },
+    {
+      "id": "golgotha",
+      "name": "Golgotha",
+      "lat": 31.77844,
+      "lon": 35.22975,
+      "confidence": 43,
+      "disputed": true,
+      "disputedNote": "Traditionally the Church of the Holy Sepulchre; Gordon's Calvary and other sites are proposed.",
+      "region": "Judea",
+      "passages": [
+        {
+          "reference": "Mark 15:22",
+          "verseId": null
+        },
+        {
+          "reference": "John 19:17",
+          "verseId": null
+        }
+      ],
+      "clue": "The skull-shaped place outside the city where Jesus was crucified.",
+      "openBibleId": "a631d35",
+      "openBibleName": "Golgotha"
+    },
+    {
+      "id": "patmos",
+      "name": "Patmos",
+      "lat": 37.325,
+      "lon": 26.54167,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Aegean",
+      "passages": [
+        {
+          "reference": "Revelation 1:9",
+          "verseId": null
+        }
+      ],
+      "clue": "Island of exile where John received his visions.",
+      "openBibleId": "a8f60f3",
+      "openBibleName": "Patmos"
+    },
+    {
+      "id": "tarsus",
+      "name": "Tarsus",
+      "lat": 36.91303,
+      "lon": 34.89206,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Cilicia",
+      "passages": [
+        {
+          "reference": "Acts 21:39",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 22:3",
+          "verseId": null
+        }
+      ],
+      "clue": "Cilician city where Saul was born.",
+      "openBibleId": "a666ea0",
+      "openBibleName": "Tarsus"
+    },
+    {
+      "id": "lystra",
+      "name": "Lystra",
+      "lat": 37.6017,
+      "lon": 32.3384,
+      "confidence": 100,
+      "disputed": false,
+      "disputedNote": null,
+      "region": "Asia Minor",
+      "passages": [
+        {
+          "reference": "Acts 14:8",
+          "verseId": null
+        },
+        {
+          "reference": "Acts 14:21",
+          "verseId": null
+        }
+      ],
+      "clue": "Lycaonian town where Paul healed a man and was stoned.",
+      "openBibleId": "af0719d",
+      "openBibleName": "Lystra"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -21,9 +21,31 @@
   "items": [
     {
       "id": "evidence-joseph-sold",
-      "claim": "Joseph was sold to the Ishmeelites.",
+      "claim": "Joseph was sold to the Ishmeelites for twenty pieces of silver.",
       "correctPassageId": "GEN.37.28",
       "passages": [
+        {
+          "passageId": "GEN.37.31",
+          "reference": "Genesis 37:31",
+          "verseId": "kjv-pce-source-v1:GEN.37.31",
+          "book": "Genesis",
+          "chapter": 37,
+          "verse": 31,
+          "text": "And they took Joseph’s coat, and killed a kid of the goats, and dipped the coat in the blood;",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.37.24",
+          "reference": "Genesis 37:24",
+          "verseId": "kjv-pce-source-v1:GEN.37.24",
+          "book": "Genesis",
+          "chapter": 37,
+          "verse": 24,
+          "text": "And they took him, and cast him into a pit: and the pit [was] empty, [there was] no water in it.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "GEN.37.28",
           "reference": "Genesis 37:28",
@@ -33,32 +55,11 @@
           "verse": 28,
           "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty [pieces] of silver: and they brought Joseph into Egypt.",
           "spanStart": 100,
-          "spanEnd": 130
-        },
-        {
-          "passageId": "GEN.1.1",
-          "reference": "Genesis 1:1",
-          "verseId": "kjv-pce-source-v1:GEN.1.1",
-          "book": "Genesis",
-          "chapter": 1,
-          "verse": 1,
-          "text": "In the beginning God created the heaven and the earth.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
-          "passageId": "JHN.11.35",
-          "reference": "John 11:35",
-          "verseId": "kjv-pce-source-v1:JHN.11.35",
-          "book": "John",
-          "chapter": 11,
-          "verse": 35,
-          "text": "Jesus wept.",
-          "spanStart": null,
-          "spanEnd": null
+          "spanEnd": 160
         }
       ],
-      "teaching": "The supporting verse says Joseph was sold to the Ishmeelites and brought into Egypt.",
+      "teaching": "The supporting verse says Joseph was lifted out of the pit and sold to the Ishmeelites for twenty pieces of silver, and brought into Egypt.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -67,6 +68,17 @@
       "claim": "Moses was named because he was drawn out of the water.",
       "correctPassageId": "EXO.2.10",
       "passages": [
+        {
+          "passageId": "EXO.2.2",
+          "reference": "Exodus 2:2",
+          "verseId": "kjv-pce-source-v1:EXO.2.2",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 2,
+          "text": "And the woman conceived, and bare a son: and when she saw him that he [was a] goodly [child], she hid him three months.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "EXO.2.10",
           "reference": "Exodus 2:10",
@@ -79,29 +91,19 @@
           "spanEnd": 168
         },
         {
-          "passageId": "GEN.1.3",
-          "reference": "Genesis 1:3",
-          "verseId": "kjv-pce-source-v1:GEN.1.3",
-          "book": "Genesis",
-          "chapter": 1,
-          "verse": 3,
-          "text": "And God said, Let there be light: and there was light.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
-          "passageId": "PSA.117.1",
-          "reference": "Psalm 117:1",
-          "verseId": "kjv-pce-source-v1:PSA.117.1",
-          "book": "Psalm",
-          "chapter": 117,
-          "verse": 1,
-          "text": "O praise the LORD, all ye nations: praise him, all ye people.",
+          "passageId": "EXO.2.5",
+          "reference": "Exodus 2:5",
+          "verseId": "kjv-pce-source-v1:EXO.2.5",
+          "book": "Exodus",
+          "chapter": 2,
+          "verse": 5,
+          "text": "And the daughter of Pharaoh came down to wash [herself] at the river; and her maidens walked along by the river’s side; and when she saw the ark among the flags, she sent her maid to fetch it.",
           "spanStart": null,
           "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says she called him Moses because she drew him out of the water.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -122,29 +124,30 @@
           "spanEnd": 116
         },
         {
-          "passageId": "RUT.2.2",
-          "reference": "Ruth 2:2",
-          "verseId": "kjv-pce-source-v1:RUT.2.2",
-          "book": "Ruth",
-          "chapter": 2,
-          "verse": 2,
-          "text": "And Ruth the Moabitess said unto Naomi, Let me now go to the field, and glean ears of corn after [him] in whose sight I shall find grace. And she said unto her, Go, my daughter.",
+          "passageId": "1SA.17.51",
+          "reference": "1 Samuel 17:51",
+          "verseId": "kjv-pce-source-v1:1SA.17.51",
+          "book": "1 Samuel",
+          "chapter": 17,
+          "verse": 51,
+          "text": "Therefore David ran, and stood upon the Philistine, and took his sword, and drew it out of the sheath thereof, and slew him, and cut off his head therewith. And when the Philistines saw their champion was dead, they fled.",
           "spanStart": null,
           "spanEnd": null
         },
         {
-          "passageId": "LUK.1.31",
-          "reference": "Luke 1:31",
-          "verseId": "kjv-pce-source-v1:LUK.1.31",
-          "book": "Luke",
-          "chapter": 1,
-          "verse": 31,
-          "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.",
+          "passageId": "1SA.17.40",
+          "reference": "1 Samuel 17:40",
+          "verseId": "kjv-pce-source-v1:1SA.17.40",
+          "book": "1 Samuel",
+          "chapter": 17,
+          "verse": 40,
+          "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine.",
           "spanStart": null,
           "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says David slung a stone and smote the Philistine in his forehead.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -153,6 +156,17 @@
       "claim": "Ruth said that Naomi's people would be her people.",
       "correctPassageId": "RUT.1.16",
       "passages": [
+        {
+          "passageId": "RUT.1.17",
+          "reference": "Ruth 1:17",
+          "verseId": "kjv-pce-source-v1:RUT.1.17",
+          "book": "Ruth",
+          "chapter": 1,
+          "verse": 17,
+          "text": "Where thou diest, will I die, and there will I be buried: the LORD do so to me, and more also, [if ought] but death part thee and me.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "RUT.1.16",
           "reference": "Ruth 1:16",
@@ -165,29 +179,19 @@
           "spanEnd": 191
         },
         {
-          "passageId": "EST.4.16",
-          "reference": "Esther 4:16",
-          "verseId": "kjv-pce-source-v1:EST.4.16",
-          "book": "Esther",
-          "chapter": 4,
-          "verse": 16,
-          "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
-          "passageId": "DAN.1.6",
-          "reference": "Daniel 1:6",
-          "verseId": "kjv-pce-source-v1:DAN.1.6",
-          "book": "Daniel",
+          "passageId": "RUT.1.14",
+          "reference": "Ruth 1:14",
+          "verseId": "kjv-pce-source-v1:RUT.1.14",
+          "book": "Ruth",
           "chapter": 1,
-          "verse": 6,
-          "text": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:",
+          "verse": 14,
+          "text": "And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her.",
           "spanStart": null,
           "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says Ruth told Naomi that Naomi's people would be her people.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -208,29 +212,30 @@
           "spanEnd": 103
         },
         {
-          "passageId": "GEN.6.14",
-          "reference": "Genesis 6:14",
-          "verseId": "kjv-pce-source-v1:GEN.6.14",
-          "book": "Genesis",
-          "chapter": 6,
-          "verse": 14,
-          "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+          "passageId": "MAT.2.11",
+          "reference": "Matthew 2:11",
+          "verseId": "kjv-pce-source-v1:MAT.2.11",
+          "book": "Matthew",
+          "chapter": 2,
+          "verse": 11,
+          "text": "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.",
           "spanStart": null,
           "spanEnd": null
         },
         {
-          "passageId": "ACT.9.3",
-          "reference": "Acts 9:3",
-          "verseId": "kjv-pce-source-v1:ACT.9.3",
-          "book": "Acts",
-          "chapter": 9,
-          "verse": 3,
-          "text": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+          "passageId": "LUK.2.4",
+          "reference": "Luke 2:4",
+          "verseId": "kjv-pce-source-v1:LUK.2.4",
+          "book": "Luke",
+          "chapter": 2,
+          "verse": 4,
+          "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)",
           "spanStart": null,
           "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says she laid her firstborn son in a manger because there was no room in the inn.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -239,6 +244,28 @@
       "claim": "Daniel was cast into a den of lions.",
       "correctPassageId": "DAN.6.16",
       "passages": [
+        {
+          "passageId": "DAN.3.21",
+          "reference": "Daniel 3:21",
+          "verseId": "kjv-pce-source-v1:DAN.3.21",
+          "book": "Daniel",
+          "chapter": 3,
+          "verse": 21,
+          "text": "Then these men were bound in their coats, their hosen, and their hats, and their [other] garments, and were cast into the midst of the burning fiery furnace.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "DAN.6.10",
+          "reference": "Daniel 6:10",
+          "verseId": "kjv-pce-source-v1:DAN.6.10",
+          "book": "Daniel",
+          "chapter": 6,
+          "verse": 10,
+          "text": "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "DAN.6.16",
           "reference": "Daniel 6:16",
@@ -249,31 +276,10 @@
           "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
           "spanStart": 54,
           "spanEnd": 86
-        },
-        {
-          "passageId": "JON.1.17",
-          "reference": "Jonah 1:17",
-          "verseId": "kjv-pce-source-v1:JON.1.17",
-          "book": "Jonah",
-          "chapter": 1,
-          "verse": 17,
-          "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
-          "passageId": "MAT.4.18",
-          "reference": "Matthew 4:18",
-          "verseId": "kjv-pce-source-v1:MAT.4.18",
-          "book": "Matthew",
-          "chapter": 4,
-          "verse": 18,
-          "text": "And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers.",
-          "spanStart": null,
-          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says they cast Daniel into the den of lions.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -282,6 +288,17 @@
       "claim": "Someone was associated with an ark.",
       "correctPassageId": "GEN.7.7",
       "passages": [
+        {
+          "passageId": "EXO.25.10",
+          "reference": "Exodus 25:10",
+          "verseId": "kjv-pce-source-v1:EXO.25.10",
+          "book": "Exodus",
+          "chapter": 25,
+          "verse": 10,
+          "text": "And they shall make an ark [of] shittim wood: two cubits and a half [shall be] the length thereof, and a cubit and a half the breadth thereof, and a cubit and a half the height thereof.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "GEN.7.7",
           "reference": "Genesis 7:7",
@@ -303,21 +320,627 @@
           "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid [it] in the flags by the river’s brink.",
           "spanStart": null,
           "spanEnd": null
+        }
+      ],
+      "difficulty": 1,
+      "withdrawn": true,
+      "withdrawnReason": "Withdrawn before publication. Noah enters an ark and the child is laid in an ark of bulrushes, so this claim is not a single passage."
+    },
+    {
+      "id": "evidence-noah-gopher-wood",
+      "claim": "Noah was told to make an ark of gopher wood.",
+      "correctPassageId": "GEN.6.14",
+      "passages": [
+        {
+          "passageId": "GEN.6.19",
+          "reference": "Genesis 6:19",
+          "verseId": "kjv-pce-source-v1:GEN.6.19",
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 19,
+          "text": "And of every living thing of all flesh, two of every [sort] shalt thou bring into the ark, to keep [them] alive with thee; they shall be male and female.",
+          "spanStart": null,
+          "spanEnd": null
         },
         {
-          "passageId": "JHN.11.35",
-          "reference": "John 11:35",
-          "verseId": "kjv-pce-source-v1:JHN.11.35",
-          "book": "John",
-          "chapter": 11,
-          "verse": 35,
-          "text": "Jesus wept.",
+          "passageId": "GEN.8.4",
+          "reference": "Genesis 8:4",
+          "verseId": "kjv-pce-source-v1:GEN.8.4",
+          "book": "Genesis",
+          "chapter": 8,
+          "verse": 4,
+          "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.6.14",
+          "reference": "Genesis 6:14",
+          "verseId": "kjv-pce-source-v1:GEN.6.14",
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 14,
+          "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+          "spanStart": 10,
+          "spanEnd": 31
+        }
+      ],
+      "teaching": "The supporting verse is the instruction to make an ark of gopher wood and to pitch it within and without.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-let-there-be-light",
+      "claim": "God said, Let there be light, and there was light.",
+      "correctPassageId": "GEN.1.3",
+      "passages": [
+        {
+          "passageId": "GEN.1.3",
+          "reference": "Genesis 1:3",
+          "verseId": "kjv-pce-source-v1:GEN.1.3",
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 3,
+          "text": "And God said, Let there be light: and there was light.",
+          "spanStart": 14,
+          "spanEnd": 53
+        },
+        {
+          "passageId": "GEN.1.11",
+          "reference": "Genesis 1:11",
+          "verseId": "kjv-pce-source-v1:GEN.1.11",
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 11,
+          "text": "And God said, Let the earth bring forth grass, the herb yielding seed, [and] the fruit tree yielding fruit after his kind, whose seed [is] in itself, upon the earth: and it was so.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.1.9",
+          "reference": "Genesis 1:9",
+          "verseId": "kjv-pce-source-v1:GEN.1.9",
+          "book": "Genesis",
+          "chapter": 1,
+          "verse": 9,
+          "text": "And God said, Let the waters under the heaven be gathered together unto one place, and let the dry [land] appear: and it was so.",
           "spanStart": null,
           "spanEnd": null
         }
       ],
-      "withdrawn": true,
-      "withdrawnReason": "Withdrawn before publication. Noah enters an ark and the child is laid in an ark of bulrushes, so this claim is not a single passage."
+      "teaching": "The supporting verse records God saying Let there be light, and there was light.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-abraham-leave-country",
+      "claim": "The LORD told Abram to leave his country, his kindred and his father's house.",
+      "correctPassageId": "GEN.12.1",
+      "passages": [
+        {
+          "passageId": "GEN.12.1",
+          "reference": "Genesis 12:1",
+          "verseId": "kjv-pce-source-v1:GEN.12.1",
+          "book": "Genesis",
+          "chapter": 12,
+          "verse": 1,
+          "text": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:",
+          "spanStart": 34,
+          "spanEnd": 112
+        },
+        {
+          "passageId": "GEN.13.14",
+          "reference": "Genesis 13:14",
+          "verseId": "kjv-pce-source-v1:GEN.13.14",
+          "book": "Genesis",
+          "chapter": 13,
+          "verse": 14,
+          "text": "And the LORD said unto Abram, after that Lot was separated from him, Lift up now thine eyes, and look from the place where thou art northward, and southward, and eastward, and westward:",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.11.31",
+          "reference": "Genesis 11:31",
+          "verseId": "kjv-pce-source-v1:GEN.11.31",
+          "book": "Genesis",
+          "chapter": 11,
+          "verse": 31,
+          "text": "And Terah took Abram his son, and Lot the son of Haran his son’s son, and Sarai his daughter in law, his son Abram’s wife; and they went forth with them from Ur of the Chaldees, to go into the land of Canaan; and they came unto Haran, and dwelt there.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse is the LORD's word to Abram to get out of his country, from his kindred and from his father's house, to a land he would be shown.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-jacob-ladder",
+      "claim": "Jacob dreamed of a ladder with angels going up and down on it.",
+      "correctPassageId": "GEN.28.12",
+      "passages": [
+        {
+          "passageId": "GEN.28.18",
+          "reference": "Genesis 28:18",
+          "verseId": "kjv-pce-source-v1:GEN.28.18",
+          "book": "Genesis",
+          "chapter": 28,
+          "verse": 18,
+          "text": "And Jacob rose up early in the morning, and took the stone that he had put [for] his pillows, and set it up [for] a pillar, and poured oil upon the top of it.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.32.24",
+          "reference": "Genesis 32:24",
+          "verseId": "kjv-pce-source-v1:GEN.32.24",
+          "book": "Genesis",
+          "chapter": 32,
+          "verse": 24,
+          "text": "And Jacob was left alone; and there wrestled a man with him until the breaking of the day.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "GEN.28.12",
+          "reference": "Genesis 28:12",
+          "verseId": "kjv-pce-source-v1:GEN.28.12",
+          "book": "Genesis",
+          "chapter": 28,
+          "verse": 12,
+          "text": "And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it.",
+          "spanStart": 27,
+          "spanEnd": 55
+        }
+      ],
+      "teaching": "The supporting verse says Jacob dreamed of a ladder set up on the earth, with its top reaching to heaven and the angels of God ascending and descending.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-elijah-ravens",
+      "claim": "Ravens brought bread and flesh to Elijah morning and evening.",
+      "correctPassageId": "1KI.17.6",
+      "passages": [
+        {
+          "passageId": "1KI.19.6",
+          "reference": "1 Kings 19:6",
+          "verseId": "kjv-pce-source-v1:1KI.19.6",
+          "book": "1 Kings",
+          "chapter": 19,
+          "verse": 6,
+          "text": "And he looked, and, behold, [there was] a cake baken on the coals, and a cruse of water at his head. And he did eat and drink, and laid him down again.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "1KI.17.6",
+          "reference": "1 Kings 17:6",
+          "verseId": "kjv-pce-source-v1:1KI.17.6",
+          "book": "1 Kings",
+          "chapter": 17,
+          "verse": 6,
+          "text": "And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook.",
+          "spanStart": 4,
+          "spanEnd": 57
+        },
+        {
+          "passageId": "1KI.17.9",
+          "reference": "1 Kings 17:9",
+          "verseId": "kjv-pce-source-v1:1KI.17.9",
+          "book": "1 Kings",
+          "chapter": 17,
+          "verse": 9,
+          "text": "Arise, get thee to Zarephath, which [belongeth] to Zidon, and dwell there: behold, I have commanded a widow woman there to sustain thee.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says the ravens brought Elijah bread and flesh in the morning and in the evening, and he drank from the brook.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-jericho-wall",
+      "claim": "The wall of the city fell down flat when the people shouted.",
+      "correctPassageId": "JOS.6.20",
+      "passages": [
+        {
+          "passageId": "JOS.6.20",
+          "reference": "Joshua 6:20",
+          "verseId": "kjv-pce-source-v1:JOS.6.20",
+          "book": "Joshua",
+          "chapter": 6,
+          "verse": 20,
+          "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+          "spanStart": 182,
+          "spanEnd": 205
+        },
+        {
+          "passageId": "JOS.6.1",
+          "reference": "Joshua 6:1",
+          "verseId": "kjv-pce-source-v1:JOS.6.1",
+          "book": "Joshua",
+          "chapter": 6,
+          "verse": 1,
+          "text": "Now Jericho was straitly shut up because of the children of Israel: none went out, and none came in.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JOS.6.15",
+          "reference": "Joshua 6:15",
+          "verseId": "kjv-pce-source-v1:JOS.6.15",
+          "book": "Joshua",
+          "chapter": 6,
+          "verse": 15,
+          "text": "And it came to pass on the seventh day, that they rose early about the dawning of the day, and compassed the city after the same manner seven times: only on that day they compassed the city seven times.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says the people shouted with a great shout when the trumpets blew, and the wall fell down flat.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-gideon-three-hundred",
+      "claim": "The LORD said he would save Israel by the three hundred men that lapped.",
+      "correctPassageId": "JDG.7.7",
+      "passages": [
+        {
+          "passageId": "JDG.7.3",
+          "reference": "Judges 7:3",
+          "verseId": "kjv-pce-source-v1:JDG.7.3",
+          "book": "Judges",
+          "chapter": 7,
+          "verse": 3,
+          "text": "Now therefore go to, proclaim in the ears of the people, saying, Whosoever [is] fearful and afraid, let him return and depart early from mount Gilead. And there returned of the people twenty and two thousand; and there remained ten thousand.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JDG.7.16",
+          "reference": "Judges 7:16",
+          "verseId": "kjv-pce-source-v1:JDG.7.16",
+          "book": "Judges",
+          "chapter": 7,
+          "verse": 16,
+          "text": "And he divided the three hundred men [into] three companies, and he put a trumpet in every man’s hand, with empty pitchers, and lamps within the pitchers.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JDG.7.7",
+          "reference": "Judges 7:7",
+          "verseId": "kjv-pce-source-v1:JDG.7.7",
+          "book": "Judges",
+          "chapter": 7,
+          "verse": 7,
+          "text": "And the LORD said unto Gideon, By the three hundred men that lapped will I save you, and deliver the Midianites into thine hand: and let all the [other] people go every man unto his place.",
+          "spanStart": 31,
+          "spanEnd": 83
+        }
+      ],
+      "teaching": "The supporting verse says the LORD told Gideon he would save Israel by the three hundred men that lapped.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-samson-jawbone",
+      "claim": "Samson slew a thousand men with the jawbone of an ass.",
+      "correctPassageId": "JDG.15.15",
+      "passages": [
+        {
+          "passageId": "JDG.16.3",
+          "reference": "Judges 16:3",
+          "verseId": "kjv-pce-source-v1:JDG.16.3",
+          "book": "Judges",
+          "chapter": 16,
+          "verse": 3,
+          "text": "And Samson lay till midnight, and arose at midnight, and took the doors of the gate of the city, and the two posts, and went away with them, bar and all, and put [them] upon his shoulders, and carried them up to the top of an hill that [is] before Hebron.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JDG.15.15",
+          "reference": "Judges 15:15",
+          "verseId": "kjv-pce-source-v1:JDG.15.15",
+          "book": "Judges",
+          "chapter": 15,
+          "verse": 15,
+          "text": "And he found a new jawbone of an ass, and put forth his hand, and took it, and slew a thousand men therewith.",
+          "spanStart": 79,
+          "spanEnd": 108
+        },
+        {
+          "passageId": "JDG.14.19",
+          "reference": "Judges 14:19",
+          "verseId": "kjv-pce-source-v1:JDG.14.19",
+          "book": "Judges",
+          "chapter": 14,
+          "verse": 19,
+          "text": "And the Spirit of the LORD came upon him, and he went down to Ashkelon, and slew thirty men of them, and took their spoil, and gave change of garments unto them which expounded the riddle. And his anger was kindled, and he went up to his father’s house.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says he found a new jawbone of an ass and slew a thousand men with it.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-hannah-asked-of-the-lord",
+      "claim": "Hannah named her son Samuel because she had asked him of the LORD.",
+      "correctPassageId": "1SA.1.20",
+      "passages": [
+        {
+          "passageId": "1SA.1.11",
+          "reference": "1 Samuel 1:11",
+          "verseId": "kjv-pce-source-v1:1SA.1.11",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 11,
+          "text": "And she vowed a vow, and said, O LORD of hosts, if thou wilt indeed look on the affliction of thine handmaid, and remember me, and not forget thine handmaid, but wilt give unto thine handmaid a man child, then I will give him unto the LORD all the days of his life, and there shall no rasor come upon his head.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "1SA.2.21",
+          "reference": "1 Samuel 2:21",
+          "verseId": "kjv-pce-source-v1:1SA.2.21",
+          "book": "1 Samuel",
+          "chapter": 2,
+          "verse": 21,
+          "text": "And the LORD visited Hannah, so that she conceived, and bare three sons and two daughters. And the child Samuel grew before the LORD.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "1SA.1.20",
+          "reference": "1 Samuel 1:20",
+          "verseId": "kjv-pce-source-v1:1SA.1.20",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 20,
+          "text": "Wherefore it came to pass, when the time was come about after Hannah had conceived, that she bare a son, and called his name Samuel, [saying], Because I have asked him of the LORD.",
+          "spanStart": 143,
+          "spanEnd": 179
+        }
+      ],
+      "teaching": "The supporting verse says Hannah bore a son and called his name Samuel, saying she had asked him of the LORD.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-solomon-understanding-heart",
+      "claim": "Solomon asked the LORD for an understanding heart to judge his people.",
+      "correctPassageId": "1KI.3.9",
+      "passages": [
+        {
+          "passageId": "1KI.3.9",
+          "reference": "1 Kings 3:9",
+          "verseId": "kjv-pce-source-v1:1KI.3.9",
+          "book": "1 Kings",
+          "chapter": 3,
+          "verse": 9,
+          "text": "Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and bad: for who is able to judge this thy so great a people?",
+          "spanStart": 27,
+          "spanEnd": 69
+        },
+        {
+          "passageId": "1KI.3.5",
+          "reference": "1 Kings 3:5",
+          "verseId": "kjv-pce-source-v1:1KI.3.5",
+          "book": "1 Kings",
+          "chapter": 3,
+          "verse": 5,
+          "text": "In Gibeon the LORD appeared to Solomon in a dream by night: and God said, Ask what I shall give thee.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "1KI.4.29",
+          "reference": "1 Kings 4:29",
+          "verseId": "kjv-pce-source-v1:1KI.4.29",
+          "book": "1 Kings",
+          "chapter": 4,
+          "verse": 29,
+          "text": "And God gave Solomon wisdom and understanding exceeding much, and largeness of heart, even as the sand that [is] on the sea shore.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse is Solomon's prayer for an understanding heart to judge God's people and to discern between good and bad.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-esther-three-day-fast",
+      "claim": "Esther asked the Jews to fast for three days, night or day.",
+      "correctPassageId": "EST.4.16",
+      "passages": [
+        {
+          "passageId": "EST.4.3",
+          "reference": "Esther 4:3",
+          "verseId": "kjv-pce-source-v1:EST.4.3",
+          "book": "Esther",
+          "chapter": 4,
+          "verse": 3,
+          "text": "And in every province, whithersoever the king’s commandment and his decree came, [there was] great mourning among the Jews, and fasting, and weeping, and wailing; and many lay in sackcloth and ashes.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "EST.4.16",
+          "reference": "Esther 4:16",
+          "verseId": "kjv-pce-source-v1:EST.4.16",
+          "book": "Esther",
+          "chapter": 4,
+          "verse": 16,
+          "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish.",
+          "spanStart": 86,
+          "spanEnd": 132
+        },
+        {
+          "passageId": "EST.5.1",
+          "reference": "Esther 5:1",
+          "verseId": "kjv-pce-source-v1:EST.5.1",
+          "book": "Esther",
+          "chapter": 5,
+          "verse": 1,
+          "text": "Now it came to pass on the third day, that Esther put on [her] royal [apparel], and stood in the inner court of the king’s house, over against the king’s house: and the king sat upon his royal throne in the royal house, over against the gate of the house.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Esther asked the Jews in Shushan to fast three days, night or day, before she went in to the king.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-nehemiah-wall-finished",
+      "claim": "The wall was finished in fifty and two days.",
+      "correctPassageId": "NEH.6.15",
+      "passages": [
+        {
+          "passageId": "NEH.4.6",
+          "reference": "Nehemiah 4:6",
+          "verseId": "kjv-pce-source-v1:NEH.4.6",
+          "book": "Nehemiah",
+          "chapter": 4,
+          "verse": 6,
+          "text": "So built we the wall; and all the wall was joined together unto the half thereof: for the people had a mind to work.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "NEH.2.11",
+          "reference": "Nehemiah 2:11",
+          "verseId": "kjv-pce-source-v1:NEH.2.11",
+          "book": "Nehemiah",
+          "chapter": 2,
+          "verse": 11,
+          "text": "So I came to Jerusalem, and was there three days.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "NEH.6.15",
+          "reference": "Nehemiah 6:15",
+          "verseId": "kjv-pce-source-v1:NEH.6.15",
+          "book": "Nehemiah",
+          "chapter": 6,
+          "verse": 15,
+          "text": "So the wall was finished in the twenty and fifth [day] of [the month] Elul, in fifty and two days.",
+          "spanStart": 76,
+          "spanEnd": 97
+        }
+      ],
+      "teaching": "The supporting verse says the wall was finished on the twenty and fifth day of Elul, in fifty and two days.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-job-three-friends",
+      "claim": "Job's three friends came to mourn with him and to comfort him.",
+      "correctPassageId": "JOB.2.11",
+      "passages": [
+        {
+          "passageId": "JOB.1.2",
+          "reference": "Job 1:2",
+          "verseId": "kjv-pce-source-v1:JOB.1.2",
+          "book": "Job",
+          "chapter": 1,
+          "verse": 2,
+          "text": "And there were born unto him seven sons and three daughters.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "JOB.2.11",
+          "reference": "Job 2:11",
+          "verseId": "kjv-pce-source-v1:JOB.2.11",
+          "book": "Job",
+          "chapter": 2,
+          "verse": 11,
+          "text": "Now when Job’s three friends heard of all this evil that was come upon him, they came every one from his own place; Eliphaz the Temanite, and Bildad the Shuhite, and Zophar the Naamathite: for they had made an appointment together to come to mourn with him and to comfort him.",
+          "spanStart": 239,
+          "spanEnd": 275
+        },
+        {
+          "passageId": "JOB.2.9",
+          "reference": "Job 2:9",
+          "verseId": "kjv-pce-source-v1:JOB.2.9",
+          "book": "Job",
+          "chapter": 2,
+          "verse": 9,
+          "text": "Then said his wife unto him, Dost thou still retain thine integrity? curse God, and die.",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse says Eliphaz, Bildad and Zophar made an appointment together to come to mourn with Job and to comfort him.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "evidence-psalm-lord-my-shepherd",
+      "claim": "The LORD is my shepherd, so I shall not want.",
+      "correctPassageId": "PSA.23.1",
+      "passages": [
+        {
+          "passageId": "PSA.23.1",
+          "reference": "Psalm 23:1",
+          "verseId": "kjv-pce-source-v1:PSA.23.1",
+          "book": "Psalm",
+          "chapter": 23,
+          "verse": 1,
+          "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want.",
+          "spanStart": 18,
+          "spanEnd": 61
+        },
+        {
+          "passageId": "PSA.24.1",
+          "reference": "Psalm 24:1",
+          "verseId": "kjv-pce-source-v1:PSA.24.1",
+          "book": "Psalm",
+          "chapter": 24,
+          "verse": 1,
+          "text": "A Psalm of David. The earth [is] the LORD’S, and the fulness thereof; the world, and they that dwell therein.",
+          "spanStart": null,
+          "spanEnd": null
+        },
+        {
+          "passageId": "PSA.27.1",
+          "reference": "Psalm 27:1",
+          "verseId": "kjv-pce-source-v1:PSA.27.1",
+          "book": "Psalm",
+          "chapter": 27,
+          "verse": 1,
+          "text": "[A Psalm] of David. The LORD [is] my light and my salvation; whom shall I fear? the LORD [is] the strength of my life; of whom shall I be afraid?",
+          "spanStart": null,
+          "spanEnd": null
+        }
+      ],
+      "teaching": "The supporting verse is the opening of the psalm: The LORD is my shepherd; I shall not want.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
     },
     {
       "id": "evidence-jhn-word-was-god",
@@ -325,15 +948,15 @@
       "correctPassageId": "JHN.1.1",
       "passages": [
         {
-          "passageId": "JHN.1.1",
-          "reference": "John 1:1",
-          "verseId": "kjv-pce-source-v1:JHN.1.1",
+          "passageId": "JHN.3.16",
+          "reference": "John 3:16",
+          "verseId": "kjv-pce-source-v1:JHN.3.16",
           "book": "John",
-          "chapter": 1,
-          "verse": 1,
-          "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
-          "spanStart": 62,
-          "spanEnd": 78
+          "chapter": 3,
+          "verse": 16,
+          "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+          "spanStart": null,
+          "spanEnd": null
         },
         {
           "passageId": "JHN.1.14",
@@ -347,6 +970,29 @@
           "spanEnd": null
         },
         {
+          "passageId": "JHN.1.1",
+          "reference": "John 1:1",
+          "verseId": "kjv-pce-source-v1:JHN.1.1",
+          "book": "John",
+          "chapter": 1,
+          "verse": 1,
+          "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+          "spanStart": 62,
+          "spanEnd": 78
+        }
+      ],
+      "teaching": "The supporting verse says the Word was with God, and the Word was God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "book": "John",
+      "difficulty": 1
+    },
+    {
+      "id": "evidence-jhn-born-again",
+      "claim": "A man must be born again to see the kingdom of God.",
+      "correctPassageId": "JHN.3.3",
+      "passages": [
+        {
           "passageId": "JHN.3.16",
           "reference": "John 3:16",
           "verseId": "kjv-pce-source-v1:JHN.3.16",
@@ -356,18 +1002,7 @@
           "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
           "spanStart": null,
           "spanEnd": null
-        }
-      ],
-      "teaching": "The supporting verse says the Word was with God, and the Word was God.",
-      "withdrawn": false,
-      "withdrawnReason": null,
-      "book": "John"
-    },
-    {
-      "id": "evidence-jhn-born-again",
-      "claim": "A man must be born again to see the kingdom of God.",
-      "correctPassageId": "JHN.3.3",
-      "passages": [
+        },
         {
           "passageId": "JHN.3.3",
           "reference": "John 3:3",
@@ -389,23 +1024,13 @@
           "text": "Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and [of] the Spirit, he cannot enter into the kingdom of God.",
           "spanStart": null,
           "spanEnd": null
-        },
-        {
-          "passageId": "JHN.3.16",
-          "reference": "John 3:16",
-          "verseId": "kjv-pce-source-v1:JHN.3.16",
-          "book": "John",
-          "chapter": 3,
-          "verse": 16,
-          "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
-          "spanStart": null,
-          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says that except a man be born again, he cannot see the kingdom of God.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-god-so-loved",
@@ -424,17 +1049,6 @@
           "spanEnd": 26
         },
         {
-          "passageId": "JHN.3.17",
-          "reference": "John 3:17",
-          "verseId": "kjv-pce-source-v1:JHN.3.17",
-          "book": "John",
-          "chapter": 3,
-          "verse": 17,
-          "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
           "passageId": "JHN.1.1",
           "reference": "John 1:1",
           "verseId": "kjv-pce-source-v1:JHN.1.1",
@@ -444,12 +1058,24 @@
           "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
           "spanStart": null,
           "spanEnd": null
+        },
+        {
+          "passageId": "JHN.3.17",
+          "reference": "John 3:17",
+          "verseId": "kjv-pce-source-v1:JHN.3.17",
+          "book": "John",
+          "chapter": 3,
+          "verse": 17,
+          "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved.",
+          "spanStart": null,
+          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says God so loved the world that he gave his only begotten Son.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 1
     },
     {
       "id": "evidence-jhn-five-husbands",
@@ -457,15 +1083,15 @@
       "correctPassageId": "JHN.4.18",
       "passages": [
         {
-          "passageId": "JHN.4.18",
-          "reference": "John 4:18",
-          "verseId": "kjv-pce-source-v1:JHN.4.18",
+          "passageId": "JHN.4.7",
+          "reference": "John 4:7",
+          "verseId": "kjv-pce-source-v1:JHN.4.7",
           "book": "John",
           "chapter": 4,
-          "verse": 18,
-          "text": "For thou hast had five husbands; and he whom thou now hast is not thy husband: in that saidst thou truly.",
-          "spanStart": 4,
-          "spanEnd": 31
+          "verse": 7,
+          "text": "There cometh a woman of Samaria to draw water: Jesus saith unto her, Give me to drink.",
+          "spanStart": null,
+          "spanEnd": null
         },
         {
           "passageId": "JHN.4.17",
@@ -479,27 +1105,39 @@
           "spanEnd": null
         },
         {
-          "passageId": "JHN.4.7",
-          "reference": "John 4:7",
-          "verseId": "kjv-pce-source-v1:JHN.4.7",
+          "passageId": "JHN.4.18",
+          "reference": "John 4:18",
+          "verseId": "kjv-pce-source-v1:JHN.4.18",
           "book": "John",
           "chapter": 4,
-          "verse": 7,
-          "text": "There cometh a woman of Samaria to draw water: Jesus saith unto her, Give me to drink.",
-          "spanStart": null,
-          "spanEnd": null
+          "verse": 18,
+          "text": "For thou hast had five husbands; and he whom thou now hast is not thy husband: in that saidst thou truly.",
+          "spanStart": 4,
+          "spanEnd": 31
         }
       ],
       "teaching": "The supporting verse says she was told she had had five husbands.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-never-hunger",
       "claim": "Jesus said that whoever comes to him shall never hunger.",
       "correctPassageId": "JHN.6.35",
       "passages": [
+        {
+          "passageId": "JHN.4.14",
+          "reference": "John 4:14",
+          "verseId": "kjv-pce-source-v1:JHN.4.14",
+          "book": "John",
+          "chapter": 4,
+          "verse": 14,
+          "text": "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life.",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "JHN.6.35",
           "reference": "John 6:35",
@@ -521,23 +1159,13 @@
           "text": "I am that bread of life.",
           "spanStart": null,
           "spanEnd": null
-        },
-        {
-          "passageId": "JHN.4.14",
-          "reference": "John 4:14",
-          "verseId": "kjv-pce-source-v1:JHN.4.14",
-          "book": "John",
-          "chapter": 4,
-          "verse": 14,
-          "text": "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life.",
-          "spanStart": null,
-          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says that he who comes to Jesus shall never hunger.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-spat-clay",
@@ -581,7 +1209,8 @@
       "teaching": "The supporting verse says he spat on the ground and made clay of the spittle.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-jesus-wept",
@@ -625,7 +1254,8 @@
       "teaching": "The supporting verse says that Jesus wept.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 1
     },
     {
       "id": "evidence-jhn-resurrection",
@@ -633,15 +1263,15 @@
       "correctPassageId": "JHN.11.25",
       "passages": [
         {
-          "passageId": "JHN.11.25",
-          "reference": "John 11:25",
-          "verseId": "kjv-pce-source-v1:JHN.11.25",
+          "passageId": "JHN.11.35",
+          "reference": "John 11:35",
+          "verseId": "kjv-pce-source-v1:JHN.11.35",
           "book": "John",
           "chapter": 11,
-          "verse": 25,
-          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
-          "spanStart": 21,
-          "spanEnd": 56
+          "verse": 35,
+          "text": "Jesus wept.",
+          "spanStart": null,
+          "spanEnd": null
         },
         {
           "passageId": "JHN.11.24",
@@ -655,38 +1285,28 @@
           "spanEnd": null
         },
         {
-          "passageId": "JHN.11.35",
-          "reference": "John 11:35",
-          "verseId": "kjv-pce-source-v1:JHN.11.35",
+          "passageId": "JHN.11.25",
+          "reference": "John 11:25",
+          "verseId": "kjv-pce-source-v1:JHN.11.25",
           "book": "John",
           "chapter": 11,
-          "verse": 35,
-          "text": "Jesus wept.",
-          "spanStart": null,
-          "spanEnd": null
+          "verse": 25,
+          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+          "spanStart": 21,
+          "spanEnd": 56
         }
       ],
       "teaching": "The supporting verse says Jesus told her, I am the resurrection, and the life.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-new-commandment",
       "claim": "Jesus gave a new commandment to love one another.",
       "correctPassageId": "JHN.13.34",
       "passages": [
-        {
-          "passageId": "JHN.13.34",
-          "reference": "John 13:34",
-          "verseId": "kjv-pce-source-v1:JHN.13.34",
-          "book": "John",
-          "chapter": 13,
-          "verse": 34,
-          "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
-          "spanStart": 0,
-          "spanEnd": 33
-        },
         {
           "passageId": "JHN.15.12",
           "reference": "John 15:12",
@@ -697,6 +1317,17 @@
           "text": "This is my commandment, That ye love one another, as I have loved you.",
           "spanStart": null,
           "spanEnd": null
+        },
+        {
+          "passageId": "JHN.13.34",
+          "reference": "John 13:34",
+          "verseId": "kjv-pce-source-v1:JHN.13.34",
+          "book": "John",
+          "chapter": 13,
+          "verse": 34,
+          "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+          "spanStart": 0,
+          "spanEnd": 33
         },
         {
           "passageId": "JHN.13.35",
@@ -713,13 +1344,25 @@
       "teaching": "The supporting verse says Jesus gave a new commandment, that they love one another as he had loved them.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 3
     },
     {
       "id": "evidence-jhn-way-truth-life",
       "claim": "Jesus said that he is the way, the truth, and the life.",
       "correctPassageId": "JHN.14.6",
       "passages": [
+        {
+          "passageId": "JHN.11.25",
+          "reference": "John 11:25",
+          "verseId": "kjv-pce-source-v1:JHN.11.25",
+          "book": "John",
+          "chapter": 11,
+          "verse": 25,
+          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+          "spanStart": null,
+          "spanEnd": null
+        },
         {
           "passageId": "JHN.14.6",
           "reference": "John 14:6",
@@ -741,40 +1384,19 @@
           "text": "In my Father’s house are many mansions: if [it were] not [so], I would have told you. I go to prepare a place for you.",
           "spanStart": null,
           "spanEnd": null
-        },
-        {
-          "passageId": "JHN.11.25",
-          "reference": "John 11:25",
-          "verseId": "kjv-pce-source-v1:JHN.11.25",
-          "book": "John",
-          "chapter": 11,
-          "verse": 25,
-          "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
-          "spanStart": null,
-          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says Jesus said he is the way, the truth, and the life.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 1
     },
     {
       "id": "evidence-jhn-it-is-finished",
       "claim": "Jesus said, It is finished.",
       "correctPassageId": "JHN.19.30",
       "passages": [
-        {
-          "passageId": "JHN.19.30",
-          "reference": "John 19:30",
-          "verseId": "kjv-pce-source-v1:JHN.19.30",
-          "book": "John",
-          "chapter": 19,
-          "verse": 30,
-          "text": "When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.",
-          "spanStart": 56,
-          "spanEnd": 70
-        },
         {
           "passageId": "JHN.19.28",
           "reference": "John 19:28",
@@ -796,12 +1418,24 @@
           "text": "I have glorified thee on the earth: I have finished the work which thou gavest me to do.",
           "spanStart": null,
           "spanEnd": null
+        },
+        {
+          "passageId": "JHN.19.30",
+          "reference": "John 19:30",
+          "verseId": "kjv-pce-source-v1:JHN.19.30",
+          "book": "John",
+          "chapter": 19,
+          "verse": 30,
+          "text": "When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.",
+          "spanStart": 56,
+          "spanEnd": 70
         }
       ],
       "teaching": "The supporting verse says that after Jesus received the vinegar, he said, It is finished.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 1
     },
     {
       "id": "evidence-jhn-my-lord",
@@ -820,17 +1454,6 @@
           "spanEnd": 57
         },
         {
-          "passageId": "JHN.20.16",
-          "reference": "John 20:16",
-          "verseId": "kjv-pce-source-v1:JHN.20.16",
-          "book": "John",
-          "chapter": 20,
-          "verse": 16,
-          "text": "Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.",
-          "spanStart": null,
-          "spanEnd": null
-        },
-        {
           "passageId": "JHN.20.13",
           "reference": "John 20:13",
           "verseId": "kjv-pce-source-v1:JHN.20.13",
@@ -840,29 +1463,30 @@
           "text": "And they say unto her, Woman, why weepest thou? She saith unto them, Because they have taken away my Lord, and I know not where they have laid him.",
           "spanStart": null,
           "spanEnd": null
+        },
+        {
+          "passageId": "JHN.20.16",
+          "reference": "John 20:16",
+          "verseId": "kjv-pce-source-v1:JHN.20.16",
+          "book": "John",
+          "chapter": 20,
+          "verse": 16,
+          "text": "Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.",
+          "spanStart": null,
+          "spanEnd": null
         }
       ],
       "teaching": "The supporting verse says Thomas answered, My Lord and my God.",
       "withdrawn": false,
       "withdrawnReason": null,
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     },
     {
       "id": "evidence-jhn-cana-wine",
       "claim": "Jesus made water into wine at Cana.",
       "correctPassageId": "JHN.2.9",
       "passages": [
-        {
-          "passageId": "JHN.2.9",
-          "reference": "John 2:9",
-          "verseId": "kjv-pce-source-v1:JHN.2.9",
-          "book": "John",
-          "chapter": 2,
-          "verse": 9,
-          "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,",
-          "spanStart": 39,
-          "spanEnd": 67
-        },
         {
           "passageId": "JHN.4.46",
           "reference": "John 4:46",
@@ -884,11 +1508,23 @@
           "text": "Jesus wept.",
           "spanStart": null,
           "spanEnd": null
+        },
+        {
+          "passageId": "JHN.2.9",
+          "reference": "John 2:9",
+          "verseId": "kjv-pce-source-v1:JHN.2.9",
+          "book": "John",
+          "chapter": 2,
+          "verse": 9,
+          "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,",
+          "spanStart": 39,
+          "spanEnd": 67
         }
       ],
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication. John 2:9 says the water was made wine at the wedding in Cana, and John 4:46 says Jesus made the water wine at Cana of Galilee. More than one passage supports this claim, so it is not dealt.",
-      "book": "John"
+      "book": "John",
+      "difficulty": 2
     }
   ]
 }

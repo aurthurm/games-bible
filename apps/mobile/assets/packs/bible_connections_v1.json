@@ -1,12 +1,12 @@
 {
   "packId": "bible-connections-starter",
-  "revision": 1,
+  "revision": 2,
   "gameId": "g18-bible-connections",
   "engine": "grouping",
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -22,9 +22,10 @@
     {
       "id": "connections-names",
       "title": "Four named sets",
+      "difficulty": 2,
       "groups": [
         {
-          "id": "rivers",
+          "id": "the-four-rivers-from-eden",
           "label": "The four rivers from Eden",
           "words": [
             "Pison",
@@ -63,7 +64,7 @@
           ]
         },
         {
-          "id": "faces",
+          "id": "the-four-faces-in-ezekiel",
           "label": "The four faces in Ezekiel",
           "words": [
             "man",
@@ -84,8 +85,8 @@
           ]
         },
         {
-          "id": "judah",
-          "label": "Named together from Judah",
+          "id": "hebrew-captives-chosen-in-babylon",
+          "label": "Hebrew captives chosen in Babylon",
           "words": [
             "Daniel",
             "Hananiah",
@@ -105,8 +106,8 @@
           ]
         },
         {
-          "id": "noah",
-          "label": "Named together with Noah",
+          "id": "the-ark-builder-and-his-three-sons",
+          "label": "The ark-builder and his three sons",
           "words": [
             "Noah",
             "Shem",
@@ -132,30 +133,10 @@
     {
       "id": "connections-kings",
       "title": "Four more named sets",
+      "difficulty": 2,
       "groups": [
         {
-          "id": "kings",
-          "label": "The four kings in Genesis 14",
-          "words": [
-            "Amraphel",
-            "Arioch",
-            "Chedorlaomer",
-            "Tidal"
-          ],
-          "evidence": [
-            {
-              "passageId": "GEN.14.1",
-              "reference": "Genesis 14:1",
-              "verseId": "kjv-pce-source-v1:GEN.14.1",
-              "book": "Genesis",
-              "chapter": 14,
-              "verse": 1,
-              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;"
-            }
-          ]
-        },
-        {
-          "id": "ham",
+          "id": "the-sons-of-ham",
           "label": "The sons of Ham",
           "words": [
             "Cush",
@@ -176,7 +157,28 @@
           ]
         },
         {
-          "id": "reuben",
+          "id": "the-four-kings-in-genesis-14",
+          "label": "The four kings in Genesis 14",
+          "words": [
+            "Amraphel",
+            "Arioch",
+            "Chedorlaomer",
+            "Tidal"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.14.1",
+              "reference": "Genesis 14:1",
+              "verseId": "kjv-pce-source-v1:GEN.14.1",
+              "book": "Genesis",
+              "chapter": 14,
+              "verse": 1,
+              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;"
+            }
+          ]
+        },
+        {
+          "id": "the-sons-of-reuben",
           "label": "The sons of Reuben",
           "words": [
             "Hanoch",
@@ -197,7 +199,7 @@
           ]
         },
         {
-          "id": "given-names",
+          "id": "names-given-in-babylon",
           "label": "Names given in Babylon",
           "words": [
             "Belteshazzar",
@@ -222,96 +224,4306 @@
       "withdrawnReason": null
     },
     {
-      "id": "connections-duplicate-kings",
-      "title": "Repeated kings",
+      "id": "connections-egypt-plagues",
+      "title": "Egypt and wise little things",
+      "difficulty": 2,
       "groups": [
         {
-          "id": "kings-again",
-          "label": "The four kings in Genesis 14",
+          "id": "food-israel-remembered-from-egypt",
+          "label": "Food Israel remembered from Egypt",
           "words": [
-            "Amraphel",
-            "Arioch",
-            "Chedorlaomer",
-            "Tidal"
+            "cucumbers",
+            "melons",
+            "leeks",
+            "onions"
           ],
           "evidence": [
             {
-              "passageId": "GEN.14.1",
-              "reference": "Genesis 14:1",
-              "verseId": "kjv-pce-source-v1:GEN.14.1",
-              "book": "Genesis",
-              "chapter": 14,
-              "verse": 1,
-              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;"
+              "passageId": "NUM.11.5",
+              "reference": "Numbers 11:5",
+              "verseId": "kjv-pce-source-v1:NUM.11.5",
+              "book": "Numbers",
+              "chapter": 11,
+              "verse": 5,
+              "text": "We remember the fish, which we did eat in Egypt freely; the cucumbers, and the melons, and the leeks, and the onions, and the garlick:"
             }
           ]
         },
         {
-          "id": "ham-again",
-          "label": "The sons of Ham",
+          "id": "the-plagues-of-egypt",
+          "label": "The plagues of Egypt",
           "words": [
-            "Cush",
-            "Mizraim",
-            "Put",
-            "Canaan"
+            "frogs",
+            "lice",
+            "boil",
+            "hail"
           ],
           "evidence": [
             {
-              "passageId": "1CH.1.8",
-              "reference": "1 Chronicles 1:8",
-              "verseId": "kjv-pce-source-v1:1CH.1.8",
-              "book": "1 Chronicles",
-              "chapter": 1,
-              "verse": 8,
-              "text": "The sons of Ham; Cush, and Mizraim, Put, and Canaan."
-            }
-          ]
-        },
-        {
-          "id": "reuben-again",
-          "label": "The sons of Reuben",
-          "words": [
-            "Hanoch",
-            "Pallu",
-            "Hezron",
-            "Carmi"
-          ],
-          "evidence": [
-            {
-              "passageId": "EXO.6.14",
-              "reference": "Exodus 6:14",
-              "verseId": "kjv-pce-source-v1:EXO.6.14",
+              "passageId": "EXO.8.2",
+              "reference": "Exodus 8:2",
+              "verseId": "kjv-pce-source-v1:EXO.8.2",
               "book": "Exodus",
-              "chapter": 6,
-              "verse": 14,
-              "text": "These [be] the heads of their fathers’ houses: The sons of Reuben the firstborn of Israel; Hanoch, and Pallu, Hezron, and Carmi: these [be] the families of Reuben."
+              "chapter": 8,
+              "verse": 2,
+              "text": "And if thou refuse to let [them] go, behold, I will smite all thy borders with frogs:"
+            },
+            {
+              "passageId": "EXO.8.16",
+              "reference": "Exodus 8:16",
+              "verseId": "kjv-pce-source-v1:EXO.8.16",
+              "book": "Exodus",
+              "chapter": 8,
+              "verse": 16,
+              "text": "And the LORD said unto Moses, Say unto Aaron, Stretch out thy rod, and smite the dust of the land, that it may become lice throughout all the land of Egypt."
+            },
+            {
+              "passageId": "EXO.9.10",
+              "reference": "Exodus 9:10",
+              "verseId": "kjv-pce-source-v1:EXO.9.10",
+              "book": "Exodus",
+              "chapter": 9,
+              "verse": 10,
+              "text": "And they took ashes of the furnace, and stood before Pharaoh; and Moses sprinkled it up toward heaven; and it became a boil breaking forth [with] blains upon man, and upon beast."
+            },
+            {
+              "passageId": "EXO.9.18",
+              "reference": "Exodus 9:18",
+              "verseId": "kjv-pce-source-v1:EXO.9.18",
+              "book": "Exodus",
+              "chapter": 9,
+              "verse": 18,
+              "text": "Behold, to morrow about this time I will cause it to rain a very grievous hail, such as hath not been in Egypt since the foundation thereof even until now."
             }
           ]
         },
         {
-          "id": "given-again",
-          "label": "Names given in Babylon",
+          "id": "little-creatures-that-are-exceeding-wise",
+          "label": "Little creatures that are exceeding wise",
           "words": [
-            "Belteshazzar",
-            "Shadrach",
-            "Meshach",
-            "Abednego"
+            "ants",
+            "conies",
+            "locusts",
+            "spider"
           ],
           "evidence": [
             {
-              "passageId": "DAN.1.7",
-              "reference": "Daniel 1:7",
-              "verseId": "kjv-pce-source-v1:DAN.1.7",
-              "book": "Daniel",
-              "chapter": 1,
-              "verse": 7,
-              "text": "Unto whom the prince of the eunuchs gave names: for he gave unto Daniel [the name] of Belteshazzar; and to Hananiah, of Shadrach; and to Mishael, of Meshach; and to Azariah, of Abednego."
+              "passageId": "PRO.30.25",
+              "reference": "Proverbs 30:25",
+              "verseId": "kjv-pce-source-v1:PRO.30.25",
+              "book": "Proverbs",
+              "chapter": 30,
+              "verse": 25,
+              "text": "The ants [are] a people not strong, yet they prepare their meat in the summer;"
+            },
+            {
+              "passageId": "PRO.30.26",
+              "reference": "Proverbs 30:26",
+              "verseId": "kjv-pce-source-v1:PRO.30.26",
+              "book": "Proverbs",
+              "chapter": 30,
+              "verse": 26,
+              "text": "The conies [are but] a feeble folk, yet make they their houses in the rocks;"
+            },
+            {
+              "passageId": "PRO.30.27",
+              "reference": "Proverbs 30:27",
+              "verseId": "kjv-pce-source-v1:PRO.30.27",
+              "book": "Proverbs",
+              "chapter": 30,
+              "verse": 27,
+              "text": "The locusts have no king, yet go they forth all of them by bands;"
+            },
+            {
+              "passageId": "PRO.30.28",
+              "reference": "Proverbs 30:28",
+              "verseId": "kjv-pce-source-v1:PRO.30.28",
+              "book": "Proverbs",
+              "chapter": 30,
+              "verse": 28,
+              "text": "The spider taketh hold with her hands, and is in kings’ palaces."
+            }
+          ]
+        },
+        {
+          "id": "things-in-pharaoh-s-first-dream",
+          "label": "Things in Pharaoh's first dream",
+          "words": [
+            "kine",
+            "meadow",
+            "ears",
+            "stalk"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.41.2",
+              "reference": "Genesis 41:2",
+              "verseId": "kjv-pce-source-v1:GEN.41.2",
+              "book": "Genesis",
+              "chapter": 41,
+              "verse": 2,
+              "text": "And, behold, there came up out of the river seven well favoured kine and fatfleshed; and they fed in a meadow."
+            },
+            {
+              "passageId": "GEN.41.5",
+              "reference": "Genesis 41:5",
+              "verseId": "kjv-pce-source-v1:GEN.41.5",
+              "book": "Genesis",
+              "chapter": 41,
+              "verse": 5,
+              "text": "And he slept and dreamed the second time: and, behold, seven ears of corn came up upon one stalk, rank and good."
             }
           ]
         }
       ],
-      "withdrawn": true,
-      "withdrawnReason": "The same four kings are already an active board."
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-jacobs-house",
+      "title": "Jacob's house",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "sons-of-jacob-by-leah",
+          "label": "Sons of Jacob by Leah",
+          "words": [
+            "Reuben",
+            "Simeon",
+            "Judah",
+            "Zebulun"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.35.23",
+              "reference": "Genesis 35:23",
+              "verseId": "kjv-pce-source-v1:GEN.35.23",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 23,
+              "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:"
+            }
+          ]
+        },
+        {
+          "id": "sons-of-jacob-by-the-handmaids",
+          "label": "Sons of Jacob by the handmaids",
+          "words": [
+            "Dan",
+            "Naphtali",
+            "Gad",
+            "Asher"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.35.25",
+              "reference": "Genesis 35:25",
+              "verseId": "kjv-pce-source-v1:GEN.35.25",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 25,
+              "text": "And the sons of Bilhah, Rachel’s handmaid; Dan, and Naphtali:"
+            },
+            {
+              "passageId": "GEN.35.26",
+              "reference": "Genesis 35:26",
+              "verseId": "kjv-pce-source-v1:GEN.35.26",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 26,
+              "text": "And the sons of Zilpah, Leah’s handmaid; Gad, and Asher: these [are] the sons of Jacob, which were born to him in Padanaram."
+            }
+          ]
+        },
+        {
+          "id": "the-wives-of-the-patriarchs",
+          "label": "The wives of the patriarchs",
+          "words": [
+            "Sarah",
+            "Rebekah",
+            "Leah",
+            "Rachel"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.49.31",
+              "reference": "Genesis 49:31",
+              "verseId": "kjv-pce-source-v1:GEN.49.31",
+              "book": "Genesis",
+              "chapter": 49,
+              "verse": 31,
+              "text": "There they buried Abraham and Sarah his wife; there they buried Isaac and Rebekah his wife; and there I buried Leah."
+            },
+            {
+              "passageId": "GEN.48.7",
+              "reference": "Genesis 48:7",
+              "verseId": "kjv-pce-source-v1:GEN.48.7",
+              "book": "Genesis",
+              "chapter": 48,
+              "verse": 7,
+              "text": "And as for me, when I came from Padan, Rachel died by me in the land of Canaan in the way, when yet [there was] but a little way to come unto Ephrath: and I buried her there in the way of Ephrath; the same [is] Bethlehem."
+            }
+          ]
+        },
+        {
+          "id": "cities-of-refuge",
+          "label": "Cities of refuge",
+          "words": [
+            "Kedesh",
+            "Shechem",
+            "Bezer",
+            "Golan"
+          ],
+          "evidence": [
+            {
+              "passageId": "JOS.20.7",
+              "reference": "Joshua 20:7",
+              "verseId": "kjv-pce-source-v1:JOS.20.7",
+              "book": "Joshua",
+              "chapter": 20,
+              "verse": 7,
+              "text": "And they appointed Kedesh in Galilee in mount Naphtali, and Shechem in mount Ephraim, and Kirjatharba, which [is] Hebron, in the mountain of Judah."
+            },
+            {
+              "passageId": "JOS.20.8",
+              "reference": "Joshua 20:8",
+              "verseId": "kjv-pce-source-v1:JOS.20.8",
+              "book": "Joshua",
+              "chapter": 20,
+              "verse": 8,
+              "text": "And on the other side Jordan by Jericho eastward, they assigned Bezer in the wilderness upon the plain out of the tribe of Reuben, and Ramoth in Gilead out of the tribe of Gad, and Golan in Bashan out of the tribe of Manasseh."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-reigns",
+      "title": "Kings and judges",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "early-kings-of-judah",
+          "label": "Early kings of Judah",
+          "words": [
+            "Rehoboam",
+            "Abijam",
+            "Asa",
+            "Jehoshaphat"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.12.1",
+              "reference": "1 Kings 12:1",
+              "verseId": "kjv-pce-source-v1:1KI.12.1",
+              "book": "1 Kings",
+              "chapter": 12,
+              "verse": 1,
+              "text": "And Rehoboam went to Shechem: for all Israel were come to Shechem to make him king."
+            },
+            {
+              "passageId": "1KI.15.1",
+              "reference": "1 Kings 15:1",
+              "verseId": "kjv-pce-source-v1:1KI.15.1",
+              "book": "1 Kings",
+              "chapter": 15,
+              "verse": 1,
+              "text": "Now in the eighteenth year of king Jeroboam the son of Nebat reigned Abijam over Judah."
+            },
+            {
+              "passageId": "1KI.15.9",
+              "reference": "1 Kings 15:9",
+              "verseId": "kjv-pce-source-v1:1KI.15.9",
+              "book": "1 Kings",
+              "chapter": 15,
+              "verse": 9,
+              "text": "And in the twentieth year of Jeroboam king of Israel reigned Asa over Judah."
+            },
+            {
+              "passageId": "1KI.22.42",
+              "reference": "1 Kings 22:42",
+              "verseId": "kjv-pce-source-v1:1KI.22.42",
+              "book": "1 Kings",
+              "chapter": 22,
+              "verse": 42,
+              "text": "Jehoshaphat [was] thirty and five years old when he began to reign; and he reigned twenty and five years in Jerusalem. And his mother’s name [was] Azubah the daughter of Shilhi."
+            }
+          ]
+        },
+        {
+          "id": "kings-of-northern-israel",
+          "label": "Kings of northern Israel",
+          "words": [
+            "Nadab",
+            "Elah",
+            "Zimri",
+            "Omri"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.15.25",
+              "reference": "1 Kings 15:25",
+              "verseId": "kjv-pce-source-v1:1KI.15.25",
+              "book": "1 Kings",
+              "chapter": 15,
+              "verse": 25,
+              "text": "And Nadab the son of Jeroboam began to reign over Israel in the second year of Asa king of Judah, and reigned over Israel two years."
+            },
+            {
+              "passageId": "1KI.16.8",
+              "reference": "1 Kings 16:8",
+              "verseId": "kjv-pce-source-v1:1KI.16.8",
+              "book": "1 Kings",
+              "chapter": 16,
+              "verse": 8,
+              "text": "In the twenty and sixth year of Asa king of Judah began Elah the son of Baasha to reign over Israel in Tirzah, two years."
+            },
+            {
+              "passageId": "1KI.16.15",
+              "reference": "1 Kings 16:15",
+              "verseId": "kjv-pce-source-v1:1KI.16.15",
+              "book": "1 Kings",
+              "chapter": 16,
+              "verse": 15,
+              "text": "In the twenty and seventh year of Asa king of Judah did Zimri reign seven days in Tirzah. And the people [were] encamped against Gibbethon, which [belonged] to the Philistines."
+            },
+            {
+              "passageId": "1KI.16.23",
+              "reference": "1 Kings 16:23",
+              "verseId": "kjv-pce-source-v1:1KI.16.23",
+              "book": "1 Kings",
+              "chapter": 16,
+              "verse": 23,
+              "text": "In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years: six years reigned he in Tirzah."
+            }
+          ]
+        },
+        {
+          "id": "judges-who-delivered-or-judged-israel",
+          "label": "Judges who delivered or judged Israel",
+          "words": [
+            "Othniel",
+            "Ehud",
+            "Tola",
+            "Jair"
+          ],
+          "evidence": [
+            {
+              "passageId": "JDG.3.9",
+              "reference": "Judges 3:9",
+              "verseId": "kjv-pce-source-v1:JDG.3.9",
+              "book": "Judges",
+              "chapter": 3,
+              "verse": 9,
+              "text": "And when the children of Israel cried unto the LORD, the LORD raised up a deliverer to the children of Israel, who delivered them, [even] Othniel the son of Kenaz, Caleb’s younger brother."
+            },
+            {
+              "passageId": "JDG.3.15",
+              "reference": "Judges 3:15",
+              "verseId": "kjv-pce-source-v1:JDG.3.15",
+              "book": "Judges",
+              "chapter": 3,
+              "verse": 15,
+              "text": "But when the children of Israel cried unto the LORD, the LORD raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded: and by him the children of Israel sent a present unto Eglon the king of Moab."
+            },
+            {
+              "passageId": "JDG.10.1",
+              "reference": "Judges 10:1",
+              "verseId": "kjv-pce-source-v1:JDG.10.1",
+              "book": "Judges",
+              "chapter": 10,
+              "verse": 1,
+              "text": "And after Abimelech there arose to defend Israel Tola the son of Puah, the son of Dodo, a man of Issachar; and he dwelt in Shamir in mount Ephraim."
+            },
+            {
+              "passageId": "JDG.10.3",
+              "reference": "Judges 10:3",
+              "verseId": "kjv-pce-source-v1:JDG.10.3",
+              "book": "Judges",
+              "chapter": 10,
+              "verse": 3,
+              "text": "And after him arose Jair, a Gileadite, and judged Israel twenty and two years."
+            }
+          ]
+        },
+        {
+          "id": "foreign-kings-who-opposed-israel",
+          "label": "Foreign kings who opposed Israel",
+          "words": [
+            "Sihon",
+            "Og",
+            "Balak",
+            "Eglon"
+          ],
+          "evidence": [
+            {
+              "passageId": "NUM.21.21",
+              "reference": "Numbers 21:21",
+              "verseId": "kjv-pce-source-v1:NUM.21.21",
+              "book": "Numbers",
+              "chapter": 21,
+              "verse": 21,
+              "text": "And Israel sent messengers unto Sihon king of the Amorites, saying,"
+            },
+            {
+              "passageId": "NUM.21.33",
+              "reference": "Numbers 21:33",
+              "verseId": "kjv-pce-source-v1:NUM.21.33",
+              "book": "Numbers",
+              "chapter": 21,
+              "verse": 33,
+              "text": "And they turned and went up by the way of Bashan: and Og the king of Bashan went out against them, he, and all his people, to the battle at Edrei."
+            },
+            {
+              "passageId": "NUM.22.4",
+              "reference": "Numbers 22:4",
+              "verseId": "kjv-pce-source-v1:NUM.22.4",
+              "book": "Numbers",
+              "chapter": 22,
+              "verse": 4,
+              "text": "And Moab said unto the elders of Midian, Now shall this company lick up all [that are] round about us, as the ox licketh up the grass of the field. And Balak the son of Zippor [was] king of the Moabites at that time."
+            },
+            {
+              "passageId": "JDG.3.12",
+              "reference": "Judges 3:12",
+              "verseId": "kjv-pce-source-v1:JDG.3.12",
+              "book": "Judges",
+              "chapter": 3,
+              "verse": 12,
+              "text": "And the children of Israel did evil again in the sight of the LORD: and the LORD strengthened Eglon the king of Moab against Israel, because they had done evil in the sight of the LORD."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-holy-land-places",
+      "title": "Mountains, rivers and cities",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "mountains",
+          "label": "Mountains",
+          "words": [
+            "Nebo",
+            "Ararat",
+            "Sinai",
+            "Gilboa"
+          ],
+          "evidence": [
+            {
+              "passageId": "DEU.34.1",
+              "reference": "Deuteronomy 34:1",
+              "verseId": "kjv-pce-source-v1:DEU.34.1",
+              "book": "Deuteronomy",
+              "chapter": 34,
+              "verse": 1,
+              "text": "And Moses went up from the plains of Moab unto the mountain of Nebo, to the top of Pisgah, that [is] over against Jericho. And the LORD shewed him all the land of Gilead, unto Dan,"
+            },
+            {
+              "passageId": "GEN.8.4",
+              "reference": "Genesis 8:4",
+              "verseId": "kjv-pce-source-v1:GEN.8.4",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 4,
+              "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat."
+            },
+            {
+              "passageId": "EXO.19.20",
+              "reference": "Exodus 19:20",
+              "verseId": "kjv-pce-source-v1:EXO.19.20",
+              "book": "Exodus",
+              "chapter": 19,
+              "verse": 20,
+              "text": "And the LORD came down upon mount Sinai, on the top of the mount: and the LORD called Moses [up] to the top of the mount; and Moses went up."
+            },
+            {
+              "passageId": "1SA.31.1",
+              "reference": "1 Samuel 31:1",
+              "verseId": "kjv-pce-source-v1:1SA.31.1",
+              "book": "1 Samuel",
+              "chapter": 31,
+              "verse": 1,
+              "text": "Now the Philistines fought against Israel: and the men of Israel fled from before the Philistines, and fell down slain in mount Gilboa."
+            }
+          ]
+        },
+        {
+          "id": "rivers",
+          "label": "Rivers",
+          "words": [
+            "Jabbok",
+            "Kishon",
+            "Chebar",
+            "Arnon"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.32.22",
+              "reference": "Genesis 32:22",
+              "verseId": "kjv-pce-source-v1:GEN.32.22",
+              "book": "Genesis",
+              "chapter": 32,
+              "verse": 22,
+              "text": "And he rose up that night, and took his two wives, and his two womenservants, and his eleven sons, and passed over the ford Jabbok."
+            },
+            {
+              "passageId": "1KI.18.40",
+              "reference": "1 Kings 18:40",
+              "verseId": "kjv-pce-source-v1:1KI.18.40",
+              "book": "1 Kings",
+              "chapter": 18,
+              "verse": 40,
+              "text": "And Elijah said unto them, Take the prophets of Baal; let not one of them escape. And they took them: and Elijah brought them down to the brook Kishon, and slew them there."
+            },
+            {
+              "passageId": "EZK.1.3",
+              "reference": "Ezekiel 1:3",
+              "verseId": "kjv-pce-source-v1:EZK.1.3",
+              "book": "Ezekiel",
+              "chapter": 1,
+              "verse": 3,
+              "text": "The word of the LORD came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the LORD was there upon him."
+            },
+            {
+              "passageId": "DEU.2.24",
+              "reference": "Deuteronomy 2:24",
+              "verseId": "kjv-pce-source-v1:DEU.2.24",
+              "book": "Deuteronomy",
+              "chapter": 2,
+              "verse": 24,
+              "text": "Rise ye up, take your journey, and pass over the river Arnon: behold, I have given into thine hand Sihon the Amorite, king of Heshbon, and his land: begin to possess [it], and contend with him in battle."
+            }
+          ]
+        },
+        {
+          "id": "cities-of-the-philistines",
+          "label": "Cities of the Philistines",
+          "words": [
+            "Ashdod",
+            "Gaza",
+            "Askelon",
+            "Gath"
+          ],
+          "evidence": [
+            {
+              "passageId": "1SA.6.17",
+              "reference": "1 Samuel 6:17",
+              "verseId": "kjv-pce-source-v1:1SA.6.17",
+              "book": "1 Samuel",
+              "chapter": 6,
+              "verse": 17,
+              "text": "And these [are] the golden emerods which the Philistines returned [for] a trespass offering unto the LORD; for Ashdod one, for Gaza one, for Askelon one, for Gath one, for Ekron one;"
+            }
+          ]
+        },
+        {
+          "id": "peoples-of-canaan",
+          "label": "Peoples of Canaan",
+          "words": [
+            "Hittites",
+            "Amorites",
+            "Perizzites",
+            "Jebusites"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.3.8",
+              "reference": "Exodus 3:8",
+              "verseId": "kjv-pce-source-v1:EXO.3.8",
+              "book": "Exodus",
+              "chapter": 3,
+              "verse": 8,
+              "text": "And I am come down to deliver them out of the hand of the Egyptians, and to bring them up out of that land unto a good land and a large, unto a land flowing with milk and honey; unto the place of the Canaanites, and the Hittites, and the Amorites, and the Perizzites, and the Hivites, and the Jebusites."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-sacred-things",
+      "title": "Holy things",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "threads-and-cloth-offered-for-the-tabernacle",
+          "label": "Threads and cloth offered for the tabernacle",
+          "words": [
+            "blue",
+            "purple",
+            "scarlet",
+            "linen"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.25.4",
+              "reference": "Exodus 25:4",
+              "verseId": "kjv-pce-source-v1:EXO.25.4",
+              "book": "Exodus",
+              "chapter": 25,
+              "verse": 4,
+              "text": "And blue, and purple, and scarlet, and fine linen, and goats’ [hair],"
+            }
+          ]
+        },
+        {
+          "id": "furniture-of-the-tabernacle",
+          "label": "Furniture of the tabernacle",
+          "words": [
+            "ark",
+            "table",
+            "candlestick",
+            "laver"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.31.7",
+              "reference": "Exodus 31:7",
+              "verseId": "kjv-pce-source-v1:EXO.31.7",
+              "book": "Exodus",
+              "chapter": 31,
+              "verse": 7,
+              "text": "The tabernacle of the congregation, and the ark of the testimony, and the mercy seat that [is] thereupon, and all the furniture of the tabernacle,"
+            },
+            {
+              "passageId": "EXO.31.8",
+              "reference": "Exodus 31:8",
+              "verseId": "kjv-pce-source-v1:EXO.31.8",
+              "book": "Exodus",
+              "chapter": 31,
+              "verse": 8,
+              "text": "And the table and his furniture, and the pure candlestick with all his furniture, and the altar of incense,"
+            },
+            {
+              "passageId": "EXO.31.9",
+              "reference": "Exodus 31:9",
+              "verseId": "kjv-pce-source-v1:EXO.31.9",
+              "book": "Exodus",
+              "chapter": 31,
+              "verse": 9,
+              "text": "And the altar of burnt offering with all his furniture, and the laver and his foot,"
+            }
+          ]
+        },
+        {
+          "id": "kept-inside-the-ark-of-the-covenant",
+          "label": "Kept inside the ark of the covenant",
+          "words": [
+            "pot",
+            "manna",
+            "rod",
+            "tables"
+          ],
+          "evidence": [
+            {
+              "passageId": "HEB.9.4",
+              "reference": "Hebrews 9:4",
+              "verseId": "kjv-pce-source-v1:HEB.9.4",
+              "book": "Hebrews",
+              "chapter": 9,
+              "verse": 4,
+              "text": "Which had the golden censer, and the ark of the covenant overlaid round about with gold, wherein [was] the golden pot that had manna, and Aaron’s rod that budded, and the tables of the covenant;"
+            }
+          ]
+        },
+        {
+          "id": "stones-of-the-high-priest-s-breastplate",
+          "label": "Stones of the high priest's breastplate",
+          "words": [
+            "carbuncle",
+            "diamond",
+            "ligure",
+            "agate"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.28.17",
+              "reference": "Exodus 28:17",
+              "verseId": "kjv-pce-source-v1:EXO.28.17",
+              "book": "Exodus",
+              "chapter": 28,
+              "verse": 17,
+              "text": "And thou shalt set in it settings of stones, [even] four rows of stones: [the first] row [shall be] a sardius, a topaz, and a carbuncle: [this shall be] the first row."
+            },
+            {
+              "passageId": "EXO.28.18",
+              "reference": "Exodus 28:18",
+              "verseId": "kjv-pce-source-v1:EXO.28.18",
+              "book": "Exodus",
+              "chapter": 28,
+              "verse": 18,
+              "text": "And the second row [shall be] an emerald, a sapphire, and a diamond."
+            },
+            {
+              "passageId": "EXO.28.19",
+              "reference": "Exodus 28:19",
+              "verseId": "kjv-pce-source-v1:EXO.28.19",
+              "book": "Exodus",
+              "chapter": 28,
+              "verse": 19,
+              "text": "And the third row a ligure, an agate, and an amethyst."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-poetry-lists",
+      "title": "Lists in the poetry",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "instruments-in-the-last-psalm",
+          "label": "Instruments in the last psalm",
+          "words": [
+            "trumpet",
+            "timbrel",
+            "organs",
+            "harp"
+          ],
+          "evidence": [
+            {
+              "passageId": "PSA.150.3",
+              "reference": "Psalm 150:3",
+              "verseId": "kjv-pce-source-v1:PSA.150.3",
+              "book": "Psalm",
+              "chapter": 150,
+              "verse": 3,
+              "text": "Praise him with the sound of the trumpet: praise him with the psaltery and harp."
+            },
+            {
+              "passageId": "PSA.150.4",
+              "reference": "Psalm 150:4",
+              "verseId": "kjv-pce-source-v1:PSA.150.4",
+              "book": "Psalm",
+              "chapter": 150,
+              "verse": 4,
+              "text": "Praise him with the timbrel and dance: praise him with stringed instruments and organs."
+            }
+          ]
+        },
+        {
+          "id": "things-in-the-shepherd-s-psalm",
+          "label": "Things in the shepherd's psalm",
+          "words": [
+            "pastures",
+            "valley",
+            "oil",
+            "cup"
+          ],
+          "evidence": [
+            {
+              "passageId": "PSA.23.2",
+              "reference": "Psalm 23:2",
+              "verseId": "kjv-pce-source-v1:PSA.23.2",
+              "book": "Psalm",
+              "chapter": 23,
+              "verse": 2,
+              "text": "He maketh me to lie down in green pastures: he leadeth me beside the still waters."
+            },
+            {
+              "passageId": "PSA.23.4",
+              "reference": "Psalm 23:4",
+              "verseId": "kjv-pce-source-v1:PSA.23.4",
+              "book": "Psalm",
+              "chapter": 23,
+              "verse": 4,
+              "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou [art] with me; thy rod and thy staff they comfort me."
+            },
+            {
+              "passageId": "PSA.23.5",
+              "reference": "Psalm 23:5",
+              "verseId": "kjv-pce-source-v1:PSA.23.5",
+              "book": "Psalm",
+              "chapter": 23,
+              "verse": 5,
+              "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."
+            }
+          ]
+        },
+        {
+          "id": "body-parts-in-the-proverb-of-seven-abominations",
+          "label": "Body parts in the proverb of seven abominations",
+          "words": [
+            "tongue",
+            "hands",
+            "heart",
+            "feet"
+          ],
+          "evidence": [
+            {
+              "passageId": "PRO.6.17",
+              "reference": "Proverbs 6:17",
+              "verseId": "kjv-pce-source-v1:PRO.6.17",
+              "book": "Proverbs",
+              "chapter": 6,
+              "verse": 17,
+              "text": "A proud look, a lying tongue, and hands that shed innocent blood,"
+            },
+            {
+              "passageId": "PRO.6.18",
+              "reference": "Proverbs 6:18",
+              "verseId": "kjv-pce-source-v1:PRO.6.18",
+              "book": "Proverbs",
+              "chapter": 6,
+              "verse": 18,
+              "text": "An heart that deviseth wicked imaginations, feet that be swift in running to mischief,"
+            }
+          ]
+        },
+        {
+          "id": "spices-in-the-garden-of-the-song",
+          "label": "Spices in the garden of the Song",
+          "words": [
+            "saffron",
+            "calamus",
+            "cinnamon",
+            "aloes"
+          ],
+          "evidence": [
+            {
+              "passageId": "SNG.4.14",
+              "reference": "Song of Solomon 4:14",
+              "verseId": "kjv-pce-source-v1:SNG.4.14",
+              "book": "Song of Solomon",
+              "chapter": 4,
+              "verse": 14,
+              "text": "Spikenard and saffron; calamus and cinnamon, with all trees of frankincense; myrrh and aloes, with all the chief spices:"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-flood-and-babel",
+      "title": "After the flood",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "at-the-end-of-the-flood",
+          "label": "At the end of the flood",
+          "words": [
+            "raven",
+            "dove",
+            "olive",
+            "window"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.8.6",
+              "reference": "Genesis 8:6",
+              "verseId": "kjv-pce-source-v1:GEN.8.6",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 6,
+              "text": "And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made:"
+            },
+            {
+              "passageId": "GEN.8.7",
+              "reference": "Genesis 8:7",
+              "verseId": "kjv-pce-source-v1:GEN.8.7",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 7,
+              "text": "And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth."
+            },
+            {
+              "passageId": "GEN.8.11",
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth."
+            }
+          ]
+        },
+        {
+          "id": "sons-of-japheth",
+          "label": "Sons of Japheth",
+          "words": [
+            "Gomer",
+            "Magog",
+            "Madai",
+            "Javan"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.10.2",
+              "reference": "Genesis 10:2",
+              "verseId": "kjv-pce-source-v1:GEN.10.2",
+              "book": "Genesis",
+              "chapter": 10,
+              "verse": 2,
+              "text": "The sons of Japheth; Gomer, and Magog, and Madai, and Javan, and Tubal, and Meshech, and Tiras."
+            }
+          ]
+        },
+        {
+          "id": "sons-of-shem",
+          "label": "Sons of Shem",
+          "words": [
+            "Elam",
+            "Asshur",
+            "Arphaxad",
+            "Aram"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.10.22",
+              "reference": "Genesis 10:22",
+              "verseId": "kjv-pce-source-v1:GEN.10.22",
+              "book": "Genesis",
+              "chapter": 10,
+              "verse": 22,
+              "text": "The children of Shem; Elam, and Asshur, and Arphaxad, and Lud, and Aram."
+            }
+          ]
+        },
+        {
+          "id": "what-the-builders-of-babel-used-and-raised",
+          "label": "What the builders of Babel used and raised",
+          "words": [
+            "stone",
+            "slime",
+            "morter",
+            "tower"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.11.3",
+              "reference": "Genesis 11:3",
+              "verseId": "kjv-pce-source-v1:GEN.11.3",
+              "book": "Genesis",
+              "chapter": 11,
+              "verse": 3,
+              "text": "And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter."
+            },
+            {
+              "passageId": "GEN.11.4",
+              "reference": "Genesis 11:4",
+              "verseId": "kjv-pce-source-v1:GEN.11.4",
+              "book": "Genesis",
+              "chapter": 11,
+              "verse": 4,
+              "text": "And they said, Go to, let us build us a city and a tower, whose top [may reach] unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-joseph-dreams",
+      "title": "Joseph and the dreamers",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "joseph-s-second-dream",
+          "label": "Joseph's second dream",
+          "words": [
+            "sun",
+            "moon",
+            "stars",
+            "eleven"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.37.9",
+              "reference": "Genesis 37:9",
+              "verseId": "kjv-pce-source-v1:GEN.37.9",
+              "book": "Genesis",
+              "chapter": 37,
+              "verse": 9,
+              "text": "And he dreamed yet another dream, and told it his brethren, and said, Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me."
+            }
+          ]
+        },
+        {
+          "id": "cargo-of-the-ishmeelite-caravan",
+          "label": "Cargo of the Ishmeelite caravan",
+          "words": [
+            "spicery",
+            "balm",
+            "myrrh",
+            "camels"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.37.25",
+              "reference": "Genesis 37:25",
+              "verseId": "kjv-pce-source-v1:GEN.37.25",
+              "book": "Genesis",
+              "chapter": 37,
+              "verse": 25,
+              "text": "And they sat down to eat bread: and they lifted up their eyes and looked, and, behold, a company of Ishmeelites came from Gilead with their camels bearing spicery and balm and myrrh, going to carry [it] down to Egypt."
+            }
+          ]
+        },
+        {
+          "id": "the-butler-s-dream",
+          "label": "The butler's dream",
+          "words": [
+            "branches",
+            "blossoms",
+            "clusters",
+            "grapes"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.40.10",
+              "reference": "Genesis 40:10",
+              "verseId": "kjv-pce-source-v1:GEN.40.10",
+              "book": "Genesis",
+              "chapter": 40,
+              "verse": 10,
+              "text": "And in the vine [were] three branches: and it [was] as though it budded, [and] her blossoms shot forth; and the clusters thereof brought forth ripe grapes:"
+            }
+          ]
+        },
+        {
+          "id": "the-baker-s-dream",
+          "label": "The baker's dream",
+          "words": [
+            "white",
+            "baskets",
+            "bakemeats",
+            "birds"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.40.16",
+              "reference": "Genesis 40:16",
+              "verseId": "kjv-pce-source-v1:GEN.40.16",
+              "book": "Genesis",
+              "chapter": 40,
+              "verse": 16,
+              "text": "When the chief baker saw that the interpretation was good, he said unto Joseph, I also [was] in my dream, and, behold, [I had] three white baskets on my head:"
+            },
+            {
+              "passageId": "GEN.40.17",
+              "reference": "Genesis 40:17",
+              "verseId": "kjv-pce-source-v1:GEN.40.17",
+              "book": "Genesis",
+              "chapter": 40,
+              "verse": 17,
+              "text": "And in the uppermost basket [there was] of all manner of bakemeats for Pharaoh; and the birds did eat them out of the basket upon my head."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-davids-circle",
+      "title": "David's circle",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "david-s-gear-against-goliath",
+          "label": "David's gear against Goliath",
+          "words": [
+            "staff",
+            "stones",
+            "scrip",
+            "sling"
+          ],
+          "evidence": [
+            {
+              "passageId": "1SA.17.40",
+              "reference": "1 Samuel 17:40",
+              "verseId": "kjv-pce-source-v1:1SA.17.40",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine."
+            }
+          ]
+        },
+        {
+          "id": "the-sons-of-jesse",
+          "label": "The sons of Jesse",
+          "words": [
+            "Eliab",
+            "Abinadab",
+            "Shammah",
+            "David"
+          ],
+          "evidence": [
+            {
+              "passageId": "1SA.17.13",
+              "reference": "1 Samuel 17:13",
+              "verseId": "kjv-pce-source-v1:1SA.17.13",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 13,
+              "text": "And the three eldest sons of Jesse went [and] followed Saul to the battle: and the names of his three sons that went to the battle [were] Eliab the firstborn, and next unto him Abinadab, and the third Shammah."
+            },
+            {
+              "passageId": "1SA.17.14",
+              "reference": "1 Samuel 17:14",
+              "verseId": "kjv-pce-source-v1:1SA.17.14",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 14,
+              "text": "And David [was] the youngest: and the three eldest followed Saul."
+            }
+          ]
+        },
+        {
+          "id": "the-sons-of-david",
+          "label": "The sons of David",
+          "words": [
+            "Amnon",
+            "Chileab",
+            "Absalom",
+            "Adonijah"
+          ],
+          "evidence": [
+            {
+              "passageId": "2SA.3.2",
+              "reference": "2 Samuel 3:2",
+              "verseId": "kjv-pce-source-v1:2SA.3.2",
+              "book": "2 Samuel",
+              "chapter": 3,
+              "verse": 2,
+              "text": "And unto David were sons born in Hebron: and his firstborn was Amnon, of Ahinoam the Jezreelitess;"
+            },
+            {
+              "passageId": "2SA.3.3",
+              "reference": "2 Samuel 3:3",
+              "verseId": "kjv-pce-source-v1:2SA.3.3",
+              "book": "2 Samuel",
+              "chapter": 3,
+              "verse": 3,
+              "text": "And his second, Chileab, of Abigail the wife of Nabal the Carmelite; and the third, Absalom the son of Maacah the daughter of Talmai king of Geshur;"
+            },
+            {
+              "passageId": "2SA.3.4",
+              "reference": "2 Samuel 3:4",
+              "verseId": "kjv-pce-source-v1:2SA.3.4",
+              "book": "2 Samuel",
+              "chapter": 3,
+              "verse": 4,
+              "text": "And the fourth, Adonijah the son of Haggith; and the fifth, Shephatiah the son of Abital;"
+            }
+          ]
+        },
+        {
+          "id": "the-children-of-saul",
+          "label": "The children of Saul",
+          "words": [
+            "Jonathan",
+            "Merab",
+            "Michal",
+            "Melchishua"
+          ],
+          "evidence": [
+            {
+              "passageId": "1SA.14.49",
+              "reference": "1 Samuel 14:49",
+              "verseId": "kjv-pce-source-v1:1SA.14.49",
+              "book": "1 Samuel",
+              "chapter": 14,
+              "verse": 49,
+              "text": "Now the sons of Saul were Jonathan, and Ishui, and Melchishua: and the names of his two daughters [were these]; the name of the firstborn Merab, and the name of the younger Michal:"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-elijah-elisha",
+      "title": "Elijah and Elisha",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "where-elijah-went",
+          "label": "Where Elijah went",
+          "words": [
+            "Cherith",
+            "Zarephath",
+            "Carmel",
+            "Horeb"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.17.3",
+              "reference": "1 Kings 17:3",
+              "verseId": "kjv-pce-source-v1:1KI.17.3",
+              "book": "1 Kings",
+              "chapter": 17,
+              "verse": 3,
+              "text": "Get thee hence, and turn thee eastward, and hide thyself by the brook Cherith, that [is] before Jordan."
+            },
+            {
+              "passageId": "1KI.17.9",
+              "reference": "1 Kings 17:9",
+              "verseId": "kjv-pce-source-v1:1KI.17.9",
+              "book": "1 Kings",
+              "chapter": 17,
+              "verse": 9,
+              "text": "Arise, get thee to Zarephath, which [belongeth] to Zidon, and dwell there: behold, I have commanded a widow woman there to sustain thee."
+            },
+            {
+              "passageId": "1KI.18.20",
+              "reference": "1 Kings 18:20",
+              "verseId": "kjv-pce-source-v1:1KI.18.20",
+              "book": "1 Kings",
+              "chapter": 18,
+              "verse": 20,
+              "text": "So Ahab sent unto all the children of Israel, and gathered the prophets together unto mount Carmel."
+            },
+            {
+              "passageId": "1KI.19.8",
+              "reference": "1 Kings 19:8",
+              "verseId": "kjv-pce-source-v1:1KI.19.8",
+              "book": "1 Kings",
+              "chapter": 19,
+              "verse": 8,
+              "text": "And he arose, and did eat and drink, and went in the strength of that meat forty days and forty nights unto Horeb the mount of God."
+            }
+          ]
+        },
+        {
+          "id": "consumed-by-fire-from-the-lord-on-carmel",
+          "label": "Consumed by fire from the LORD on Carmel",
+          "words": [
+            "wood",
+            "stones",
+            "dust",
+            "water"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.18.38",
+              "reference": "1 Kings 18:38",
+              "verseId": "kjv-pce-source-v1:1KI.18.38",
+              "book": "1 Kings",
+              "chapter": 18,
+              "verse": 38,
+              "text": "Then the fire of the LORD fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that [was] in the trench."
+            }
+          ]
+        },
+        {
+          "id": "elijah-s-departure",
+          "label": "Elijah's departure",
+          "words": [
+            "chariot",
+            "horses",
+            "whirlwind",
+            "mantle"
+          ],
+          "evidence": [
+            {
+              "passageId": "2KI.2.11",
+              "reference": "2 Kings 2:11",
+              "verseId": "kjv-pce-source-v1:2KI.2.11",
+              "book": "2 Kings",
+              "chapter": 2,
+              "verse": 11,
+              "text": "And it came to pass, as they still went on, and talked, that, behold, [there appeared] a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven."
+            },
+            {
+              "passageId": "2KI.2.13",
+              "reference": "2 Kings 2:13",
+              "verseId": "kjv-pce-source-v1:2KI.2.13",
+              "book": "2 Kings",
+              "chapter": 2,
+              "verse": 13,
+              "text": "He took up also the mantle of Elijah that fell from him, and went back, and stood by the bank of Jordan;"
+            }
+          ]
+        },
+        {
+          "id": "names-in-the-anointing-command-at-horeb",
+          "label": "Names in the anointing command at Horeb",
+          "words": [
+            "Hazael",
+            "Jehu",
+            "Nimshi",
+            "Shaphat"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.19.15",
+              "reference": "1 Kings 19:15",
+              "verseId": "kjv-pce-source-v1:1KI.19.15",
+              "book": "1 Kings",
+              "chapter": 19,
+              "verse": 15,
+              "text": "And the LORD said unto him, Go, return on thy way to the wilderness of Damascus: and when thou comest, anoint Hazael [to be] king over Syria:"
+            },
+            {
+              "passageId": "1KI.19.16",
+              "reference": "1 Kings 19:16",
+              "verseId": "kjv-pce-source-v1:1KI.19.16",
+              "book": "1 Kings",
+              "chapter": 19,
+              "verse": 16,
+              "text": "And Jehu the son of Nimshi shalt thou anoint [to be] king over Israel: and Elisha the son of Shaphat of Abelmeholah shalt thou anoint [to be] prophet in thy room."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-babylon-exile",
+      "title": "Babylon and exile",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "clothing-of-the-three-in-the-furnace",
+          "label": "Clothing of the three in the furnace",
+          "words": [
+            "coats",
+            "hosen",
+            "hats",
+            "garments"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.3.21",
+              "reference": "Daniel 3:21",
+              "verseId": "kjv-pce-source-v1:DAN.3.21",
+              "book": "Daniel",
+              "chapter": 3,
+              "verse": 21,
+              "text": "Then these men were bound in their coats, their hosen, and their hats, and their [other] garments, and were cast into the midst of the burning fiery furnace."
+            }
+          ]
+        },
+        {
+          "id": "parts-of-nebuchadnezzar-s-great-statue",
+          "label": "Parts of Nebuchadnezzar's great statue",
+          "words": [
+            "gold",
+            "silver",
+            "brass",
+            "clay"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.2.32",
+              "reference": "Daniel 2:32",
+              "verseId": "kjv-pce-source-v1:DAN.2.32",
+              "book": "Daniel",
+              "chapter": 2,
+              "verse": 32,
+              "text": "This image’s head [was] of fine gold, his breast and his arms of silver, his belly and his thighs of brass,"
+            },
+            {
+              "passageId": "DAN.2.33",
+              "reference": "Daniel 2:33",
+              "verseId": "kjv-pce-source-v1:DAN.2.33",
+              "book": "Daniel",
+              "chapter": 2,
+              "verse": 33,
+              "text": "His legs of iron, his feet part of iron and part of clay."
+            }
+          ]
+        },
+        {
+          "id": "instruments-that-signalled-worship-of-the-image",
+          "label": "Instruments that signalled worship of the image",
+          "words": [
+            "cornet",
+            "flute",
+            "sackbut",
+            "dulcimer"
+          ],
+          "evidence": [
+            {
+              "passageId": "DAN.3.5",
+              "reference": "Daniel 3:5",
+              "verseId": "kjv-pce-source-v1:DAN.3.5",
+              "book": "Daniel",
+              "chapter": 3,
+              "verse": 5,
+              "text": "[That] at what time ye hear the sound of the cornet, flute, harp, sackbut, psaltery, dulcimer, and all kinds of musick, ye fall down and worship the golden image that Nebuchadnezzar the king hath set up:"
+            }
+          ]
+        },
+        {
+          "id": "what-god-promised-to-the-dry-bones",
+          "label": "What God promised to the dry bones",
+          "words": [
+            "sinews",
+            "flesh",
+            "skin",
+            "breath"
+          ],
+          "evidence": [
+            {
+              "passageId": "EZK.37.6",
+              "reference": "Ezekiel 37:6",
+              "verseId": "kjv-pce-source-v1:EZK.37.6",
+              "book": "Ezekiel",
+              "chapter": 37,
+              "verse": 6,
+              "text": "And I will lay sinews upon you, and will bring up flesh upon you, and cover you with skin, and put breath in you, and ye shall live; and ye shall know that I [am] the LORD."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-exodus-road",
+      "title": "The road from Egypt",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "camps-on-the-road-out-of-egypt",
+          "label": "Camps on the road out of Egypt",
+          "words": [
+            "Etham",
+            "Pihahiroth",
+            "Elim",
+            "Rephidim"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.13.20",
+              "reference": "Exodus 13:20",
+              "verseId": "kjv-pce-source-v1:EXO.13.20",
+              "book": "Exodus",
+              "chapter": 13,
+              "verse": 20,
+              "text": "And they took their journey from Succoth, and encamped in Etham, in the edge of the wilderness."
+            },
+            {
+              "passageId": "EXO.14.2",
+              "reference": "Exodus 14:2",
+              "verseId": "kjv-pce-source-v1:EXO.14.2",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 2,
+              "text": "Speak unto the children of Israel, that they turn and encamp before Pihahiroth, between Migdol and the sea, over against Baalzephon: before it shall ye encamp by the sea."
+            },
+            {
+              "passageId": "EXO.15.27",
+              "reference": "Exodus 15:27",
+              "verseId": "kjv-pce-source-v1:EXO.15.27",
+              "book": "Exodus",
+              "chapter": 15,
+              "verse": 27,
+              "text": "And they came to Elim, where [were] twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters."
+            },
+            {
+              "passageId": "EXO.17.1",
+              "reference": "Exodus 17:1",
+              "verseId": "kjv-pce-source-v1:EXO.17.1",
+              "book": "Exodus",
+              "chapter": 17,
+              "verse": 1,
+              "text": "And all the congregation of the children of Israel journeyed from the wilderness of Sin, after their journeys, according to the commandment of the LORD, and pitched in Rephidim: and [there was] no water for the people to drink."
+            }
+          ]
+        },
+        {
+          "id": "things-of-the-first-passover",
+          "label": "Things of the first Passover",
+          "words": [
+            "lamb",
+            "hyssop",
+            "lintel",
+            "unleavened"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.12.5",
+              "reference": "Exodus 12:5",
+              "verseId": "kjv-pce-source-v1:EXO.12.5",
+              "book": "Exodus",
+              "chapter": 12,
+              "verse": 5,
+              "text": "Your lamb shall be without blemish, a male of the first year: ye shall take [it] out from the sheep, or from the goats:"
+            },
+            {
+              "passageId": "EXO.12.8",
+              "reference": "Exodus 12:8",
+              "verseId": "kjv-pce-source-v1:EXO.12.8",
+              "book": "Exodus",
+              "chapter": 12,
+              "verse": 8,
+              "text": "And they shall eat the flesh in that night, roast with fire, and unleavened bread; [and] with bitter [herbs] they shall eat it."
+            },
+            {
+              "passageId": "EXO.12.22",
+              "reference": "Exodus 12:22",
+              "verseId": "kjv-pce-source-v1:EXO.12.22",
+              "book": "Exodus",
+              "chapter": 12,
+              "verse": 22,
+              "text": "And ye shall take a bunch of hyssop, and dip [it] in the blood that [is] in the bason, and strike the lintel and the two side posts with the blood that [is] in the bason; and none of you shall go out at the door of his house until the morning."
+            }
+          ]
+        },
+        {
+          "id": "food-in-the-wilderness",
+          "label": "Food in the wilderness",
+          "words": [
+            "quails",
+            "dew",
+            "coriander",
+            "wafers"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.16.13",
+              "reference": "Exodus 16:13",
+              "verseId": "kjv-pce-source-v1:EXO.16.13",
+              "book": "Exodus",
+              "chapter": 16,
+              "verse": 13,
+              "text": "And it came to pass, that at even the quails came up, and covered the camp: and in the morning the dew lay round about the host."
+            },
+            {
+              "passageId": "EXO.16.31",
+              "reference": "Exodus 16:31",
+              "verseId": "kjv-pce-source-v1:EXO.16.31",
+              "book": "Exodus",
+              "chapter": 16,
+              "verse": 31,
+              "text": "And the house of Israel called the name thereof Manna: and it [was] like coriander seed, white; and the taste of it [was] like wafers [made] with honey."
+            }
+          ]
+        },
+        {
+          "id": "around-the-baby-moses",
+          "label": "Around the baby Moses",
+          "words": [
+            "bulrushes",
+            "slime",
+            "pitch",
+            "flags"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.2.3",
+              "reference": "Exodus 2:3",
+              "verseId": "kjv-pce-source-v1:EXO.2.3",
+              "book": "Exodus",
+              "chapter": 2,
+              "verse": 3,
+              "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid [it] in the flags by the river’s brink."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-creatures",
+      "title": "Creatures in the law",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "made-on-the-fifth-and-sixth-days",
+          "label": "Made on the fifth and sixth days",
+          "words": [
+            "whales",
+            "fowl",
+            "cattle",
+            "beast"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.1.21",
+              "reference": "Genesis 1:21",
+              "verseId": "kjv-pce-source-v1:GEN.1.21",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 21,
+              "text": "And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that [it was] good."
+            },
+            {
+              "passageId": "GEN.1.24",
+              "reference": "Genesis 1:24",
+              "verseId": "kjv-pce-source-v1:GEN.1.24",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 24,
+              "text": "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so."
+            }
+          ]
+        },
+        {
+          "id": "unclean-four-footed-beasts",
+          "label": "Unclean four-footed beasts",
+          "words": [
+            "camel",
+            "coney",
+            "hare",
+            "swine"
+          ],
+          "evidence": [
+            {
+              "passageId": "LEV.11.4",
+              "reference": "Leviticus 11:4",
+              "verseId": "kjv-pce-source-v1:LEV.11.4",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 4,
+              "text": "Nevertheless these shall ye not eat of them that chew the cud, or of them that divide the hoof: [as] the camel, because he cheweth the cud, but divideth not the hoof; he [is] unclean unto you."
+            },
+            {
+              "passageId": "LEV.11.5",
+              "reference": "Leviticus 11:5",
+              "verseId": "kjv-pce-source-v1:LEV.11.5",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 5,
+              "text": "And the coney, because he cheweth the cud, but divideth not the hoof; he [is] unclean unto you."
+            },
+            {
+              "passageId": "LEV.11.6",
+              "reference": "Leviticus 11:6",
+              "verseId": "kjv-pce-source-v1:LEV.11.6",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 6,
+              "text": "And the hare, because he cheweth the cud, but divideth not the hoof; he [is] unclean unto you."
+            },
+            {
+              "passageId": "LEV.11.7",
+              "reference": "Leviticus 11:7",
+              "verseId": "kjv-pce-source-v1:LEV.11.7",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 7,
+              "text": "And the swine, though he divide the hoof, and be clovenfooted, yet he cheweth not the cud; he [is] unclean to you."
+            }
+          ]
+        },
+        {
+          "id": "offered-in-abram-s-covenant",
+          "label": "Offered in Abram's covenant",
+          "words": [
+            "heifer",
+            "goat",
+            "ram",
+            "turtledove"
+          ],
+          "evidence": [
+            {
+              "passageId": "GEN.15.9",
+              "reference": "Genesis 15:9",
+              "verseId": "kjv-pce-source-v1:GEN.15.9",
+              "book": "Genesis",
+              "chapter": 15,
+              "verse": 9,
+              "text": "And he said unto him, Take me an heifer of three years old, and a she goat of three years old, and a ram of three years old, and a turtledove, and a young pigeon."
+            }
+          ]
+        },
+        {
+          "id": "unclean-birds",
+          "label": "Unclean birds",
+          "words": [
+            "ossifrage",
+            "ospray",
+            "vulture",
+            "kite"
+          ],
+          "evidence": [
+            {
+              "passageId": "LEV.11.13",
+              "reference": "Leviticus 11:13",
+              "verseId": "kjv-pce-source-v1:LEV.11.13",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 13,
+              "text": "And these [are they which] ye shall have in abomination among the fowls; they shall not be eaten, they [are] an abomination: the eagle, and the ossifrage, and the ospray,"
+            },
+            {
+              "passageId": "LEV.11.14",
+              "reference": "Leviticus 11:14",
+              "verseId": "kjv-pce-source-v1:LEV.11.14",
+              "book": "Leviticus",
+              "chapter": 11,
+              "verse": 14,
+              "text": "And the vulture, and the kite after his kind;"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-short-books",
+      "title": "Small books and their people",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "job-s-friends",
+          "label": "Job's friends",
+          "words": [
+            "Eliphaz",
+            "Bildad",
+            "Zophar",
+            "Elihu"
+          ],
+          "evidence": [
+            {
+              "passageId": "JOB.2.11",
+              "reference": "Job 2:11",
+              "verseId": "kjv-pce-source-v1:JOB.2.11",
+              "book": "Job",
+              "chapter": 2,
+              "verse": 11,
+              "text": "Now when Job’s three friends heard of all this evil that was come upon him, they came every one from his own place; Eliphaz the Temanite, and Bildad the Shuhite, and Zophar the Naamathite: for they had made an appointment together to come to mourn with him and to comfort him."
+            },
+            {
+              "passageId": "JOB.32.2",
+              "reference": "Job 32:2",
+              "verseId": "kjv-pce-source-v1:JOB.32.2",
+              "book": "Job",
+              "chapter": 32,
+              "verse": 2,
+              "text": "Then was kindled the wrath of Elihu the son of Barachel the Buzite, of the kindred of Ram: against Job was his wrath kindled, because he justified himself rather than God."
+            }
+          ]
+        },
+        {
+          "id": "the-family-who-went-to-moab",
+          "label": "The family who went to Moab",
+          "words": [
+            "Elimelech",
+            "Naomi",
+            "Mahlon",
+            "Chilion"
+          ],
+          "evidence": [
+            {
+              "passageId": "RUT.1.2",
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there."
+            }
+          ]
+        },
+        {
+          "id": "names-in-the-book-of-esther",
+          "label": "Names in the book of Esther",
+          "words": [
+            "Vashti",
+            "Mordecai",
+            "Hadassah",
+            "Haman"
+          ],
+          "evidence": [
+            {
+              "passageId": "EST.1.9",
+              "reference": "Esther 1:9",
+              "verseId": "kjv-pce-source-v1:EST.1.9",
+              "book": "Esther",
+              "chapter": 1,
+              "verse": 9,
+              "text": "Also Vashti the queen made a feast for the women [in] the royal house which [belonged] to king Ahasuerus."
+            },
+            {
+              "passageId": "EST.2.7",
+              "reference": "Esther 2:7",
+              "verseId": "kjv-pce-source-v1:EST.2.7",
+              "book": "Esther",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And he brought up Hadassah, that [is], Esther, his uncle’s daughter: for she had neither father nor mother, and the maid [was] fair and beautiful; whom Mordecai, when her father and mother were dead, took for his own daughter."
+            },
+            {
+              "passageId": "EST.3.1",
+              "reference": "Esther 3:1",
+              "verseId": "kjv-pce-source-v1:EST.3.1",
+              "book": "Esther",
+              "chapter": 3,
+              "verse": 1,
+              "text": "After these things did king Ahasuerus promote Haman the son of Hammedatha the Agagite, and advanced him, and set his seat above all the princes that [were] with him."
+            }
+          ]
+        },
+        {
+          "id": "what-god-used-in-jonah-s-story",
+          "label": "What God used in Jonah's story",
+          "words": [
+            "fish",
+            "gourd",
+            "worm",
+            "wind"
+          ],
+          "evidence": [
+            {
+              "passageId": "JON.2.10",
+              "reference": "Jonah 2:10",
+              "verseId": "kjv-pce-source-v1:JON.2.10",
+              "book": "Jonah",
+              "chapter": 2,
+              "verse": 10,
+              "text": "And the LORD spake unto the fish, and it vomited out Jonah upon the dry [land]."
+            },
+            {
+              "passageId": "JON.4.7",
+              "reference": "Jonah 4:7",
+              "verseId": "kjv-pce-source-v1:JON.4.7",
+              "book": "Jonah",
+              "chapter": 4,
+              "verse": 7,
+              "text": "But God prepared a worm when the morning rose the next day, and it smote the gourd that it withered."
+            },
+            {
+              "passageId": "JON.4.8",
+              "reference": "Jonah 4:8",
+              "verseId": "kjv-pce-source-v1:JON.4.8",
+              "book": "Jonah",
+              "chapter": 4,
+              "verse": 8,
+              "text": "And it came to pass, when the sun did arise, that God prepared a vehement east wind; and the sun beat upon the head of Jonah, that he fainted, and wished in himself to die, and said, [It is] better for me to die than to live."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-solomons-splendour",
+      "title": "Solomon's splendour",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "solomon-s-throne",
+          "label": "Solomon's throne",
+          "words": [
+            "ivory",
+            "steps",
+            "seat",
+            "lions"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.10.18",
+              "reference": "1 Kings 10:18",
+              "verseId": "kjv-pce-source-v1:1KI.10.18",
+              "book": "1 Kings",
+              "chapter": 10,
+              "verse": 18,
+              "text": "Moreover the king made a great throne of ivory, and overlaid it with the best gold."
+            },
+            {
+              "passageId": "1KI.10.19",
+              "reference": "1 Kings 10:19",
+              "verseId": "kjv-pce-source-v1:1KI.10.19",
+              "book": "1 Kings",
+              "chapter": 10,
+              "verse": 19,
+              "text": "The throne had six steps, and the top of the throne [was] round behind: and [there were] stays on either side on the place of the seat, and two lions stood beside the stays."
+            }
+          ]
+        },
+        {
+          "id": "cargo-of-the-ships-of-tharshish",
+          "label": "Cargo of the ships of Tharshish",
+          "words": [
+            "silver",
+            "apes",
+            "peacocks",
+            "Hiram"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.10.22",
+              "reference": "1 Kings 10:22",
+              "verseId": "kjv-pce-source-v1:1KI.10.22",
+              "book": "1 Kings",
+              "chapter": 10,
+              "verse": 22,
+              "text": "For the king had at sea a navy of Tharshish with the navy of Hiram: once in three years came the navy of Tharshish, bringing gold, and silver, ivory, and apes, and peacocks."
+            }
+          ]
+        },
+        {
+          "id": "brought-by-the-queen-of-sheba",
+          "label": "Brought by the queen of Sheba",
+          "words": [
+            "camels",
+            "spices",
+            "gold",
+            "stones"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.10.2",
+              "reference": "1 Kings 10:2",
+              "verseId": "kjv-pce-source-v1:1KI.10.2",
+              "book": "1 Kings",
+              "chapter": 10,
+              "verse": 2,
+              "text": "And she came to Jerusalem with a very great train, with camels that bare spices, and very much gold, and precious stones: and when she was come to Solomon, she communed with him of all that was in her heart."
+            }
+          ]
+        },
+        {
+          "id": "carvings-on-the-temple-walls",
+          "label": "Carvings on the temple walls",
+          "words": [
+            "cherubims",
+            "palm",
+            "flowers",
+            "figures"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.6.29",
+              "reference": "1 Kings 6:29",
+              "verseId": "kjv-pce-source-v1:1KI.6.29",
+              "book": "1 Kings",
+              "chapter": 6,
+              "verse": 29,
+              "text": "And he carved all the walls of the house round about with carved figures of cherubims and palm trees and open flowers, within and without."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-women-of-scripture",
+      "title": "Women of Scripture",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "women-in-joshua-and-judges",
+          "label": "Women in Joshua and Judges",
+          "words": [
+            "Rahab",
+            "Deborah",
+            "Jael",
+            "Delilah"
+          ],
+          "evidence": [
+            {
+              "passageId": "JOS.2.1",
+              "reference": "Joshua 2:1",
+              "verseId": "kjv-pce-source-v1:JOS.2.1",
+              "book": "Joshua",
+              "chapter": 2,
+              "verse": 1,
+              "text": "And Joshua the son of Nun sent out of Shittim two men to spy secretly, saying, Go view the land, even Jericho. And they went, and came into an harlot’s house, named Rahab, and lodged there."
+            },
+            {
+              "passageId": "JDG.4.4",
+              "reference": "Judges 4:4",
+              "verseId": "kjv-pce-source-v1:JDG.4.4",
+              "book": "Judges",
+              "chapter": 4,
+              "verse": 4,
+              "text": "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time."
+            },
+            {
+              "passageId": "JDG.4.17",
+              "reference": "Judges 4:17",
+              "verseId": "kjv-pce-source-v1:JDG.4.17",
+              "book": "Judges",
+              "chapter": 4,
+              "verse": 17,
+              "text": "Howbeit Sisera fled away on his feet to the tent of Jael the wife of Heber the Kenite: for [there was] peace between Jabin the king of Hazor and the house of Heber the Kenite."
+            },
+            {
+              "passageId": "JDG.16.4",
+              "reference": "Judges 16:4",
+              "verseId": "kjv-pce-source-v1:JDG.16.4",
+              "book": "Judges",
+              "chapter": 16,
+              "verse": 4,
+              "text": "And it came to pass afterward, that he loved a woman in the valley of Sorek, whose name [was] Delilah."
+            }
+          ]
+        },
+        {
+          "id": "women-in-1-samuel",
+          "label": "Women in 1 Samuel",
+          "words": [
+            "Hannah",
+            "Peninnah",
+            "Abigail",
+            "Michal"
+          ],
+          "evidence": [
+            {
+              "passageId": "1SA.1.4",
+              "reference": "1 Samuel 1:4",
+              "verseId": "kjv-pce-source-v1:1SA.1.4",
+              "book": "1 Samuel",
+              "chapter": 1,
+              "verse": 4,
+              "text": "And when the time was that Elkanah offered, he gave to Peninnah his wife, and to all her sons and her daughters, portions:"
+            },
+            {
+              "passageId": "1SA.1.20",
+              "reference": "1 Samuel 1:20",
+              "verseId": "kjv-pce-source-v1:1SA.1.20",
+              "book": "1 Samuel",
+              "chapter": 1,
+              "verse": 20,
+              "text": "Wherefore it came to pass, when the time was come about after Hannah had conceived, that she bare a son, and called his name Samuel, [saying], Because I have asked him of the LORD."
+            },
+            {
+              "passageId": "1SA.25.3",
+              "reference": "1 Samuel 25:3",
+              "verseId": "kjv-pce-source-v1:1SA.25.3",
+              "book": "1 Samuel",
+              "chapter": 25,
+              "verse": 3,
+              "text": "Now the name of the man [was] Nabal; and the name of his wife Abigail: and [she was] a woman of good understanding, and of a beautiful countenance: but the man [was] churlish and evil in his doings; and he [was] of the house of Caleb."
+            },
+            {
+              "passageId": "1SA.18.20",
+              "reference": "1 Samuel 18:20",
+              "verseId": "kjv-pce-source-v1:1SA.18.20",
+              "book": "1 Samuel",
+              "chapter": 18,
+              "verse": 20,
+              "text": "And Michal Saul’s daughter loved David: and they told Saul, and the thing pleased him."
+            }
+          ]
+        },
+        {
+          "id": "women-in-1-and-2-kings",
+          "label": "Women in 1 and 2 Kings",
+          "words": [
+            "Jezebel",
+            "Athaliah",
+            "Huldah",
+            "Sheba"
+          ],
+          "evidence": [
+            {
+              "passageId": "1KI.16.31",
+              "reference": "1 Kings 16:31",
+              "verseId": "kjv-pce-source-v1:1KI.16.31",
+              "book": "1 Kings",
+              "chapter": 16,
+              "verse": 31,
+              "text": "And it came to pass, as if it had been a light thing for him to walk in the sins of Jeroboam the son of Nebat, that he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal, and worshipped him."
+            },
+            {
+              "passageId": "2KI.11.1",
+              "reference": "2 Kings 11:1",
+              "verseId": "kjv-pce-source-v1:2KI.11.1",
+              "book": "2 Kings",
+              "chapter": 11,
+              "verse": 1,
+              "text": "And when Athaliah the mother of Ahaziah saw that her son was dead, she arose and destroyed all the seed royal."
+            },
+            {
+              "passageId": "2KI.22.14",
+              "reference": "2 Kings 22:14",
+              "verseId": "kjv-pce-source-v1:2KI.22.14",
+              "book": "2 Kings",
+              "chapter": 22,
+              "verse": 14,
+              "text": "So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her."
+            },
+            {
+              "passageId": "1KI.10.1",
+              "reference": "1 Kings 10:1",
+              "verseId": "kjv-pce-source-v1:1KI.10.1",
+              "book": "1 Kings",
+              "chapter": 10,
+              "verse": 1,
+              "text": "And when the queen of Sheba heard of the fame of Solomon concerning the name of the LORD, she came to prove him with hard questions."
+            }
+          ]
+        },
+        {
+          "id": "women-greeted-or-praised-in-the-letters",
+          "label": "Women greeted or praised in the letters",
+          "words": [
+            "Phebe",
+            "Priscilla",
+            "Lois",
+            "Eunice"
+          ],
+          "evidence": [
+            {
+              "passageId": "ROM.16.1",
+              "reference": "Romans 16:1",
+              "verseId": "kjv-pce-source-v1:ROM.16.1",
+              "book": "Romans",
+              "chapter": 16,
+              "verse": 1,
+              "text": "I commend unto you Phebe our sister, which is a servant of the church which is at Cenchrea:"
+            },
+            {
+              "passageId": "ROM.16.3",
+              "reference": "Romans 16:3",
+              "verseId": "kjv-pce-source-v1:ROM.16.3",
+              "book": "Romans",
+              "chapter": 16,
+              "verse": 3,
+              "text": "Greet Priscilla and Aquila my helpers in Christ Jesus:"
+            },
+            {
+              "passageId": "2TI.1.5",
+              "reference": "2 Timothy 1:5",
+              "verseId": "kjv-pce-source-v1:2TI.1.5",
+              "book": "2 Timothy",
+              "chapter": 1,
+              "verse": 5,
+              "text": "When I call to remembrance the unfeigned faith that is in thee, which dwelt first in thy grandmother Lois, and thy mother Eunice; and I am persuaded that in thee also."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-prophets",
+      "title": "Prophets and prophetesses",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "the-major-prophets",
+          "label": "The major prophets",
+          "words": [
+            "Isaiah",
+            "Jeremiah",
+            "Ezekiel",
+            "Daniel"
+          ],
+          "evidence": [
+            {
+              "passageId": "ISA.1.1",
+              "reference": "Isaiah 1:1",
+              "verseId": "kjv-pce-source-v1:ISA.1.1",
+              "book": "Isaiah",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The vision of Isaiah the son of Amoz, which he saw concerning Judah and Jerusalem in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah."
+            },
+            {
+              "passageId": "JER.1.1",
+              "reference": "Jeremiah 1:1",
+              "verseId": "kjv-pce-source-v1:JER.1.1",
+              "book": "Jeremiah",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The words of Jeremiah the son of Hilkiah, of the priests that [were] in Anathoth in the land of Benjamin:"
+            },
+            {
+              "passageId": "EZK.1.3",
+              "reference": "Ezekiel 1:3",
+              "verseId": "kjv-pce-source-v1:EZK.1.3",
+              "book": "Ezekiel",
+              "chapter": 1,
+              "verse": 3,
+              "text": "The word of the LORD came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the LORD was there upon him."
+            },
+            {
+              "passageId": "DAN.1.6",
+              "reference": "Daniel 1:6",
+              "verseId": "kjv-pce-source-v1:DAN.1.6",
+              "book": "Daniel",
+              "chapter": 1,
+              "verse": 6,
+              "text": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:"
+            }
+          ]
+        },
+        {
+          "id": "prophetesses",
+          "label": "Prophetesses",
+          "words": [
+            "Miriam",
+            "Deborah",
+            "Huldah",
+            "Anna"
+          ],
+          "evidence": [
+            {
+              "passageId": "EXO.15.20",
+              "reference": "Exodus 15:20",
+              "verseId": "kjv-pce-source-v1:EXO.15.20",
+              "book": "Exodus",
+              "chapter": 15,
+              "verse": 20,
+              "text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances."
+            },
+            {
+              "passageId": "JDG.4.4",
+              "reference": "Judges 4:4",
+              "verseId": "kjv-pce-source-v1:JDG.4.4",
+              "book": "Judges",
+              "chapter": 4,
+              "verse": 4,
+              "text": "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time."
+            },
+            {
+              "passageId": "2KI.22.14",
+              "reference": "2 Kings 22:14",
+              "verseId": "kjv-pce-source-v1:2KI.22.14",
+              "book": "2 Kings",
+              "chapter": 22,
+              "verse": 14,
+              "text": "So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her."
+            },
+            {
+              "passageId": "LUK.2.36",
+              "reference": "Luke 2:36",
+              "verseId": "kjv-pce-source-v1:LUK.2.36",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 36,
+              "text": "And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;"
+            }
+          ]
+        },
+        {
+          "id": "prophets-in-samuel-and-kings",
+          "label": "Prophets in Samuel and Kings",
+          "words": [
+            "Nathan",
+            "Gad",
+            "Elijah",
+            "Elisha"
+          ],
+          "evidence": [
+            {
+              "passageId": "2SA.12.1",
+              "reference": "2 Samuel 12:1",
+              "verseId": "kjv-pce-source-v1:2SA.12.1",
+              "book": "2 Samuel",
+              "chapter": 12,
+              "verse": 1,
+              "text": "And the LORD sent Nathan unto David. And he came unto him, and said unto him, There were two men in one city; the one rich, and the other poor."
+            },
+            {
+              "passageId": "2SA.24.11",
+              "reference": "2 Samuel 24:11",
+              "verseId": "kjv-pce-source-v1:2SA.24.11",
+              "book": "2 Samuel",
+              "chapter": 24,
+              "verse": 11,
+              "text": "For when David was up in the morning, the word of the LORD came unto the prophet Gad, David’s seer, saying,"
+            },
+            {
+              "passageId": "1KI.17.1",
+              "reference": "1 Kings 17:1",
+              "verseId": "kjv-pce-source-v1:1KI.17.1",
+              "book": "1 Kings",
+              "chapter": 17,
+              "verse": 1,
+              "text": "And Elijah the Tishbite, [who was] of the inhabitants of Gilead, said unto Ahab, [As] the LORD God of Israel liveth, before whom I stand, there shall not be dew nor rain these years, but according to my word."
+            },
+            {
+              "passageId": "1KI.19.16",
+              "reference": "1 Kings 19:16",
+              "verseId": "kjv-pce-source-v1:1KI.19.16",
+              "book": "1 Kings",
+              "chapter": 19,
+              "verse": 16,
+              "text": "And Jehu the son of Nimshi shalt thou anoint [to be] king over Israel: and Elisha the son of Shaphat of Abelmeholah shalt thou anoint [to be] prophet in thy room."
+            }
+          ]
+        },
+        {
+          "id": "minor-prophets",
+          "label": "Minor prophets",
+          "words": [
+            "Micah",
+            "Nahum",
+            "Habakkuk",
+            "Haggai"
+          ],
+          "evidence": [
+            {
+              "passageId": "MIC.1.1",
+              "reference": "Micah 1:1",
+              "verseId": "kjv-pce-source-v1:MIC.1.1",
+              "book": "Micah",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, [and] Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem."
+            },
+            {
+              "passageId": "NAM.1.1",
+              "reference": "Nahum 1:1",
+              "verseId": "kjv-pce-source-v1:NAM.1.1",
+              "book": "Nahum",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The burden of Nineveh. The book of the vision of Nahum the Elkoshite."
+            },
+            {
+              "passageId": "HAB.1.1",
+              "reference": "Habakkuk 1:1",
+              "verseId": "kjv-pce-source-v1:HAB.1.1",
+              "book": "Habakkuk",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The burden which Habakkuk the prophet did see."
+            },
+            {
+              "passageId": "HAG.1.1",
+              "reference": "Haggai 1:1",
+              "verseId": "kjv-pce-source-v1:HAG.1.1",
+              "book": "Haggai",
+              "chapter": 1,
+              "verse": 1,
+              "text": "In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the LORD by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-hebrews-faith",
+      "title": "Hebrews 11",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "early-heroes-of-faith",
+          "label": "Early heroes of faith",
+          "words": [
+            "Abel",
+            "Enoch",
+            "Noah",
+            "Abraham"
+          ],
+          "evidence": [
+            {
+              "passageId": "HEB.11.4",
+              "reference": "Hebrews 11:4",
+              "verseId": "kjv-pce-source-v1:HEB.11.4",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 4,
+              "text": "By faith Abel offered unto God a more excellent sacrifice than Cain, by which he obtained witness that he was righteous, God testifying of his gifts: and by it he being dead yet speaketh."
+            },
+            {
+              "passageId": "HEB.11.5",
+              "reference": "Hebrews 11:5",
+              "verseId": "kjv-pce-source-v1:HEB.11.5",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 5,
+              "text": "By faith Enoch was translated that he should not see death; and was not found, because God had translated him: for before his translation he had this testimony, that he pleased God."
+            },
+            {
+              "passageId": "HEB.11.7",
+              "reference": "Hebrews 11:7",
+              "verseId": "kjv-pce-source-v1:HEB.11.7",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 7,
+              "text": "By faith Noah, being warned of God of things not seen as yet, moved with fear, prepared an ark to the saving of his house; by the which he condemned the world, and became heir of the righteousness which is by faith."
+            },
+            {
+              "passageId": "HEB.11.8",
+              "reference": "Hebrews 11:8",
+              "verseId": "kjv-pce-source-v1:HEB.11.8",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 8,
+              "text": "By faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went."
+            }
+          ]
+        },
+        {
+          "id": "deliverers-and-warriors-of-faith",
+          "label": "Deliverers and warriors of faith",
+          "words": [
+            "Gedeon",
+            "Barak",
+            "Samson",
+            "Jephthae"
+          ],
+          "evidence": [
+            {
+              "passageId": "HEB.11.32",
+              "reference": "Hebrews 11:32",
+              "verseId": "kjv-pce-source-v1:HEB.11.32",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 32,
+              "text": "And what shall I more say? for the time would fail me to tell of Gedeon, and [of] Barak, and [of] Samson, and [of] Jephthae; [of] David also, and Samuel, and [of] the prophets:"
+            }
+          ]
+        },
+        {
+          "id": "where-the-persecuted-wandered",
+          "label": "Where the persecuted wandered",
+          "words": [
+            "deserts",
+            "mountains",
+            "dens",
+            "caves"
+          ],
+          "evidence": [
+            {
+              "passageId": "HEB.11.38",
+              "reference": "Hebrews 11:38",
+              "verseId": "kjv-pce-source-v1:HEB.11.38",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 38,
+              "text": "(Of whom the world was not worthy:) they wandered in deserts, and [in] mountains, and [in] dens and caves of the earth."
+            }
+          ]
+        },
+        {
+          "id": "what-the-faithful-suffered",
+          "label": "What the faithful suffered",
+          "words": [
+            "stoned",
+            "sawn",
+            "tempted",
+            "tormented"
+          ],
+          "evidence": [
+            {
+              "passageId": "HEB.11.37",
+              "reference": "Hebrews 11:37",
+              "verseId": "kjv-pce-source-v1:HEB.11.37",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 37,
+              "text": "They were stoned, they were sawn asunder, were tempted, were slain with the sword: they wandered about in sheepskins and goatskins; being destitute, afflicted, tormented;"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-matthew-teaching",
+      "title": "Teaching in Matthew",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "satan-s-temptations-of-jesus",
+          "label": "Satan's temptations of Jesus",
+          "words": [
+            "stones",
+            "bread",
+            "pinnacle",
+            "kingdoms"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.4.3",
+              "reference": "Matthew 4:3",
+              "verseId": "kjv-pce-source-v1:MAT.4.3",
+              "book": "Matthew",
+              "chapter": 4,
+              "verse": 3,
+              "text": "And when the tempter came to him, he said, If thou be the Son of God, command that these stones be made bread."
+            },
+            {
+              "passageId": "MAT.4.5",
+              "reference": "Matthew 4:5",
+              "verseId": "kjv-pce-source-v1:MAT.4.5",
+              "book": "Matthew",
+              "chapter": 4,
+              "verse": 5,
+              "text": "Then the devil taketh him up into the holy city, and setteth him on a pinnacle of the temple,"
+            },
+            {
+              "passageId": "MAT.4.8",
+              "reference": "Matthew 4:8",
+              "verseId": "kjv-pce-source-v1:MAT.4.8",
+              "book": "Matthew",
+              "chapter": 4,
+              "verse": 8,
+              "text": "Again, the devil taketh him up into an exceeding high mountain, and sheweth him all the kingdoms of the world, and the glory of them;"
+            }
+          ]
+        },
+        {
+          "id": "light-images-from-the-sermon-on-the-mount",
+          "label": "Light images from the Sermon on the Mount",
+          "words": [
+            "city",
+            "bushel",
+            "candle",
+            "candlestick"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.5.14",
+              "reference": "Matthew 5:14",
+              "verseId": "kjv-pce-source-v1:MAT.5.14",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 14,
+              "text": "Ye are the light of the world. A city that is set on an hill cannot be hid."
+            },
+            {
+              "passageId": "MAT.5.15",
+              "reference": "Matthew 5:15",
+              "verseId": "kjv-pce-source-v1:MAT.5.15",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 15,
+              "text": "Neither do men light a candle, and put it under a bushel, but on a candlestick; and it giveth light unto all that are in the house."
+            }
+          ]
+        },
+        {
+          "id": "what-jesus-told-us-to-consider-about-worry",
+          "label": "What Jesus told us to consider about worry",
+          "words": [
+            "fowls",
+            "barns",
+            "lilies",
+            "oven"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.6.26",
+              "reference": "Matthew 6:26",
+              "verseId": "kjv-pce-source-v1:MAT.6.26",
+              "book": "Matthew",
+              "chapter": 6,
+              "verse": 26,
+              "text": "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?"
+            },
+            {
+              "passageId": "MAT.6.28",
+              "reference": "Matthew 6:28",
+              "verseId": "kjv-pce-source-v1:MAT.6.28",
+              "book": "Matthew",
+              "chapter": 6,
+              "verse": 28,
+              "text": "And why take ye thought for raiment? Consider the lilies of the field, how they grow; they toil not, neither do they spin:"
+            },
+            {
+              "passageId": "MAT.6.30",
+              "reference": "Matthew 6:30",
+              "verseId": "kjv-pce-source-v1:MAT.6.30",
+              "book": "Matthew",
+              "chapter": 6,
+              "verse": 30,
+              "text": "Wherefore, if God so clothe the grass of the field, which to day is, and to morrow is cast into the oven, [shall he] not much more [clothe] you, O ye of little faith?"
+            }
+          ]
+        },
+        {
+          "id": "what-spoils-earthly-riches",
+          "label": "What spoils earthly riches",
+          "words": [
+            "moth",
+            "rust",
+            "thieves",
+            "treasures"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.6.19",
+              "reference": "Matthew 6:19",
+              "verseId": "kjv-pce-source-v1:MAT.6.19",
+              "book": "Matthew",
+              "chapter": 6,
+              "verse": 19,
+              "text": "Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt, and where thieves break through and steal:"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-spirit-and-flesh",
+      "title": "Spirit and flesh",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "fruit-of-the-spirit",
+          "label": "Fruit of the Spirit",
+          "words": [
+            "joy",
+            "longsuffering",
+            "gentleness",
+            "temperance"
+          ],
+          "evidence": [
+            {
+              "passageId": "GAL.5.22",
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,"
+            },
+            {
+              "passageId": "GAL.5.23",
+              "reference": "Galatians 5:23",
+              "verseId": "kjv-pce-source-v1:GAL.5.23",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 23,
+              "text": "Meekness, temperance: against such there is no law."
+            }
+          ]
+        },
+        {
+          "id": "items-of-the-armour-of-god",
+          "label": "Items of the armour of God",
+          "words": [
+            "breastplate",
+            "shield",
+            "helmet",
+            "sword"
+          ],
+          "evidence": [
+            {
+              "passageId": "EPH.6.14",
+              "reference": "Ephesians 6:14",
+              "verseId": "kjv-pce-source-v1:EPH.6.14",
+              "book": "Ephesians",
+              "chapter": 6,
+              "verse": 14,
+              "text": "Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness;"
+            },
+            {
+              "passageId": "EPH.6.16",
+              "reference": "Ephesians 6:16",
+              "verseId": "kjv-pce-source-v1:EPH.6.16",
+              "book": "Ephesians",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked."
+            },
+            {
+              "passageId": "EPH.6.17",
+              "reference": "Ephesians 6:17",
+              "verseId": "kjv-pce-source-v1:EPH.6.17",
+              "book": "Ephesians",
+              "chapter": 6,
+              "verse": 17,
+              "text": "And take the helmet of salvation, and the sword of the Spirit, which is the word of God:"
+            }
+          ]
+        },
+        {
+          "id": "blessed-in-the-sermon-on-the-mount",
+          "label": "Blessed in the Sermon on the Mount",
+          "words": [
+            "mourn",
+            "meek",
+            "merciful",
+            "peacemakers"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.5.4",
+              "reference": "Matthew 5:4",
+              "verseId": "kjv-pce-source-v1:MAT.5.4",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 4,
+              "text": "Blessed [are] they that mourn: for they shall be comforted."
+            },
+            {
+              "passageId": "MAT.5.5",
+              "reference": "Matthew 5:5",
+              "verseId": "kjv-pce-source-v1:MAT.5.5",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 5,
+              "text": "Blessed [are] the meek: for they shall inherit the earth."
+            },
+            {
+              "passageId": "MAT.5.7",
+              "reference": "Matthew 5:7",
+              "verseId": "kjv-pce-source-v1:MAT.5.7",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 7,
+              "text": "Blessed [are] the merciful: for they shall obtain mercy."
+            },
+            {
+              "passageId": "MAT.5.9",
+              "reference": "Matthew 5:9",
+              "verseId": "kjv-pce-source-v1:MAT.5.9",
+              "book": "Matthew",
+              "chapter": 5,
+              "verse": 9,
+              "text": "Blessed [are] the peacemakers: for they shall be called the children of God."
+            }
+          ]
+        },
+        {
+          "id": "works-of-the-flesh",
+          "label": "Works of the flesh",
+          "words": [
+            "witchcraft",
+            "seditions",
+            "murders",
+            "drunkenness"
+          ],
+          "evidence": [
+            {
+              "passageId": "GAL.5.20",
+              "reference": "Galatians 5:20",
+              "verseId": "kjv-pce-source-v1:GAL.5.20",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 20,
+              "text": "Idolatry, witchcraft, hatred, variance, emulations, wrath, strife, seditions, heresies,"
+            },
+            {
+              "passageId": "GAL.5.21",
+              "reference": "Galatians 5:21",
+              "verseId": "kjv-pce-source-v1:GAL.5.21",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 21,
+              "text": "Envyings, murders, drunkenness, revellings, and such like: of the which I tell you before, as I have also told [you] in time past, that they which do such things shall not inherit the kingdom of God."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-parables",
+      "title": "Parables of Jesus",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "things-in-the-parable-of-the-lost-son",
+          "label": "Things in the parable of the lost son",
+          "words": [
+            "husks",
+            "robe",
+            "ring",
+            "calf"
+          ],
+          "evidence": [
+            {
+              "passageId": "LUK.15.16",
+              "reference": "Luke 15:16",
+              "verseId": "kjv-pce-source-v1:LUK.15.16",
+              "book": "Luke",
+              "chapter": 15,
+              "verse": 16,
+              "text": "And he would fain have filled his belly with the husks that the swine did eat: and no man gave unto him."
+            },
+            {
+              "passageId": "LUK.15.22",
+              "reference": "Luke 15:22",
+              "verseId": "kjv-pce-source-v1:LUK.15.22",
+              "book": "Luke",
+              "chapter": 15,
+              "verse": 22,
+              "text": "But the father said to his servants, Bring forth the best robe, and put [it] on him; and put a ring on his hand, and shoes on [his] feet:"
+            },
+            {
+              "passageId": "LUK.15.23",
+              "reference": "Luke 15:23",
+              "verseId": "kjv-pce-source-v1:LUK.15.23",
+              "book": "Luke",
+              "chapter": 15,
+              "verse": 23,
+              "text": "And bring hither the fatted calf, and kill [it]; and let us eat, and be merry:"
+            }
+          ]
+        },
+        {
+          "id": "things-in-the-parable-of-the-good-samaritan",
+          "label": "Things in the parable of the good Samaritan",
+          "words": [
+            "thieves",
+            "Levite",
+            "oil",
+            "pence"
+          ],
+          "evidence": [
+            {
+              "passageId": "LUK.10.30",
+              "reference": "Luke 10:30",
+              "verseId": "kjv-pce-source-v1:LUK.10.30",
+              "book": "Luke",
+              "chapter": 10,
+              "verse": 30,
+              "text": "And Jesus answering said, A certain [man] went down from Jerusalem to Jericho, and fell among thieves, which stripped him of his raiment, and wounded [him], and departed, leaving [him] half dead."
+            },
+            {
+              "passageId": "LUK.10.32",
+              "reference": "Luke 10:32",
+              "verseId": "kjv-pce-source-v1:LUK.10.32",
+              "book": "Luke",
+              "chapter": 10,
+              "verse": 32,
+              "text": "And likewise a Levite, when he was at the place, came and looked [on him], and passed by on the other side."
+            },
+            {
+              "passageId": "LUK.10.34",
+              "reference": "Luke 10:34",
+              "verseId": "kjv-pce-source-v1:LUK.10.34",
+              "book": "Luke",
+              "chapter": 10,
+              "verse": 34,
+              "text": "And went to [him], and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
+            },
+            {
+              "passageId": "LUK.10.35",
+              "reference": "Luke 10:35",
+              "verseId": "kjv-pce-source-v1:LUK.10.35",
+              "book": "Luke",
+              "chapter": 10,
+              "verse": 35,
+              "text": "And on the morrow when he departed, he took out two pence, and gave [them] to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
+            }
+          ]
+        },
+        {
+          "id": "dangers-to-the-sower-s-seed",
+          "label": "Dangers to the sower's seed",
+          "words": [
+            "fowls",
+            "stony",
+            "scorched",
+            "choked"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.13.4",
+              "reference": "Matthew 13:4",
+              "verseId": "kjv-pce-source-v1:MAT.13.4",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 4,
+              "text": "And when he sowed, some [seeds] fell by the way side, and the fowls came and devoured them up:"
+            },
+            {
+              "passageId": "MAT.13.5",
+              "reference": "Matthew 13:5",
+              "verseId": "kjv-pce-source-v1:MAT.13.5",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 5,
+              "text": "Some fell upon stony places, where they had not much earth: and forthwith they sprung up, because they had no deepness of earth:"
+            },
+            {
+              "passageId": "MAT.13.6",
+              "reference": "Matthew 13:6",
+              "verseId": "kjv-pce-source-v1:MAT.13.6",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 6,
+              "text": "And when the sun was up, they were scorched; and because they had no root, they withered away."
+            },
+            {
+              "passageId": "MAT.13.7",
+              "reference": "Matthew 13:7",
+              "verseId": "kjv-pce-source-v1:MAT.13.7",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 7,
+              "text": "And some fell among thorns; and the thorns sprung up, and choked them:"
+            }
+          ]
+        },
+        {
+          "id": "kingdom-parables-of-matthew-13",
+          "label": "Kingdom parables of Matthew 13",
+          "words": [
+            "tares",
+            "leaven",
+            "treasure",
+            "pearl"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.13.25",
+              "reference": "Matthew 13:25",
+              "verseId": "kjv-pce-source-v1:MAT.13.25",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 25,
+              "text": "But while men slept, his enemy came and sowed tares among the wheat, and went his way."
+            },
+            {
+              "passageId": "MAT.13.33",
+              "reference": "Matthew 13:33",
+              "verseId": "kjv-pce-source-v1:MAT.13.33",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 33,
+              "text": "Another parable spake he unto them; The kingdom of heaven is like unto leaven, which a woman took, and hid in three measures of meal, till the whole was leavened."
+            },
+            {
+              "passageId": "MAT.13.44",
+              "reference": "Matthew 13:44",
+              "verseId": "kjv-pce-source-v1:MAT.13.44",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 44,
+              "text": "Again, the kingdom of heaven is like unto treasure hid in a field; the which when a man hath found, he hideth, and for joy thereof goeth and selleth all that he hath, and buyeth that field."
+            },
+            {
+              "passageId": "MAT.13.46",
+              "reference": "Matthew 13:46",
+              "verseId": "kjv-pce-source-v1:MAT.13.46",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 46,
+              "text": "Who, when he had found one pearl of great price, went and sold all that he had, and bought it."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-signs-of-jesus",
+      "title": "Signs of Jesus",
+      "difficulty": 1,
+      "groups": [
+        {
+          "id": "the-wedding-at-cana",
+          "label": "The wedding at Cana",
+          "words": [
+            "waterpots",
+            "firkins",
+            "governor",
+            "bridegroom"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.2.6",
+              "reference": "John 2:6",
+              "verseId": "kjv-pce-source-v1:JHN.2.6",
+              "book": "John",
+              "chapter": 2,
+              "verse": 6,
+              "text": "And there were set there six waterpots of stone, after the manner of the purifying of the Jews, containing two or three firkins apiece."
+            },
+            {
+              "passageId": "JHN.2.9",
+              "reference": "John 2:9",
+              "verseId": "kjv-pce-source-v1:JHN.2.9",
+              "book": "John",
+              "chapter": 2,
+              "verse": 9,
+              "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,"
+            }
+          ]
+        },
+        {
+          "id": "the-feeding-of-the-five-thousand",
+          "label": "The feeding of the five thousand",
+          "words": [
+            "lad",
+            "barley",
+            "loaves",
+            "fishes"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.6.9",
+              "reference": "John 6:9",
+              "verseId": "kjv-pce-source-v1:JHN.6.9",
+              "book": "John",
+              "chapter": 6,
+              "verse": 9,
+              "text": "There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?"
+            }
+          ]
+        },
+        {
+          "id": "jesus-asleep-in-the-storm",
+          "label": "Jesus asleep in the storm",
+          "words": [
+            "hinder",
+            "pillow",
+            "sea",
+            "calm"
+          ],
+          "evidence": [
+            {
+              "passageId": "MRK.4.38",
+              "reference": "Mark 4:38",
+              "verseId": "kjv-pce-source-v1:MRK.4.38",
+              "book": "Mark",
+              "chapter": 4,
+              "verse": 38,
+              "text": "And he was in the hinder part of the ship, asleep on a pillow: and they awake him, and say unto him, Master, carest thou not that we perish?"
+            },
+            {
+              "passageId": "MRK.4.39",
+              "reference": "Mark 4:39",
+              "verseId": "kjv-pce-source-v1:MRK.4.39",
+              "book": "Mark",
+              "chapter": 4,
+              "verse": 39,
+              "text": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm."
+            }
+          ]
+        },
+        {
+          "id": "the-raising-of-lazarus",
+          "label": "The raising of Lazarus",
+          "words": [
+            "Bethany",
+            "stone",
+            "graveclothes",
+            "napkin"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.11.1",
+              "reference": "John 11:1",
+              "verseId": "kjv-pce-source-v1:JHN.11.1",
+              "book": "John",
+              "chapter": 11,
+              "verse": 1,
+              "text": "Now a certain [man] was sick, [named] Lazarus, of Bethany, the town of Mary and her sister Martha."
+            },
+            {
+              "passageId": "JHN.11.41",
+              "reference": "John 11:41",
+              "verseId": "kjv-pce-source-v1:JHN.11.41",
+              "book": "John",
+              "chapter": 11,
+              "verse": 41,
+              "text": "Then they took away the stone [from the place] where the dead was laid. And Jesus lifted up [his] eyes, and said, Father, I thank thee that thou hast heard me."
+            },
+            {
+              "passageId": "JHN.11.44",
+              "reference": "John 11:44",
+              "verseId": "kjv-pce-source-v1:JHN.11.44",
+              "book": "John",
+              "chapter": 11,
+              "verse": 44,
+              "text": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-passion-week",
+      "title": "From the cross to the garden",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "the-soldiers-mockery-of-jesus",
+          "label": "The soldiers' mockery of Jesus",
+          "words": [
+            "robe",
+            "crown",
+            "thorns",
+            "reed"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.27.28",
+              "reference": "Matthew 27:28",
+              "verseId": "kjv-pce-source-v1:MAT.27.28",
+              "book": "Matthew",
+              "chapter": 27,
+              "verse": 28,
+              "text": "And they stripped him, and put on him a scarlet robe."
+            },
+            {
+              "passageId": "MAT.27.29",
+              "reference": "Matthew 27:29",
+              "verseId": "kjv-pce-source-v1:MAT.27.29",
+              "book": "Matthew",
+              "chapter": 27,
+              "verse": 29,
+              "text": "And when they had platted a crown of thorns, they put [it] upon his head, and a reed in his right hand: and they bowed the knee before him, and mocked him, saying, Hail, King of the Jews!"
+            }
+          ]
+        },
+        {
+          "id": "at-the-cross",
+          "label": "At the cross",
+          "words": [
+            "spunge",
+            "vinegar",
+            "vesture",
+            "spear"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.27.48",
+              "reference": "Matthew 27:48",
+              "verseId": "kjv-pce-source-v1:MAT.27.48",
+              "book": "Matthew",
+              "chapter": 27,
+              "verse": 48,
+              "text": "And straightway one of them ran, and took a spunge, and filled [it] with vinegar, and put [it] on a reed, and gave him to drink."
+            },
+            {
+              "passageId": "JHN.19.24",
+              "reference": "John 19:24",
+              "verseId": "kjv-pce-source-v1:JHN.19.24",
+              "book": "John",
+              "chapter": 19,
+              "verse": 24,
+              "text": "They said therefore among themselves, Let us not rend it, but cast lots for it, whose it shall be: that the scripture might be fulfilled, which saith, They parted my raiment among them, and for my vesture they did cast lots. These things therefore the soldiers did."
+            },
+            {
+              "passageId": "JHN.19.34",
+              "reference": "John 19:34",
+              "verseId": "kjv-pce-source-v1:JHN.19.34",
+              "book": "John",
+              "chapter": 19,
+              "verse": 34,
+              "text": "But one of the soldiers with a spear pierced his side, and forthwith came there out blood and water."
+            }
+          ]
+        },
+        {
+          "id": "the-burial-of-jesus",
+          "label": "The burial of Jesus",
+          "words": [
+            "myrrh",
+            "aloes",
+            "spices",
+            "linen"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.19.39",
+              "reference": "John 19:39",
+              "verseId": "kjv-pce-source-v1:JHN.19.39",
+              "book": "John",
+              "chapter": 19,
+              "verse": 39,
+              "text": "And there came also Nicodemus, which at the first came to Jesus by night, and brought a mixture of myrrh and aloes, about an hundred pound [weight]."
+            },
+            {
+              "passageId": "JHN.19.40",
+              "reference": "John 19:40",
+              "verseId": "kjv-pce-source-v1:JHN.19.40",
+              "book": "John",
+              "chapter": 19,
+              "verse": 40,
+              "text": "Then took they the body of Jesus, and wound it in linen clothes with the spices, as the manner of the Jews is to bury."
+            }
+          ]
+        },
+        {
+          "id": "the-first-easter-morning-in-john",
+          "label": "The first Easter morning in John",
+          "words": [
+            "stone",
+            "napkin",
+            "angels",
+            "gardener"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.20.1",
+              "reference": "John 20:1",
+              "verseId": "kjv-pce-source-v1:JHN.20.1",
+              "book": "John",
+              "chapter": 20,
+              "verse": 1,
+              "text": "The first [day] of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre."
+            },
+            {
+              "passageId": "JHN.20.7",
+              "reference": "John 20:7",
+              "verseId": "kjv-pce-source-v1:JHN.20.7",
+              "book": "John",
+              "chapter": 20,
+              "verse": 7,
+              "text": "And the napkin, that was about his head, not lying with the linen clothes, but wrapped together in a place by itself."
+            },
+            {
+              "passageId": "JHN.20.12",
+              "reference": "John 20:12",
+              "verseId": "kjv-pce-source-v1:JHN.20.12",
+              "book": "John",
+              "chapter": 20,
+              "verse": 12,
+              "text": "And seeth two angels in white sitting, the one at the head, and the other at the feet, where the body of Jesus had lain."
+            },
+            {
+              "passageId": "JHN.20.15",
+              "reference": "John 20:15",
+              "verseId": "kjv-pce-source-v1:JHN.20.15",
+              "book": "John",
+              "chapter": 20,
+              "verse": 15,
+              "text": "Jesus saith unto her, Woman, why weepest thou? whom seekest thou? She, supposing him to be the gardener, saith unto him, Sir, if thou have borne him hence, tell me where thou hast laid him, and I will take him away."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-john-gospel",
+      "title": "Words from John's Gospel",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "names-for-jesus-in-john-1",
+          "label": "Names for Jesus in John 1",
+          "words": [
+            "Word",
+            "Lamb",
+            "Messias",
+            "Rabbi"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.1.14",
+              "reference": "John 1:14",
+              "verseId": "kjv-pce-source-v1:JHN.1.14",
+              "book": "John",
+              "chapter": 1,
+              "verse": 14,
+              "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+            },
+            {
+              "passageId": "JHN.1.29",
+              "reference": "John 1:29",
+              "verseId": "kjv-pce-source-v1:JHN.1.29",
+              "book": "John",
+              "chapter": 1,
+              "verse": 29,
+              "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."
+            },
+            {
+              "passageId": "JHN.1.38",
+              "reference": "John 1:38",
+              "verseId": "kjv-pce-source-v1:JHN.1.38",
+              "book": "John",
+              "chapter": 1,
+              "verse": 38,
+              "text": "Then Jesus turned, and saw them following, and saith unto them, What seek ye? They said unto him, Rabbi, (which is to say, being interpreted, Master,) where dwellest thou?"
+            },
+            {
+              "passageId": "JHN.1.41",
+              "reference": "John 1:41",
+              "verseId": "kjv-pce-source-v1:JHN.1.41",
+              "book": "John",
+              "chapter": 1,
+              "verse": 41,
+              "text": "He first findeth his own brother Simon, and saith unto him, We have found the Messias, which is, being interpreted, the Christ."
+            }
+          ]
+        },
+        {
+          "id": "breakfast-on-the-shore",
+          "label": "Breakfast on the shore",
+          "words": [
+            "fire",
+            "coals",
+            "fish",
+            "bread"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.21.9",
+              "reference": "John 21:9",
+              "verseId": "kjv-pce-source-v1:JHN.21.9",
+              "book": "John",
+              "chapter": 21,
+              "verse": 9,
+              "text": "As soon then as they were come to land, they saw a fire of coals there, and fish laid thereon, and bread."
+            }
+          ]
+        },
+        {
+          "id": "jesus-s-i-am-sayings",
+          "label": "Jesus's \"I am\" sayings",
+          "words": [
+            "light",
+            "door",
+            "vine",
+            "resurrection"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.9.5",
+              "reference": "John 9:5",
+              "verseId": "kjv-pce-source-v1:JHN.9.5",
+              "book": "John",
+              "chapter": 9,
+              "verse": 5,
+              "text": "As long as I am in the world, I am the light of the world."
+            },
+            {
+              "passageId": "JHN.10.9",
+              "reference": "John 10:9",
+              "verseId": "kjv-pce-source-v1:JHN.10.9",
+              "book": "John",
+              "chapter": 10,
+              "verse": 9,
+              "text": "I am the door: by me if any man enter in, he shall be saved, and shall go in and out, and find pasture."
+            },
+            {
+              "passageId": "JHN.15.5",
+              "reference": "John 15:5",
+              "verseId": "kjv-pce-source-v1:JHN.15.5",
+              "book": "John",
+              "chapter": 15,
+              "verse": 5,
+              "text": "I am the vine, ye [are] the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing."
+            },
+            {
+              "passageId": "JHN.11.25",
+              "reference": "John 11:25",
+              "verseId": "kjv-pce-source-v1:JHN.11.25",
+              "book": "John",
+              "chapter": 11,
+              "verse": 25,
+              "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:"
+            }
+          ]
+        },
+        {
+          "id": "names-found-only-in-john",
+          "label": "Names found only in John",
+          "words": [
+            "Nicodemus",
+            "Nathanael",
+            "Malchus",
+            "Didymus"
+          ],
+          "evidence": [
+            {
+              "passageId": "JHN.3.1",
+              "reference": "John 3:1",
+              "verseId": "kjv-pce-source-v1:JHN.3.1",
+              "book": "John",
+              "chapter": 3,
+              "verse": 1,
+              "text": "There was a man of the Pharisees, named Nicodemus, a ruler of the Jews:"
+            },
+            {
+              "passageId": "JHN.1.45",
+              "reference": "John 1:45",
+              "verseId": "kjv-pce-source-v1:JHN.1.45",
+              "book": "John",
+              "chapter": 1,
+              "verse": 45,
+              "text": "Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph."
+            },
+            {
+              "passageId": "JHN.18.10",
+              "reference": "John 18:10",
+              "verseId": "kjv-pce-source-v1:JHN.18.10",
+              "book": "John",
+              "chapter": 18,
+              "verse": 10,
+              "text": "Then Simon Peter having a sword drew it, and smote the high priest’s servant, and cut off his right ear. The servant’s name was Malchus."
+            },
+            {
+              "passageId": "JHN.11.16",
+              "reference": "John 11:16",
+              "verseId": "kjv-pce-source-v1:JHN.11.16",
+              "book": "John",
+              "chapter": 11,
+              "verse": 16,
+              "text": "Then said Thomas, which is called Didymus, unto his fellowdisciples, Let us also go, that we may die with him."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-apostles-and-family",
+      "title": "The Twelve, the brothers and the betrayal",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "apostles-named-in-matthew-10",
+          "label": "Apostles named in Matthew 10",
+          "words": [
+            "Peter",
+            "Andrew",
+            "Bartholomew",
+            "Thomas"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.10.2",
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;"
+            },
+            {
+              "passageId": "MAT.10.3",
+              "reference": "Matthew 10:3",
+              "verseId": "kjv-pce-source-v1:MAT.10.3",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 3,
+              "text": "Philip, and Bartholomew; Thomas, and Matthew the publican; James [the son] of Alphaeus, and Lebbaeus, whose surname was Thaddaeus;"
+            }
+          ]
+        },
+        {
+          "id": "the-brothers-of-jesus",
+          "label": "The brothers of Jesus",
+          "words": [
+            "James",
+            "Joses",
+            "Simon",
+            "Judas"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.13.55",
+              "reference": "Matthew 13:55",
+              "verseId": "kjv-pce-source-v1:MAT.13.55",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 55,
+              "text": "Is not this the carpenter’s son? is not his mother called Mary? and his brethren, James, and Joses, and Simon, and Judas?"
+            }
+          ]
+        },
+        {
+          "id": "the-betrayal-of-jesus",
+          "label": "The betrayal of Jesus",
+          "words": [
+            "Gethsemane",
+            "silver",
+            "kiss",
+            "potter"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.26.36",
+              "reference": "Matthew 26:36",
+              "verseId": "kjv-pce-source-v1:MAT.26.36",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 36,
+              "text": "Then cometh Jesus with them unto a place called Gethsemane, and saith unto the disciples, Sit ye here, while I go and pray yonder."
+            },
+            {
+              "passageId": "MAT.26.15",
+              "reference": "Matthew 26:15",
+              "verseId": "kjv-pce-source-v1:MAT.26.15",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 15,
+              "text": "And said [unto them], What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver."
+            },
+            {
+              "passageId": "MAT.26.48",
+              "reference": "Matthew 26:48",
+              "verseId": "kjv-pce-source-v1:MAT.26.48",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 48,
+              "text": "Now he that betrayed him gave them a sign, saying, Whomsoever I shall kiss, that same is he: hold him fast."
+            },
+            {
+              "passageId": "MAT.27.7",
+              "reference": "Matthew 27:7",
+              "verseId": "kjv-pce-source-v1:MAT.27.7",
+              "book": "Matthew",
+              "chapter": 27,
+              "verse": 7,
+              "text": "And they took counsel, and bought with them the potter’s field, to bury strangers in."
+            }
+          ]
+        },
+        {
+          "id": "peter-s-denial",
+          "label": "Peter's denial",
+          "words": [
+            "cock",
+            "damsel",
+            "porch",
+            "bewrayeth"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.26.34",
+              "reference": "Matthew 26:34",
+              "verseId": "kjv-pce-source-v1:MAT.26.34",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 34,
+              "text": "Jesus said unto him, Verily I say unto thee, That this night, before the cock crow, thou shalt deny me thrice."
+            },
+            {
+              "passageId": "MAT.26.69",
+              "reference": "Matthew 26:69",
+              "verseId": "kjv-pce-source-v1:MAT.26.69",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 69,
+              "text": "Now Peter sat without in the palace: and a damsel came unto him, saying, Thou also wast with Jesus of Galilee."
+            },
+            {
+              "passageId": "MAT.26.71",
+              "reference": "Matthew 26:71",
+              "verseId": "kjv-pce-source-v1:MAT.26.71",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 71,
+              "text": "And when he was gone out into the porch, another [maid] saw him, and said unto them that were there, This [fellow] was also with Jesus of Nazareth."
+            },
+            {
+              "passageId": "MAT.26.73",
+              "reference": "Matthew 26:73",
+              "verseId": "kjv-pce-source-v1:MAT.26.73",
+              "book": "Matthew",
+              "chapter": 26,
+              "verse": 73,
+              "text": "And after a while came unto [him] they that stood by, and said to Peter, Surely thou also art [one] of them; for thy speech bewrayeth thee."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-paul-and-the-cities",
+      "title": "Churches and cities",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "cities-where-paul-s-letters-were-sent",
+          "label": "Cities where Paul's letters were sent",
+          "words": [
+            "Corinth",
+            "Philippi",
+            "Colosse",
+            "Rome"
+          ],
+          "evidence": [
+            {
+              "passageId": "1CO.1.2",
+              "reference": "1 Corinthians 1:2",
+              "verseId": "kjv-pce-source-v1:1CO.1.2",
+              "book": "1 Corinthians",
+              "chapter": 1,
+              "verse": 2,
+              "text": "Unto the church of God which is at Corinth, to them that are sanctified in Christ Jesus, called [to be] saints, with all that in every place call upon the name of Jesus Christ our Lord, both theirs and ours:"
+            },
+            {
+              "passageId": "PHP.1.1",
+              "reference": "Philippians 1:1",
+              "verseId": "kjv-pce-source-v1:PHP.1.1",
+              "book": "Philippians",
+              "chapter": 1,
+              "verse": 1,
+              "text": "Paul and Timotheus, the servants of Jesus Christ, to all the saints in Christ Jesus which are at Philippi, with the bishops and deacons:"
+            },
+            {
+              "passageId": "COL.1.2",
+              "reference": "Colossians 1:2",
+              "verseId": "kjv-pce-source-v1:COL.1.2",
+              "book": "Colossians",
+              "chapter": 1,
+              "verse": 2,
+              "text": "To the saints and faithful brethren in Christ which are at Colosse: Grace [be] unto you, and peace, from God our Father and the Lord Jesus Christ."
+            },
+            {
+              "passageId": "ROM.1.7",
+              "reference": "Romans 1:7",
+              "verseId": "kjv-pce-source-v1:ROM.1.7",
+              "book": "Romans",
+              "chapter": 1,
+              "verse": 7,
+              "text": "To all that be in Rome, beloved of God, called [to be] saints: Grace to you and peace from God our Father, and the Lord Jesus Christ."
+            }
+          ]
+        },
+        {
+          "id": "cities-of-the-seven-churches-of-revelation",
+          "label": "Cities of the seven churches of Revelation",
+          "words": [
+            "Ephesus",
+            "Smyrna",
+            "Pergamos",
+            "Thyatira"
+          ],
+          "evidence": [
+            {
+              "passageId": "REV.1.11",
+              "reference": "Revelation 1:11",
+              "verseId": "kjv-pce-source-v1:REV.1.11",
+              "book": "Revelation",
+              "chapter": 1,
+              "verse": 11,
+              "text": "Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send [it] unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea."
+            }
+          ]
+        },
+        {
+          "id": "cities-of-the-first-journey",
+          "label": "Cities of the first journey",
+          "words": [
+            "Antioch",
+            "Iconium",
+            "Lystra",
+            "Derbe"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.13.14",
+              "reference": "Acts 13:14",
+              "verseId": "kjv-pce-source-v1:ACT.13.14",
+              "book": "Acts",
+              "chapter": 13,
+              "verse": 14,
+              "text": "But when they departed from Perga, they came to Antioch in Pisidia, and went into the synagogue on the sabbath day, and sat down."
+            },
+            {
+              "passageId": "ACT.13.51",
+              "reference": "Acts 13:51",
+              "verseId": "kjv-pce-source-v1:ACT.13.51",
+              "book": "Acts",
+              "chapter": 13,
+              "verse": 51,
+              "text": "But they shook off the dust of their feet against them, and came unto Iconium."
+            },
+            {
+              "passageId": "ACT.14.6",
+              "reference": "Acts 14:6",
+              "verseId": "kjv-pce-source-v1:ACT.14.6",
+              "book": "Acts",
+              "chapter": 14,
+              "verse": 6,
+              "text": "They were ware of [it], and fled unto Lystra and Derbe, cities of Lycaonia, and unto the region that lieth round about:"
+            }
+          ]
+        },
+        {
+          "id": "cities-of-the-second-journey",
+          "label": "Cities of the second journey",
+          "words": [
+            "Amphipolis",
+            "Apollonia",
+            "Berea",
+            "Athens"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.17.1",
+              "reference": "Acts 17:1",
+              "verseId": "kjv-pce-source-v1:ACT.17.1",
+              "book": "Acts",
+              "chapter": 17,
+              "verse": 1,
+              "text": "Now when they had passed through Amphipolis and Apollonia, they came to Thessalonica, where was a synagogue of the Jews:"
+            },
+            {
+              "passageId": "ACT.17.10",
+              "reference": "Acts 17:10",
+              "verseId": "kjv-pce-source-v1:ACT.17.10",
+              "book": "Acts",
+              "chapter": 17,
+              "verse": 10,
+              "text": "And the brethren immediately sent away Paul and Silas by night unto Berea: who coming [thither] went into the synagogue of the Jews."
+            },
+            {
+              "passageId": "ACT.17.15",
+              "reference": "Acts 17:15",
+              "verseId": "kjv-pce-source-v1:ACT.17.15",
+              "book": "Acts",
+              "chapter": 17,
+              "verse": 15,
+              "text": "And they that conducted Paul brought him unto Athens: and receiving a commandment unto Silas and Timotheus for to come to him with all speed, they departed."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-acts-people",
+      "title": "People in Acts",
+      "difficulty": 2,
+      "groups": [
+        {
+          "id": "peoples-at-pentecost",
+          "label": "Peoples at Pentecost",
+          "words": [
+            "Parthians",
+            "Medes",
+            "Elamites",
+            "Arabians"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.2.9",
+              "reference": "Acts 2:9",
+              "verseId": "kjv-pce-source-v1:ACT.2.9",
+              "book": "Acts",
+              "chapter": 2,
+              "verse": 9,
+              "text": "Parthians, and Medes, and Elamites, and the dwellers in Mesopotamia, and in Judaea, and Cappadocia, in Pontus, and Asia,"
+            },
+            {
+              "passageId": "ACT.2.11",
+              "reference": "Acts 2:11",
+              "verseId": "kjv-pce-source-v1:ACT.2.11",
+              "book": "Acts",
+              "chapter": 2,
+              "verse": 11,
+              "text": "Cretes and Arabians, we do hear them speak in our tongues the wonderful works of God."
+            }
+          ]
+        },
+        {
+          "id": "paul-s-companions",
+          "label": "Paul's companions",
+          "words": [
+            "Barnabas",
+            "Silas",
+            "Timotheus",
+            "Titus"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.13.2",
+              "reference": "Acts 13:2",
+              "verseId": "kjv-pce-source-v1:ACT.13.2",
+              "book": "Acts",
+              "chapter": 13,
+              "verse": 2,
+              "text": "As they ministered to the Lord, and fasted, the Holy Ghost said, Separate me Barnabas and Saul for the work whereunto I have called them."
+            },
+            {
+              "passageId": "ACT.15.40",
+              "reference": "Acts 15:40",
+              "verseId": "kjv-pce-source-v1:ACT.15.40",
+              "book": "Acts",
+              "chapter": 15,
+              "verse": 40,
+              "text": "And Paul chose Silas, and departed, being recommended by the brethren unto the grace of God."
+            },
+            {
+              "passageId": "ACT.16.1",
+              "reference": "Acts 16:1",
+              "verseId": "kjv-pce-source-v1:ACT.16.1",
+              "book": "Acts",
+              "chapter": 16,
+              "verse": 1,
+              "text": "Then came he to Derbe and Lystra: and, behold, a certain disciple was there, named Timotheus, the son of a certain woman, which was a Jewess, and believed; but his father [was] a Greek:"
+            },
+            {
+              "passageId": "TIT.1.4",
+              "reference": "Titus 1:4",
+              "verseId": "kjv-pce-source-v1:TIT.1.4",
+              "book": "Titus",
+              "chapter": 1,
+              "verse": 4,
+              "text": "To Titus, [mine] own son after the common faith: Grace, mercy, [and] peace, from God the Father and the Lord Jesus Christ our Saviour."
+            }
+          ]
+        },
+        {
+          "id": "women-in-acts",
+          "label": "Women in Acts",
+          "words": [
+            "Lydia",
+            "Dorcas",
+            "Rhoda",
+            "Sapphira"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.16.14",
+              "reference": "Acts 16:14",
+              "verseId": "kjv-pce-source-v1:ACT.16.14",
+              "book": "Acts",
+              "chapter": 16,
+              "verse": 14,
+              "text": "And a certain woman named Lydia, a seller of purple, of the city of Thyatira, which worshipped God, heard [us]: whose heart the Lord opened, that she attended unto the things which were spoken of Paul."
+            },
+            {
+              "passageId": "ACT.9.36",
+              "reference": "Acts 9:36",
+              "verseId": "kjv-pce-source-v1:ACT.9.36",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 36,
+              "text": "Now there was at Joppa a certain disciple named Tabitha, which by interpretation is called Dorcas: this woman was full of good works and almsdeeds which she did."
+            },
+            {
+              "passageId": "ACT.12.13",
+              "reference": "Acts 12:13",
+              "verseId": "kjv-pce-source-v1:ACT.12.13",
+              "book": "Acts",
+              "chapter": 12,
+              "verse": 13,
+              "text": "And as Peter knocked at the door of the gate, a damsel came to hearken, named Rhoda."
+            },
+            {
+              "passageId": "ACT.5.1",
+              "reference": "Acts 5:1",
+              "verseId": "kjv-pce-source-v1:ACT.5.1",
+              "book": "Acts",
+              "chapter": 5,
+              "verse": 1,
+              "text": "But a certain man named Ananias, with Sapphira his wife, sold a possession,"
+            }
+          ]
+        },
+        {
+          "id": "men-chosen-to-serve-tables",
+          "label": "Men chosen to serve tables",
+          "words": [
+            "Stephen",
+            "Prochorus",
+            "Nicanor",
+            "Timon"
+          ],
+          "evidence": [
+            {
+              "passageId": "ACT.6.5",
+              "reference": "Acts 6:5",
+              "verseId": "kjv-pce-source-v1:ACT.6.5",
+              "book": "Acts",
+              "chapter": 6,
+              "verse": 5,
+              "text": "And the saying pleased the whole multitude: and they chose Stephen, a man full of faith and of the Holy Ghost, and Philip, and Prochorus, and Nicanor, and Timon, and Parmenas, and Nicolas a proselyte of Antioch:"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-revelation-visions",
+      "title": "Visions in Revelation",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "horses-of-the-first-four-seals",
+          "label": "Horses of the first four seals",
+          "words": [
+            "white",
+            "red",
+            "black",
+            "pale"
+          ],
+          "evidence": [
+            {
+              "passageId": "REV.6.2",
+              "reference": "Revelation 6:2",
+              "verseId": "kjv-pce-source-v1:REV.6.2",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 2,
+              "text": "And I saw, and behold a white horse: and he that sat on him had a bow; and a crown was given unto him: and he went forth conquering, and to conquer."
+            },
+            {
+              "passageId": "REV.6.4",
+              "reference": "Revelation 6:4",
+              "verseId": "kjv-pce-source-v1:REV.6.4",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 4,
+              "text": "And there went out another horse [that was] red: and [power] was given to him that sat thereon to take peace from the earth, and that they should kill one another: and there was given unto him a great sword."
+            },
+            {
+              "passageId": "REV.6.5",
+              "reference": "Revelation 6:5",
+              "verseId": "kjv-pce-source-v1:REV.6.5",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 5,
+              "text": "And when he had opened the third seal, I heard the third beast say, Come and see. And I beheld, and lo a black horse; and he that sat on him had a pair of balances in his hand."
+            },
+            {
+              "passageId": "REV.6.8",
+              "reference": "Revelation 6:8",
+              "verseId": "kjv-pce-source-v1:REV.6.8",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 8,
+              "text": "And I looked, and behold a pale horse: and his name that sat on him was Death, and Hell followed with him. And power was given unto them over the fourth part of the earth, to kill with sword, and with hunger, and with death, and with the beasts of the earth."
+            }
+          ]
+        },
+        {
+          "id": "the-four-living-creatures-before-the-throne",
+          "label": "The four living creatures before the throne",
+          "words": [
+            "lion",
+            "calf",
+            "man",
+            "eagle"
+          ],
+          "evidence": [
+            {
+              "passageId": "REV.4.7",
+              "reference": "Revelation 4:7",
+              "verseId": "kjv-pce-source-v1:REV.4.7",
+              "book": "Revelation",
+              "chapter": 4,
+              "verse": 7,
+              "text": "And the first beast [was] like a lion, and the second beast like a calf, and the third beast had a face as a man, and the fourth beast [was] like a flying eagle."
+            }
+          ]
+        },
+        {
+          "id": "signs-at-the-opening-of-the-sixth-seal",
+          "label": "Signs at the opening of the sixth seal",
+          "words": [
+            "sackcloth",
+            "moon",
+            "stars",
+            "figs"
+          ],
+          "evidence": [
+            {
+              "passageId": "REV.6.12",
+              "reference": "Revelation 6:12",
+              "verseId": "kjv-pce-source-v1:REV.6.12",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 12,
+              "text": "And I beheld when he had opened the sixth seal, and, lo, there was a great earthquake; and the sun became black as sackcloth of hair, and the moon became as blood;"
+            },
+            {
+              "passageId": "REV.6.13",
+              "reference": "Revelation 6:13",
+              "verseId": "kjv-pce-source-v1:REV.6.13",
+              "book": "Revelation",
+              "chapter": 6,
+              "verse": 13,
+              "text": "And the stars of heaven fell unto the earth, even as a fig tree casteth her untimely figs, when she is shaken of a mighty wind."
+            }
+          ]
+        },
+        {
+          "id": "foundations-of-the-new-jerusalem-s-wall",
+          "label": "Foundations of the new Jerusalem's wall",
+          "words": [
+            "chalcedony",
+            "sardonyx",
+            "chrysolite",
+            "jacinth"
+          ],
+          "evidence": [
+            {
+              "passageId": "REV.21.19",
+              "reference": "Revelation 21:19",
+              "verseId": "kjv-pce-source-v1:REV.21.19",
+              "book": "Revelation",
+              "chapter": 21,
+              "verse": 19,
+              "text": "And the foundations of the wall of the city [were] garnished with all manner of precious stones. The first foundation [was] jasper; the second, sapphire; the third, a chalcedony; the fourth, an emerald;"
+            },
+            {
+              "passageId": "REV.21.20",
+              "reference": "Revelation 21:20",
+              "verseId": "kjv-pce-source-v1:REV.21.20",
+              "book": "Revelation",
+              "chapter": 21,
+              "verse": 20,
+              "text": "The fifth, sardonyx; the sixth, sardius; the seventh, chrysolite; the eighth, beryl; the ninth, a topaz; the tenth, a chrysoprasus; the eleventh, a jacinth; the twelfth, an amethyst."
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-nativity",
+      "title": "The Christmas story",
+      "difficulty": 1,
+      "groups": [
+        {
+          "id": "what-the-wise-men-carried",
+          "label": "What the wise men carried",
+          "words": [
+            "gold",
+            "frankincense",
+            "myrrh",
+            "treasures"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.2.11",
+              "reference": "Matthew 2:11",
+              "verseId": "kjv-pce-source-v1:MAT.2.11",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 11,
+              "text": "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."
+            }
+          ]
+        },
+        {
+          "id": "where-the-baby-was-laid",
+          "label": "Where the baby was laid",
+          "words": [
+            "swaddling",
+            "manger",
+            "inn",
+            "room"
+          ],
+          "evidence": [
+            {
+              "passageId": "LUK.2.7",
+              "reference": "Luke 2:7",
+              "verseId": "kjv-pce-source-v1:LUK.2.7",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+            }
+          ]
+        },
+        {
+          "id": "places-in-matthew-s-account-of-the-infancy",
+          "label": "Places in Matthew's account of the infancy",
+          "words": [
+            "Bethlehem",
+            "Egypt",
+            "Galilee",
+            "Nazareth"
+          ],
+          "evidence": [
+            {
+              "passageId": "MAT.2.1",
+              "reference": "Matthew 2:1",
+              "verseId": "kjv-pce-source-v1:MAT.2.1",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 1,
+              "text": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
+            },
+            {
+              "passageId": "MAT.2.14",
+              "reference": "Matthew 2:14",
+              "verseId": "kjv-pce-source-v1:MAT.2.14",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 14,
+              "text": "When he arose, he took the young child and his mother by night, and departed into Egypt:"
+            },
+            {
+              "passageId": "MAT.2.22",
+              "reference": "Matthew 2:22",
+              "verseId": "kjv-pce-source-v1:MAT.2.22",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 22,
+              "text": "But when he heard that Archelaus did reign in Judaea in the room of his father Herod, he was afraid to go thither: notwithstanding, being warned of God in a dream, he turned aside into the parts of Galilee:"
+            },
+            {
+              "passageId": "MAT.2.23",
+              "reference": "Matthew 2:23",
+              "verseId": "kjv-pce-source-v1:MAT.2.23",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 23,
+              "text": "And he came and dwelt in a city called Nazareth: that it might be fulfilled which was spoken by the prophets, He shall be called a Nazarene."
+            }
+          ]
+        },
+        {
+          "id": "faithful-ones-in-luke-s-account-of-the-infancy",
+          "label": "Faithful ones in Luke's account of the infancy",
+          "words": [
+            "Zacharias",
+            "Elisabeth",
+            "Simeon",
+            "Anna"
+          ],
+          "evidence": [
+            {
+              "passageId": "LUK.1.5",
+              "reference": "Luke 1:5",
+              "verseId": "kjv-pce-source-v1:LUK.1.5",
+              "book": "Luke",
+              "chapter": 1,
+              "verse": 5,
+              "text": "There was in the days of Herod, the king of Judaea, a certain priest named Zacharias, of the course of Abia: and his wife [was] of the daughters of Aaron, and her name [was] Elisabeth."
+            },
+            {
+              "passageId": "LUK.2.25",
+              "reference": "Luke 2:25",
+              "verseId": "kjv-pce-source-v1:LUK.2.25",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 25,
+              "text": "And, behold, there was a man in Jerusalem, whose name [was] Simeon; and the same man [was] just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him."
+            },
+            {
+              "passageId": "LUK.2.36",
+              "reference": "Luke 2:36",
+              "verseId": "kjv-pce-source-v1:LUK.2.36",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 36,
+              "text": "And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "connections-pauls-lists",
+      "title": "Lists in Paul's letters",
+      "difficulty": 3,
+      "groups": [
+        {
+          "id": "gifts-of-the-spirit-in-corinth",
+          "label": "Gifts of the Spirit in Corinth",
+          "words": [
+            "wisdom",
+            "healing",
+            "miracles",
+            "prophecy"
+          ],
+          "evidence": [
+            {
+              "passageId": "1CO.12.8",
+              "reference": "1 Corinthians 12:8",
+              "verseId": "kjv-pce-source-v1:1CO.12.8",
+              "book": "1 Corinthians",
+              "chapter": 12,
+              "verse": 8,
+              "text": "For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit;"
+            },
+            {
+              "passageId": "1CO.12.9",
+              "reference": "1 Corinthians 12:9",
+              "verseId": "kjv-pce-source-v1:1CO.12.9",
+              "book": "1 Corinthians",
+              "chapter": 12,
+              "verse": 9,
+              "text": "To another faith by the same Spirit; to another the gifts of healing by the same Spirit;"
+            },
+            {
+              "passageId": "1CO.12.10",
+              "reference": "1 Corinthians 12:10",
+              "verseId": "kjv-pce-source-v1:1CO.12.10",
+              "book": "1 Corinthians",
+              "chapter": 12,
+              "verse": 10,
+              "text": "To another the working of miracles; to another prophecy; to another discerning of spirits; to another [divers] kinds of tongues; to another the interpretation of tongues:"
+            }
+          ]
+        },
+        {
+          "id": "hardships-paul-lists-in-romans",
+          "label": "Hardships Paul lists in Romans",
+          "words": [
+            "tribulation",
+            "distress",
+            "famine",
+            "nakedness"
+          ],
+          "evidence": [
+            {
+              "passageId": "ROM.8.35",
+              "reference": "Romans 8:35",
+              "verseId": "kjv-pce-source-v1:ROM.8.35",
+              "book": "Romans",
+              "chapter": 8,
+              "verse": 35,
+              "text": "Who shall separate us from the love of Christ? [shall] tribulation, or distress, or persecution, or famine, or nakedness, or peril, or sword?"
+            }
+          ]
+        },
+        {
+          "id": "paul-s-beatings-and-wrecks",
+          "label": "Paul's beatings and wrecks",
+          "words": [
+            "rods",
+            "stoned",
+            "shipwreck",
+            "deep"
+          ],
+          "evidence": [
+            {
+              "passageId": "2CO.11.25",
+              "reference": "2 Corinthians 11:25",
+              "verseId": "kjv-pce-source-v1:2CO.11.25",
+              "book": "2 Corinthians",
+              "chapter": 11,
+              "verse": 25,
+              "text": "Thrice was I beaten with rods, once was I stoned, thrice I suffered shipwreck, a night and a day I have been in the deep;"
+            }
+          ]
+        },
+        {
+          "id": "paul-s-perils-on-the-road",
+          "label": "Paul's perils on the road",
+          "words": [
+            "waters",
+            "robbers",
+            "heathen",
+            "wilderness"
+          ],
+          "evidence": [
+            {
+              "passageId": "2CO.11.26",
+              "reference": "2 Corinthians 11:26",
+              "verseId": "kjv-pce-source-v1:2CO.11.26",
+              "book": "2 Corinthians",
+              "chapter": 11,
+              "verse": 26,
+              "text": "[In] journeyings often, [in] perils of waters, [in] perils of robbers, [in] perils by [mine own] countrymen, [in] perils by the heathen, [in] perils in the city, [in] perils in the wilderness, [in] perils in the sea, [in] perils among false brethren;"
+            }
+          ]
+        }
+      ],
+      "withdrawn": false,
+      "withdrawnReason": null
     }
   ]
 }

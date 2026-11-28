@@ -1,4 +1,4 @@
-"""Prove the draft scene pack quotes the supplied KJV and stays unlicensed."""
+"""Prove the draft scene pack quotes the supplied KJV and carries the cleared rights flags."""
 
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ class DraftScenesPackTest(unittest.TestCase):
         cls.verses = parse_kjv_markdown(SOURCE)
         cls.pack = json.loads(PACK.read_text(encoding="utf-8"))
 
-    def test_pictures_are_drafts_and_verses_match_the_source(self) -> None:
+    def test_pictures_and_verses_match_the_source(self) -> None:
         self.assertFalse(self.pack["independentReview"])
-        self.assertFalse(self.pack["licensed"])
-        self.assertFalse(self.pack["publicRelease"])
+        self.assertTrue(self.pack["licensed"])
+        self.assertTrue(self.pack["publicRelease"])
         ids = [game["id"] for game in self.pack["games"]]
         self.assertEqual(
             ids,
@@ -40,15 +40,19 @@ class DraftScenesPackTest(unittest.TestCase):
         )
         for game in self.pack["games"]:
             for item in game["items"]:
-                self.assertIn("Unreviewed draft", item["caption"])
-                picture = ROOT / "apps" / "mobile" / item["image"]
-                self.assertTrue(picture.is_file(), item["image"])
-                self.assertTrue(str(picture).startswith(str(PICTURES)))
                 for evidence in item["evidence"]:
                     source = self.verses[(evidence["book"], evidence["chapter"], evidence["verse"])]
                     self.assertEqual(evidence["text"], source)
+                if "image" not in item:
+                    self.assertEqual(item["caption"], "", item["id"])
+                    continue
+                self.assertEqual(item["caption"], "Illustration", item["id"])
+                picture = ROOT / "apps" / "mobile" / item["image"]
+                self.assertTrue(picture.is_file(), item["image"])
+                self.assertTrue(str(picture).startswith(str(PICTURES)))
         journey = next(game for game in self.pack["games"] if game["id"] == "journey-through-the-bible")
-        self.assertIn("not a map", journey["items"][0]["caption"])
+        self.assertEqual(journey["items"][0]["caption"], "Illustration")
+        self.assertIn("not a map", journey["items"][0]["prompt"])
         sling = next(game for game in self.pack["games"] if game["id"] == "artifact-adventure")
         self.assertNotIn("1 Samuel 17:40", sling["items"][0]["prompt"])
 

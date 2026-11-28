@@ -3,8 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/celebration.dart';
+import '../../../design_system/choice_tile.dart';
+import '../../../design_system/result_card.dart';
+import '../../../design_system/round_progress.dart';
 import '../application/chapter_session.dart';
 import '../domain/chapter_challenge.dart';
+import '../domain/option_order.dart';
 
 class ChapterScreen extends ConsumerWidget {
   const ChapterScreen({super.key});
@@ -23,7 +28,7 @@ class ChapterScreen extends ConsumerWidget {
             children: [
               Text(chapter.reference, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 8),
-              Text('${state.sessionXp} practice XP on this device.', style: const TextStyle(fontSize: 16)),
+              SessionCelebration(xp: state.sessionXp),
               const SizedBox(height: 16),
               FilledButton(
                 key: const Key('chapter-home'),
@@ -39,6 +44,7 @@ class ChapterScreen extends ConsumerWidget {
       return const Scaffold(body: SafeArea(child: Padding(padding: EdgeInsets.all(20), child: Text('Loading…'))));
     }
     final pending = state.pending;
+    final options = shuffledOptions(question.options, state.seed + state.index);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Who Knows the Chapter?'),
@@ -49,7 +55,7 @@ class ChapterScreen extends ConsumerWidget {
               await ref.read(chapterControllerProvider.notifier).pause();
               if (context.mounted) context.go('/');
             },
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
@@ -96,46 +102,36 @@ class ChapterScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            '${state.index + 1} of ${chapter.questions.length}',
-            style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary),
-          ),
+          RoundProgress(index: state.index, total: chapter.questions.length),
           const SizedBox(height: 4),
           Text(question.prompt, style: const TextStyle(fontSize: 18, height: 1.35, fontWeight: FontWeight.w700)),
           if (state.notice != null) ...[
             const SizedBox(height: 8),
             Text(state.notice!, key: const Key('chapter-notice'), style: const TextStyle(color: BibleColors.error)),
           ],
-          if (pending != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              pending.correct ? 'Correct' : 'Not this answer.',
-              key: const Key('chapter-result'),
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: pending.correct ? BibleColors.success : BibleColors.error,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(question.evidence.reference, key: const Key('chapter-evidence')),
-            Text(question.evidence.text, style: scriptureStyle),
-          ],
           const SizedBox(height: 8),
-          for (var index = 0; index < question.options.length; index++)
+          for (var index = 0; index < options.length; index++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
+              child: ChoiceTile(
                 key: Key('choice-$index'),
-                onPressed: pending == null
-                    ? () => ref.read(chapterControllerProvider.notifier).select(question.options[index])
-                    : null,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  backgroundColor: state.selected == question.options[index] ? BibleColors.primarySoft : null,
-                ),
-                child: Text(question.options[index]),
+                label: options[index],
+                status: choiceStatus(option: options[index], selected: state.selected, answer: question.answer, revealed: pending != null),
+                onTap: pending == null ? () => ref.read(chapterControllerProvider.notifier).select(options[index]) : null,
               ),
+            ),
+          if (pending != null)
+            ResultCard(
+              key: ValueKey('result-${question.id}'),
+              correct: pending.correct,
+              title: pending.correct ? 'Correct' : 'Not this answer.',
+              titleKey: const Key('chapter-result'),
+              xpGranted: pending.xpGranted,
+              duplicate: pending.duplicate,
+              children: [
+                Text(question.evidence.reference, key: const Key('chapter-evidence')),
+                Text(question.evidence.text, style: scriptureStyle),
+              ],
             ),
         ],
       ),

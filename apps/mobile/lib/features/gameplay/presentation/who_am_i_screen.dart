@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../design_system/celebration.dart';
 import '../application/daily_five_session.dart';
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/result_card.dart';
 import '../../scripture/evidence_sheet.dart';
 import '../../scripture/teaching_line.dart';
 import 'practice_results.dart';
@@ -60,13 +62,15 @@ class _WhoAmIScreenState extends ConsumerState<WhoAmIScreen> {
               context,
               () => ref.read(whoAmIControllerProvider.notifier).pause(),
             ),
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
       bottomNavigationBar: question == null
           ? null
-          : SafeArea(
+          : Padding(
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+              child: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                 child: state.pending == null
@@ -86,13 +90,21 @@ class _WhoAmIScreenState extends ConsumerState<WhoAmIScreen> {
                       ),
               ),
             ),
+            ),
       body: question == null
           ? const Center(child: Text('Choose Who Am I? to start a round.'))
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
               children: [
                 Text(
-                  '${state.index + 1} of ${state.questions.length}',
+                  () {
+                    final onTrail = ref.watch(dailyGateProvider);
+                    final trail = ref.watch(dailyFiveControllerProvider);
+                    if (onTrail && trail != null && trail.steps.isNotEmpty) {
+                      return 'Step ${trail.index + 1} of ${trail.steps.length}';
+                    }
+                    return '${state.index + 1} of ${state.questions.length}';
+                  }(),
                   style: const TextStyle(color: BibleColors.muted, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),
@@ -102,7 +114,7 @@ class _WhoAmIScreenState extends ConsumerState<WhoAmIScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Portraits are off. No licensed likeness is shipped. The clues are the puzzle, and the verses stay hidden until you settle the name.',
+                  'No portrait. The verse stays hidden until the name is settled.',
                   style: TextStyle(fontSize: 14, height: 1.4, color: BibleColors.muted),
                 ),
                 const SizedBox(height: 16),
@@ -184,57 +196,40 @@ class _WhoReveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = outcome.correct ? 'Correct' : 'Not quite';
-    final color = outcome.correct ? BibleColors.success : BibleColors.error;
-    final xpLine = outcome.duplicate
-        ? 'Already recorded. No additional XP.'
-        : 'Practice XP recorded: ${outcome.xpGranted}.';
-    return Card(
+    return ResultCard(
       key: const Key('who-reveal'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(outcome.correct ? Icons.check_circle : Icons.cancel, color: color),
-                const SizedBox(width: 8),
-                Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(question.identity, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Text(question.disambiguation, style: const TextStyle(fontSize: 16, height: 1.4)),
-            TeachingLine(question.teaching),
-            const SizedBox(height: 8),
-            Text(xpLine),
-            const SizedBox(height: 12),
-            for (final clue in question.clues) ...[
-              Text(clue.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 4),
-              Text(clue.evidence, style: scriptureStyle),
-              TextButton(
-                onPressed: () => showEvidenceSheet(
-                  context: context,
-                  pack: _versePack(pack, clue),
-                  question: VerseQuestion(
-                    id: clue.verseId,
-                    reference: clue.reference,
-                    verseId: clue.verseId,
-                    text: clue.evidence,
-                    kind: PromptKind.selectOne,
-                    blanks: const [],
-                    withdrawn: false,
-                  ),
-                ),
-                child: Text('Read ${clue.reference}'),
+      correct: outcome.correct,
+      title: outcome.correct ? 'Correct' : 'Not quite',
+      xpGranted: outcome.xpGranted,
+      duplicate: outcome.duplicate,
+      children: [
+        Text(question.identity, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        Text(question.disambiguation, style: const TextStyle(fontSize: 16, height: 1.4)),
+        TeachingLine(question.teaching),
+        const SizedBox(height: 12),
+        for (final clue in question.clues) ...[
+          Text(clue.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(clue.evidence, style: scriptureStyle),
+          TextButton(
+            onPressed: () => showEvidenceSheet(
+              context: context,
+              pack: _versePack(pack, clue),
+              question: VerseQuestion(
+                id: clue.verseId,
+                reference: clue.reference,
+                verseId: clue.verseId,
+                text: clue.evidence,
+                kind: PromptKind.selectOne,
+                blanks: const [],
+                withdrawn: false,
               ),
-            ],
-          ],
-        ),
-      ),
+            ),
+            child: Text('Read ${clue.reference}'),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -275,10 +270,11 @@ class WhoAmIResultsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Text(
-            '${state.sessionXp} practice XP',
-            key: const Key('who-session-xp'),
-            style: Theme.of(context).textTheme.headlineMedium,
+          SessionCelebration(
+            xp: state.sessionXp,
+            xpKey: const Key('who-session-xp'),
+            correct: state.rounds.where((round) => round.correct).length,
+            total: state.rounds.length,
           ),
           const SizedBox(height: 8),
           const Text(

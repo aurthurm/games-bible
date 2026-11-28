@@ -18,6 +18,8 @@ export interface DealItem {
   evidence: EvidenceRef[]
   sourceText: SuppliedSource[]
   reflect: boolean
+  /** 1 easy, 2 medium, 3 hard. Packs written before the field existed read as 2. */
+  difficulty: 1 | 2 | 3
 }
 
 export interface SuppliedSource {
@@ -33,6 +35,8 @@ export interface LiveGame {
   packId: string
   packRevision: number
   translationId: string
+  hidden: boolean
+  mechanic: string
   items: DealItem[]
 }
 
@@ -45,10 +49,15 @@ export interface CatalogueGame {
   translationId: string
   questionCount: number
   live: boolean
+  /** The pack cuts this mode. It is still listed so a client can choose to hide it. */
+  hidden: boolean
   unavailableReason: string | null
 }
 
 const kinds = new Set<Kind>(['choose', 'order', 'type', 'spell', 'grid'])
+
+/** These play loops need the phone: a grid, a scene, a menu of questions, or a team relay. */
+const phoneMechanics = new Set(['word-search', 'ask', 'interview', 'scene', 'journey', 'quest', 'artifact', 'relay'])
 
 export function loadCatalogue(directory: string) {
   const live = new Map<string, LiveGame>()
@@ -66,7 +75,12 @@ export function loadCatalogue(directory: string) {
         throw new Error(`Duplicate game id ${game.id}`)
       }
       const playable = game.items.filter((item) => !promptLeaks(game.kind, item))
-      const reason = playable.length === 0 ? 'The prompt already contains the answer.' : null
+      const phoneOnly = phoneMechanics.has(game.mechanic)
+      const reason = phoneOnly
+        ? 'This mode is played on the phone.'
+        : playable.length === 0
+          ? 'The prompt already contains the answer.'
+          : null
       listed.push({
         id: game.id,
         title: game.title,
@@ -75,10 +89,11 @@ export function loadCatalogue(directory: string) {
         packRevision: game.packRevision,
         translationId: game.translationId,
         questionCount: playable.length,
-        live: playable.length > 0,
+        live: playable.length > 0 && !phoneOnly,
+        hidden: game.hidden,
         unavailableReason: reason,
       })
-      if (playable.length > 0) live.set(game.id, { ...game, items: playable })
+      if (playable.length > 0 && !phoneOnly) live.set(game.id, { ...game, items: playable })
     }
     recordActGames(root, listed)
   }
@@ -103,6 +118,7 @@ function recordActGames(root: Record<string, unknown>, listed: CatalogueGame[]) 
       translationId: text(root.translationId),
       questionCount: 0,
       live: false,
+      hidden: game.hidden === true,
       unavailableReason: 'A person in the room judges this. The server does not listen.',
     })
   }
@@ -126,6 +142,8 @@ function readGame(root: Record<string, unknown>, entry: unknown): LiveGame | nul
     packId: text(root.packId),
     packRevision: number(root.revision),
     translationId: text(root.translationId),
+    hidden: game.hidden === true,
+    mechanic: text(game.mechanic),
     items,
   }
 }
@@ -163,6 +181,7 @@ function readItem(raw: unknown): DealItem | null {
     evidence,
     sourceText,
     reflect: item.reflect === true,
+    difficulty: item.difficulty === 1 || item.difficulty === 3 ? item.difficulty : 2,
   }
 }
 

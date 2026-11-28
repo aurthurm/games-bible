@@ -5,6 +5,7 @@ import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/gameplay/domain/name_that_book.dart';
 import 'package:bible_games/features/gameplay/domain/who_said_it.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
+import 'package:bible_games/design_system/choice_tile.dart';
 import 'package:bible_games/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,7 +58,7 @@ void main() {
     );
     await _tapAboveBar(
       tester,
-      find.byKey(Key('speaker-${saying.options.indexOf(saying.answer)}')),
+      find.widgetWithText(ChoiceTile, saying.answer),
     );
     await tester.tap(find.byKey(const Key('submit-who-said')));
     await tester.pumpAndSettle();
@@ -77,7 +78,7 @@ void main() {
     );
     await _tapAboveBar(
       tester,
-      find.byKey(Key('book-${book.options.indexOf(book.answer)}')),
+      find.widgetWithText(ChoiceTile, book.answer),
     );
     await tester.tap(find.byKey(const Key('submit-book')));
     await tester.pumpAndSettle();

@@ -12,12 +12,14 @@ import type { Db } from './db.js'
 import { ApiError } from './errors.js'
 import type { Hub } from './hub.js'
 import { hashToken, id, newToken, now, roomCode } from './ids.js'
+import { type Clock, RateLimiter } from './limits.js'
 import { reflectOnWords } from './reflect.js'
 import { cleanName, cleanRequestId, cleanSlug } from './names.js'
+import { flatPoints, roomPoints, speedMaxPoints, speedRule } from './scoring.js'
 
-const pointsForCorrect = 100
 const defaultCap = 8
 const maxCap = 20
+const defaultRoundSeconds = 20
 
 interface Player {
   id: string
@@ -48,6 +50,9 @@ interface RoomRow {
   cursor_index: number
   revealed: number
   sequence: number
+  round_seconds: number
+  score_rule: number
+  round_opened_at: number | null
 }
 
 interface ItemRow {
@@ -78,15 +83,45 @@ interface MemberRow {
   connected: number
 }
 
+const maxReflectionChars = 1000
+const hour = 3_600_000
+
+export interface Limits {
+  answersPer10s: number
+  joinsPerMinute: number
+  reflectsPerDay: number
+  playersPerHour: number
+  tenantsPerHour: number
+  createsPerHour: number
+}
+
+export const defaultLimits: Limits = {
+  answersPer10s: 30,
+  joinsPerMinute: 20,
+  reflectsPerDay: 20,
+  playersPerHour: 60,
+  tenantsPerHour: 5,
+  createsPerHour: 30,
+}
+
 export class BibleServer {
-  private hits = new Map<string, number[]>()
+  readonly limits: Limits
+  readonly limiter: RateLimiter
+  readonly clock: Clock
+  private readonly reflectFetch?: typeof fetch
 
   constructor(
     readonly db: Db,
     readonly catalogue: ReturnType<typeof loadCatalogue>,
     readonly hub: Hub,
-    readonly limits = { answersPer10s: 30, joinsPerMinute: 20 },
-  ) {}
+    options: { limits?: Partial<Limits>; reflectFetch?: typeof fetch; clock?: Clock } = {},
+  ) {
+    this.limits = { ...defaultLimits, ...options.limits }
+    this.clock = options.clock ?? Date.now
+    this.reflectFetch = options.reflectFetch
+    this.limiter = new RateLimiter(this.clock)
+    this.db.run('UPDATE room_members SET connected = 0 WHERE connected = 1')
+  }
 
   catalogueView() {
     return {
@@ -146,14 +181,15 @@ export class BibleServer {
   }
 
   createTenant(player: Player, input: { name?: unknown; slug?: unknown }) {
+    this.limiter.take(`tenant:${player.id}`, this.limits.tenantsPerHour, hour)
     const slug = cleanSlug(input.slug)
     const name = cleanName(input.name)
-    const existing = this.db.get('SELECT id FROM tenants WHERE slug = ?', slug)
-    if (existing) throw new ApiError(409, 'slug_taken', 'That address is already in use.')
     const tenantId = id('ten')
     const invite = roomCode()
     const createdAt = now()
     this.db.transact(() => {
+      const existing = this.db.get('SELECT id FROM tenants WHERE slug = ?', slug)
+      if (existing) throw new ApiError(409, 'slug_taken', 'That address is already in use.')
       this.db.run(
         'INSERT INTO tenants (id, slug, name, kind, invite_code, created_at) VALUES (?, ?, ?, ?, ?, ?)',
         tenantId,
@@ -188,6 +224,7 @@ export class BibleServer {
   }
 
   joinTenant(player: Player, slug: string, code: unknown) {
+    this.limiter.take(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
     const row = this.requireTenant(slug)
     if (row.kind === 'global') return this.tenant(player, slug)
     if (typeof code !== 'string' || code !== row.invite_code) {
@@ -202,11 +239,12 @@ export class BibleServer {
     return this.tenant(player, slug)
   }
 
-  createRoom(player: Player, slug: string, input: { gameId?: unknown; cap?: unknown; questionCount?: unknown }) {
-    this.limit(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
+  createRoom(player: Player, slug: string, input: { gameId?: unknown; cap?: unknown; questionCount?: unknown; roundSeconds?: unknown }) {
+    this.limiter.take(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
     const tenant = this.requireMember(player, slug)
     const game = this.requireLiveGame(input.gameId)
     const cap = clampInt(input.cap, defaultCap, 2, maxCap)
+    const roundSeconds = clampInt(input.roundSeconds, defaultRoundSeconds, 5, 120)
     const seed = Math.floor(Math.random() * 1_000_000_000) + 1
     const dealt = dealItems(game, seed, clampInt(input.questionCount, 5, 1, 10))
     const roomId = id('room')
@@ -216,8 +254,8 @@ export class BibleServer {
       this.db.run(
         `INSERT INTO rooms (
           id, tenant_id, code, host_player_id, game_id, title, kind, pack_id, pack_revision,
-          status, seed, cap, cursor_index, revealed, sequence, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'lobby', ?, ?, -1, 0, 0, ?)`,
+          status, seed, cap, cursor_index, revealed, sequence, created_at, round_seconds, score_rule
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'lobby', ?, ?, -1, 0, 0, ?, ?, ?)`,
         roomId,
         tenant.id,
         code,
@@ -230,6 +268,8 @@ export class BibleServer {
         seed,
         cap,
         createdAt,
+        roundSeconds,
+        speedRule,
       )
       this.insertItems('room_items', 'room_id', roomId, dealt)
       this.db.run(
@@ -239,13 +279,13 @@ export class BibleServer {
         player.id,
         createdAt,
       )
+      this.emit(roomId, 'player_joined', { playerId: player.id, displayName: player.displayName })
     })
-    this.emit(roomId, 'player_joined', { playerId: player.id, displayName: player.displayName })
     return { roomId, code, tenantSlug: tenant.slug, gameId: game.id, status: 'lobby' }
   }
 
   joinRoom(player: Player, input: { tenantSlug?: unknown; code?: unknown }) {
-    this.limit(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
+    this.limiter.take(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
     if (typeof input.tenantSlug !== 'string' || typeof input.code !== 'string') {
       throw new ApiError(400, 'invalid_room', 'Send the group and the room code.')
     }
@@ -256,12 +296,12 @@ export class BibleServer {
       input.code.trim().toUpperCase(),
     )
     if (!room) throw new ApiError(404, 'room_not_found', 'That room was not found.')
-    const member = this.member(room.id, player.id)
-    if (member?.state === 'removed') throw new ApiError(403, 'removed', 'The host removed you from this room.')
-    if (!member || member.state !== 'joined') {
+    this.db.transact(() => {
+      const member = this.member(room.id, player.id)
+      if (member?.state === 'removed') throw new ApiError(403, 'removed', 'The host removed you from this room.')
+      if (member?.state === 'joined') return
       if (room.status !== 'lobby') throw new ApiError(409, 'room_closed', 'This room is no longer taking players.')
-      const count = this.joinedCount(room.id)
-      if (count >= room.cap) throw new ApiError(409, 'room_full', 'This room is full.')
+      if (this.joinedCount(room.id) >= room.cap) throw new ApiError(409, 'room_full', 'This room is full.')
       this.db.run(
         `INSERT INTO room_members (room_id, player_id, state, ready, connected, joined_at)
          VALUES (?, ?, 'joined', 0, 0, ?)
@@ -271,7 +311,7 @@ export class BibleServer {
         now(),
       )
       this.emit(room.id, 'player_joined', { playerId: player.id, displayName: player.displayName })
-    }
+    })
     return this.snapshot(player, room.id)
   }
 
@@ -282,16 +322,20 @@ export class BibleServer {
 
   ready(player: Player, roomId: string) {
     const room = this.requireRoomMember(player, roomId)
-    this.db.run(`UPDATE room_members SET ready = 1 WHERE room_id = ? AND player_id = ? AND state = 'joined'`, room.id, player.id)
-    this.emit(room.id, 'player_ready', { playerId: player.id })
+    this.db.transact(() => {
+      this.db.run(`UPDATE room_members SET ready = 1 WHERE room_id = ? AND player_id = ? AND state = 'joined'`, room.id, player.id)
+      this.emit(room.id, 'player_ready', { playerId: player.id })
+    })
     return this.snapshotOf(player, this.room(room.id))
   }
 
   lock(player: Player, roomId: string) {
     const room = this.requireHost(player, roomId)
     if (room.status === 'lobby') {
-      this.db.run(`UPDATE rooms SET status = 'locked' WHERE id = ?`, room.id)
-      this.emit(room.id, 'room_locked', {})
+      this.db.transact(() => {
+        this.db.run(`UPDATE rooms SET status = 'locked' WHERE id = ?`, room.id)
+        this.emit(room.id, 'room_locked', {})
+      })
     }
     return this.snapshotOf(player, this.room(room.id))
   }
@@ -302,14 +346,20 @@ export class BibleServer {
     if (room.status !== 'lobby' && room.status !== 'locked') {
       throw new ApiError(409, 'room_closed', 'This room cannot be started.')
     }
-    this.db.run(`UPDATE rooms SET status = 'playing', cursor_index = 0, revealed = 0 WHERE id = ?`, room.id)
-    this.emit(room.id, 'room_locked', {})
-    this.emit(room.id, 'round_opened', this.publicQuestion(this.room(room.id))!)
+    this.db.transact(() => {
+      this.db.run(
+        `UPDATE rooms SET status = 'playing', cursor_index = 0, revealed = 0, round_opened_at = ? WHERE id = ?`,
+        this.clock(),
+        room.id,
+      )
+      this.emit(room.id, 'room_locked', {})
+      this.emit(room.id, 'round_opened', this.publicQuestion(this.room(room.id))!)
+    })
     return this.snapshotOf(player, this.room(room.id))
   }
 
   answer(player: Player, roomId: string, input: { itemId?: unknown; answer?: unknown; requestId?: unknown }) {
-    this.limit(`answer:${player.id}`, this.limits.answersPer10s, 10_000)
+    this.limiter.take(`answer:${player.id}`, this.limits.answersPer10s, 10_000)
     const room = this.requireRoomMember(player, roomId)
     if (room.status !== 'playing') throw new ApiError(409, 'round_closed', 'The host has not opened a question.')
     const requestId = cleanRequestId(input.requestId)
@@ -322,22 +372,26 @@ export class BibleServer {
     if (existing) return this.privateResult(existing, item, true)
     if (room.revealed) throw new ApiError(409, 'round_closed', 'That question is already revealed.')
     const correct = answerIsCorrect(room.kind, storedItem(item), submitted)
-    const points = correct ? pointsForCorrect : 0
-    const createdAt = now()
-    this.db.run(
-      `INSERT INTO answers (room_id, player_id, item_id, request_id, answer_json, correct, points, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      room.id,
-      player.id,
-      item.item_id,
-      requestId,
-      JSON.stringify(submitted),
-      correct ? 1 : 0,
-      points,
-      createdAt,
-    )
-    this.emit(room.id, 'answer_received', { playerId: player.id, itemId: item.item_id })
-    if (this.everyoneAnswered(room.id, item.item_id)) this.revealCurrent(room.id)
+    const received = this.clock()
+    const elapsed = Math.max(0, received - (room.round_opened_at ?? received))
+    const points = correct ? roomPoints(room.score_rule, elapsed, room.round_seconds * 1000) : 0
+    this.db.transact(() => {
+      this.db.run(
+        `INSERT INTO answers (room_id, player_id, item_id, request_id, answer_json, correct, points, created_at, elapsed_ms)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        room.id,
+        player.id,
+        item.item_id,
+        requestId,
+        JSON.stringify(submitted),
+        correct ? 1 : 0,
+        points,
+        now(),
+        elapsed,
+      )
+      this.emit(room.id, 'answer_received', { playerId: player.id, itemId: item.item_id })
+      if (this.everyoneAnswered(room.id, item.item_id)) this.revealCurrent(room.id)
+    })
     return {
       correct,
       points,
@@ -360,21 +414,27 @@ export class BibleServer {
     }
     const count = this.itemCount('room_items', 'room_id', room.id)
     const nextIndex = room.cursor_index + 1
-    if (nextIndex >= count) {
-      this.db.run(`UPDATE rooms SET status = 'finished', cursor_index = ? WHERE id = ?`, nextIndex, room.id)
-      this.emit(room.id, 'room_finished', { totals: this.totals(room.id, true) })
-      return this.snapshotOf(player, this.room(room.id))
-    }
-    this.db.run(`UPDATE rooms SET cursor_index = ?, revealed = 0 WHERE id = ?`, nextIndex, room.id)
-    const opened = this.room(room.id)
-    this.emit(room.id, 'round_opened', this.publicQuestion(opened)!)
-    return this.snapshotOf(player, opened)
+    this.db.transact(() => {
+      if (nextIndex >= count) {
+        this.db.run(`UPDATE rooms SET status = 'finished', cursor_index = ? WHERE id = ?`, nextIndex, room.id)
+        this.db.run(`UPDATE tournaments SET status = 'finished' WHERE room_id = ?`, room.id)
+        this.emit(room.id, 'room_finished', { totals: this.totals(room.id, true) })
+        return
+      }
+      this.db.run(`UPDATE rooms SET cursor_index = ?, revealed = 0, round_opened_at = ? WHERE id = ?`, nextIndex, this.clock(), room.id)
+      this.emit(room.id, 'round_opened', this.publicQuestion(this.room(room.id))!)
+    })
+    return this.snapshotOf(player, this.room(room.id))
   }
 
   leave(player: Player, roomId: string) {
     const room = this.requireRoomMember(player, roomId)
-    this.db.run(`UPDATE room_members SET state = 'left', connected = 0, ready = 0 WHERE room_id = ? AND player_id = ?`, room.id, player.id)
-    this.emit(room.id, 'player_left', { playerId: player.id })
+    this.db.transact(() => {
+      this.db.run(`UPDATE room_members SET state = 'left', connected = 0, ready = 0 WHERE room_id = ? AND player_id = ?`, room.id, player.id)
+      this.emit(room.id, 'player_left', { playerId: player.id })
+      this.afterDeparture(room.id, player.id)
+    })
+    this.hub.drop(room.id, player.id)
     return { left: true }
   }
 
@@ -385,8 +445,12 @@ export class BibleServer {
     }
     const target = this.member(room.id, targetId)
     if (!target || target.state === 'removed') throw new ApiError(404, 'player_not_found', 'That player is not in the room.')
-    this.db.run(`UPDATE room_members SET state = 'removed', connected = 0 WHERE room_id = ? AND player_id = ?`, room.id, targetId)
-    this.emit(room.id, 'player_removed', { playerId: targetId })
+    this.db.transact(() => {
+      this.db.run(`UPDATE room_members SET state = 'removed', connected = 0 WHERE room_id = ? AND player_id = ?`, room.id, targetId)
+      this.emit(room.id, 'player_removed', { playerId: targetId })
+      this.afterDeparture(room.id, targetId)
+    })
+    this.hub.drop(room.id, targetId)
     return this.snapshotOf(player, this.room(room.id))
   }
 
@@ -395,9 +459,23 @@ export class BibleServer {
     if (typeof targetId !== 'string') throw new ApiError(400, 'invalid_player', 'Choose a player in the room.')
     const target = this.member(room.id, targetId)
     if (!target || target.state !== 'joined') throw new ApiError(404, 'player_not_found', 'That player is not in the room.')
-    this.db.run('UPDATE rooms SET host_player_id = ? WHERE id = ?', targetId, room.id)
-    this.emit(room.id, 'host_changed', { playerId: targetId })
+    this.db.transact(() => {
+      this.db.run('UPDATE rooms SET host_player_id = ? WHERE id = ?', targetId, room.id)
+      this.emit(room.id, 'host_changed', { playerId: targetId })
+    })
     return this.snapshotOf(player, this.room(room.id))
+  }
+
+  sweepRounds() {
+    const due = this.db.all<RoomRow>(
+      `SELECT * FROM rooms
+       WHERE status = 'playing' AND revealed = 0 AND score_rule >= ? AND round_seconds > 0
+         AND round_opened_at IS NOT NULL AND round_opened_at + round_seconds * 1000 <= ?`,
+      speedRule,
+      this.clock(),
+    )
+    for (const room of due) this.expireIfDue(room)
+    return due.length
   }
 
   events(player: Player, roomId: string, after: number) {
@@ -439,6 +517,7 @@ export class BibleServer {
   }
 
   createChallenge(player: Player, slug: string, input: { gameId?: unknown; questionCount?: unknown; deadlineAt?: unknown }) {
+    this.limiter.take(`create:${player.id}`, this.limits.createsPerHour, hour)
     const tenant = this.requireMember(player, slug)
     const game = this.requireLiveGame(input.gameId)
     const deadline = optionalTime(input.deadlineAt)
@@ -471,20 +550,22 @@ export class BibleServer {
   }
 
   joinChallenge(player: Player, input: { tenantSlug?: unknown; code?: unknown }) {
+    this.limiter.take(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
     if (typeof input.tenantSlug !== 'string' || typeof input.code !== 'string') {
       throw new ApiError(400, 'invalid_challenge', 'Send the group and the challenge code.')
     }
     const tenant = this.requireMember(player, input.tenantSlug)
     const challenge = this.challengeByCode(tenant.id, input.code.trim().toUpperCase())
-    const members = this.challengeMembers(challenge.id)
-    if (!members.some((member) => member.player_id === player.id)) {
+    this.db.transact(() => {
+      const members = this.challengeMembers(challenge.id)
+      if (members.some((member) => member.player_id === player.id)) return
       if (members.length >= 2) throw new ApiError(409, 'challenge_full', 'This challenge already has two players.')
       this.db.run(
         'INSERT INTO challenge_members (challenge_id, player_id, finished_at) VALUES (?, ?, NULL)',
         challenge.id,
         player.id,
       )
-    }
+    })
     return this.challengeView(player, challenge.id)
   }
 
@@ -494,9 +575,8 @@ export class BibleServer {
   }
 
   answerChallenge(player: Player, challengeId: string, input: { itemId?: unknown; answer?: unknown; requestId?: unknown }) {
-    this.limit(`answer:${player.id}`, this.limits.answersPer10s, 10_000)
+    this.limiter.take(`answer:${player.id}`, this.limits.answersPer10s, 10_000)
     const challenge = this.requireChallengeMember(player, challengeId)
-    if (this.challengeClosed(challenge.id)) throw new ApiError(409, 'challenge_closed', 'This challenge is already complete.')
     const requestId = cleanRequestId(input.requestId)
     if (typeof input.itemId !== 'string') throw new ApiError(400, 'invalid_answer', 'Choose a question.')
     const item = this.db.get<ItemRow>(
@@ -510,50 +590,99 @@ export class BibleServer {
     const submitted = parseAnswer(game.kind, input.answer)
     const existing = this.findAnswer('challenge_answers', 'challenge_id', challenge.id, player.id, requestId, item.item_id, submitted)
     if (existing) return this.privateResult(existing, item, true)
+    if (this.challengeClosed(challenge.id)) throw new ApiError(409, 'challenge_closed', 'This challenge is already complete.')
     const correct = answerIsCorrect(game.kind, storedItem(item), submitted)
-    this.db.run(
-      `INSERT INTO challenge_answers (
-        challenge_id, player_id, item_id, request_id, answer_json, correct, points, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      challenge.id,
-      player.id,
-      item.item_id,
-      requestId,
-      JSON.stringify(submitted),
-      correct ? 1 : 0,
-      correct ? pointsForCorrect : 0,
-      now(),
-    )
-    const total = this.itemCount('challenge_items', 'challenge_id', challenge.id)
-    const mine = this.db.get<{ count: number }>(
-      'SELECT COUNT(*) AS count FROM challenge_answers WHERE challenge_id = ? AND player_id = ?',
-      challenge.id,
-      player.id,
-    )
-    if ((mine?.count ?? 0) >= total) this.finishChallenge(player, challenge.id)
+    const points = correct ? flatPoints : 0
+    this.db.transact(() => {
+      this.db.run(
+        `INSERT INTO challenge_answers (
+          challenge_id, player_id, item_id, request_id, answer_json, correct, points, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        challenge.id,
+        player.id,
+        item.item_id,
+        requestId,
+        JSON.stringify(submitted),
+        correct ? 1 : 0,
+        points,
+        now(),
+      )
+      const total = this.itemCount('challenge_items', 'challenge_id', challenge.id)
+      const mine = this.db.get<{ count: number }>(
+        'SELECT COUNT(*) AS count FROM challenge_answers WHERE challenge_id = ? AND player_id = ?',
+        challenge.id,
+        player.id,
+      )
+      if ((mine?.count ?? 0) >= total) this.finishChallenge(player, challenge.id)
+    })
     return this.privateResult(
-      { correct: correct ? 1 : 0, points: correct ? pointsForCorrect : 0, answer_json: JSON.stringify(submitted), item_id: item.item_id, request_id: requestId, player_id: player.id },
+      { correct: correct ? 1 : 0, points, answer_json: JSON.stringify(submitted), item_id: item.item_id, request_id: requestId, player_id: player.id },
       item,
       false,
     )
   }
 
-  async reflect(input: { gameId?: unknown; itemId?: unknown; words?: unknown }) {
+  async reflect(player: Player, input: { gameId?: unknown; itemId?: unknown; words?: unknown }) {
     if (typeof input.gameId !== 'string' || typeof input.itemId !== 'string' || typeof input.words !== 'string') {
       throw new ApiError(400, 'invalid_reflection', 'Send the game, the question, and your words.')
     }
-    const game = this.catalogue.live.get(input.gameId)
+    if (input.words.length > maxReflectionChars) {
+      throw new ApiError(400, 'reflection_too_long', `Keep your words under ${maxReflectionChars} characters.`)
+    }
+    const gameId = input.gameId
+    const game = this.catalogue.live.get(gameId)
     const item = game?.items.find((entry) => entry.id === input.itemId)
     if (!game || !item || !item.reflect) throw new ApiError(404, 'item_not_found', 'That reflection is not available.')
-    return reflectOnWords({
+    this.takeReflectQuota(player.id)
+    const result = await reflectOnWords({
       apiKey: process.env.OPENAI_API_KEY,
       model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
       words: input.words,
       supplied: item.sourceText,
+      fetchImpl: this.reflectFetch,
     })
+    if (result.xp <= 0) return result
+    const xp = this.db.transact(() => {
+      const prior = this.db.get<{ xp: number }>(
+        'SELECT xp FROM reflect_awards WHERE player_id = ? AND game_id = ? AND item_id = ?',
+        player.id,
+        gameId,
+        item.id,
+      )
+      if (prior) return 0
+      this.db.run(
+        'INSERT INTO reflect_awards (player_id, game_id, item_id, xp, created_at) VALUES (?, ?, ?, ?, ?)',
+        player.id,
+        gameId,
+        item.id,
+        result.xp,
+        now(),
+      )
+      return result.xp
+    })
+    return { ...result, xp }
+  }
+
+  private takeReflectQuota(playerId: string) {
+    const day = now().slice(0, 10)
+    const used = this.db.get<{ count: number }>(
+      'SELECT count FROM reflect_usage WHERE player_id = ? AND day = ?',
+      playerId,
+      day,
+    )?.count ?? 0
+    if (used >= this.limits.reflectsPerDay) {
+      throw new ApiError(429, 'reflect_quota', 'You have used today\'s word checks. Try again tomorrow.')
+    }
+    this.db.run(
+      `INSERT INTO reflect_usage (player_id, day, count) VALUES (?, ?, 1)
+       ON CONFLICT (player_id, day) DO UPDATE SET count = count + 1`,
+      playerId,
+      day,
+    )
   }
 
   createTournament(player: Player, slug: string, input: { name?: unknown; gameId?: unknown }) {
+    this.limiter.take(`create:${player.id}`, this.limits.createsPerHour, hour)
     const tenant = this.requireMember(player, slug)
     const game = this.requireLiveGame(input.gameId)
     const name = cleanName(input.name)
@@ -582,6 +711,7 @@ export class BibleServer {
   }
 
   joinTournament(player: Player, input: { tenantSlug?: unknown; code?: unknown }) {
+    this.limiter.take(`join:${player.id}`, this.limits.joinsPerMinute, 60_000)
     if (typeof input.tenantSlug !== 'string' || typeof input.code !== 'string') {
       throw new ApiError(400, 'invalid_tournament', 'Send the group and the tournament code.')
     }
@@ -592,12 +722,14 @@ export class BibleServer {
       input.code.trim().toUpperCase(),
     )
     if (!row) throw new ApiError(404, 'tournament_not_found', 'That tournament was not found.')
-    if (row.status !== 'open') throw new ApiError(409, 'tournament_closed', 'This tournament is no longer taking players.')
-    this.db.run(
-      'INSERT OR IGNORE INTO tournament_members (tournament_id, player_id) VALUES (?, ?)',
-      row.id,
-      player.id,
-    )
+    this.db.transact(() => {
+      const joined = this.db.get('SELECT player_id FROM tournament_members WHERE tournament_id = ? AND player_id = ?', row.id, player.id)
+      if (joined) return
+      if (row.status !== 'open') throw new ApiError(409, 'tournament_closed', 'This tournament is no longer taking players.')
+      const count = this.db.get<{ count: number }>('SELECT COUNT(*) AS count FROM tournament_members WHERE tournament_id = ?', row.id)?.count ?? 0
+      if (count >= maxCap) throw new ApiError(409, 'tournament_full', 'This tournament is full.')
+      this.db.run('INSERT INTO tournament_members (tournament_id, player_id) VALUES (?, ?)', row.id, player.id)
+    })
     return this.tournamentView(row.id)
   }
 
@@ -607,8 +739,32 @@ export class BibleServer {
     if (row.room_id) return this.tournamentView(tournamentId)
     const tenant = this.db.get<{ slug: string }>('SELECT slug FROM tenants WHERE id = ?', row.tenant_id)
     if (!tenant) throw new ApiError(404, 'tenant_not_found', 'That group was not found.')
-    const room = this.createRoom(player, tenant.slug, { gameId: row.game_id, cap: 8, questionCount: 3 })
-    this.db.run(`UPDATE tournaments SET status = 'playing', room_id = ? WHERE id = ?`, room.roomId as string, tournamentId)
+    this.db.transact(() => {
+      const roster = this.db.all<{ player_id: string; display_name: string }>(
+        `SELECT tournament_members.player_id, players.display_name
+         FROM tournament_members JOIN players ON players.id = tournament_members.player_id
+         WHERE tournament_members.tournament_id = ? AND tournament_members.player_id <> ?
+         ORDER BY players.display_name, players.id`,
+        tournamentId,
+        player.id,
+      )
+      const room = this.createRoom(player, tenant.slug, {
+        gameId: row.game_id,
+        cap: Math.max(2, roster.length + 1),
+        questionCount: 3,
+      })
+      for (const member of roster) {
+        this.db.run(
+          `INSERT INTO room_members (room_id, player_id, state, ready, connected, joined_at)
+           VALUES (?, ?, 'joined', 0, 0, ?)`,
+          room.roomId,
+          member.player_id,
+          now(),
+        )
+        this.emit(room.roomId, 'player_joined', { playerId: member.player_id, displayName: member.display_name })
+      }
+      this.db.run(`UPDATE tournaments SET status = 'playing', room_id = ? WHERE id = ?`, room.roomId, tournamentId)
+    })
     return this.tournamentView(tournamentId)
   }
 
@@ -684,6 +840,10 @@ export class BibleServer {
       hostPlayerId: room.host_player_id,
       youAreHost: room.host_player_id === player.id,
       kind: room.kind,
+      scoring: { rule: room.score_rule, maxPoints: room.score_rule >= speedRule ? speedMaxPoints : flatPoints },
+      roundSeconds: room.round_seconds,
+      deadlineAt: room.status === 'playing' && !room.revealed ? this.deadlineIso(room) : null,
+      serverTime: new Date(this.clock()).toISOString(),
       question: item ? questionView(item, room.kind, room.seed + item.position) : null,
       answeredPlayerIds: answers.map((row) => row.player_id),
       revealed: show,
@@ -712,19 +872,63 @@ export class BibleServer {
     const room = this.room(roomId)
     const item = this.currentItem(room)
     if (!room.revealed) {
-      this.db.run('UPDATE rooms SET revealed = 1 WHERE id = ?', roomId)
-      const answers = this.db.all<AnswerRow>('SELECT * FROM answers WHERE room_id = ? AND item_id = ?', roomId, item.item_id)
-      this.emit(roomId, 'round_revealed', {
-        itemId: item.item_id,
-        note: item.note,
-        evidence: evidenceOf(item),
-        scores: answers.map((row) => ({ playerId: row.player_id, correct: row.correct === 1, points: row.points })),
+      this.db.transact(() => {
+        this.db.run('UPDATE rooms SET revealed = 1 WHERE id = ?', roomId)
+        const answers = this.db.all<AnswerRow>('SELECT * FROM answers WHERE room_id = ? AND item_id = ?', roomId, item.item_id)
+        this.emit(roomId, 'round_revealed', {
+          itemId: item.item_id,
+          note: item.note,
+          evidence: evidenceOf(item),
+          scores: answers.map((row) => ({ playerId: row.player_id, correct: row.correct === 1, points: row.points })),
+        })
       })
     }
     return {
       itemId: item.item_id,
       evidence: evidenceOf(item),
       note: item.note,
+    }
+  }
+
+  private deadlineMs(room: RoomRow) {
+    if (room.score_rule < speedRule || room.round_seconds <= 0 || room.round_opened_at === null) return null
+    return room.round_opened_at + room.round_seconds * 1000
+  }
+
+  private deadlineIso(room: RoomRow) {
+    const deadline = this.deadlineMs(room)
+    return deadline === null ? null : new Date(deadline).toISOString()
+  }
+
+  private expireIfDue(room: RoomRow) {
+    if (room.status !== 'playing' || room.revealed) return room
+    const deadline = this.deadlineMs(room)
+    if (deadline === null || this.clock() < deadline) return room
+    this.revealCurrent(room.id)
+    return this.room(room.id)
+  }
+
+  private afterDeparture(roomId: string, departedId: string) {
+    const room = this.room(roomId)
+    if (room.status === 'finished' || room.status === 'closed') return
+    const remaining = this.db.all<{ player_id: string }>(
+      `SELECT player_id FROM room_members WHERE room_id = ? AND state = 'joined' ORDER BY connected DESC, joined_at, rowid`,
+      roomId,
+    )
+    if (remaining.length === 0) {
+      this.db.run(`UPDATE rooms SET status = 'closed' WHERE id = ?`, roomId)
+      this.db.run(`UPDATE tournaments SET status = 'finished' WHERE room_id = ?`, roomId)
+      this.emit(roomId, 'room_closed', {})
+      return
+    }
+    if (room.host_player_id === departedId) {
+      const successor = remaining[0]!.player_id
+      this.db.run('UPDATE rooms SET host_player_id = ? WHERE id = ?', successor, roomId)
+      this.emit(roomId, 'host_changed', { playerId: successor })
+    }
+    if (room.status === 'playing' && !room.revealed) {
+      const item = this.currentItem(room)
+      if (this.everyoneAnswered(roomId, item.item_id)) this.revealCurrent(roomId)
     }
   }
 
@@ -753,7 +957,7 @@ export class BibleServer {
       )
       return row.sequence
     })
-    this.hub.publish({ type, roomId, sequence, payload })
+    this.db.afterCommit(() => this.hub.publish({ type, roomId, sequence, payload }))
     return sequence
   }
 
@@ -777,7 +981,11 @@ export class BibleServer {
 
   private publicQuestion(room: RoomRow) {
     const item = this.currentItem(room)
-    return questionView(item, room.kind, room.seed + item.position)
+    return {
+      ...questionView(item, room.kind, room.seed + item.position),
+      roundSeconds: room.round_seconds,
+      deadlineAt: this.deadlineIso(room),
+    }
   }
 
   private insertItems(table: 'room_items' | 'challenge_items', column: 'room_id' | 'challenge_id', ownerId: string, items: ReturnType<typeof dealItems>) {
@@ -865,6 +1073,7 @@ export class BibleServer {
        WHERE tournament_members.tournament_id = ?`,
       tournamentId,
     )
+    const room = row.room_id ? this.db.get<RoomRow>('SELECT * FROM rooms WHERE id = ?', row.room_id) : undefined
     return {
       tournamentId,
       name: row.name,
@@ -872,10 +1081,21 @@ export class BibleServer {
       gameId: row.game_id,
       status: row.status,
       roomId: row.room_id,
+      roomCode: room?.code ?? null,
+      tenantSlug: this.tenantSlug(row.tenant_id),
       prizes: false,
       note: 'No prizes.',
       roster: members.map((member) => ({ playerId: member.player_id, displayName: member.display_name })),
+      standings: row.status === 'finished' && room ? this.standings(room.id) : null,
     }
+  }
+
+  private standings(roomId: string) {
+    const names = new Map(this.roster(roomId).map((member) => [member.player_id, member.display_name]))
+    const rows = this.totals(roomId, true)
+      .map((row) => ({ playerId: row.playerId, displayName: names.get(row.playerId) ?? '', points: row.points }))
+      .sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName))
+    return rows.map((row) => ({ rank: rows.findIndex((other) => other.points === row.points) + 1, ...row }))
   }
 
   private freshChallengeCode(tenantId: string) {
@@ -928,7 +1148,7 @@ export class BibleServer {
     if (!room || !member || member.state === 'removed' || member.state === 'left') {
       throw new ApiError(404, 'room_not_found', 'That room was not found.')
     }
-    return room
+    return this.expireIfDue(room)
   }
 
   private requireHost(player: Player, roomId: string) {
@@ -1016,14 +1236,6 @@ export class BibleServer {
     if (challenge.deadline_at && Date.parse(challenge.deadline_at) <= Date.now()) return true
     const members = this.challengeMembers(challengeId)
     return members.length >= 2 && members.every((member) => member.finished_at)
-  }
-
-  private limit(key: string, max: number, windowMs: number) {
-    const current = Date.now()
-    const recent = (this.hits.get(key) ?? []).filter((stamp) => current - stamp < windowMs)
-    if (recent.length >= max) throw new ApiError(429, 'rate_limited', 'Wait a moment and try again.', true)
-    recent.push(current)
-    this.hits.set(key, recent)
   }
 }
 

@@ -1,11 +1,16 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sensors_plus/sensors_plus.dart';
 
 import 'app/providers.dart';
 import 'app/router.dart';
 import 'design_system/bible_theme.dart';
 import 'features/home/game_shelves.dart';
 import 'features/progress/progress_store.dart';
+import 'features/sync/sync_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +26,8 @@ Future<void> main() async {
     final nameThatBookPack = await loadNameThatBookPack();
     final localRoundPack = await loadLocalRoundPack();
     final store = await SqliteProgressStore.openDefault();
+    final sync = SyncService(store);
+    unawaited(sync.flush());
     runApp(
       ProviderScope(
         overrides: [
@@ -46,7 +53,10 @@ Future<void> main() async {
               local: localRoundPack,
             ),
           ),
+          hiddenGamesProvider.overrideWithValue(hiddenGames(localRoundPack, chapter: chapterPack)),
           progressStoreProvider.overrideWithValue(store),
+          syncServiceProvider.overrideWithValue(sync),
+          tiltSourceProvider.overrideWithValue(_tiltSource()),
         ],
         child: const BibleGamesApp(),
       ),
@@ -54,6 +64,12 @@ Future<void> main() async {
   } catch (error) {
     runApp(StartupErrorApp(message: '$error'));
   }
+}
+
+Stream<double>? _tiltSource() {
+  if (kIsWeb) return null;
+  if (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) return null;
+  return accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval).map((event) => event.z);
 }
 
 class BibleGamesApp extends ConsumerWidget {

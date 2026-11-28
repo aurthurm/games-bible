@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:bible_games/app/feature_flags.dart';
 import 'package:bible_games/app/providers.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
@@ -17,16 +16,6 @@ void main() {
   final pack = FinishTheVersePack.fromJsonString(
     File('assets/packs/finish_the_verse_v1.json').readAsStringSync(),
   );
-
-  test('blocked features stay off', () {
-    expect(FeatureFlags.multiplayer, isFalse);
-    expect(FeatureFlags.backendSync, isFalse);
-    expect(FeatureFlags.subscriptions, isFalse);
-    expect(FeatureFlags.diamondsGiftsPayouts, isFalse);
-    expect(FeatureFlags.aiScripture, isFalse);
-    expect(FeatureFlags.childSocial, isFalse);
-    expect(FeatureFlags.publicDistribution, isFalse);
-  });
 
   testWidgets('a guest answers, reads the verse, and resumes', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
@@ -48,8 +37,9 @@ void main() {
 
     expect(find.byKey(const Key('play-now')), findsOneWidget);
     expect(find.text('Step 1 of 5 · Finish the Verse'), findsOneWidget);
-    await reveal(tester, find.textContaining('Public release is off'));
-    expect(find.textContaining('Public release is off'), findsOneWidget);
+    await reveal(tester, find.text('${pack.editionLabel}.'));
+    expect(find.text('${pack.editionLabel}.'), findsOneWidget);
+    expect(find.textContaining('Public release'), findsNothing);
     await startListedGame(tester, 'play-now');
     await chooseAll(tester);
 

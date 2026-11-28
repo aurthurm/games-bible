@@ -79,6 +79,7 @@ class ChapterPack {
     required this.openBook,
     required this.xpCorrect,
     required this.items,
+    this.hidden = false,
   });
 
   final String packId;
@@ -89,6 +90,7 @@ class ChapterPack {
   final bool openBook;
   final int xpCorrect;
   final List<ChapterItem> items;
+  final bool hidden;
 
   ChapterItem? tryById(String id) {
     for (final item in items) {
@@ -136,6 +138,7 @@ class ChapterPack {
       openBook: true,
       xpCorrect: correct,
       items: items,
+      hidden: json['hidden'] == true,
     );
   }
 }

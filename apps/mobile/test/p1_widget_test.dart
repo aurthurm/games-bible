@@ -5,12 +5,16 @@ import 'package:bible_games/features/gameplay/domain/chapter_challenge.dart';
 import 'package:bible_games/features/gameplay/domain/connections.dart';
 import 'package:bible_games/features/gameplay/domain/finish_the_verse.dart';
 import 'package:bible_games/features/progress/progress_store.dart';
+import 'package:bible_games/design_system/choice_tile.dart';
 import 'package:bible_games/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'reveal.dart';
+
+/// A seed whose first board fits the small-phone walk-through below; the pack has 30+ boards now.
+const connectionsSeed = 4;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +41,7 @@ void main() {
           packProvider.overrideWithValue(finish),
           connectionsPackProvider.overrideWithValue(connections),
           chapterPackProvider.overrideWithValue(chapter),
-          progressStoreProvider.overrideWithValue(MemoryProgressStore()),
+          progressStoreProvider.overrideWithValue(MemoryProgressStore()..namedSeeds[connectionsGameId] = connectionsSeed),
         ],
         child: const BibleGamesApp(),
       ),
@@ -45,7 +49,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await startListedGame(tester, 'connections');
-    final board = connectionsSessionForSeed(connections, 1).first;
+    final board = connectionsSessionForSeed(connections, connectionsSeed).first;
     final group = board.groups.first;
     expect(find.text(group.label), findsOneWidget);
     expect(find.byKey(const Key('check-groups')), findsOneWidget);
@@ -70,9 +74,8 @@ void main() {
     await startListedGame(tester, 'chapter');
     expect(find.byKey(const Key('chapter-open-book')), findsOneWidget);
     expect(find.byKey(const Key('chapter-verse-1')), findsOneWidget);
-    final question = chapter.tryById('psa-23')!.questions.first;
-    final choice = question.options.indexOf(question.answer);
-    await _tapAboveBar(tester, find.byKey(Key('choice-$choice')));
+    final question = chapterForSeed(chapter, 1).questions.first;
+    await _tapAboveBar(tester, find.widgetWithText(ChoiceTile, question.answer));
     await tester.tap(find.byKey(const Key('submit-chapter')));
     await tester.pumpAndSettle();
     expect(find.text('Correct'), findsOneWidget);

@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -71,6 +71,7 @@
         }
       ],
       "teaching": "This verse says that in the beginning God created the heaven and the earth.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -130,6 +131,7 @@
         }
       ],
       "teaching": "This verse says God said, Let there be light, and there was light.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -153,6 +155,7 @@
         }
       ],
       "teaching": "This verse says that Jesus wept.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -180,6 +183,7 @@
         }
       ],
       "teaching": "This verse calls all nations and all people to praise the LORD.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -215,6 +219,7 @@
         }
       ],
       "teaching": "This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -254,6 +259,7 @@
         }
       ],
       "teaching": "This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -284,6 +290,7 @@
           "text": "want."
         }
       ],
+      "difficulty": 1,
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication so an unpublished scramble is never dealt."
     },
@@ -320,7 +327,8 @@
       ],
       "teaching": "This verse says that in the beginning the Word was with God, and the Word was God.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-1-14",
@@ -367,7 +375,8 @@
       ],
       "teaching": "This verse says the Word was made flesh and dwelt among us, full of grace and truth.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-1-29",
@@ -406,7 +415,8 @@
       ],
       "teaching": "This verse says John called Jesus the Lamb of God, which taketh away the sin of the world.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-3-3",
@@ -449,7 +459,8 @@
       ],
       "teaching": "This verse says a man cannot see the kingdom of God unless he is born again.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-3-16",
@@ -492,7 +503,8 @@
       ],
       "teaching": "This verse says God loved the world and gave his only begotten Son so that believers would have everlasting life.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-3-17",
@@ -531,7 +543,8 @@
       ],
       "teaching": "This verse says God sent his Son not to condemn the world, but that the world through him might be saved.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-4-14",
@@ -582,7 +595,8 @@
       ],
       "teaching": "This verse says whoever drinks the water Jesus gives shall never thirst, and that this water shall be in him a well springing up into everlasting life.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 3
     },
     {
       "id": "scramble-jhn-6-35",
@@ -625,7 +639,8 @@
       ],
       "teaching": "This verse says Jesus is the bread of life, and that the one who comes to him shall never hunger.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-8-12",
@@ -672,7 +687,8 @@
       ],
       "teaching": "This verse says Jesus is the light of the world, and that whoever follows him shall have the light of life.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-8-32",
@@ -703,7 +719,8 @@
       ],
       "teaching": "This verse says that knowing the truth shall make the hearers free.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "scramble-jhn-8-58",
@@ -734,7 +751,8 @@
       ],
       "teaching": "This verse says Jesus told them that before Abraham was, he is.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-10-11",
@@ -765,7 +783,8 @@
       ],
       "teaching": "This verse says the good shepherd gives his life for the sheep.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "scramble-jhn-11-25",
@@ -804,7 +823,8 @@
       ],
       "teaching": "This verse says Jesus is the resurrection and the life, and that the one who believes in him shall live even though he were dead.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-13-34",
@@ -843,7 +863,8 @@
       ],
       "teaching": "This verse gives a new commandment that the hearers love one another as Jesus has loved them.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-14-27",
@@ -890,7 +911,8 @@
       ],
       "teaching": "This verse says Jesus leaves his peace with the hearers and tells them not to let their heart be afraid.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-15-5",
@@ -937,7 +959,8 @@
       ],
       "teaching": "This verse says Jesus is the vine and the hearers are the branches, and that without him they can do nothing.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-15-13",
@@ -972,7 +995,8 @@
       ],
       "teaching": "This verse says the greater love is that a man lay down his life for his friends.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-16-33",
@@ -1019,7 +1043,8 @@
       ],
       "teaching": "This verse says the hearers shall have tribulation in the world, and the speaker tells them to be of good cheer: he has overcome the world.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-17-3",
@@ -1058,7 +1083,8 @@
       ],
       "teaching": "This verse says eternal life is knowing the only true God, and Jesus Christ, whom he sent.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-19-30",
@@ -1097,7 +1123,8 @@
       ],
       "teaching": "This verse says Jesus received the vinegar, said it was finished, and gave up the ghost.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "scramble-jhn-20-28",
@@ -1124,7 +1151,8 @@
       ],
       "teaching": "This verse says Thomas answered Jesus, My Lord and my God.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "scramble-jhn-20-31",
@@ -1166,6 +1194,1043 @@
         }
       ],
       "teaching": "This verse says these things are written so the readers might believe that Jesus is the Christ, the Son of God, and have life through his name.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "difficulty": 2
+    },
+    {
+      "id": "scramble-psa-56-3",
+      "reference": "Psalm 56:3",
+      "verseId": "kjv-pce-source-v1:PSA.56.3",
+      "book": "Psalm",
+      "chapter": 56,
+      "verse": 3,
+      "text": "What time I am afraid, I will trust in thee.",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-psa-56-3-0",
+          "text": "What"
+        },
+        {
+          "id": "scramble-psa-56-3-1",
+          "text": "time"
+        },
+        {
+          "id": "scramble-psa-56-3-2",
+          "text": "I"
+        },
+        {
+          "id": "scramble-psa-56-3-3",
+          "text": "am"
+        },
+        {
+          "id": "scramble-psa-56-3-4",
+          "text": "afraid,"
+        },
+        {
+          "id": "scramble-psa-56-3-5",
+          "text": "I"
+        },
+        {
+          "id": "scramble-psa-56-3-6",
+          "text": "will"
+        },
+        {
+          "id": "scramble-psa-56-3-7",
+          "text": "trust"
+        },
+        {
+          "id": "scramble-psa-56-3-8",
+          "text": "in"
+        },
+        {
+          "id": "scramble-psa-56-3-9",
+          "text": "thee."
+        }
+      ],
+      "teaching": "This verse says that when the speaker is afraid, he will trust in God.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-psa-119-11",
+      "reference": "Psalm 119:11",
+      "verseId": "kjv-pce-source-v1:PSA.119.11",
+      "book": "Psalm",
+      "chapter": 119,
+      "verse": 11,
+      "text": "Thy word have I hid in mine heart, that I might not sin against thee.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-psa-119-11-0",
+          "text": "Thy word have I"
+        },
+        {
+          "id": "scramble-psa-119-11-1",
+          "text": "hid in mine heart,"
+        },
+        {
+          "id": "scramble-psa-119-11-2",
+          "text": "that I might not"
+        },
+        {
+          "id": "scramble-psa-119-11-3",
+          "text": "sin against thee."
+        }
+      ],
+      "teaching": "This verse says the speaker has hid God's word in his heart so that he might not sin against God.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-psa-51-10",
+      "reference": "Psalm 51:10",
+      "verseId": "kjv-pce-source-v1:PSA.51.10",
+      "book": "Psalm",
+      "chapter": 51,
+      "verse": 10,
+      "text": "Create in me a clean heart, O God; and renew a right spirit within me.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-psa-51-10-0",
+          "text": "Create in me a"
+        },
+        {
+          "id": "scramble-psa-51-10-1",
+          "text": "clean heart, O God;"
+        },
+        {
+          "id": "scramble-psa-51-10-2",
+          "text": "and renew a right"
+        },
+        {
+          "id": "scramble-psa-51-10-3",
+          "text": "spirit within me."
+        }
+      ],
+      "teaching": "This verse is a prayer for God to create a clean heart and renew a right spirit within the speaker.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-psa-37-4",
+      "reference": "Psalm 37:4",
+      "verseId": "kjv-pce-source-v1:PSA.37.4",
+      "book": "Psalm",
+      "chapter": 37,
+      "verse": 4,
+      "text": "Delight thyself also in the LORD; and he shall give thee the desires of thine heart.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-psa-37-4-0",
+          "text": "Delight thyself also in"
+        },
+        {
+          "id": "scramble-psa-37-4-1",
+          "text": "the LORD; and he"
+        },
+        {
+          "id": "scramble-psa-37-4-2",
+          "text": "shall give thee the"
+        },
+        {
+          "id": "scramble-psa-37-4-3",
+          "text": "desires of thine heart."
+        }
+      ],
+      "teaching": "This verse says that whoever delights in the LORD shall be given the desires of his heart.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-psa-150-6",
+      "reference": "Psalm 150:6",
+      "verseId": "kjv-pce-source-v1:PSA.150.6",
+      "book": "Psalm",
+      "chapter": 150,
+      "verse": 6,
+      "text": "Let every thing that hath breath praise the LORD. Praise ye the LORD.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-psa-150-6-0",
+          "text": "Let every thing that"
+        },
+        {
+          "id": "scramble-psa-150-6-1",
+          "text": "hath breath praise the"
+        },
+        {
+          "id": "scramble-psa-150-6-2",
+          "text": "LORD. Praise ye the"
+        },
+        {
+          "id": "scramble-psa-150-6-3",
+          "text": "LORD."
+        }
+      ],
+      "teaching": "This verse calls everything that has breath to praise the LORD.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-3-6",
+      "reference": "Proverbs 3:6",
+      "verseId": "kjv-pce-source-v1:PRO.3.6",
+      "book": "Proverbs",
+      "chapter": 3,
+      "verse": 6,
+      "text": "In all thy ways acknowledge him, and he shall direct thy paths.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-pro-3-6-0",
+          "text": "In all thy ways"
+        },
+        {
+          "id": "scramble-pro-3-6-1",
+          "text": "acknowledge him, and he"
+        },
+        {
+          "id": "scramble-pro-3-6-2",
+          "text": "shall direct thy paths."
+        }
+      ],
+      "teaching": "This verse says that if the hearer acknowledges God in all his ways, God shall direct his paths.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-15-1",
+      "reference": "Proverbs 15:1",
+      "verseId": "kjv-pce-source-v1:PRO.15.1",
+      "book": "Proverbs",
+      "chapter": 15,
+      "verse": 1,
+      "text": "A soft answer turneth away wrath: but grievous words stir up anger.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-pro-15-1-0",
+          "text": "A soft answer turneth"
+        },
+        {
+          "id": "scramble-pro-15-1-1",
+          "text": "away wrath: but grievous"
+        },
+        {
+          "id": "scramble-pro-15-1-2",
+          "text": "words stir up anger."
+        }
+      ],
+      "teaching": "This verse says a soft answer turns away wrath, while grievous words stir up anger.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-22-6",
+      "reference": "Proverbs 22:6",
+      "verseId": "kjv-pce-source-v1:PRO.22.6",
+      "book": "Proverbs",
+      "chapter": 22,
+      "verse": 6,
+      "text": "Train up a child in the way he should go: and when he is old, he will not depart from it.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-pro-22-6-0",
+          "text": "Train up a child"
+        },
+        {
+          "id": "scramble-pro-22-6-1",
+          "text": "in the way he"
+        },
+        {
+          "id": "scramble-pro-22-6-2",
+          "text": "should go: and when"
+        },
+        {
+          "id": "scramble-pro-22-6-3",
+          "text": "he is old, he"
+        },
+        {
+          "id": "scramble-pro-22-6-4",
+          "text": "will not depart from"
+        },
+        {
+          "id": "scramble-pro-22-6-5",
+          "text": "it."
+        }
+      ],
+      "teaching": "This verse says to train up a child in the way he should go, and that when he is old he will not depart from it.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-17-17",
+      "reference": "Proverbs 17:17",
+      "verseId": "kjv-pce-source-v1:PRO.17.17",
+      "book": "Proverbs",
+      "chapter": 17,
+      "verse": 17,
+      "text": "A friend loveth at all times, and a brother is born for adversity.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-pro-17-17-0",
+          "text": "A friend loveth at"
+        },
+        {
+          "id": "scramble-pro-17-17-1",
+          "text": "all times, and a"
+        },
+        {
+          "id": "scramble-pro-17-17-2",
+          "text": "brother is born for"
+        },
+        {
+          "id": "scramble-pro-17-17-3",
+          "text": "adversity."
+        }
+      ],
+      "teaching": "This verse says a friend loves at all times, and a brother is born for adversity.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-16-18",
+      "reference": "Proverbs 16:18",
+      "verseId": "kjv-pce-source-v1:PRO.16.18",
+      "book": "Proverbs",
+      "chapter": 16,
+      "verse": 18,
+      "text": "Pride [goeth] before destruction, and an haughty spirit before a fall.",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-pro-16-18-0",
+          "text": "Pride"
+        },
+        {
+          "id": "scramble-pro-16-18-1",
+          "text": "[goeth]"
+        },
+        {
+          "id": "scramble-pro-16-18-2",
+          "text": "before"
+        },
+        {
+          "id": "scramble-pro-16-18-3",
+          "text": "destruction,"
+        },
+        {
+          "id": "scramble-pro-16-18-4",
+          "text": "and"
+        },
+        {
+          "id": "scramble-pro-16-18-5",
+          "text": "an"
+        },
+        {
+          "id": "scramble-pro-16-18-6",
+          "text": "haughty"
+        },
+        {
+          "id": "scramble-pro-16-18-7",
+          "text": "spirit"
+        },
+        {
+          "id": "scramble-pro-16-18-8",
+          "text": "before"
+        },
+        {
+          "id": "scramble-pro-16-18-9",
+          "text": "a"
+        },
+        {
+          "id": "scramble-pro-16-18-10",
+          "text": "fall."
+        }
+      ],
+      "teaching": "This verse says pride goes before destruction and a haughty spirit before a fall.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-pro-27-17",
+      "reference": "Proverbs 27:17",
+      "verseId": "kjv-pce-source-v1:PRO.27.17",
+      "book": "Proverbs",
+      "chapter": 27,
+      "verse": 17,
+      "text": "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-pro-27-17-0",
+          "text": "Iron sharpeneth iron; so"
+        },
+        {
+          "id": "scramble-pro-27-17-1",
+          "text": "a man sharpeneth the"
+        },
+        {
+          "id": "scramble-pro-27-17-2",
+          "text": "countenance of his friend."
+        }
+      ],
+      "teaching": "This verse says that iron sharpens iron, and so a man sharpens the countenance of his friend.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-isa-40-8",
+      "reference": "Isaiah 40:8",
+      "verseId": "kjv-pce-source-v1:ISA.40.8",
+      "book": "Isaiah",
+      "chapter": 40,
+      "verse": 8,
+      "text": "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-isa-40-8-0",
+          "text": "The grass withereth, the"
+        },
+        {
+          "id": "scramble-isa-40-8-1",
+          "text": "flower fadeth: but the"
+        },
+        {
+          "id": "scramble-isa-40-8-2",
+          "text": "word of our God"
+        },
+        {
+          "id": "scramble-isa-40-8-3",
+          "text": "shall stand for ever."
+        }
+      ],
+      "teaching": "This verse says the grass withers and the flower fades, but the word of our God shall stand for ever.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-isa-55-8",
+      "reference": "Isaiah 55:8",
+      "verseId": "kjv-pce-source-v1:ISA.55.8",
+      "book": "Isaiah",
+      "chapter": 55,
+      "verse": 8,
+      "text": "For my thoughts [are] not your thoughts, neither [are] your ways my ways, saith the LORD.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-isa-55-8-0",
+          "text": "For my thoughts [are]"
+        },
+        {
+          "id": "scramble-isa-55-8-1",
+          "text": "not your thoughts, neither"
+        },
+        {
+          "id": "scramble-isa-55-8-2",
+          "text": "[are] your ways my"
+        },
+        {
+          "id": "scramble-isa-55-8-3",
+          "text": "ways, saith the LORD."
+        }
+      ],
+      "teaching": "This verse says that God's thoughts are not our thoughts, and his ways are not our ways.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-isa-12-3",
+      "reference": "Isaiah 12:3",
+      "verseId": "kjv-pce-source-v1:ISA.12.3",
+      "book": "Isaiah",
+      "chapter": 12,
+      "verse": 3,
+      "text": "Therefore with joy shall ye draw water out of the wells of salvation.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-isa-12-3-0",
+          "text": "Therefore with joy shall"
+        },
+        {
+          "id": "scramble-isa-12-3-1",
+          "text": "ye draw water out"
+        },
+        {
+          "id": "scramble-isa-12-3-2",
+          "text": "of the wells of"
+        },
+        {
+          "id": "scramble-isa-12-3-3",
+          "text": "salvation."
+        }
+      ],
+      "teaching": "This verse says people shall draw water with joy out of the wells of salvation.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jer-33-3",
+      "reference": "Jeremiah 33:3",
+      "verseId": "kjv-pce-source-v1:JER.33.3",
+      "book": "Jeremiah",
+      "chapter": 33,
+      "verse": 3,
+      "text": "Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jer-33-3-0",
+          "text": "Call unto me, and"
+        },
+        {
+          "id": "scramble-jer-33-3-1",
+          "text": "I will answer thee,"
+        },
+        {
+          "id": "scramble-jer-33-3-2",
+          "text": "and shew thee great"
+        },
+        {
+          "id": "scramble-jer-33-3-3",
+          "text": "and mighty things, which"
+        },
+        {
+          "id": "scramble-jer-33-3-4",
+          "text": "thou knowest not."
+        }
+      ],
+      "teaching": "This verse says the LORD invites the hearer to call, and promises to answer and show great and mighty things he knows not.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-jer-17-7",
+      "reference": "Jeremiah 17:7",
+      "verseId": "kjv-pce-source-v1:JER.17.7",
+      "book": "Jeremiah",
+      "chapter": 17,
+      "verse": 7,
+      "text": "Blessed [is] the man that trusteth in the LORD, and whose hope the LORD is.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-jer-17-7-0",
+          "text": "Blessed [is] the man"
+        },
+        {
+          "id": "scramble-jer-17-7-1",
+          "text": "that trusteth in the"
+        },
+        {
+          "id": "scramble-jer-17-7-2",
+          "text": "LORD, and whose hope"
+        },
+        {
+          "id": "scramble-jer-17-7-3",
+          "text": "the LORD is."
+        }
+      ],
+      "teaching": "This verse says the man who trusts in the LORD is blessed, and that the LORD is his hope.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-deu-6-5",
+      "reference": "Deuteronomy 6:5",
+      "verseId": "kjv-pce-source-v1:DEU.6.5",
+      "book": "Deuteronomy",
+      "chapter": 6,
+      "verse": 5,
+      "text": "And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-deu-6-5-0",
+          "text": "And thou shalt love"
+        },
+        {
+          "id": "scramble-deu-6-5-1",
+          "text": "the LORD thy God"
+        },
+        {
+          "id": "scramble-deu-6-5-2",
+          "text": "with all thine heart,"
+        },
+        {
+          "id": "scramble-deu-6-5-3",
+          "text": "and with all thy"
+        },
+        {
+          "id": "scramble-deu-6-5-4",
+          "text": "soul, and with all"
+        },
+        {
+          "id": "scramble-deu-6-5-5",
+          "text": "thy might."
+        }
+      ],
+      "teaching": "This verse says to love the LORD thy God with all thine heart, with all thy soul, and with all thy might.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-deu-6-4",
+      "reference": "Deuteronomy 6:4",
+      "verseId": "kjv-pce-source-v1:DEU.6.4",
+      "book": "Deuteronomy",
+      "chapter": 6,
+      "verse": 4,
+      "text": "Hear, O Israel: The LORD our God [is] one LORD:",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-deu-6-4-0",
+          "text": "Hear,"
+        },
+        {
+          "id": "scramble-deu-6-4-1",
+          "text": "O"
+        },
+        {
+          "id": "scramble-deu-6-4-2",
+          "text": "Israel:"
+        },
+        {
+          "id": "scramble-deu-6-4-3",
+          "text": "The"
+        },
+        {
+          "id": "scramble-deu-6-4-4",
+          "text": "LORD"
+        },
+        {
+          "id": "scramble-deu-6-4-5",
+          "text": "our"
+        },
+        {
+          "id": "scramble-deu-6-4-6",
+          "text": "God"
+        },
+        {
+          "id": "scramble-deu-6-4-7",
+          "text": "[is]"
+        },
+        {
+          "id": "scramble-deu-6-4-8",
+          "text": "one"
+        },
+        {
+          "id": "scramble-deu-6-4-9",
+          "text": "LORD:"
+        }
+      ],
+      "teaching": "This verse tells Israel to hear that the LORD our God is one LORD.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-exo-14-14",
+      "reference": "Exodus 14:14",
+      "verseId": "kjv-pce-source-v1:EXO.14.14",
+      "book": "Exodus",
+      "chapter": 14,
+      "verse": 14,
+      "text": "The LORD shall fight for you, and ye shall hold your peace.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-exo-14-14-0",
+          "text": "The LORD shall fight"
+        },
+        {
+          "id": "scramble-exo-14-14-1",
+          "text": "for you, and ye"
+        },
+        {
+          "id": "scramble-exo-14-14-2",
+          "text": "shall hold your peace."
+        }
+      ],
+      "teaching": "This verse says the LORD shall fight for his people while they hold their peace.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-exo-20-3",
+      "reference": "Exodus 20:3",
+      "verseId": "kjv-pce-source-v1:EXO.20.3",
+      "book": "Exodus",
+      "chapter": 20,
+      "verse": 3,
+      "text": "Thou shalt have no other gods before me.",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-exo-20-3-0",
+          "text": "Thou"
+        },
+        {
+          "id": "scramble-exo-20-3-1",
+          "text": "shalt"
+        },
+        {
+          "id": "scramble-exo-20-3-2",
+          "text": "have"
+        },
+        {
+          "id": "scramble-exo-20-3-3",
+          "text": "no"
+        },
+        {
+          "id": "scramble-exo-20-3-4",
+          "text": "other"
+        },
+        {
+          "id": "scramble-exo-20-3-5",
+          "text": "gods"
+        },
+        {
+          "id": "scramble-exo-20-3-6",
+          "text": "before"
+        },
+        {
+          "id": "scramble-exo-20-3-7",
+          "text": "me."
+        }
+      ],
+      "teaching": "This verse commands that the hearer shall have no other gods before the LORD.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-amo-5-24",
+      "reference": "Amos 5:24",
+      "verseId": "kjv-pce-source-v1:AMO.5.24",
+      "book": "Amos",
+      "chapter": 5,
+      "verse": 24,
+      "text": "But let judgment run down as waters, and righteousness as a mighty stream.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-amo-5-24-0",
+          "text": "But let judgment run"
+        },
+        {
+          "id": "scramble-amo-5-24-1",
+          "text": "down as waters, and"
+        },
+        {
+          "id": "scramble-amo-5-24-2",
+          "text": "righteousness as a mighty"
+        },
+        {
+          "id": "scramble-amo-5-24-3",
+          "text": "stream."
+        }
+      ],
+      "teaching": "This verse says to let judgment run down as waters, and righteousness as a mighty stream.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-hos-6-6",
+      "reference": "Hosea 6:6",
+      "verseId": "kjv-pce-source-v1:HOS.6.6",
+      "book": "Hosea",
+      "chapter": 6,
+      "verse": 6,
+      "text": "For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-hos-6-6-0",
+          "text": "For I desired mercy,"
+        },
+        {
+          "id": "scramble-hos-6-6-1",
+          "text": "and not sacrifice; and"
+        },
+        {
+          "id": "scramble-hos-6-6-2",
+          "text": "the knowledge of God"
+        },
+        {
+          "id": "scramble-hos-6-6-3",
+          "text": "more than burnt offerings."
+        }
+      ],
+      "teaching": "This verse says God desired mercy and not sacrifice, and the knowledge of God more than burnt offerings.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-hab-2-14",
+      "reference": "Habakkuk 2:14",
+      "verseId": "kjv-pce-source-v1:HAB.2.14",
+      "book": "Habakkuk",
+      "chapter": 2,
+      "verse": 14,
+      "text": "For the earth shall be filled with the knowledge of the glory of the LORD, as the waters cover the sea.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-hab-2-14-0",
+          "text": "For the earth shall"
+        },
+        {
+          "id": "scramble-hab-2-14-1",
+          "text": "be filled with the"
+        },
+        {
+          "id": "scramble-hab-2-14-2",
+          "text": "knowledge of the glory"
+        },
+        {
+          "id": "scramble-hab-2-14-3",
+          "text": "of the LORD, as"
+        },
+        {
+          "id": "scramble-hab-2-14-4",
+          "text": "the waters cover the"
+        },
+        {
+          "id": "scramble-hab-2-14-5",
+          "text": "sea."
+        }
+      ],
+      "teaching": "This verse says the earth shall be filled with the knowledge of the glory of the LORD, as the waters cover the sea.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-lam-3-23",
+      "reference": "Lamentations 3:23",
+      "verseId": "kjv-pce-source-v1:LAM.3.23",
+      "book": "Lamentations",
+      "chapter": 3,
+      "verse": 23,
+      "text": "[They are] new every morning: great [is] thy faithfulness.",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-lam-3-23-0",
+          "text": "[They"
+        },
+        {
+          "id": "scramble-lam-3-23-1",
+          "text": "are]"
+        },
+        {
+          "id": "scramble-lam-3-23-2",
+          "text": "new"
+        },
+        {
+          "id": "scramble-lam-3-23-3",
+          "text": "every"
+        },
+        {
+          "id": "scramble-lam-3-23-4",
+          "text": "morning:"
+        },
+        {
+          "id": "scramble-lam-3-23-5",
+          "text": "great"
+        },
+        {
+          "id": "scramble-lam-3-23-6",
+          "text": "[is]"
+        },
+        {
+          "id": "scramble-lam-3-23-7",
+          "text": "thy"
+        },
+        {
+          "id": "scramble-lam-3-23-8",
+          "text": "faithfulness."
+        }
+      ],
+      "teaching": "This verse says that God's mercies are new every morning, and calls his faithfulness great.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-ecc-3-1",
+      "reference": "Ecclesiastes 3:1",
+      "verseId": "kjv-pce-source-v1:ECC.3.1",
+      "book": "Ecclesiastes",
+      "chapter": 3,
+      "verse": 1,
+      "text": "To every [thing there is] a season, and a time to every purpose under the heaven:",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-ecc-3-1-0",
+          "text": "To every [thing there"
+        },
+        {
+          "id": "scramble-ecc-3-1-1",
+          "text": "is] a season, and"
+        },
+        {
+          "id": "scramble-ecc-3-1-2",
+          "text": "a time to every"
+        },
+        {
+          "id": "scramble-ecc-3-1-3",
+          "text": "purpose under the heaven:"
+        }
+      ],
+      "teaching": "This verse says that to every thing there is a season, and a time to every purpose under the heaven.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-mal-3-6",
+      "reference": "Malachi 3:6",
+      "verseId": "kjv-pce-source-v1:MAL.3.6",
+      "book": "Malachi",
+      "chapter": 3,
+      "verse": 6,
+      "text": "For I [am] the LORD, I change not; therefore ye sons of Jacob are not consumed.",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-mal-3-6-0",
+          "text": "For I [am] the"
+        },
+        {
+          "id": "scramble-mal-3-6-1",
+          "text": "LORD, I change not;"
+        },
+        {
+          "id": "scramble-mal-3-6-2",
+          "text": "therefore ye sons of"
+        },
+        {
+          "id": "scramble-mal-3-6-3",
+          "text": "Jacob are not consumed."
+        }
+      ],
+      "teaching": "This verse says the LORD does not change, and that is why the sons of Jacob are not consumed.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-num-6-24",
+      "reference": "Numbers 6:24",
+      "verseId": "kjv-pce-source-v1:NUM.6.24",
+      "book": "Numbers",
+      "chapter": 6,
+      "verse": 24,
+      "text": "The LORD bless thee, and keep thee:",
+      "tileKind": "word",
+      "tokens": [
+        {
+          "id": "scramble-num-6-24-0",
+          "text": "The"
+        },
+        {
+          "id": "scramble-num-6-24-1",
+          "text": "LORD"
+        },
+        {
+          "id": "scramble-num-6-24-2",
+          "text": "bless"
+        },
+        {
+          "id": "scramble-num-6-24-3",
+          "text": "thee,"
+        },
+        {
+          "id": "scramble-num-6-24-4",
+          "text": "and"
+        },
+        {
+          "id": "scramble-num-6-24-5",
+          "text": "keep"
+        },
+        {
+          "id": "scramble-num-6-24-6",
+          "text": "thee:"
+        }
+      ],
+      "teaching": "This verse is the first line of a blessing: the LORD bless thee, and keep thee.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "scramble-job-19-25",
+      "reference": "Job 19:25",
+      "verseId": "kjv-pce-source-v1:JOB.19.25",
+      "book": "Job",
+      "chapter": 19,
+      "verse": 25,
+      "text": "For I know [that] my redeemer liveth, and [that] he shall stand at the latter [day] upon the earth:",
+      "tileKind": "phrase",
+      "tokens": [
+        {
+          "id": "scramble-job-19-25-0",
+          "text": "For I know [that]"
+        },
+        {
+          "id": "scramble-job-19-25-1",
+          "text": "my redeemer liveth, and"
+        },
+        {
+          "id": "scramble-job-19-25-2",
+          "text": "[that] he shall stand"
+        },
+        {
+          "id": "scramble-job-19-25-3",
+          "text": "at the latter [day]"
+        },
+        {
+          "id": "scramble-job-19-25-4",
+          "text": "upon the earth:"
+        }
+      ],
+      "teaching": "This verse says Job knows that his redeemer liveth and shall stand at the latter day upon the earth.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     }

@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -39,7 +39,7 @@
       "disambiguation": "Joseph son of Jacob, later set over Egypt. Not Joseph of Arimathea, and not Joseph the husband of Mary.",
       "clues": [
         {
-          "text": "His father loved him more than the other children because he was the son of his old age, and gave him a coat of many colours.",
+          "text": "His father loved him more than all his other children because he was the son of his old age.",
           "reference": "Genesis 37:3",
           "book": "Genesis",
           "chapter": 37,
@@ -85,6 +85,7 @@
         }
       ],
       "teaching": "These verses follow Joseph from the coat of many colours his father gave him to Pharaoh setting him over Egypt, and to Joseph telling his brothers they sold him there.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -97,6 +98,15 @@
       ],
       "disambiguation": "Moses, drawn out of the water and sent to Pharaoh.",
       "clues": [
+        {
+          "text": "He told the LORD he was not eloquent, but slow of speech and of a slow tongue.",
+          "reference": "Exodus 4:10",
+          "book": "Exodus",
+          "chapter": 4,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:EXO.4.10",
+          "evidence": "And Moses said unto the LORD, O my Lord, I [am] not eloquent, neither heretofore, nor since thou hast spoken unto thy servant: but I [am] slow of speech, and of a slow tongue."
+        },
         {
           "text": "As a child he was laid in an ark of bulrushes among the flags by a river.",
           "reference": "Exodus 2:3",
@@ -114,15 +124,6 @@
           "verse": 10,
           "verseId": "kjv-pce-source-v1:EXO.2.10",
           "evidence": "And the child grew, and she brought him unto Pharaoh’s daughter, and he became her son. And she called his name Moses: and she said, Because I drew him out of the water."
-        },
-        {
-          "text": "God called to him twice from the midst of a bush, and he answered.",
-          "reference": "Exodus 3:4",
-          "book": "Exodus",
-          "chapter": 3,
-          "verse": 4,
-          "verseId": "kjv-pce-source-v1:EXO.3.4",
-          "evidence": "And when the LORD saw that he turned aside to see, God called unto him out of the midst of the bush, and said, Moses, Moses. And he said, Here [am] I."
         },
         {
           "text": "God sent him to Pharaoh to bring the children of Israel out of Egypt.",
@@ -144,6 +145,7 @@
         }
       ],
       "teaching": "These verses name Moses as the child drawn out of the water and the one God sent to Pharaoh, who stretched out his hand over the sea.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -204,6 +206,7 @@
         }
       ],
       "teaching": "These verses follow David, Jesse's youngest son, from keeping the sheep to the stone that struck the Philistine and the day he was anointed king over Israel.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -267,6 +270,7 @@
         }
       ],
       "teaching": "These verses follow Ruth the Moabitess as she stays with Naomi, asks a near kinsman to spread his skirt over her, and bears Boaz a son.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -283,22 +287,13 @@
       "disambiguation": "Mary the mother of Jesus. The name Mary alone is not enough, and Mary Magdalene is a different person.",
       "clues": [
         {
-          "text": "She was told she would conceive and bring forth a son, and call him Jesus.",
-          "reference": "Luke 1:31",
+          "text": "She was a virgin espoused to a man named Joseph, of the house of David.",
+          "reference": "Luke 1:27",
           "book": "Luke",
           "chapter": 1,
-          "verse": 31,
-          "verseId": "kjv-pce-source-v1:LUK.1.31",
-          "evidence": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS."
-        },
-        {
-          "text": "She wrapped her firstborn son in swaddling clothes and laid him in a manger, because there was no room in the inn.",
-          "reference": "Luke 2:7",
-          "book": "Luke",
-          "chapter": 2,
-          "verse": 7,
-          "verseId": "kjv-pce-source-v1:LUK.2.7",
-          "evidence": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+          "verse": 27,
+          "verseId": "kjv-pce-source-v1:LUK.1.27",
+          "evidence": "To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name [was] Mary."
         },
         {
           "text": "An angel told her not to be afraid, because she had found favour with God.",
@@ -310,13 +305,13 @@
           "evidence": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
         },
         {
-          "text": "She was a virgin espoused to a man of the house of David.",
-          "reference": "Luke 1:27",
+          "text": "She wrapped her firstborn son in swaddling clothes and laid him in a manger, because there was no room in the inn.",
+          "reference": "Luke 2:7",
           "book": "Luke",
-          "chapter": 1,
-          "verse": 27,
-          "verseId": "kjv-pce-source-v1:LUK.1.27",
-          "evidence": "To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name [was] Mary."
+          "chapter": 2,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:LUK.2.7",
+          "evidence": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
         },
         {
           "text": "A genealogy says Jesus, who is called Christ, was born of her.",
@@ -326,9 +321,19 @@
           "verse": 16,
           "verseId": "kjv-pce-source-v1:MAT.1.16",
           "evidence": "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ."
+        },
+        {
+          "text": "She was told she would conceive and bring forth a son, and call him Jesus.",
+          "reference": "Luke 1:31",
+          "book": "Luke",
+          "chapter": 1,
+          "verse": 31,
+          "verseId": "kjv-pce-source-v1:LUK.1.31",
+          "evidence": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS."
         }
       ],
       "teaching": "These verses say Mary, a virgin espoused to Joseph, was told she would bring forth a son named Jesus, and that her firstborn was laid in a manger.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -346,6 +351,15 @@
       "disambiguation": "Paul, also called Saul, from Tarsus. Gamaliel was his teacher, not this person.",
       "clues": [
         {
+          "text": "He made havock of the church, entering into every house and committing men and women to prison.",
+          "reference": "Acts 8:3",
+          "book": "Acts",
+          "chapter": 8,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:ACT.8.3",
+          "evidence": "As for Saul, he made havock of the church, entering into every house, and haling men and women committed [them] to prison."
+        },
+        {
           "text": "As he neared Damascus, a light from heaven suddenly shone around him.",
           "reference": "Acts 9:3",
           "book": "Acts",
@@ -353,15 +367,6 @@
           "verse": 3,
           "verseId": "kjv-pce-source-v1:ACT.9.3",
           "evidence": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:"
-        },
-        {
-          "text": "He fell to the earth and heard a voice ask why he was persecuting the speaker.",
-          "reference": "Acts 9:4",
-          "book": "Acts",
-          "chapter": 9,
-          "verse": 4,
-          "verseId": "kjv-pce-source-v1:ACT.9.4",
-          "evidence": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?"
         },
         {
           "text": "The Lord called him a chosen vessel to bear his name before the Gentiles and kings.",
@@ -391,7 +396,8 @@
           "evidence": "Then Saul, (who also [is called] Paul,) filled with the Holy Ghost, set his eyes on him,"
         }
       ],
-      "teaching": "These verses follow Saul, also called Paul, from the light near Damascus and the voice that asked why he was persecuting the speaker, to the sentence that gives him both names.",
+      "teaching": "These verses follow Saul, also called Paul, from making havock of the church to the light near Damascus, the Lord's call to bear his name before the Gentiles, and the sentence that gives him both names.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -450,8 +456,1187 @@
           "evidence": "But it displeased Jonah exceedingly, and he was very angry."
         }
       ],
+      "difficulty": 2,
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication so an unpublished identity is never dealt in this practice set."
+    },
+    {
+      "id": "who-abraham",
+      "identity": "Abraham",
+      "aliases": [
+        "Abram"
+      ],
+      "rejected": [
+        "Lot",
+        "Isaac"
+      ],
+      "disambiguation": "Abraham, first called Abram, the father of Isaac. Not Lot, and not Isaac.",
+      "clues": [
+        {
+          "text": "He asked a kinsman for peace between their herdmen, because they were brethren.",
+          "reference": "Genesis 13:8",
+          "book": "Genesis",
+          "chapter": 13,
+          "verse": 8,
+          "verseId": "kjv-pce-source-v1:GEN.13.8",
+          "evidence": "And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee, and between my herdmen and thy herdmen; for we [be] brethren."
+        },
+        {
+          "text": "He was told to leave his country, his kindred and his father's house for a land God would show him.",
+          "reference": "Genesis 12:1",
+          "book": "Genesis",
+          "chapter": 12,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:GEN.12.1",
+          "evidence": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:"
+        },
+        {
+          "text": "God told him to look toward heaven and number the stars, for so would his seed be.",
+          "reference": "Genesis 15:5",
+          "book": "Genesis",
+          "chapter": 15,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:GEN.15.5",
+          "evidence": "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be."
+        },
+        {
+          "text": "God changed his name because he was to be a father of many nations.",
+          "reference": "Genesis 17:5",
+          "book": "Genesis",
+          "chapter": 17,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:GEN.17.5",
+          "evidence": "Neither shall thy name any more be called Abram, but thy name shall be Abraham; for a father of many nations have I made thee."
+        },
+        {
+          "text": "He lifted up his eyes, saw a ram caught in a thicket, and offered it up instead of his son.",
+          "reference": "Genesis 22:13",
+          "book": "Genesis",
+          "chapter": 22,
+          "verse": 13,
+          "verseId": "kjv-pce-source-v1:GEN.22.13",
+          "evidence": "And Abraham lifted up his eyes, and looked, and behold behind [him] a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son."
+        }
+      ],
+      "teaching": "These verses follow Abraham from the call to leave his country, to the stars he could not number, to the ram offered in the place of his son.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-sarah",
+      "identity": "Sarah",
+      "aliases": [
+        "Sarai"
+      ],
+      "rejected": [
+        "Hagar",
+        "Rebekah"
+      ],
+      "disambiguation": "Sarah, wife of Abraham and mother of Isaac. Not Hagar, her handmaid.",
+      "clues": [
+        {
+          "text": "She bore her husband no children, and she had an Egyptian handmaid.",
+          "reference": "Genesis 16:1",
+          "book": "Genesis",
+          "chapter": 16,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:GEN.16.1",
+          "evidence": "Now Sarai Abram’s wife bare him no children: and she had an handmaid, an Egyptian, whose name [was] Hagar."
+        },
+        {
+          "text": "Her husband said she was his sister, and a king of Gerar sent and took her.",
+          "reference": "Genesis 20:2",
+          "book": "Genesis",
+          "chapter": 20,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:GEN.20.2",
+          "evidence": "And Abraham said of Sarah his wife, She [is] my sister: and Abimelech king of Gerar sent, and took Sarah."
+        },
+        {
+          "text": "She laughed within herself, wondering whether she could have pleasure when old, her lord being old also.",
+          "reference": "Genesis 18:12",
+          "book": "Genesis",
+          "chapter": 18,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:GEN.18.12",
+          "evidence": "Therefore Sarah laughed within herself, saying, After I am waxed old shall I have pleasure, my lord being old also?"
+        },
+        {
+          "text": "She conceived and bore her husband a son in his old age, at the set time God had spoken.",
+          "reference": "Genesis 21:2",
+          "book": "Genesis",
+          "chapter": 21,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:GEN.21.2",
+          "evidence": "For Sarah conceived, and bare Abraham a son in his old age, at the set time of which God had spoken to him."
+        },
+        {
+          "text": "The years of her life were an hundred and seven and twenty.",
+          "reference": "Genesis 23:1",
+          "book": "Genesis",
+          "chapter": 23,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:GEN.23.1",
+          "evidence": "And Sarah was an hundred and seven and twenty years old: [these were] the years of the life of Sarah."
+        }
+      ],
+      "teaching": "These verses show Sarah, once without children, laughing at the promise of a son, bearing Isaac to Abraham in his old age, and living to an hundred and seven and twenty years.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-isaac",
+      "identity": "Isaac",
+      "aliases": [],
+      "rejected": [
+        "Abraham",
+        "Esau",
+        "Jacob"
+      ],
+      "disambiguation": "Isaac, son of Abraham and Sarah and father of Jacob and Esau.",
+      "clues": [
+        {
+          "text": "He dug again the wells his father had digged, which the Philistines had stopped.",
+          "reference": "Genesis 26:18",
+          "book": "Genesis",
+          "chapter": 26,
+          "verse": 18,
+          "verseId": "kjv-pce-source-v1:GEN.26.18",
+          "evidence": "And Isaac digged again the wells of water, which they had digged in the days of Abraham his father; for the Philistines had stopped them after the death of Abraham: and he called their names after the names by which his father had called them."
+        },
+        {
+          "text": "He brought his bride into his mother's tent, and was comforted after his mother's death.",
+          "reference": "Genesis 24:67",
+          "book": "Genesis",
+          "chapter": 24,
+          "verse": 67,
+          "verseId": "kjv-pce-source-v1:GEN.24.67",
+          "evidence": "And Isaac brought her into his mother Sarah’s tent, and took Rebekah, and she became his wife; and he loved her: and Isaac was comforted after his mother’s [death]."
+        },
+        {
+          "text": "He asked a son to come near so he could feel him, to know whether he was the elder son or not.",
+          "reference": "Genesis 27:21",
+          "book": "Genesis",
+          "chapter": 27,
+          "verse": 21,
+          "verseId": "kjv-pce-source-v1:GEN.27.21",
+          "evidence": "And Isaac said unto Jacob, Come near, I pray thee, that I may feel thee, my son, whether thou [be] my very son Esau or not."
+        },
+        {
+          "text": "His father was an hundred years old when he was born.",
+          "reference": "Genesis 21:5",
+          "book": "Genesis",
+          "chapter": 21,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:GEN.21.5",
+          "evidence": "And Abraham was an hundred years old, when his son Isaac was born unto him."
+        },
+        {
+          "text": "He saw the fire and the wood and asked his father where the lamb for the burnt offering was.",
+          "reference": "Genesis 22:7",
+          "book": "Genesis",
+          "chapter": 22,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:GEN.22.7",
+          "evidence": "And Isaac spake unto Abraham his father, and said, My father: and he said, Here [am] I, my son. And he said, Behold the fire and the wood: but where [is] the lamb for a burnt offering?"
+        }
+      ],
+      "teaching": "These verses follow Isaac from the wells he dug again, to his bride Rebekah, to the blessing he gave, and to his question about the lamb on Moriah.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-jacob",
+      "identity": "Jacob",
+      "aliases": [
+        "Israel"
+      ],
+      "rejected": [
+        "Esau",
+        "Isaac",
+        "Joseph"
+      ],
+      "disambiguation": "Jacob, later called Israel, son of Isaac and father of Joseph. Not Esau.",
+      "clues": [
+        {
+          "text": "At a certain place he took stones for his pillows, because the sun was set, and lay down to sleep.",
+          "reference": "Genesis 28:11",
+          "book": "Genesis",
+          "chapter": 28,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:GEN.28.11",
+          "evidence": "And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of that place, and put [them for] his pillows, and lay down in that place to sleep."
+        },
+        {
+          "text": "In the morning he found his bride was the wrong sister and asked why he had been beguiled.",
+          "reference": "Genesis 29:25",
+          "book": "Genesis",
+          "chapter": 29,
+          "verse": 25,
+          "verseId": "kjv-pce-source-v1:GEN.29.25",
+          "evidence": "And it came to pass, that in the morning, behold, it [was] Leah: and he said to Laban, What [is] this thou hast done unto me? did not I serve with thee for Rachel? wherefore then hast thou beguiled me?"
+        },
+        {
+          "text": "His brother complained that he had taken away his birthright and now his blessing.",
+          "reference": "Genesis 27:36",
+          "book": "Genesis",
+          "chapter": 27,
+          "verse": 36,
+          "verseId": "kjv-pce-source-v1:GEN.27.36",
+          "evidence": "And he said, Is not he rightly named Jacob? for he hath supplanted me these two times: he took away my birthright; and, behold, now he hath taken away my blessing. And he said, Hast thou not reserved a blessing for me?"
+        },
+        {
+          "text": "He was left alone, and a man wrestled with him until the breaking of the day.",
+          "reference": "Genesis 32:24",
+          "book": "Genesis",
+          "chapter": 32,
+          "verse": 24,
+          "verseId": "kjv-pce-source-v1:GEN.32.24",
+          "evidence": "And Jacob was left alone; and there wrestled a man with him until the breaking of the day."
+        },
+        {
+          "text": "His name was changed because as a prince he had power with God and with men, and had prevailed.",
+          "reference": "Genesis 32:28",
+          "book": "Genesis",
+          "chapter": 32,
+          "verse": 28,
+          "verseId": "kjv-pce-source-v1:GEN.32.28",
+          "evidence": "And he said, Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed."
+        }
+      ],
+      "teaching": "These verses follow Jacob from the stone pillow, to the bride he did not expect, to the birthright and blessing his brother lost, and the wrestling that gave him the name Israel.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-esther",
+      "identity": "Esther",
+      "aliases": [
+        "Hadassah"
+      ],
+      "rejected": [
+        "Vashti",
+        "Mordecai"
+      ],
+      "disambiguation": "Esther, also named Hadassah, the Jewish queen of Persia. Not Vashti, and not Mordecai.",
+      "clues": [
+        {
+          "text": "She did not show her people or her kindred, because her guardian had charged her not to.",
+          "reference": "Esther 2:10",
+          "book": "Esther",
+          "chapter": 2,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:EST.2.10",
+          "evidence": "Esther had not shewed her people nor her kindred: for Mordecai had charged her that she should not shew [it]."
+        },
+        {
+          "text": "The king loved her above all the women and made her queen in the place of Vashti.",
+          "reference": "Esther 2:17",
+          "book": "Esther",
+          "chapter": 2,
+          "verse": 17,
+          "verseId": "kjv-pce-source-v1:EST.2.17",
+          "evidence": "And the king loved Esther above all the women, and she obtained grace and favour in his sight more than all the virgins; so that he set the royal crown upon her head, and made her queen instead of Vashti."
+        },
+        {
+          "text": "The king held out the golden sceptre to her, and she drew near and touched its top.",
+          "reference": "Esther 5:2",
+          "book": "Esther",
+          "chapter": 5,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:EST.5.2",
+          "evidence": "And it was so, when the king saw Esther the queen standing in the court, [that] she obtained favour in his sight: and the king held out to Esther the golden sceptre that [was] in his hand. So Esther drew near, and touched the top of the sceptre."
+        },
+        {
+          "text": "She asked all the Jews in Shushan to fast three days for her, and said, if I perish, I perish.",
+          "reference": "Esther 4:16",
+          "book": "Esther",
+          "chapter": 4,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:EST.4.16",
+          "evidence": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish."
+        },
+        {
+          "text": "She told the king the adversary and enemy was the wicked Haman.",
+          "reference": "Esther 7:6",
+          "book": "Esther",
+          "chapter": 7,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:EST.7.6",
+          "evidence": "And Esther said, The adversary and enemy [is] this wicked Haman. Then Haman was afraid before the king and the queen."
+        }
+      ],
+      "teaching": "These verses follow Esther, who hid her people, became queen, risked going in to the king unbidden, and named Haman as the enemy.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-daniel",
+      "identity": "Daniel",
+      "aliases": [
+        "Belteshazzar"
+      ],
+      "rejected": [
+        "Shadrach",
+        "Nebuchadnezzar"
+      ],
+      "disambiguation": "Daniel, also named Belteshazzar, a Jewish captive who served in Babylon. Not Shadrach, Meshach or Abednego.",
+      "clues": [
+        {
+          "text": "He purposed in his heart not to defile himself with the king's meat or the wine the king drank.",
+          "reference": "Daniel 1:8",
+          "book": "Daniel",
+          "chapter": 1,
+          "verse": 8,
+          "verseId": "kjv-pce-source-v1:DAN.1.8",
+          "evidence": "But Daniel purposed in his heart that he would not defile himself with the portion of the king’s meat, nor with the wine which he drank: therefore he requested of the prince of the eunuchs that he might not defile himself."
+        },
+        {
+          "text": "The king made him a great man and ruler over the whole province of Babylon.",
+          "reference": "Daniel 2:48",
+          "book": "Daniel",
+          "chapter": 2,
+          "verse": 48,
+          "verseId": "kjv-pce-source-v1:DAN.2.48",
+          "evidence": "Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and chief of the governors over all the wise [men] of Babylon."
+        },
+        {
+          "text": "He told a king to keep his gifts, yet said he would read the writing and make known its interpretation.",
+          "reference": "Daniel 5:17",
+          "book": "Daniel",
+          "chapter": 5,
+          "verse": 17,
+          "verseId": "kjv-pce-source-v1:DAN.5.17",
+          "evidence": "Then Daniel answered and said before the king, Let thy gifts be to thyself, and give thy rewards to another; yet I will read the writing unto the king, and make known to him the interpretation."
+        },
+        {
+          "text": "He kneeled three times a day and prayed toward Jerusalem with his windows open.",
+          "reference": "Daniel 6:10",
+          "book": "Daniel",
+          "chapter": 6,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:DAN.6.10",
+          "evidence": "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime."
+        },
+        {
+          "text": "The king commanded that he be cast into the den of lions.",
+          "reference": "Daniel 6:16",
+          "book": "Daniel",
+          "chapter": 6,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:DAN.6.16",
+          "evidence": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee."
+        }
+      ],
+      "teaching": "These verses follow Daniel from refusing the king's meat to ruling in Babylon, reading the writing on the wall, praying three times a day, and being cast into the den of lions.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-elijah",
+      "identity": "Elijah",
+      "aliases": [
+        "Elias"
+      ],
+      "rejected": [
+        "Elisha",
+        "Ahab"
+      ],
+      "disambiguation": "Elijah the Tishbite, the prophet who confronted Ahab. Not Elisha, his successor.",
+      "clues": [
+        {
+          "text": "He sat down under a juniper tree in the wilderness and asked that he might die.",
+          "reference": "1 Kings 19:4",
+          "book": "1 Kings",
+          "chapter": 19,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:1KI.19.4",
+          "evidence": "But he himself went a day’s journey into the wilderness, and came and sat down under a juniper tree: and he requested for himself that he might die; and said, It is enough; now, O LORD, take away my life; for I [am] not better than my fathers."
+        },
+        {
+          "text": "Ravens brought him bread and flesh in the morning and in the evening, and he drank from the brook.",
+          "reference": "1 Kings 17:6",
+          "book": "1 Kings",
+          "chapter": 17,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:1KI.17.6",
+          "evidence": "And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook."
+        },
+        {
+          "text": "He told a widow that the barrel of meal would not waste and the cruse of oil would not fail.",
+          "reference": "1 Kings 17:14",
+          "book": "1 Kings",
+          "chapter": 17,
+          "verse": 14,
+          "verseId": "kjv-pce-source-v1:1KI.17.14",
+          "evidence": "For thus saith the LORD God of Israel, The barrel of meal shall not waste, neither shall the cruse of oil fail, until the day [that] the LORD sendeth rain upon the earth."
+        },
+        {
+          "text": "The fire of the LORD fell and consumed the burnt sacrifice, the wood, the stones and the water in the trench.",
+          "reference": "1 Kings 18:38",
+          "book": "1 Kings",
+          "chapter": 18,
+          "verse": 38,
+          "verseId": "kjv-pce-source-v1:1KI.18.38",
+          "evidence": "Then the fire of the LORD fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that [was] in the trench."
+        },
+        {
+          "text": "A chariot of fire and horses of fire parted him from his companion, and he went up by a whirlwind into heaven.",
+          "reference": "2 Kings 2:11",
+          "book": "2 Kings",
+          "chapter": 2,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:2KI.2.11",
+          "evidence": "And it came to pass, as they still went on, and talked, that, behold, [there appeared] a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven."
+        }
+      ],
+      "teaching": "These verses follow Elijah from the juniper tree and the ravens at the brook, to the widow's meal and oil, the fire from the LORD, and the whirlwind into heaven.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-samuel",
+      "identity": "Samuel",
+      "aliases": [],
+      "rejected": [
+        "Eli",
+        "Saul",
+        "David"
+      ],
+      "disambiguation": "Samuel, the prophet raised in the house of the LORD under Eli. Not Eli, and not Saul.",
+      "clues": [
+        {
+          "text": "As a child he ministered before the LORD, girded with a linen ephod.",
+          "reference": "1 Samuel 2:18",
+          "book": "1 Samuel",
+          "chapter": 2,
+          "verse": 18,
+          "verseId": "kjv-pce-source-v1:1SA.2.18",
+          "evidence": "But Samuel ministered before the LORD, [being] a child, girded with a linen ephod."
+        },
+        {
+          "text": "His mother made him a little coat and brought it to him year by year.",
+          "reference": "1 Samuel 2:19",
+          "book": "1 Samuel",
+          "chapter": 2,
+          "verse": 19,
+          "verseId": "kjv-pce-source-v1:1SA.2.19",
+          "evidence": "Moreover his mother made him a little coat, and brought [it] to him from year to year, when she came up with her husband to offer the yearly sacrifice."
+        },
+        {
+          "text": "He set up a stone between Mizpeh and Shen and said that hitherto the LORD had helped them.",
+          "reference": "1 Samuel 7:12",
+          "book": "1 Samuel",
+          "chapter": 7,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:1SA.7.12",
+          "evidence": "Then Samuel took a stone, and set [it] between Mizpeh and Shen, and called the name of it Ebenezer, saying, Hitherto hath the LORD helped us."
+        },
+        {
+          "text": "He said that to obey is better than sacrifice, and to hearken than the fat of rams.",
+          "reference": "1 Samuel 15:22",
+          "book": "1 Samuel",
+          "chapter": 15,
+          "verse": 22,
+          "verseId": "kjv-pce-source-v1:1SA.15.22",
+          "evidence": "And Samuel said, Hath the LORD [as great] delight in burnt offerings and sacrifices, as in obeying the voice of the LORD? Behold, to obey [is] better than sacrifice, [and] to hearken than the fat of rams."
+        },
+        {
+          "text": "The LORD stood and called him twice, and he answered, Speak; for thy servant heareth.",
+          "reference": "1 Samuel 3:10",
+          "book": "1 Samuel",
+          "chapter": 3,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:1SA.3.10",
+          "evidence": "And the LORD came, and stood, and called as at other times, Samuel, Samuel. Then Samuel answered, Speak; for thy servant heareth."
+        }
+      ],
+      "teaching": "These verses follow Samuel from his service as a child in a linen ephod to the stone of help, the call that obedience is better than sacrifice, and the night the LORD called his name twice.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-hannah",
+      "identity": "Hannah",
+      "aliases": [],
+      "rejected": [
+        "Peninnah",
+        "Eli"
+      ],
+      "disambiguation": "Hannah, the mother of Samuel. Not Peninnah, and not Eli.",
+      "clues": [
+        {
+          "text": "She was in bitterness of soul, and prayed to the LORD and wept sore.",
+          "reference": "1 Samuel 1:10",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 10,
+          "verseId": "kjv-pce-source-v1:1SA.1.10",
+          "evidence": "And she [was] in bitterness of soul, and prayed unto the LORD, and wept sore."
+        },
+        {
+          "text": "Her lips moved but her voice was not heard, so the priest thought she was drunken.",
+          "reference": "1 Samuel 1:13",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 13,
+          "verseId": "kjv-pce-source-v1:1SA.1.13",
+          "evidence": "Now Hannah, she spake in her heart; only her lips moved, but her voice was not heard: therefore Eli thought she had been drunken."
+        },
+        {
+          "text": "She said she was a woman of a sorrowful spirit who had poured out her soul before the LORD.",
+          "reference": "1 Samuel 1:15",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:1SA.1.15",
+          "evidence": "And Hannah answered and said, No, my lord, I [am] a woman of a sorrowful spirit: I have drunk neither wine nor strong drink, but have poured out my soul before the LORD."
+        },
+        {
+          "text": "She bore a son and said she had asked him of the LORD.",
+          "reference": "1 Samuel 1:20",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 20,
+          "verseId": "kjv-pce-source-v1:1SA.1.20",
+          "evidence": "Wherefore it came to pass, when the time was come about after Hannah had conceived, that she bare a son, and called his name Samuel, [saying], Because I have asked him of the LORD."
+        },
+        {
+          "text": "She said she had lent her son to the LORD for as long as he lived.",
+          "reference": "1 Samuel 1:28",
+          "book": "1 Samuel",
+          "chapter": 1,
+          "verse": 28,
+          "verseId": "kjv-pce-source-v1:1SA.1.28",
+          "evidence": "Therefore also I have lent him to the LORD; as long as he liveth he shall be lent to the LORD. And he worshipped the LORD there."
+        }
+      ],
+      "teaching": "These verses follow Hannah from her silent prayer in bitterness of soul to the son she asked of the LORD and then lent back to him.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-solomon",
+      "identity": "Solomon",
+      "aliases": [],
+      "rejected": [
+        "David",
+        "Rehoboam"
+      ],
+      "disambiguation": "Solomon, the son of David who built the house of the LORD. Not David, and not Rehoboam.",
+      "clues": [
+        {
+          "text": "He spent seven years building a house for the LORD.",
+          "reference": "1 Kings 6:38",
+          "book": "1 Kings",
+          "chapter": 6,
+          "verse": 38,
+          "verseId": "kjv-pce-source-v1:1KI.6.38",
+          "evidence": "And in the eleventh year, in the month Bul, which [is] the eighth month, was the house finished throughout all the parts thereof, and according to all the fashion of it. So was he seven years in building it."
+        },
+        {
+          "text": "He had seven hundred wives, princesses, and three hundred concubines.",
+          "reference": "1 Kings 11:3",
+          "book": "1 Kings",
+          "chapter": 11,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:1KI.11.3",
+          "evidence": "And he had seven hundred wives, princesses, and three hundred concubines: and his wives turned away his heart."
+        },
+        {
+          "text": "A queen from the south came to prove him with hard questions.",
+          "reference": "1 Kings 10:1",
+          "book": "1 Kings",
+          "chapter": 10,
+          "verse": 1,
+          "verseId": "kjv-pce-source-v1:1KI.10.1",
+          "evidence": "And when the queen of Sheba heard of the fame of Solomon concerning the name of the LORD, she came to prove him with hard questions."
+        },
+        {
+          "text": "The LORD appeared to him in a dream by night and said, Ask what I shall give thee.",
+          "reference": "1 Kings 3:5",
+          "book": "1 Kings",
+          "chapter": 3,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:1KI.3.5",
+          "evidence": "In Gibeon the LORD appeared to Solomon in a dream by night: and God said, Ask what I shall give thee."
+        },
+        {
+          "text": "He ordered the living child divided in two to find which of two women was the true mother.",
+          "reference": "1 Kings 3:25",
+          "book": "1 Kings",
+          "chapter": 3,
+          "verse": 25,
+          "verseId": "kjv-pce-source-v1:1KI.3.25",
+          "evidence": "And the king said, Divide the living child in two, and give half to the one, and half to the other."
+        }
+      ],
+      "teaching": "These verses show Solomon building the house of the LORD, the wives who turned his heart, the visit of the queen of Sheba, his dream at Gibeon, and the wise judgment about the child.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-gideon",
+      "identity": "Gideon",
+      "aliases": [
+        "Jerubbaal"
+      ],
+      "rejected": [
+        "Barak",
+        "Samson"
+      ],
+      "disambiguation": "Gideon, the judge who defeated the Midianites with three hundred men. Not Barak and not Samson.",
+      "clues": [
+        {
+          "text": "He threshed wheat by the winepress to hide it from the Midianites.",
+          "reference": "Judges 6:11",
+          "book": "Judges",
+          "chapter": 6,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:JDG.6.11",
+          "evidence": "And there came an angel of the LORD, and sat under an oak which [was] in Ophrah, that [pertained] unto Joash the Abiezrite: and his son Gideon threshed wheat by the winepress, to hide [it] from the Midianites."
+        },
+        {
+          "text": "He said his family was poor in Manasseh and that he was the least in his father's house.",
+          "reference": "Judges 6:15",
+          "book": "Judges",
+          "chapter": 6,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:JDG.6.15",
+          "evidence": "And he said unto him, Oh my Lord, wherewith shall I save Israel? behold, my family [is] poor in Manasseh, and I [am] the least in my father’s house."
+        },
+        {
+          "text": "He asked for a sign with a fleece of wool, wet with dew while all the ground around it stayed dry.",
+          "reference": "Judges 6:37",
+          "book": "Judges",
+          "chapter": 6,
+          "verse": 37,
+          "verseId": "kjv-pce-source-v1:JDG.6.37",
+          "evidence": "Behold, I will put a fleece of wool in the floor; [and] if the dew be on the fleece only, and [it be] dry upon all the earth [beside], then shall I know that thou wilt save Israel by mine hand, as thou hast said."
+        },
+        {
+          "text": "The LORD said that by the three hundred men that lapped he would save them.",
+          "reference": "Judges 7:7",
+          "book": "Judges",
+          "chapter": 7,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JDG.7.7",
+          "evidence": "And the LORD said unto Gideon, By the three hundred men that lapped will I save you, and deliver the Midianites into thine hand: and let all the [other] people go every man unto his place."
+        },
+        {
+          "text": "He gave each of three hundred men a trumpet and an empty pitcher with a lamp inside.",
+          "reference": "Judges 7:16",
+          "book": "Judges",
+          "chapter": 7,
+          "verse": 16,
+          "verseId": "kjv-pce-source-v1:JDG.7.16",
+          "evidence": "And he divided the three hundred men [into] three companies, and he put a trumpet in every man’s hand, with empty pitchers, and lamps within the pitchers."
+        }
+      ],
+      "teaching": "These verses follow Gideon from threshing wheat in hiding, to the fleece, to the three hundred men with trumpets, pitchers and lamps.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-deborah",
+      "identity": "Deborah",
+      "aliases": [],
+      "rejected": [
+        "Barak",
+        "Jael"
+      ],
+      "disambiguation": "Deborah, the prophetess and judge who went with Barak to battle. Not Jael.",
+      "clues": [
+        {
+          "text": "She dwelt under a palm tree between Ramah and Bethel, and people came up to her for judgment.",
+          "reference": "Judges 4:5",
+          "book": "Judges",
+          "chapter": 4,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:JDG.4.5",
+          "evidence": "And she dwelt under the palm tree of Deborah between Ramah and Bethel in mount Ephraim: and the children of Israel came up to her for judgment."
+        },
+        {
+          "text": "She called Barak and told him the LORD commanded him to draw toward mount Tabor with ten thousand men.",
+          "reference": "Judges 4:6",
+          "book": "Judges",
+          "chapter": 4,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:JDG.4.6",
+          "evidence": "And she sent and called Barak the son of Abinoam out of Kedeshnaphtali, and said unto him, Hath not the LORD God of Israel commanded, [saying], Go and draw toward mount Tabor, and take with thee ten thousand men of the children of Naphtali and of the children of Zebulun?"
+        },
+        {
+          "text": "She said she would go with him, but the honour would not be his, for the LORD would sell Sisera into the hand of a woman.",
+          "reference": "Judges 4:9",
+          "book": "Judges",
+          "chapter": 4,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:JDG.4.9",
+          "evidence": "And she said, I will surely go with thee: notwithstanding the journey that thou takest shall not be for thine honour; for the LORD shall sell Sisera into the hand of a woman. And Deborah arose, and went with Barak to Kedesh."
+        },
+        {
+          "text": "She was a prophetess, the wife of Lapidoth, and she judged Israel at that time.",
+          "reference": "Judges 4:4",
+          "book": "Judges",
+          "chapter": 4,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:JDG.4.4",
+          "evidence": "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time."
+        },
+        {
+          "text": "She sang that she arose a mother in Israel.",
+          "reference": "Judges 5:7",
+          "book": "Judges",
+          "chapter": 5,
+          "verse": 7,
+          "verseId": "kjv-pce-source-v1:JDG.5.7",
+          "evidence": "[The inhabitants of] the villages ceased, they ceased in Israel, until that I Deborah arose, that I arose a mother in Israel."
+        }
+      ],
+      "teaching": "These verses show Deborah judging under her palm tree, calling Barak to Tabor, going with him to Kedesh, and singing that she arose a mother in Israel.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-samson",
+      "identity": "Samson",
+      "aliases": [],
+      "rejected": [
+        "Delilah",
+        "Manoah"
+      ],
+      "disambiguation": "Samson, the Nazarite judge of great strength. Not Delilah, and not Manoah.",
+      "clues": [
+        {
+          "text": "The Spirit of the LORD came mightily on him and he tore something apart as he would a kid, with nothing in his hand.",
+          "reference": "Judges 14:6",
+          "book": "Judges",
+          "chapter": 14,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:JDG.14.6",
+          "evidence": "And the Spirit of the LORD came mightily upon him, and he rent him as he would have rent a kid, and [he had] nothing in his hand: but he told not his father or his mother what he had done."
+        },
+        {
+          "text": "He caught three hundred foxes, turned them tail to tail and put a firebrand between each pair of tails.",
+          "reference": "Judges 15:4",
+          "book": "Judges",
+          "chapter": 15,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:JDG.15.4",
+          "evidence": "And Samson went and caught three hundred foxes, and took firebrands, and turned tail to tail, and put a firebrand in the midst between two tails."
+        },
+        {
+          "text": "He found a new jawbone of an ass and slew a thousand men with it.",
+          "reference": "Judges 15:15",
+          "book": "Judges",
+          "chapter": 15,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:JDG.15.15",
+          "evidence": "And he found a new jawbone of an ass, and put forth his hand, and took it, and slew a thousand men therewith."
+        },
+        {
+          "text": "A woman made him sleep upon her knees and had the seven locks of his head shaved, and his strength went from him.",
+          "reference": "Judges 16:19",
+          "book": "Judges",
+          "chapter": 16,
+          "verse": 19,
+          "verseId": "kjv-pce-source-v1:JDG.16.19",
+          "evidence": "And she made him sleep upon her knees; and she called for a man, and she caused him to shave off the seven locks of his head; and she began to afflict him, and his strength went from him."
+        },
+        {
+          "text": "He said, Let me die with the Philistines, and bowed with all his might so that the house fell.",
+          "reference": "Judges 16:30",
+          "book": "Judges",
+          "chapter": 16,
+          "verse": 30,
+          "verseId": "kjv-pce-source-v1:JDG.16.30",
+          "evidence": "And Samson said, Let me die with the Philistines. And he bowed himself with [all his] might; and the house fell upon the lords, and upon all the people that [were] therein. So the dead which he slew at his death were more than [they] which he slew in his life."
+        }
+      ],
+      "teaching": "These verses follow Samson from the Spirit coming on him, to the foxes and the jawbone, the shaving of his seven locks, and the house that fell on the Philistines.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-job",
+      "identity": "Job",
+      "aliases": [],
+      "rejected": [
+        "Eliphaz",
+        "Bildad"
+      ],
+      "disambiguation": "Job, the man of Uz who lost everything yet trusted God. Not Eliphaz, Bildad or Zophar.",
+      "clues": [
+        {
+          "text": "He had seven thousand sheep, three thousand camels, and was the greatest of all the men of the east.",
+          "reference": "Job 1:3",
+          "book": "Job",
+          "chapter": 1,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JOB.1.3",
+          "evidence": "His substance also was seven thousand sheep, and three thousand camels, and five hundred yoke of oxen, and five hundred she asses, and a very great household; so that this man was the greatest of all the men of the east."
+        },
+        {
+          "text": "The LORD told Satan that all he had was in his power, only upon himself he must not put forth his hand.",
+          "reference": "Job 1:12",
+          "book": "Job",
+          "chapter": 1,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:JOB.1.12",
+          "evidence": "And the LORD said unto Satan, Behold, all that he hath [is] in thy power; only upon himself put not forth thine hand. So Satan went forth from the presence of the LORD."
+        },
+        {
+          "text": "His wife asked whether he still retained his integrity and told him to curse God and die.",
+          "reference": "Job 2:9",
+          "book": "Job",
+          "chapter": 2,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:JOB.2.9",
+          "evidence": "Then said his wife unto him, Dost thou still retain thine integrity? curse God, and die."
+        },
+        {
+          "text": "Three friends came from their own places to mourn with him and to comfort him.",
+          "reference": "Job 2:11",
+          "book": "Job",
+          "chapter": 2,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:JOB.2.11",
+          "evidence": "Now when Job’s three friends heard of all this evil that was come upon him, they came every one from his own place; Eliphaz the Temanite, and Bildad the Shuhite, and Zophar the Naamathite: for they had made an appointment together to come to mourn with him and to comfort him."
+        },
+        {
+          "text": "He said that naked he came out of his mother's womb and naked he would return, for the LORD gave and the LORD hath taken away.",
+          "reference": "Job 1:21",
+          "book": "Job",
+          "chapter": 1,
+          "verse": 21,
+          "verseId": "kjv-pce-source-v1:JOB.1.21",
+          "evidence": "And said, Naked came I out of my mother’s womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away; blessed be the name of the LORD."
+        }
+      ],
+      "teaching": "These verses show Job's great wealth, the limit set on Satan, his wife's advice, his three friends, and his answer that the LORD gave and the LORD hath taken away.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-noah",
+      "identity": "Noah",
+      "aliases": [],
+      "rejected": [
+        "Abraham",
+        "Enoch"
+      ],
+      "disambiguation": "Noah, who built the ark before the flood. Not Abraham.",
+      "clues": [
+        {
+          "text": "He was a just man, perfect in his generations, who walked with God.",
+          "reference": "Genesis 6:9",
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:GEN.6.9",
+          "evidence": "These [are] the generations of Noah: Noah was a just man [and] perfect in his generations, [and] Noah walked with God."
+        },
+        {
+          "text": "At five hundred years old he fathered Shem, Ham and Japheth.",
+          "reference": "Genesis 5:32",
+          "book": "Genesis",
+          "chapter": 5,
+          "verse": 32,
+          "verseId": "kjv-pce-source-v1:GEN.5.32",
+          "evidence": "And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth."
+        },
+        {
+          "text": "He was told to make an ark of gopher wood and pitch it within and without.",
+          "reference": "Genesis 6:14",
+          "book": "Genesis",
+          "chapter": 6,
+          "verse": 14,
+          "verseId": "kjv-pce-source-v1:GEN.6.14",
+          "evidence": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch."
+        },
+        {
+          "text": "The rain was upon the earth forty days and forty nights.",
+          "reference": "Genesis 7:12",
+          "book": "Genesis",
+          "chapter": 7,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:GEN.7.12",
+          "evidence": "And the rain was upon the earth forty days and forty nights."
+        },
+        {
+          "text": "A dove came back to him with an olive leaf in her mouth, so he knew the waters were abated.",
+          "reference": "Genesis 8:11",
+          "book": "Genesis",
+          "chapter": 8,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:GEN.8.11",
+          "evidence": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth."
+        }
+      ],
+      "teaching": "These verses show Noah, a just man who walked with God, his three sons, the ark of gopher wood, the forty days of rain, and the dove with the olive leaf.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-joshua",
+      "identity": "Joshua",
+      "aliases": [],
+      "rejected": [
+        "Moses",
+        "Caleb"
+      ],
+      "disambiguation": "Joshua the son of Nun, who led Israel into the promised land after Moses. Not Moses, and not Caleb.",
+      "clues": [
+        {
+          "text": "He was told to be strong and of a good courage, and not to be afraid, for the LORD would be with him wherever he went.",
+          "reference": "Joshua 1:9",
+          "book": "Joshua",
+          "chapter": 1,
+          "verse": 9,
+          "verseId": "kjv-pce-source-v1:JOS.1.9",
+          "evidence": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God [is] with thee whithersoever thou goest."
+        },
+        {
+          "text": "He told the people to choose whom they would serve, but as for him and his house, they would serve the LORD.",
+          "reference": "Joshua 24:15",
+          "book": "Joshua",
+          "chapter": 24,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:JOS.24.15",
+          "evidence": "And if it seem evil unto you to serve the LORD, choose you this day whom ye will serve; whether the gods which your fathers served that [were] on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the LORD."
+        },
+        {
+          "text": "The priests bearing the ark stood firm on dry ground in the midst of Jordan while all the Israelites passed over.",
+          "reference": "Joshua 3:17",
+          "book": "Joshua",
+          "chapter": 3,
+          "verse": 17,
+          "verseId": "kjv-pce-source-v1:JOS.3.17",
+          "evidence": "And the priests that bare the ark of the covenant of the LORD stood firm on dry ground in the midst of Jordan, and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan."
+        },
+        {
+          "text": "When the people shouted at the sound of the trumpets, the wall of the city fell down flat.",
+          "reference": "Joshua 6:20",
+          "book": "Joshua",
+          "chapter": 6,
+          "verse": 20,
+          "verseId": "kjv-pce-source-v1:JOS.6.20",
+          "evidence": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city."
+        },
+        {
+          "text": "In the sight of Israel he said, Sun, stand thou still upon Gibeon.",
+          "reference": "Joshua 10:12",
+          "book": "Joshua",
+          "chapter": 10,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:JOS.10.12",
+          "evidence": "Then spake Joshua to the LORD in the day when the LORD delivered up the Amorites before the children of Israel, and he said in the sight of Israel, Sun, stand thou still upon Gibeon; and thou, Moon, in the valley of Ajalon."
+        }
+      ],
+      "teaching": "These verses follow Joshua from the charge to be strong and of a good courage to the crossing of Jordan, the falling wall, the sun standing still, and his choice to serve the LORD.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-rahab",
+      "identity": "Rahab",
+      "aliases": [
+        "Rahab the harlot"
+      ],
+      "rejected": [
+        "Jael",
+        "Ruth"
+      ],
+      "disambiguation": "Rahab, the woman of Jericho who hid the spies. Not Jael and not Ruth.",
+      "clues": [
+        {
+          "text": "She took two men and hid them, and said that men had come to her but she did not know where they were from.",
+          "reference": "Joshua 2:4",
+          "book": "Joshua",
+          "chapter": 2,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:JOS.2.4",
+          "evidence": "And the woman took the two men, and hid them, and said thus, There came men unto me, but I wist not whence they [were]:"
+        },
+        {
+          "text": "She brought them up to the roof and hid them with the stalks of flax.",
+          "reference": "Joshua 2:6",
+          "book": "Joshua",
+          "chapter": 2,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:JOS.2.6",
+          "evidence": "But she had brought them up to the roof of the house, and hid them with the stalks of flax, which she had laid in order upon the roof."
+        },
+        {
+          "text": "She asked them to swear by the LORD to show kindness to her father's house, since she had shown them kindness.",
+          "reference": "Joshua 2:12",
+          "book": "Joshua",
+          "chapter": 2,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:JOS.2.12",
+          "evidence": "Now therefore, I pray you, swear unto me by the LORD, since I have shewed you kindness, that ye will also shew kindness unto my father’s house, and give me a true token:"
+        },
+        {
+          "text": "She was to bind a line of scarlet thread in the window she had let them down by.",
+          "reference": "Joshua 2:18",
+          "book": "Joshua",
+          "chapter": 2,
+          "verse": 18,
+          "verseId": "kjv-pce-source-v1:JOS.2.18",
+          "evidence": "Behold, [when] we come into the land, thou shalt bind this line of scarlet thread in the window which thou didst let us down by: and thou shalt bring thy father, and thy mother, and thy brethren, and all thy father’s household, home unto thee."
+        },
+        {
+          "text": "She and her father's household were saved alive because she hid the messengers sent to spy out Jericho.",
+          "reference": "Joshua 6:25",
+          "book": "Joshua",
+          "chapter": 6,
+          "verse": 25,
+          "verseId": "kjv-pce-source-v1:JOS.6.25",
+          "evidence": "And Joshua saved Rahab the harlot alive, and her father’s household, and all that she had; and she dwelleth in Israel [even] unto this day; because she hid the messengers, which Joshua sent to spy out Jericho."
+        }
+      ],
+      "teaching": "These verses show Rahab hiding the spies on her roof, asking for kindness for her father's house, binding the scarlet thread in her window, and being saved alive when Jericho fell.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-nehemiah",
+      "identity": "Nehemiah",
+      "aliases": [],
+      "rejected": [
+        "Ezra",
+        "Artaxerxes"
+      ],
+      "disambiguation": "Nehemiah, the king's cupbearer who rebuilt the wall of Jerusalem. Not Ezra.",
+      "clues": [
+        {
+          "text": "He said that he was the king's cupbearer.",
+          "reference": "Nehemiah 1:11",
+          "book": "Nehemiah",
+          "chapter": 1,
+          "verse": 11,
+          "verseId": "kjv-pce-source-v1:NEH.1.11",
+          "evidence": "O Lord, I beseech thee, let now thine ear be attentive to the prayer of thy servant, and to the prayer of thy servants, who desire to fear thy name: and prosper, I pray thee, thy servant this day, and grant him mercy in the sight of this man. For I was the king’s cupbearer."
+        },
+        {
+          "text": "He asked the king to send him to the city of his fathers' sepulchres, that he might build it.",
+          "reference": "Nehemiah 2:5",
+          "book": "Nehemiah",
+          "chapter": 2,
+          "verse": 5,
+          "verseId": "kjv-pce-source-v1:NEH.2.5",
+          "evidence": "And I said unto the king, If it please the king, and if thy servant have found favour in thy sight, that thou wouldest send me unto Judah, unto the city of my fathers’ sepulchres, that I may build it."
+        },
+        {
+          "text": "He arose in the night with a few men and told no one what his God had put in his heart.",
+          "reference": "Nehemiah 2:12",
+          "book": "Nehemiah",
+          "chapter": 2,
+          "verse": 12,
+          "verseId": "kjv-pce-source-v1:NEH.2.12",
+          "evidence": "And I arose in the night, I and some few men with me; neither told I [any] man what my God had put in my heart to do at Jerusalem: neither [was there any] beast with me, save the beast that I rode upon."
+        },
+        {
+          "text": "Those who built worked with one hand and held a weapon in the other.",
+          "reference": "Nehemiah 4:17",
+          "book": "Nehemiah",
+          "chapter": 4,
+          "verse": 17,
+          "verseId": "kjv-pce-source-v1:NEH.4.17",
+          "evidence": "They which builded on the wall, and they that bare burdens, with those that laded, [every one] with one of his hands wrought in the work, and with the other [hand] held a weapon."
+        },
+        {
+          "text": "The wall was finished in fifty and two days.",
+          "reference": "Nehemiah 6:15",
+          "book": "Nehemiah",
+          "chapter": 6,
+          "verse": 15,
+          "verseId": "kjv-pce-source-v1:NEH.6.15",
+          "evidence": "So the wall was finished in the twenty and fifth [day] of [the month] Elul, in fifty and two days."
+        }
+      ],
+      "teaching": "These verses follow Nehemiah, the king's cupbearer, from his request to build the city of his fathers to the wall finished in fifty and two days.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "who-jonathan",
+      "identity": "Jonathan",
+      "aliases": [],
+      "rejected": [
+        "David",
+        "Saul"
+      ],
+      "disambiguation": "Jonathan, the son of King Saul and friend of David. Not Saul, and not David.",
+      "clues": [
+        {
+          "text": "He told his armourbearer that the LORD could save by many or by few, and said they should go over to the garrison of the uncircumcised.",
+          "reference": "1 Samuel 14:6",
+          "book": "1 Samuel",
+          "chapter": 14,
+          "verse": 6,
+          "verseId": "kjv-pce-source-v1:1SA.14.6",
+          "evidence": "And Jonathan said to the young man that bare his armour, Come, and let us go over unto the garrison of these uncircumcised: it may be that the LORD will work for us: for [there is] no restraint to the LORD to save by many or by few."
+        },
+        {
+          "text": "The people rescued him from death, saying he had wrought this great salvation in Israel.",
+          "reference": "1 Samuel 14:45",
+          "book": "1 Samuel",
+          "chapter": 14,
+          "verse": 45,
+          "verseId": "kjv-pce-source-v1:1SA.14.45",
+          "evidence": "And the people said unto Saul, Shall Jonathan die, who hath wrought this great salvation in Israel? God forbid: [as] the LORD liveth, there shall not one hair of his head fall to the ground; for he hath wrought with God this day. So the people rescued Jonathan, that he died not."
+        },
+        {
+          "text": "He stripped himself of his robe and gave it, with his sword, bow and girdle, to a friend.",
+          "reference": "1 Samuel 18:4",
+          "book": "1 Samuel",
+          "chapter": 18,
+          "verse": 4,
+          "verseId": "kjv-pce-source-v1:1SA.18.4",
+          "evidence": "And Jonathan stripped himself of the robe that [was] upon him, and gave it to David, and his garments, even to his sword, and to his bow, and to his girdle."
+        },
+        {
+          "text": "He was the king's son, and he warned David that his father was seeking to kill him.",
+          "reference": "1 Samuel 19:2",
+          "book": "1 Samuel",
+          "chapter": 19,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:1SA.19.2",
+          "evidence": "But Jonathan Saul’s son delighted much in David: and Jonathan told David, saying, Saul my father seeketh to kill thee: now therefore, I pray thee, take heed to thyself until the morning, and abide in a secret [place], and hide thyself:"
+        },
+        {
+          "text": "David lamented him as his brother, whose love was wonderful, passing the love of women.",
+          "reference": "2 Samuel 1:26",
+          "book": "2 Samuel",
+          "chapter": 1,
+          "verse": 26,
+          "verseId": "kjv-pce-source-v1:2SA.1.26",
+          "evidence": "I am distressed for thee, my brother Jonathan: very pleasant hast thou been unto me: thy love to me was wonderful, passing the love of women."
+        }
+      ],
+      "teaching": "These verses follow Jonathan from his daring attack on the garrison to his gift of a robe to David, his warning that Saul sought David's life, and David's lament for him.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
     },
     {
       "id": "who-jhn-nicodemus",
@@ -513,7 +1698,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-woman-of-samaria",
@@ -580,7 +1766,8 @@
       "hidden": [
         "Samaria",
         "Samaritan"
-      ]
+      ],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-man-born-blind",
@@ -644,7 +1831,8 @@
       "book": "John",
       "hidden": [
         "born blind"
-      ]
+      ],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-lazarus",
@@ -706,7 +1894,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-martha",
@@ -771,7 +1960,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-mary-bethany",
@@ -788,13 +1978,13 @@
       "disambiguation": "Mary of Bethany, sister of Martha and Lazarus, who anointed Jesus' feet and wiped them with her hair. The name Mary alone is not enough. Not Mary Magdalene, and not Mary the mother of Jesus.",
       "clues": [
         {
-          "text": "She had anointed the Lord with ointment and wiped his feet with her hair, and her brother was sick.",
-          "reference": "John 11:2",
+          "text": "The people comforting her in the house followed when she rose hastily, thinking she was going to the grave to weep.",
+          "reference": "John 11:31",
           "book": "John",
           "chapter": 11,
-          "verse": 2,
-          "verseId": "kjv-pce-source-v1:JHN.11.2",
-          "evidence": "(It was [that] Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
+          "verse": 31,
+          "verseId": "kjv-pce-source-v1:JHN.11.31",
+          "evidence": "The Jews then which were with her in the house, and comforted her, when they saw Mary, that she rose up hastily and went out, followed her, saying, She goeth unto the grave to weep there."
         },
         {
           "text": "When she reached Jesus she fell at his feet and said that if he had been there her brother would not have died.",
@@ -806,13 +1996,13 @@
           "evidence": "Then when Mary was come where Jesus was, and saw him, she fell down at his feet, saying unto him, Lord, if thou hadst been here, my brother had not died."
         },
         {
-          "text": "She took a pound of very costly ointment of spikenard, anointed Jesus' feet, and wiped them with her hair, and the house was filled with the odour.",
-          "reference": "John 12:3",
+          "text": "She had anointed the Lord with ointment and wiped his feet with her hair, and her brother was sick.",
+          "reference": "John 11:2",
           "book": "John",
-          "chapter": 12,
-          "verse": 3,
-          "verseId": "kjv-pce-source-v1:JHN.12.3",
-          "evidence": "Then took Mary a pound of ointment of spikenard, very costly, and anointed the feet of Jesus, and wiped his feet with her hair: and the house was filled with the odour of the ointment."
+          "chapter": 11,
+          "verse": 2,
+          "verseId": "kjv-pce-source-v1:JHN.11.2",
+          "evidence": "(It was [that] Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
         },
         {
           "text": "Jesus said to let her alone, because she had kept this for the day of his burying.",
@@ -824,13 +2014,13 @@
           "evidence": "Then said Jesus, Let her alone: against the day of my burying hath she kept this."
         },
         {
-          "text": "The people comforting her in the house followed when she rose hastily, thinking she was going to the grave to weep.",
-          "reference": "John 11:31",
+          "text": "She took a pound of very costly ointment of spikenard, anointed Jesus' feet, and wiped them with her hair, and the house was filled with the odour.",
+          "reference": "John 12:3",
           "book": "John",
-          "chapter": 11,
-          "verse": 31,
-          "verseId": "kjv-pce-source-v1:JHN.11.31",
-          "evidence": "The Jews then which were with her in the house, and comforted her, when they saw Mary, that she rose up hastily and went out, followed her, saying, She goeth unto the grave to weep there."
+          "chapter": 12,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JHN.12.3",
+          "evidence": "Then took Mary a pound of ointment of spikenard, very costly, and anointed the feet of Jesus, and wiped his feet with her hair: and the house was filled with the odour of the ointment."
         }
       ],
       "teaching": "John tells of Mary of Bethany, who anointed Jesus' feet with ointment and wiped them with her hair, which Jesus said she had kept for the day of his burying.",
@@ -839,7 +2029,8 @@
       "book": "John",
       "hidden": [
         "Mary"
-      ]
+      ],
+      "difficulty": 3
     },
     {
       "id": "who-jhn-thomas",
@@ -903,7 +2094,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 1
     },
     {
       "id": "who-jhn-nathanael",
@@ -966,7 +2158,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 3
     },
     {
       "id": "who-jhn-judas",
@@ -981,13 +2174,13 @@
       "disambiguation": "Judas Iscariot, one of the twelve, who kept the bag and betrayed Jesus. Bare Judas is not enough, because John 14:22 names another Judas.",
       "clues": [
         {
-          "text": "He was one of the twelve, and he was the one who would betray Jesus.",
-          "reference": "John 6:71",
+          "text": "He came with a band of men and officers, carrying lanterns, torches, and weapons.",
+          "reference": "John 18:3",
           "book": "John",
-          "chapter": 6,
-          "verse": 71,
-          "verseId": "kjv-pce-source-v1:JHN.6.71",
-          "evidence": "He spake of Judas Iscariot [the son] of Simon: for he it was that should betray him, being one of the twelve."
+          "chapter": 18,
+          "verse": 3,
+          "verseId": "kjv-pce-source-v1:JHN.18.3",
+          "evidence": "Judas then, having received a band [of men] and officers from the chief priests and Pharisees, cometh thither with lanterns and torches and weapons."
         },
         {
           "text": "He said what he said not because he cared for the poor, but because he was a thief and had the bag.",
@@ -1017,13 +2210,13 @@
           "evidence": "And after the sop Satan entered into him. Then said Jesus unto him, That thou doest, do quickly."
         },
         {
-          "text": "He came with a band of men and officers, carrying lanterns, torches, and weapons.",
-          "reference": "John 18:3",
+          "text": "He was one of the twelve, and he was the one who would betray Jesus.",
+          "reference": "John 6:71",
           "book": "John",
-          "chapter": 18,
-          "verse": 3,
-          "verseId": "kjv-pce-source-v1:JHN.18.3",
-          "evidence": "Judas then, having received a band [of men] and officers from the chief priests and Pharisees, cometh thither with lanterns and torches and weapons."
+          "chapter": 6,
+          "verse": 71,
+          "verseId": "kjv-pce-source-v1:JHN.6.71",
+          "evidence": "He spake of Judas Iscariot [the son] of Simon: for he it was that should betray him, being one of the twelve."
         }
       ],
       "teaching": "John tells of Judas Iscariot, one of the twelve, who would betray Jesus, had the bag, and came with lanterns, torches, and weapons.",
@@ -1033,7 +2226,8 @@
       "hidden": [
         "Judas",
         "Iscariot"
-      ]
+      ],
+      "difficulty": 1
     },
     {
       "id": "who-jhn-pilate",
@@ -1097,7 +2291,8 @@
       "withdrawn": false,
       "withdrawnReason": null,
       "book": "John",
-      "hidden": []
+      "hidden": [],
+      "difficulty": 1
     },
     {
       "id": "who-jhn-baptist",
@@ -1163,7 +2358,8 @@
       "hidden": [
         "John",
         "Baptist"
-      ]
+      ],
+      "difficulty": 2
     },
     {
       "id": "who-jhn-mary-magdalene",
@@ -1230,7 +2426,8 @@
       "book": "John",
       "hidden": [
         "Mary"
-      ]
+      ],
+      "difficulty": 2
     }
   ]
 }

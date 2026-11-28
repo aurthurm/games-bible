@@ -36,7 +36,7 @@ This does not close A01–A12. It is the first playable game: guest, offline, un
 | G01-7 | The same seed deals the same six questions. Withdrawn items are not dealt | Engine test |
 | G01-8 | Pause and resume return to the unanswered question | Widget test and engine test |
 | G01-9 | Body text pairings meet WCAG AA 4.5:1, and Play now is reachable at 200% text | Contrast test and large-text widget test |
-| G01-10 | Public release, payments, multiplayer, sync, AI quotations, and child social stay off | `FeatureFlags` test and the About screen |
+| G01-10 | Scripture and illustration rights are cleared for public use | Decision D16 in `research/HANDOFF/DECISIONS.md`; packs assert `rightsStatus: public-domain` |
 
 ## G03 Who Am I? — local slice shipped 2026-11-22
 

@@ -3,7 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../together/room_api.dart';
+import '../domain/daily_connections.dart';
 import '../domain/daily_five.dart';
+import '../domain/memory_due.dart';
+import '../domain/server_daily.dart';
+import 'daily_board_session.dart';
 import 'find_the_evidence_session.dart';
 import 'verse_scramble_session.dart';
 import 'who_am_i_session.dart';
@@ -35,15 +40,66 @@ class DailyFiveController extends Notifier<DailyTrail?> {
         return;
       }
     }
-    final trail = buildDailyTrail(
-      date: date,
+    final store = ref.read(progressStoreProvider);
+    final shared = await _fromServer(date);
+    if (!ref.mounted) return;
+    final trail = shared ??
+        buildDailyTrail(
+          date: date,
+          finish: ref.read(packProvider),
+          who: ref.read(whoPackProvider),
+          scramble: ref.read(scramblePackProvider),
+          evidence: ref.read(evidencePackProvider),
+          due: dueVerses(
+            await store.memoryCards(),
+            DateTime.now(),
+            finish: ref.read(packProvider),
+            scramble: ref.read(scramblePackProvider),
+          ),
+        );
+    await store.saveGameCheckpoint(dailyFiveGameId, trail.encode());
+    state = trail;
+  }
+
+  /// The shared puzzle for [date], or null when no server is set, it is unreachable,
+  /// or the phone's packs do not hold what it dealt. The local daily is used then.
+  Future<DailyTrail?> _fromServer(String date) async {
+    final store = ref.read(progressStoreProvider);
+    final Map<String, Object?>? reply;
+    try {
+      reply = await serverCall(
+        store,
+        'GET',
+        '/v1/daily?date=$date&${tzOffsetQuery()}',
+        make: ref.read(roomApiFactoryProvider),
+        timeout: const Duration(seconds: 4),
+      );
+    } on RoomApiException {
+      return null;
+    }
+    final daily = reply == null ? null : ServerDaily.parse(reply);
+    if (daily == null || daily.date != date) return null;
+    final trail = trailFromServer(
+      daily,
       finish: ref.read(packProvider),
       who: ref.read(whoPackProvider),
       scramble: ref.read(scramblePackProvider),
       evidence: ref.read(evidencePackProvider),
     );
-    await ref.read(progressStoreProvider).saveGameCheckpoint(dailyFiveGameId, trail.encode());
-    state = trail;
+    if (trail == null) return null;
+    final board = boardFromPack(ref.read(connectionsPackProvider), id: daily.boardId, words: daily.boardWords);
+    if (board == null) return null;
+    await store.saveGameCheckpoint(
+      dailyConnectionsGameId,
+      DailyConnectionsSave(date: date, boardId: board.id, words: board.words, guesses: const []).encode(),
+    );
+    final yours = daily.yours;
+    if (yours == null) {
+      await store.saveGameCheckpoint(dailyResultCheckpoint, '');
+      return trail;
+    }
+    await store.saveGameCheckpoint(dailyResultCheckpoint, yours.encode());
+    return finishedTrail(trail, yours);
   }
 
   Future<void> record({required bool correct, required int xpGranted}) async {
@@ -57,6 +113,7 @@ class DailyFiveController extends Notifier<DailyTrail?> {
       await store.recordPlay(gameId: dailyFiveGameId, xp: next.xp);
     }
     state = next;
+    if (next.completed && !trail.completed) await ref.read(dailyBoardControllerProvider.notifier).maybeSubmit();
   }
 
   bool identical(DailyTrail left, DailyTrail right) {

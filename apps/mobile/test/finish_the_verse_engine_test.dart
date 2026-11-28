@@ -18,7 +18,7 @@ void main() {
     expect(pack.xpIncorrect, 0);
     expect(pack.practiceOnly, isTrue);
     expect(pack.independentReview, isFalse);
-    expect(pack.rightsStatus, 'unresolved-not-for-public-distribution');
+    expect(pack.rightsStatus, 'public-domain');
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);
   });
 

@@ -39,7 +39,31 @@ class WhoSaidItPackTest(unittest.TestCase):
             self.assertNotIn(item["answer"], item["quotation"])
             self.assertNotIn(item["answer"], item["note"])
             self.assertIn(item["answer"], source)
-        self.assertGreaterEqual(active, 3)
+        self.assertGreaterEqual(active, 14)
+
+    def test_speakers_are_varied_and_the_pack_spans_both_testaments(self) -> None:
+        active = [item for item in self.pack["items"] if not item["withdrawn"]]
+        self.assertGreaterEqual(len(active), 14)
+        answers = [item["answer"] for item in active]
+        self.assertGreaterEqual(len(set(answers)), 8)
+        for speaker in set(answers):
+            self.assertLessEqual(answers.count(speaker) / len(active), 0.25, speaker)
+        books = {item["evidence"]["book"] for item in active}
+        old_testament = {"Genesis", "Exodus", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "Esther", "Daniel"}
+        new_testament = {"Matthew", "Luke", "John", "Acts"}
+        self.assertTrue(books & old_testament)
+        self.assertTrue(books & new_testament)
+        for book in books:
+            share = sum(1 for item in active if item["evidence"]["book"] == book) / len(active)
+            self.assertLessEqual(share, 0.45, book)
+        self.assertEqual({item["speech"] for item in active}, {"direct", "narration"})
+        self.assertEqual(len({item["id"] for item in active}), len(active))
+        self.assertEqual(len({item["quotation"] for item in active}), len(active))
+        for item in active:
+            self.assertEqual(len(item["options"]), 4)
+            self.assertEqual(len(set(item["options"])), 4)
+            self.assertIn(item["answer"], item["options"])
+            self.assertIn(item["difficulty"], (1, 2, 3))
 
 
 if __name__ == "__main__":

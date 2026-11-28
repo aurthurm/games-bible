@@ -1,19 +1,19 @@
 {
   "packId": "who-knows-the-chapter-starter",
-  "revision": 1,
+  "revision": 2,
   "gameId": "g43-who-knows-the-chapter",
   "engine": "playlist",
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
   "independentReview": false,
   "openBook": true,
   "reviewedBy": "local-engineering-pack",
-  "reviewedAt": "2026-11-23",
+  "reviewedAt": "2026-11-28",
   "scoring": {
     "correct": 100,
     "incorrect": 0
@@ -69,10 +69,10 @@
           "id": "psa-23-shepherd",
           "prompt": "Who does this chapter call my shepherd?",
           "options": [
+            "Aaron",
             "David",
-            "The LORD",
             "Moses",
-            "Aaron"
+            "The LORD"
           ],
           "answer": "The LORD",
           "evidence": {
@@ -85,13 +85,32 @@
           }
         },
         {
+          "id": "psa-23-pastures",
+          "prompt": "In what does he make me to lie down?",
+          "options": [
+            "green pastures",
+            "the still waters",
+            "a tent",
+            "the valley"
+          ],
+          "answer": "green pastures",
+          "evidence": {
+            "verse": 2,
+            "reference": "Psalm 23:2",
+            "verseId": "kjv-pce-source-v1:PSA.23.2",
+            "text": "He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
+            "spanStart": 28,
+            "spanEnd": 42
+          }
+        },
+        {
           "id": "psa-23-waters",
           "prompt": "He leadeth me beside which place?",
           "options": [
-            "the Jordan",
-            "green pastures",
+            "the Red Sea",
+            "the valley",
             "the still waters",
-            "the valley"
+            "the Jordan"
           ],
           "answer": "the still waters",
           "evidence": {
@@ -104,13 +123,70 @@
           }
         },
         {
+          "id": "psa-23-soul",
+          "prompt": "What does he restore?",
+          "options": [
+            "my kingdom",
+            "my soul",
+            "my youth",
+            "my strength"
+          ],
+          "answer": "my soul",
+          "evidence": {
+            "verse": 3,
+            "reference": "Psalm 23:3",
+            "verseId": "kjv-pce-source-v1:PSA.23.3",
+            "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",
+            "spanStart": 13,
+            "spanEnd": 20
+          }
+        },
+        {
+          "id": "psa-23-paths",
+          "prompt": "He leadeth me in the paths of what?",
+          "options": [
+            "truth",
+            "peace",
+            "righteousness",
+            "mercy"
+          ],
+          "answer": "righteousness",
+          "evidence": {
+            "verse": 3,
+            "reference": "Psalm 23:3",
+            "verseId": "kjv-pce-source-v1:PSA.23.3",
+            "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",
+            "spanStart": 52,
+            "spanEnd": 65
+          }
+        },
+        {
+          "id": "psa-23-evil",
+          "prompt": "Though I walk through the valley of the shadow of death, I will fear no what?",
+          "options": [
+            "sickness",
+            "hunger",
+            "darkness",
+            "evil"
+          ],
+          "answer": "evil",
+          "evidence": {
+            "verse": 4,
+            "reference": "Psalm 23:4",
+            "verseId": "kjv-pce-source-v1:PSA.23.4",
+            "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou [art] with me; thy rod and thy staff they comfort me.",
+            "spanStart": 77,
+            "spanEnd": 81
+          }
+        },
+        {
           "id": "psa-23-table",
           "prompt": "What is prepared before me in the presence of mine enemies?",
           "options": [
             "a cup",
-            "oil",
+            "a table",
             "a rod",
-            "a table"
+            "oil"
           ],
           "answer": "a table",
           "evidence": {
@@ -123,13 +199,51 @@
           }
         },
         {
+          "id": "psa-23-oil",
+          "prompt": "With what dost thou anoint my head?",
+          "options": [
+            "oil",
+            "wine",
+            "water",
+            "balm"
+          ],
+          "answer": "oil",
+          "evidence": {
+            "verse": 5,
+            "reference": "Psalm 23:5",
+            "verseId": "kjv-pce-source-v1:PSA.23.5",
+            "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.",
+            "spanStart": 94,
+            "spanEnd": 97
+          }
+        },
+        {
+          "id": "psa-23-mercy",
+          "prompt": "What shall follow me all the days of my life?",
+          "options": [
+            "peace and joy",
+            "goodness and mercy",
+            "grace and truth",
+            "wisdom and strength"
+          ],
+          "answer": "goodness and mercy",
+          "evidence": {
+            "verse": 6,
+            "reference": "Psalm 23:6",
+            "verseId": "kjv-pce-source-v1:PSA.23.6",
+            "text": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.",
+            "spanStart": 7,
+            "spanEnd": 25
+          }
+        },
+        {
           "id": "psa-23-house",
           "prompt": "Where does the singer dwell for ever?",
           "options": [
             "a tent",
-            "green pastures",
-            "the house of the LORD",
-            "a palace"
+            "a palace",
+            "a mountain",
+            "the house of the LORD"
           ],
           "answer": "the house of the LORD",
           "evidence": {
@@ -141,74 +255,3705 @@
             "spanEnd": 108
           }
         }
-      ]
+      ],
+      "difficulty": 2
     },
     {
-      "id": "psa-23-closed",
-      "reference": "Psalm 23",
-      "book": "Psalm",
-      "chapter": 23,
-      "withdrawn": true,
-      "withdrawnReason": "A closed-book claim cannot be proved on this device.",
+      "id": "ruth-1",
+      "reference": "Ruth 1",
+      "book": "Ruth",
+      "chapter": 1,
+      "withdrawn": false,
+      "withdrawnReason": null,
       "verses": [
         {
           "verse": 1,
-          "reference": "Psalm 23:1",
-          "verseId": "kjv-pce-source-v1:PSA.23.1",
-          "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want."
+          "reference": "Ruth 1:1",
+          "verseId": "kjv-pce-source-v1:RUT.1.1",
+          "text": "Now it came to pass in the days when the judges ruled, that there was a famine in the land. And a certain man of Bethlehemjudah went to sojourn in the country of Moab, he, and his wife, and his two sons."
         },
         {
           "verse": 2,
-          "reference": "Psalm 23:2",
-          "verseId": "kjv-pce-source-v1:PSA.23.2",
-          "text": "He maketh me to lie down in green pastures: he leadeth me beside the still waters."
+          "reference": "Ruth 1:2",
+          "verseId": "kjv-pce-source-v1:RUT.1.2",
+          "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there."
         },
         {
           "verse": 3,
-          "reference": "Psalm 23:3",
-          "verseId": "kjv-pce-source-v1:PSA.23.3",
-          "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake."
+          "reference": "Ruth 1:3",
+          "verseId": "kjv-pce-source-v1:RUT.1.3",
+          "text": "And Elimelech Naomi’s husband died; and she was left, and her two sons."
         },
         {
           "verse": 4,
-          "reference": "Psalm 23:4",
-          "verseId": "kjv-pce-source-v1:PSA.23.4",
-          "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou [art] with me; thy rod and thy staff they comfort me."
+          "reference": "Ruth 1:4",
+          "verseId": "kjv-pce-source-v1:RUT.1.4",
+          "text": "And they took them wives of the women of Moab; the name of the one [was] Orpah, and the name of the other Ruth: and they dwelled there about ten years."
         },
         {
           "verse": 5,
-          "reference": "Psalm 23:5",
-          "verseId": "kjv-pce-source-v1:PSA.23.5",
-          "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."
+          "reference": "Ruth 1:5",
+          "verseId": "kjv-pce-source-v1:RUT.1.5",
+          "text": "And Mahlon and Chilion died also both of them; and the woman was left of her two sons and her husband."
         },
         {
           "verse": 6,
-          "reference": "Psalm 23:6",
-          "verseId": "kjv-pce-source-v1:PSA.23.6",
-          "text": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."
+          "reference": "Ruth 1:6",
+          "verseId": "kjv-pce-source-v1:RUT.1.6",
+          "text": "Then she arose with her daughters in law, that she might return from the country of Moab: for she had heard in the country of Moab how that the LORD had visited his people in giving them bread."
+        },
+        {
+          "verse": 7,
+          "reference": "Ruth 1:7",
+          "verseId": "kjv-pce-source-v1:RUT.1.7",
+          "text": "Wherefore she went forth out of the place where she was, and her two daughters in law with her; and they went on the way to return unto the land of Judah."
+        },
+        {
+          "verse": 8,
+          "reference": "Ruth 1:8",
+          "verseId": "kjv-pce-source-v1:RUT.1.8",
+          "text": "And Naomi said unto her two daughters in law, Go, return each to her mother’s house: the LORD deal kindly with you, as ye have dealt with the dead, and with me."
+        },
+        {
+          "verse": 9,
+          "reference": "Ruth 1:9",
+          "verseId": "kjv-pce-source-v1:RUT.1.9",
+          "text": "The LORD grant you that ye may find rest, each [of you] in the house of her husband. Then she kissed them; and they lifted up their voice, and wept."
+        },
+        {
+          "verse": 10,
+          "reference": "Ruth 1:10",
+          "verseId": "kjv-pce-source-v1:RUT.1.10",
+          "text": "And they said unto her, Surely we will return with thee unto thy people."
+        },
+        {
+          "verse": 11,
+          "reference": "Ruth 1:11",
+          "verseId": "kjv-pce-source-v1:RUT.1.11",
+          "text": "And Naomi said, Turn again, my daughters: why will ye go with me? [are] there yet [any more] sons in my womb, that they may be your husbands?"
+        },
+        {
+          "verse": 12,
+          "reference": "Ruth 1:12",
+          "verseId": "kjv-pce-source-v1:RUT.1.12",
+          "text": "Turn again, my daughters, go [your way]; for I am too old to have an husband. If I should say, I have hope, [if] I should have an husband also to night, and should also bear sons;"
+        },
+        {
+          "verse": 13,
+          "reference": "Ruth 1:13",
+          "verseId": "kjv-pce-source-v1:RUT.1.13",
+          "text": "Would ye tarry for them till they were grown? would ye stay for them from having husbands? nay, my daughters; for it grieveth me much for your sakes that the hand of the LORD is gone out against me."
+        },
+        {
+          "verse": 14,
+          "reference": "Ruth 1:14",
+          "verseId": "kjv-pce-source-v1:RUT.1.14",
+          "text": "And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her."
+        },
+        {
+          "verse": 15,
+          "reference": "Ruth 1:15",
+          "verseId": "kjv-pce-source-v1:RUT.1.15",
+          "text": "And she said, Behold, thy sister in law is gone back unto her people, and unto her gods: return thou after thy sister in law."
+        },
+        {
+          "verse": 16,
+          "reference": "Ruth 1:16",
+          "verseId": "kjv-pce-source-v1:RUT.1.16",
+          "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:"
+        },
+        {
+          "verse": 17,
+          "reference": "Ruth 1:17",
+          "verseId": "kjv-pce-source-v1:RUT.1.17",
+          "text": "Where thou diest, will I die, and there will I be buried: the LORD do so to me, and more also, [if ought] but death part thee and me."
+        },
+        {
+          "verse": 18,
+          "reference": "Ruth 1:18",
+          "verseId": "kjv-pce-source-v1:RUT.1.18",
+          "text": "When she saw that she was stedfastly minded to go with her, then she left speaking unto her."
+        },
+        {
+          "verse": 19,
+          "reference": "Ruth 1:19",
+          "verseId": "kjv-pce-source-v1:RUT.1.19",
+          "text": "So they two went until they came to Bethlehem. And it came to pass, when they were come to Bethlehem, that all the city was moved about them, and they said, [Is] this Naomi?"
+        },
+        {
+          "verse": 20,
+          "reference": "Ruth 1:20",
+          "verseId": "kjv-pce-source-v1:RUT.1.20",
+          "text": "And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me."
+        },
+        {
+          "verse": 21,
+          "reference": "Ruth 1:21",
+          "verseId": "kjv-pce-source-v1:RUT.1.21",
+          "text": "I went out full, and the LORD hath brought me home again empty: why [then] call ye me Naomi, seeing the LORD hath testified against me, and the Almighty hath afflicted me?"
+        },
+        {
+          "verse": 22,
+          "reference": "Ruth 1:22",
+          "verseId": "kjv-pce-source-v1:RUT.1.22",
+          "text": "So Naomi returned, and Ruth the Moabitess, her daughter in law, with her, which returned out of the country of Moab: and they came to Bethlehem in the beginning of barley harvest."
         }
       ],
       "questions": [
         {
-          "id": "psa-23-closed-shepherd",
-          "prompt": "Who does this chapter call my shepherd?",
+          "id": "ruth-1-famine",
+          "prompt": "What came upon the land in the days when the judges ruled?",
           "options": [
-            "David",
-            "The LORD",
-            "Moses",
-            "Aaron"
+            "a plague",
+            "a war",
+            "a famine",
+            "a flood"
           ],
-          "answer": "The LORD",
+          "answer": "a famine",
           "evidence": {
             "verse": 1,
-            "reference": "Psalm 23:1",
-            "verseId": "kjv-pce-source-v1:PSA.23.1",
-            "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want.",
-            "spanStart": 18,
-            "spanEnd": 26
+            "reference": "Ruth 1:1",
+            "verseId": "kjv-pce-source-v1:RUT.1.1",
+            "text": "Now it came to pass in the days when the judges ruled, that there was a famine in the land. And a certain man of Bethlehemjudah went to sojourn in the country of Moab, he, and his wife, and his two sons.",
+            "spanStart": 70,
+            "spanEnd": 78
+          }
+        },
+        {
+          "id": "ruth-1-husband",
+          "prompt": "What was the name of Naomi’s husband?",
+          "options": [
+            "Elimelech",
+            "Boaz",
+            "Mahlon",
+            "Chilion"
+          ],
+          "answer": "Elimelech",
+          "evidence": {
+            "verse": 3,
+            "reference": "Ruth 1:3",
+            "verseId": "kjv-pce-source-v1:RUT.1.3",
+            "text": "And Elimelech Naomi’s husband died; and she was left, and her two sons.",
+            "spanStart": 4,
+            "spanEnd": 13
+          }
+        },
+        {
+          "id": "ruth-1-years",
+          "prompt": "How long did they dwell in Moab after the sons took wives of the women of Moab?",
+          "options": [
+            "about five years",
+            "about seven years",
+            "about ten years",
+            "about twenty years"
+          ],
+          "answer": "about ten years",
+          "evidence": {
+            "verse": 4,
+            "reference": "Ruth 1:4",
+            "verseId": "kjv-pce-source-v1:RUT.1.4",
+            "text": "And they took them wives of the women of Moab; the name of the one [was] Orpah, and the name of the other Ruth: and they dwelled there about ten years.",
+            "spanStart": 135,
+            "spanEnd": 150
+          }
+        },
+        {
+          "id": "ruth-1-bread",
+          "prompt": "What had Naomi heard that the LORD had given his people?",
+          "options": [
+            "rain",
+            "wine",
+            "honey",
+            "bread"
+          ],
+          "answer": "bread",
+          "evidence": {
+            "verse": 6,
+            "reference": "Ruth 1:6",
+            "verseId": "kjv-pce-source-v1:RUT.1.6",
+            "text": "Then she arose with her daughters in law, that she might return from the country of Moab: for she had heard in the country of Moab how that the LORD had visited his people in giving them bread.",
+            "spanStart": 187,
+            "spanEnd": 192
+          }
+        },
+        {
+          "id": "ruth-1-return",
+          "prompt": "Where did Naomi tell each of her daughters in law to return?",
+          "options": [
+            "her mother’s house",
+            "the city of Bethlehem",
+            "the house of Elimelech",
+            "her sister’s house"
+          ],
+          "answer": "her mother’s house",
+          "evidence": {
+            "verse": 8,
+            "reference": "Ruth 1:8",
+            "verseId": "kjv-pce-source-v1:RUT.1.8",
+            "text": "And Naomi said unto her two daughters in law, Go, return each to her mother’s house: the LORD deal kindly with you, as ye have dealt with the dead, and with me.",
+            "spanStart": 65,
+            "spanEnd": 83
+          }
+        },
+        {
+          "id": "ruth-1-clave",
+          "prompt": "Which daughter in law clave unto her mother in law?",
+          "options": [
+            "Naomi",
+            "Ruth",
+            "Orpah",
+            "Mara"
+          ],
+          "answer": "Ruth",
+          "evidence": {
+            "verse": 14,
+            "reference": "Ruth 1:14",
+            "verseId": "kjv-pce-source-v1:RUT.1.14",
+            "text": "And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her.",
+            "spanStart": 88,
+            "spanEnd": 92
+          }
+        },
+        {
+          "id": "ruth-1-buried",
+          "prompt": "Ruth said, Where thou diest, will I die, and there will I be what?",
+          "options": [
+            "mourned",
+            "honoured",
+            "remembered",
+            "buried"
+          ],
+          "answer": "buried",
+          "evidence": {
+            "verse": 17,
+            "reference": "Ruth 1:17",
+            "verseId": "kjv-pce-source-v1:RUT.1.17",
+            "text": "Where thou diest, will I die, and there will I be buried: the LORD do so to me, and more also, [if ought] but death part thee and me.",
+            "spanStart": 50,
+            "spanEnd": 56
+          }
+        },
+        {
+          "id": "ruth-1-mara",
+          "prompt": "What name did Naomi ask to be called, instead of Naomi?",
+          "options": [
+            "Ephrath",
+            "Orpah",
+            "Mara",
+            "Elimelech"
+          ],
+          "answer": "Mara",
+          "evidence": {
+            "verse": 20,
+            "reference": "Ruth 1:20",
+            "verseId": "kjv-pce-source-v1:RUT.1.20",
+            "text": "And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me.",
+            "spanStart": 51,
+            "spanEnd": 55
+          }
+        },
+        {
+          "id": "ruth-1-empty",
+          "prompt": "Naomi said she went out full, and the LORD had brought her home again in what state?",
+          "options": [
+            "naked",
+            "empty",
+            "poor",
+            "weary"
+          ],
+          "answer": "empty",
+          "evidence": {
+            "verse": 21,
+            "reference": "Ruth 1:21",
+            "verseId": "kjv-pce-source-v1:RUT.1.21",
+            "text": "I went out full, and the LORD hath brought me home again empty: why [then] call ye me Naomi, seeing the LORD hath testified against me, and the Almighty hath afflicted me?",
+            "spanStart": 57,
+            "spanEnd": 62
+          }
+        },
+        {
+          "id": "ruth-1-harvest",
+          "prompt": "At the beginning of what did Naomi and Ruth come to Bethlehem?",
+          "options": [
+            "barley harvest",
+            "the vintage",
+            "the feast of weeks",
+            "wheat harvest"
+          ],
+          "answer": "barley harvest",
+          "evidence": {
+            "verse": 22,
+            "reference": "Ruth 1:22",
+            "verseId": "kjv-pce-source-v1:RUT.1.22",
+            "text": "So Naomi returned, and Ruth the Moabitess, her daughter in law, with her, which returned out of the country of Moab: and they came to Bethlehem in the beginning of barley harvest.",
+            "spanStart": 164,
+            "spanEnd": 178
           }
         }
-      ]
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "jon-1",
+      "reference": "Jonah 1",
+      "book": "Jonah",
+      "chapter": 1,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Jonah 1:1",
+          "verseId": "kjv-pce-source-v1:JON.1.1",
+          "text": "Now the word of the LORD came unto Jonah the son of Amittai, saying,"
+        },
+        {
+          "verse": 2,
+          "reference": "Jonah 1:2",
+          "verseId": "kjv-pce-source-v1:JON.1.2",
+          "text": "Arise, go to Nineveh, that great city, and cry against it; for their wickedness is come up before me."
+        },
+        {
+          "verse": 3,
+          "reference": "Jonah 1:3",
+          "verseId": "kjv-pce-source-v1:JON.1.3",
+          "text": "But Jonah rose up to flee unto Tarshish from the presence of the LORD, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the LORD."
+        },
+        {
+          "verse": 4,
+          "reference": "Jonah 1:4",
+          "verseId": "kjv-pce-source-v1:JON.1.4",
+          "text": "But the LORD sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken."
+        },
+        {
+          "verse": 5,
+          "reference": "Jonah 1:5",
+          "verseId": "kjv-pce-source-v1:JON.1.5",
+          "text": "Then the mariners were afraid, and cried every man unto his god, and cast forth the wares that [were] in the ship into the sea, to lighten [it] of them. But Jonah was gone down into the sides of the ship; and he lay, and was fast asleep."
+        },
+        {
+          "verse": 6,
+          "reference": "Jonah 1:6",
+          "verseId": "kjv-pce-source-v1:JON.1.6",
+          "text": "So the shipmaster came to him, and said unto him, What meanest thou, O sleeper? arise, call upon thy God, if so be that God will think upon us, that we perish not."
+        },
+        {
+          "verse": 7,
+          "reference": "Jonah 1:7",
+          "verseId": "kjv-pce-source-v1:JON.1.7",
+          "text": "And they said every one to his fellow, Come, and let us cast lots, that we may know for whose cause this evil [is] upon us. So they cast lots, and the lot fell upon Jonah."
+        },
+        {
+          "verse": 8,
+          "reference": "Jonah 1:8",
+          "verseId": "kjv-pce-source-v1:JON.1.8",
+          "text": "Then said they unto him, Tell us, we pray thee, for whose cause this evil [is] upon us; What [is] thine occupation? and whence comest thou? what [is] thy country? and of what people [art] thou?"
+        },
+        {
+          "verse": 9,
+          "reference": "Jonah 1:9",
+          "verseId": "kjv-pce-source-v1:JON.1.9",
+          "text": "And he said unto them, I [am] an Hebrew; and I fear the LORD, the God of heaven, which hath made the sea and the dry [land]."
+        },
+        {
+          "verse": 10,
+          "reference": "Jonah 1:10",
+          "verseId": "kjv-pce-source-v1:JON.1.10",
+          "text": "Then were the men exceedingly afraid, and said unto him, Why hast thou done this? For the men knew that he fled from the presence of the LORD, because he had told them."
+        },
+        {
+          "verse": 11,
+          "reference": "Jonah 1:11",
+          "verseId": "kjv-pce-source-v1:JON.1.11",
+          "text": "Then said they unto him, What shall we do unto thee, that the sea may be calm unto us? for the sea wrought, and was tempestuous."
+        },
+        {
+          "verse": 12,
+          "reference": "Jonah 1:12",
+          "verseId": "kjv-pce-source-v1:JON.1.12",
+          "text": "And he said unto them, Take me up, and cast me forth into the sea; so shall the sea be calm unto you: for I know that for my sake this great tempest [is] upon you."
+        },
+        {
+          "verse": 13,
+          "reference": "Jonah 1:13",
+          "verseId": "kjv-pce-source-v1:JON.1.13",
+          "text": "Nevertheless the men rowed hard to bring [it] to the land; but they could not: for the sea wrought, and was tempestuous against them."
+        },
+        {
+          "verse": 14,
+          "reference": "Jonah 1:14",
+          "verseId": "kjv-pce-source-v1:JON.1.14",
+          "text": "Wherefore they cried unto the LORD, and said, We beseech thee, O LORD, we beseech thee, let us not perish for this man’s life, and lay not upon us innocent blood: for thou, O LORD, hast done as it pleased thee."
+        },
+        {
+          "verse": 15,
+          "reference": "Jonah 1:15",
+          "verseId": "kjv-pce-source-v1:JON.1.15",
+          "text": "So they took up Jonah, and cast him forth into the sea: and the sea ceased from her raging."
+        },
+        {
+          "verse": 16,
+          "reference": "Jonah 1:16",
+          "verseId": "kjv-pce-source-v1:JON.1.16",
+          "text": "Then the men feared the LORD exceedingly, and offered a sacrifice unto the LORD, and made vows."
+        },
+        {
+          "verse": 17,
+          "reference": "Jonah 1:17",
+          "verseId": "kjv-pce-source-v1:JON.1.17",
+          "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights."
+        }
+      ],
+      "questions": [
+        {
+          "id": "jon-1-father",
+          "prompt": "Whose son was Jonah?",
+          "options": [
+            "Nathan",
+            "Hilkiah",
+            "Amittai",
+            "Amoz"
+          ],
+          "answer": "Amittai",
+          "evidence": {
+            "verse": 1,
+            "reference": "Jonah 1:1",
+            "verseId": "kjv-pce-source-v1:JON.1.1",
+            "text": "Now the word of the LORD came unto Jonah the son of Amittai, saying,",
+            "spanStart": 52,
+            "spanEnd": 59
+          }
+        },
+        {
+          "id": "jon-1-city",
+          "prompt": "To which great city was Jonah told to go?",
+          "options": [
+            "Joppa",
+            "Tarshish",
+            "Babylon",
+            "Nineveh"
+          ],
+          "answer": "Nineveh",
+          "evidence": {
+            "verse": 2,
+            "reference": "Jonah 1:2",
+            "verseId": "kjv-pce-source-v1:JON.1.2",
+            "text": "Arise, go to Nineveh, that great city, and cry against it; for their wickedness is come up before me.",
+            "spanStart": 13,
+            "spanEnd": 20
+          }
+        },
+        {
+          "id": "jon-1-ship",
+          "prompt": "At which place did Jonah find a ship?",
+          "options": [
+            "Joppa",
+            "Nineveh",
+            "Tyre",
+            "Sidon"
+          ],
+          "answer": "Joppa",
+          "evidence": {
+            "verse": 3,
+            "reference": "Jonah 1:3",
+            "verseId": "kjv-pce-source-v1:JON.1.3",
+            "text": "But Jonah rose up to flee unto Tarshish from the presence of the LORD, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the LORD.",
+            "spanStart": 88,
+            "spanEnd": 93
+          }
+        },
+        {
+          "id": "jon-1-wind",
+          "prompt": "What did the LORD send out into the sea, so that there was a mighty tempest?",
+          "options": [
+            "a great rain",
+            "a great wind",
+            "a great flood",
+            "a great fire"
+          ],
+          "answer": "a great wind",
+          "evidence": {
+            "verse": 4,
+            "reference": "Jonah 1:4",
+            "verseId": "kjv-pce-source-v1:JON.1.4",
+            "text": "But the LORD sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken.",
+            "spanStart": 22,
+            "spanEnd": 34
+          }
+        },
+        {
+          "id": "jon-1-asleep",
+          "prompt": "Where was Jonah while the mariners cried every man unto his god?",
+          "options": [
+            "the cabin of the shipmaster",
+            "the sides of the ship",
+            "a little boat",
+            "the deck of the ship"
+          ],
+          "answer": "the sides of the ship",
+          "evidence": {
+            "verse": 5,
+            "reference": "Jonah 1:5",
+            "verseId": "kjv-pce-source-v1:JON.1.5",
+            "text": "Then the mariners were afraid, and cried every man unto his god, and cast forth the wares that [were] in the ship into the sea, to lighten [it] of them. But Jonah was gone down into the sides of the ship; and he lay, and was fast asleep.",
+            "spanStart": 182,
+            "spanEnd": 203
+          }
+        },
+        {
+          "id": "jon-1-sleeper",
+          "prompt": "What did the shipmaster call Jonah?",
+          "options": [
+            "O stranger",
+            "O prophet",
+            "O fool",
+            "O sleeper"
+          ],
+          "answer": "O sleeper",
+          "evidence": {
+            "verse": 6,
+            "reference": "Jonah 1:6",
+            "verseId": "kjv-pce-source-v1:JON.1.6",
+            "text": "So the shipmaster came to him, and said unto him, What meanest thou, O sleeper? arise, call upon thy God, if so be that God will think upon us, that we perish not.",
+            "spanStart": 69,
+            "spanEnd": 78
+          }
+        },
+        {
+          "id": "jon-1-people",
+          "prompt": "What people did Jonah say he belonged to?",
+          "options": [
+            "an Hebrew",
+            "an Ammonite",
+            "a Philistine",
+            "a Moabite"
+          ],
+          "answer": "an Hebrew",
+          "evidence": {
+            "verse": 9,
+            "reference": "Jonah 1:9",
+            "verseId": "kjv-pce-source-v1:JON.1.9",
+            "text": "And he said unto them, I [am] an Hebrew; and I fear the LORD, the God of heaven, which hath made the sea and the dry [land].",
+            "spanStart": 30,
+            "spanEnd": 39
+          }
+        },
+        {
+          "id": "jon-1-calm",
+          "prompt": "What did Jonah tell the men to do with him, so that the sea might be calm?",
+          "options": [
+            "set me down upon the land",
+            "carry me back to Joppa",
+            "cast me forth into the sea",
+            "leave me on the shore"
+          ],
+          "answer": "cast me forth into the sea",
+          "evidence": {
+            "verse": 12,
+            "reference": "Jonah 1:12",
+            "verseId": "kjv-pce-source-v1:JON.1.12",
+            "text": "And he said unto them, Take me up, and cast me forth into the sea; so shall the sea be calm unto you: for I know that for my sake this great tempest [is] upon you.",
+            "spanStart": 39,
+            "spanEnd": 65
+          }
+        },
+        {
+          "id": "jon-1-blood",
+          "prompt": "What did the men pray the LORD not to lay upon them?",
+          "options": [
+            "the sins of the ship",
+            "the wrath of the sea",
+            "innocent blood",
+            "a great curse"
+          ],
+          "answer": "innocent blood",
+          "evidence": {
+            "verse": 14,
+            "reference": "Jonah 1:14",
+            "verseId": "kjv-pce-source-v1:JON.1.14",
+            "text": "Wherefore they cried unto the LORD, and said, We beseech thee, O LORD, we beseech thee, let us not perish for this man’s life, and lay not upon us innocent blood: for thou, O LORD, hast done as it pleased thee.",
+            "spanStart": 147,
+            "spanEnd": 161
+          }
+        },
+        {
+          "id": "jon-1-days",
+          "prompt": "How long was Jonah in the belly of the fish?",
+          "options": [
+            "three days and three nights",
+            "seven days",
+            "one day and one night",
+            "forty days and forty nights"
+          ],
+          "answer": "three days and three nights",
+          "evidence": {
+            "verse": 17,
+            "reference": "Jonah 1:17",
+            "verseId": "kjv-pce-source-v1:JON.1.17",
+            "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+            "spanStart": 99,
+            "spanEnd": 126
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "est-4",
+      "reference": "Esther 4",
+      "book": "Esther",
+      "chapter": 4,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Esther 4:1",
+          "verseId": "kjv-pce-source-v1:EST.4.1",
+          "text": "When Mordecai perceived all that was done, Mordecai rent his clothes, and put on sackcloth with ashes, and went out into the midst of the city, and cried with a loud and a bitter cry;"
+        },
+        {
+          "verse": 2,
+          "reference": "Esther 4:2",
+          "verseId": "kjv-pce-source-v1:EST.4.2",
+          "text": "And came even before the king’s gate: for none [might] enter into the king’s gate clothed with sackcloth."
+        },
+        {
+          "verse": 3,
+          "reference": "Esther 4:3",
+          "verseId": "kjv-pce-source-v1:EST.4.3",
+          "text": "And in every province, whithersoever the king’s commandment and his decree came, [there was] great mourning among the Jews, and fasting, and weeping, and wailing; and many lay in sackcloth and ashes."
+        },
+        {
+          "verse": 4,
+          "reference": "Esther 4:4",
+          "verseId": "kjv-pce-source-v1:EST.4.4",
+          "text": "So Esther’s maids and her chamberlains came and told [it] her. Then was the queen exceedingly grieved; and she sent raiment to clothe Mordecai, and to take away his sackcloth from him: but he received [it] not."
+        },
+        {
+          "verse": 5,
+          "reference": "Esther 4:5",
+          "verseId": "kjv-pce-source-v1:EST.4.5",
+          "text": "Then called Esther for Hatach, [one] of the king’s chamberlains, whom he had appointed to attend upon her, and gave him a commandment to Mordecai, to know what it [was], and why it [was]."
+        },
+        {
+          "verse": 6,
+          "reference": "Esther 4:6",
+          "verseId": "kjv-pce-source-v1:EST.4.6",
+          "text": "So Hatach went forth to Mordecai unto the street of the city, which [was] before the king’s gate."
+        },
+        {
+          "verse": 7,
+          "reference": "Esther 4:7",
+          "verseId": "kjv-pce-source-v1:EST.4.7",
+          "text": "And Mordecai told him of all that had happened unto him, and of the sum of the money that Haman had promised to pay to the king’s treasuries for the Jews, to destroy them."
+        },
+        {
+          "verse": 8,
+          "reference": "Esther 4:8",
+          "verseId": "kjv-pce-source-v1:EST.4.8",
+          "text": "Also he gave him the copy of the writing of the decree that was given at Shushan to destroy them, to shew [it] unto Esther, and to declare [it] unto her, and to charge her that she should go in unto the king, to make supplication unto him, and to make request before him for her people."
+        },
+        {
+          "verse": 9,
+          "reference": "Esther 4:9",
+          "verseId": "kjv-pce-source-v1:EST.4.9",
+          "text": "And Hatach came and told Esther the words of Mordecai."
+        },
+        {
+          "verse": 10,
+          "reference": "Esther 4:10",
+          "verseId": "kjv-pce-source-v1:EST.4.10",
+          "text": "Again Esther spake unto Hatach, and gave him commandment unto Mordecai;"
+        },
+        {
+          "verse": 11,
+          "reference": "Esther 4:11",
+          "verseId": "kjv-pce-source-v1:EST.4.11",
+          "text": "All the king’s servants, and the people of the king’s provinces, do know, that whosoever, whether man or woman, shall come unto the king into the inner court, who is not called, [there is] one law of his to put [him] to death, except such to whom the king shall hold out the golden sceptre, that he may live: but I have not been called to come in unto the king these thirty days."
+        },
+        {
+          "verse": 12,
+          "reference": "Esther 4:12",
+          "verseId": "kjv-pce-source-v1:EST.4.12",
+          "text": "And they told to Mordecai Esther’s words."
+        },
+        {
+          "verse": 13,
+          "reference": "Esther 4:13",
+          "verseId": "kjv-pce-source-v1:EST.4.13",
+          "text": "Then Mordecai commanded to answer Esther, Think not with thyself that thou shalt escape in the king’s house, more than all the Jews."
+        },
+        {
+          "verse": 14,
+          "reference": "Esther 4:14",
+          "verseId": "kjv-pce-source-v1:EST.4.14",
+          "text": "For if thou altogether holdest thy peace at this time, [then] shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for [such] a time as this?"
+        },
+        {
+          "verse": 15,
+          "reference": "Esther 4:15",
+          "verseId": "kjv-pce-source-v1:EST.4.15",
+          "text": "Then Esther bade [them] return Mordecai [this answer],"
+        },
+        {
+          "verse": 16,
+          "reference": "Esther 4:16",
+          "verseId": "kjv-pce-source-v1:EST.4.16",
+          "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish."
+        },
+        {
+          "verse": 17,
+          "reference": "Esther 4:17",
+          "verseId": "kjv-pce-source-v1:EST.4.17",
+          "text": "So Mordecai went his way, and did according to all that Esther had commanded him."
+        }
+      ],
+      "questions": [
+        {
+          "id": "est-4-clothing",
+          "prompt": "When Mordecai perceived all that was done, what did he put on?",
+          "options": [
+            "his best raiment",
+            "sackcloth with ashes",
+            "a royal robe",
+            "a garment of purple"
+          ],
+          "answer": "sackcloth with ashes",
+          "evidence": {
+            "verse": 1,
+            "reference": "Esther 4:1",
+            "verseId": "kjv-pce-source-v1:EST.4.1",
+            "text": "When Mordecai perceived all that was done, Mordecai rent his clothes, and put on sackcloth with ashes, and went out into the midst of the city, and cried with a loud and a bitter cry;",
+            "spanStart": 81,
+            "spanEnd": 101
+          }
+        },
+        {
+          "id": "est-4-mourning",
+          "prompt": "Among which people was there great mourning in every province where the decree came?",
+          "options": [
+            "the king’s servants",
+            "the Persians",
+            "the Medes",
+            "the Jews"
+          ],
+          "answer": "the Jews",
+          "evidence": {
+            "verse": 3,
+            "reference": "Esther 4:3",
+            "verseId": "kjv-pce-source-v1:EST.4.3",
+            "text": "And in every province, whithersoever the king’s commandment and his decree came, [there was] great mourning among the Jews, and fasting, and weeping, and wailing; and many lay in sackcloth and ashes.",
+            "spanStart": 114,
+            "spanEnd": 122
+          }
+        },
+        {
+          "id": "est-4-chamberlain",
+          "prompt": "Whom did Esther call, one of the king’s chamberlains, to go to Mordecai?",
+          "options": [
+            "Bigthan",
+            "Haman",
+            "Hegai",
+            "Hatach"
+          ],
+          "answer": "Hatach",
+          "evidence": {
+            "verse": 5,
+            "reference": "Esther 4:5",
+            "verseId": "kjv-pce-source-v1:EST.4.5",
+            "text": "Then called Esther for Hatach, [one] of the king’s chamberlains, whom he had appointed to attend upon her, and gave him a commandment to Mordecai, to know what it [was], and why it [was].",
+            "spanStart": 23,
+            "spanEnd": 29
+          }
+        },
+        {
+          "id": "est-4-money",
+          "prompt": "Who had promised to pay money to the king’s treasuries for the destruction of the Jews?",
+          "options": [
+            "Haman",
+            "Hegai",
+            "Mordecai",
+            "Hatach"
+          ],
+          "answer": "Haman",
+          "evidence": {
+            "verse": 7,
+            "reference": "Esther 4:7",
+            "verseId": "kjv-pce-source-v1:EST.4.7",
+            "text": "And Mordecai told him of all that had happened unto him, and of the sum of the money that Haman had promised to pay to the king’s treasuries for the Jews, to destroy them.",
+            "spanStart": 90,
+            "spanEnd": 95
+          }
+        },
+        {
+          "id": "est-4-decree",
+          "prompt": "At which place was the decree to destroy the Jews given?",
+          "options": [
+            "Babylon",
+            "Shushan",
+            "Jerusalem",
+            "Nineveh"
+          ],
+          "answer": "Shushan",
+          "evidence": {
+            "verse": 8,
+            "reference": "Esther 4:8",
+            "verseId": "kjv-pce-source-v1:EST.4.8",
+            "text": "Also he gave him the copy of the writing of the decree that was given at Shushan to destroy them, to shew [it] unto Esther, and to declare [it] unto her, and to charge her that she should go in unto the king, to make supplication unto him, and to make request before him for her people.",
+            "spanStart": 73,
+            "spanEnd": 80
+          }
+        },
+        {
+          "id": "est-4-sceptre",
+          "prompt": "What must the king hold out to one who comes in unbidden, that he may live?",
+          "options": [
+            "the royal crown",
+            "the silver trumpet",
+            "the golden sceptre",
+            "his signet ring"
+          ],
+          "answer": "the golden sceptre",
+          "evidence": {
+            "verse": 11,
+            "reference": "Esther 4:11",
+            "verseId": "kjv-pce-source-v1:EST.4.11",
+            "text": "All the king’s servants, and the people of the king’s provinces, do know, that whosoever, whether man or woman, shall come unto the king into the inner court, who is not called, [there is] one law of his to put [him] to death, except such to whom the king shall hold out the golden sceptre, that he may live: but I have not been called to come in unto the king these thirty days.",
+            "spanStart": 271,
+            "spanEnd": 289
+          }
+        },
+        {
+          "id": "est-4-uncalled",
+          "prompt": "For how many days had Esther not been called to come in unto the king?",
+          "options": [
+            "thirty days",
+            "seven days",
+            "ten days",
+            "forty days"
+          ],
+          "answer": "thirty days",
+          "evidence": {
+            "verse": 11,
+            "reference": "Esther 4:11",
+            "verseId": "kjv-pce-source-v1:EST.4.11",
+            "text": "All the king’s servants, and the people of the king’s provinces, do know, that whosoever, whether man or woman, shall come unto the king into the inner court, who is not called, [there is] one law of his to put [him] to death, except such to whom the king shall hold out the golden sceptre, that he may live: but I have not been called to come in unto the king these thirty days.",
+            "spanStart": 367,
+            "spanEnd": 378
+          }
+        },
+        {
+          "id": "est-4-escape",
+          "prompt": "Where did Mordecai tell Esther not to think she would escape more than all the Jews?",
+          "options": [
+            "in the inner court",
+            "in the provinces",
+            "in the king’s house",
+            "in the street of the city"
+          ],
+          "answer": "in the king’s house",
+          "evidence": {
+            "verse": 13,
+            "reference": "Esther 4:13",
+            "verseId": "kjv-pce-source-v1:EST.4.13",
+            "text": "Then Mordecai commanded to answer Esther, Think not with thyself that thou shalt escape in the king’s house, more than all the Jews.",
+            "spanStart": 88,
+            "spanEnd": 107
+          }
+        },
+        {
+          "id": "est-4-deliverance",
+          "prompt": "If Esther held her peace, what did Mordecai say would arise to the Jews from another place?",
+          "options": [
+            "wealth and honour",
+            "enlargement and deliverance",
+            "law and judgment",
+            "mercy and peace"
+          ],
+          "answer": "enlargement and deliverance",
+          "evidence": {
+            "verse": 14,
+            "reference": "Esther 4:14",
+            "verseId": "kjv-pce-source-v1:EST.4.14",
+            "text": "For if thou altogether holdest thy peace at this time, [then] shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for [such] a time as this?",
+            "spanStart": 74,
+            "spanEnd": 101
+          }
+        },
+        {
+          "id": "est-4-fast",
+          "prompt": "For how long did Esther ask the Jews to go without eating or drinking?",
+          "options": [
+            "one day",
+            "seven days",
+            "forty days",
+            "three days"
+          ],
+          "answer": "three days",
+          "evidence": {
+            "verse": 16,
+            "reference": "Esther 4:16",
+            "verseId": "kjv-pce-source-v1:EST.4.16",
+            "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which [is] not according to the law: and if I perish, I perish.",
+            "spanStart": 108,
+            "spanEnd": 118
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "dan-6",
+      "reference": "Daniel 6",
+      "book": "Daniel",
+      "chapter": 6,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Daniel 6:1",
+          "verseId": "kjv-pce-source-v1:DAN.6.1",
+          "text": "It pleased Darius to set over the kingdom an hundred and twenty princes, which should be over the whole kingdom;"
+        },
+        {
+          "verse": 2,
+          "reference": "Daniel 6:2",
+          "verseId": "kjv-pce-source-v1:DAN.6.2",
+          "text": "And over these three presidents; of whom Daniel [was] first: that the princes might give accounts unto them, and the king should have no damage."
+        },
+        {
+          "verse": 3,
+          "reference": "Daniel 6:3",
+          "verseId": "kjv-pce-source-v1:DAN.6.3",
+          "text": "Then this Daniel was preferred above the presidents and princes, because an excellent spirit [was] in him; and the king thought to set him over the whole realm."
+        },
+        {
+          "verse": 4,
+          "reference": "Daniel 6:4",
+          "verseId": "kjv-pce-source-v1:DAN.6.4",
+          "text": "Then the presidents and princes sought to find occasion against Daniel concerning the kingdom; but they could find none occasion nor fault; forasmuch as he [was] faithful, neither was there any error or fault found in him."
+        },
+        {
+          "verse": 5,
+          "reference": "Daniel 6:5",
+          "verseId": "kjv-pce-source-v1:DAN.6.5",
+          "text": "Then said these men, We shall not find any occasion against this Daniel, except we find [it] against him concerning the law of his God."
+        },
+        {
+          "verse": 6,
+          "reference": "Daniel 6:6",
+          "verseId": "kjv-pce-source-v1:DAN.6.6",
+          "text": "Then these presidents and princes assembled together to the king, and said thus unto him, King Darius, live for ever."
+        },
+        {
+          "verse": 7,
+          "reference": "Daniel 6:7",
+          "verseId": "kjv-pce-source-v1:DAN.6.7",
+          "text": "All the presidents of the kingdom, the governors, and the princes, the counsellers, and the captains, have consulted together to establish a royal statute, and to make a firm decree, that whosoever shall ask a petition of any God or man for thirty days, save of thee, O king, he shall be cast into the den of lions."
+        },
+        {
+          "verse": 8,
+          "reference": "Daniel 6:8",
+          "verseId": "kjv-pce-source-v1:DAN.6.8",
+          "text": "Now, O king, establish the decree, and sign the writing, that it be not changed, according to the law of the Medes and Persians, which altereth not."
+        },
+        {
+          "verse": 9,
+          "reference": "Daniel 6:9",
+          "verseId": "kjv-pce-source-v1:DAN.6.9",
+          "text": "Wherefore king Darius signed the writing and the decree."
+        },
+        {
+          "verse": 10,
+          "reference": "Daniel 6:10",
+          "verseId": "kjv-pce-source-v1:DAN.6.10",
+          "text": "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime."
+        },
+        {
+          "verse": 11,
+          "reference": "Daniel 6:11",
+          "verseId": "kjv-pce-source-v1:DAN.6.11",
+          "text": "Then these men assembled, and found Daniel praying and making supplication before his God."
+        },
+        {
+          "verse": 12,
+          "reference": "Daniel 6:12",
+          "verseId": "kjv-pce-source-v1:DAN.6.12",
+          "text": "Then they came near, and spake before the king concerning the king’s decree; Hast thou not signed a decree, that every man that shall ask [a petition] of any God or man within thirty days, save of thee, O king, shall be cast into the den of lions? The king answered and said, The thing [is] true, according to the law of the Medes and Persians, which altereth not."
+        },
+        {
+          "verse": 13,
+          "reference": "Daniel 6:13",
+          "verseId": "kjv-pce-source-v1:DAN.6.13",
+          "text": "Then answered they and said before the king, That Daniel, which [is] of the children of the captivity of Judah, regardeth not thee, O king, nor the decree that thou hast signed, but maketh his petition three times a day."
+        },
+        {
+          "verse": 14,
+          "reference": "Daniel 6:14",
+          "verseId": "kjv-pce-source-v1:DAN.6.14",
+          "text": "Then the king, when he heard [these] words, was sore displeased with himself, and set [his] heart on Daniel to deliver him: and he laboured till the going down of the sun to deliver him."
+        },
+        {
+          "verse": 15,
+          "reference": "Daniel 6:15",
+          "verseId": "kjv-pce-source-v1:DAN.6.15",
+          "text": "Then these men assembled unto the king, and said unto the king, Know, O king, that the law of the Medes and Persians [is], That no decree nor statute which the king establisheth may be changed."
+        },
+        {
+          "verse": 16,
+          "reference": "Daniel 6:16",
+          "verseId": "kjv-pce-source-v1:DAN.6.16",
+          "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee."
+        },
+        {
+          "verse": 17,
+          "reference": "Daniel 6:17",
+          "verseId": "kjv-pce-source-v1:DAN.6.17",
+          "text": "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel."
+        },
+        {
+          "verse": 18,
+          "reference": "Daniel 6:18",
+          "verseId": "kjv-pce-source-v1:DAN.6.18",
+          "text": "Then the king went to his palace, and passed the night fasting: neither were instruments of musick brought before him: and his sleep went from him."
+        },
+        {
+          "verse": 19,
+          "reference": "Daniel 6:19",
+          "verseId": "kjv-pce-source-v1:DAN.6.19",
+          "text": "Then the king arose very early in the morning, and went in haste unto the den of lions."
+        },
+        {
+          "verse": 20,
+          "reference": "Daniel 6:20",
+          "verseId": "kjv-pce-source-v1:DAN.6.20",
+          "text": "And when he came to the den, he cried with a lamentable voice unto Daniel: [and] the king spake and said to Daniel, O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions?"
+        },
+        {
+          "verse": 21,
+          "reference": "Daniel 6:21",
+          "verseId": "kjv-pce-source-v1:DAN.6.21",
+          "text": "Then said Daniel unto the king, O king, live for ever."
+        },
+        {
+          "verse": 22,
+          "reference": "Daniel 6:22",
+          "verseId": "kjv-pce-source-v1:DAN.6.22",
+          "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt."
+        },
+        {
+          "verse": 23,
+          "reference": "Daniel 6:23",
+          "verseId": "kjv-pce-source-v1:DAN.6.23",
+          "text": "Then was the king exceeding glad for him, and commanded that they should take Daniel up out of the den. So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God."
+        },
+        {
+          "verse": 24,
+          "reference": "Daniel 6:24",
+          "verseId": "kjv-pce-source-v1:DAN.6.24",
+          "text": "And the king commanded, and they brought those men which had accused Daniel, and they cast [them] into the den of lions, them, their children, and their wives; and the lions had the mastery of them, and brake all their bones in pieces or ever they came at the bottom of the den."
+        },
+        {
+          "verse": 25,
+          "reference": "Daniel 6:25",
+          "verseId": "kjv-pce-source-v1:DAN.6.25",
+          "text": "Then king Darius wrote unto all people, nations, and languages, that dwell in all the earth; Peace be multiplied unto you."
+        },
+        {
+          "verse": 26,
+          "reference": "Daniel 6:26",
+          "verseId": "kjv-pce-source-v1:DAN.6.26",
+          "text": "I make a decree, That in every dominion of my kingdom men tremble and fear before the God of Daniel: for he [is] the living God, and stedfast for ever, and his kingdom [that] which shall not be destroyed, and his dominion [shall be even] unto the end."
+        },
+        {
+          "verse": 27,
+          "reference": "Daniel 6:27",
+          "verseId": "kjv-pce-source-v1:DAN.6.27",
+          "text": "He delivereth and rescueth, and he worketh signs and wonders in heaven and in earth, who hath delivered Daniel from the power of the lions."
+        },
+        {
+          "verse": 28,
+          "reference": "Daniel 6:28",
+          "verseId": "kjv-pce-source-v1:DAN.6.28",
+          "text": "So this Daniel prospered in the reign of Darius, and in the reign of Cyrus the Persian."
+        }
+      ],
+      "questions": [
+        {
+          "id": "dan-6-princes",
+          "prompt": "How many princes did Darius set over the kingdom?",
+          "options": [
+            "seventy",
+            "twelve",
+            "an hundred and twenty",
+            "a thousand"
+          ],
+          "answer": "an hundred and twenty",
+          "evidence": {
+            "verse": 1,
+            "reference": "Daniel 6:1",
+            "verseId": "kjv-pce-source-v1:DAN.6.1",
+            "text": "It pleased Darius to set over the kingdom an hundred and twenty princes, which should be over the whole kingdom;",
+            "spanStart": 42,
+            "spanEnd": 63
+          }
+        },
+        {
+          "id": "dan-6-spirit",
+          "prompt": "What was in Daniel, so that he was preferred above the presidents and princes?",
+          "options": [
+            "great wealth",
+            "a noble family",
+            "a royal name",
+            "an excellent spirit"
+          ],
+          "answer": "an excellent spirit",
+          "evidence": {
+            "verse": 3,
+            "reference": "Daniel 6:3",
+            "verseId": "kjv-pce-source-v1:DAN.6.3",
+            "text": "Then this Daniel was preferred above the presidents and princes, because an excellent spirit [was] in him; and the king thought to set him over the whole realm.",
+            "spanStart": 73,
+            "spanEnd": 92
+          }
+        },
+        {
+          "id": "dan-6-petition",
+          "prompt": "For how long was every petition to any God or man forbidden, save to the king?",
+          "options": [
+            "seven days",
+            "thirty days",
+            "forty days",
+            "ten days"
+          ],
+          "answer": "thirty days",
+          "evidence": {
+            "verse": 7,
+            "reference": "Daniel 6:7",
+            "verseId": "kjv-pce-source-v1:DAN.6.7",
+            "text": "All the presidents of the kingdom, the governors, and the princes, the counsellers, and the captains, have consulted together to establish a royal statute, and to make a firm decree, that whosoever shall ask a petition of any God or man for thirty days, save of thee, O king, he shall be cast into the den of lions.",
+            "spanStart": 241,
+            "spanEnd": 252
+          }
+        },
+        {
+          "id": "dan-6-law",
+          "prompt": "According to the law of which peoples could the decree not be changed?",
+          "options": [
+            "the Medes and Persians",
+            "the Assyrians and Egyptians",
+            "the Babylonians and Chaldeans",
+            "the Jews and Samaritans"
+          ],
+          "answer": "the Medes and Persians",
+          "evidence": {
+            "verse": 8,
+            "reference": "Daniel 6:8",
+            "verseId": "kjv-pce-source-v1:DAN.6.8",
+            "text": "Now, O king, establish the decree, and sign the writing, that it be not changed, according to the law of the Medes and Persians, which altereth not.",
+            "spanStart": 105,
+            "spanEnd": 127
+          }
+        },
+        {
+          "id": "dan-6-window",
+          "prompt": "Toward which city were the windows of Daniel’s chamber open?",
+          "options": [
+            "Shushan",
+            "Bethlehem",
+            "Jerusalem",
+            "Babylon"
+          ],
+          "answer": "Jerusalem",
+          "evidence": {
+            "verse": 10,
+            "reference": "Daniel 6:10",
+            "verseId": "kjv-pce-source-v1:DAN.6.10",
+            "text": "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.",
+            "spanStart": 123,
+            "spanEnd": 132
+          }
+        },
+        {
+          "id": "dan-6-kneel",
+          "prompt": "How often did Daniel kneel upon his knees to pray?",
+          "options": [
+            "seven times a day",
+            "once a day",
+            "twice a day",
+            "three times a day"
+          ],
+          "answer": "three times a day",
+          "evidence": {
+            "verse": 10,
+            "reference": "Daniel 6:10",
+            "verseId": "kjv-pce-source-v1:DAN.6.10",
+            "text": "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.",
+            "spanStart": 160,
+            "spanEnd": 177
+          }
+        },
+        {
+          "id": "dan-6-stone",
+          "prompt": "What was brought and laid upon the mouth of the den?",
+          "options": [
+            "a stone",
+            "a net",
+            "an iron bar",
+            "a gate"
+          ],
+          "answer": "a stone",
+          "evidence": {
+            "verse": 17,
+            "reference": "Daniel 6:17",
+            "verseId": "kjv-pce-source-v1:DAN.6.17",
+            "text": "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel.",
+            "spanStart": 4,
+            "spanEnd": 11
+          }
+        },
+        {
+          "id": "dan-6-night",
+          "prompt": "How did the king pass the night after Daniel was cast into the den?",
+          "options": [
+            "sleeping",
+            "fasting",
+            "judging",
+            "feasting"
+          ],
+          "answer": "fasting",
+          "evidence": {
+            "verse": 18,
+            "reference": "Daniel 6:18",
+            "verseId": "kjv-pce-source-v1:DAN.6.18",
+            "text": "Then the king went to his palace, and passed the night fasting: neither were instruments of musick brought before him: and his sleep went from him.",
+            "spanStart": 55,
+            "spanEnd": 62
+          }
+        },
+        {
+          "id": "dan-6-angel",
+          "prompt": "What did Daniel say his God had sent to shut the lions’ mouths?",
+          "options": [
+            "his prophet",
+            "his servant Moses",
+            "his angel",
+            "a cloud"
+          ],
+          "answer": "his angel",
+          "evidence": {
+            "verse": 22,
+            "reference": "Daniel 6:22",
+            "verseId": "kjv-pce-source-v1:DAN.6.22",
+            "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+            "spanStart": 17,
+            "spanEnd": 26
+          }
+        },
+        {
+          "id": "dan-6-reign",
+          "prompt": "In the reign of which Persian king, besides Darius, did Daniel prosper?",
+          "options": [
+            "Cyrus",
+            "Ahasuerus",
+            "Belshazzar",
+            "Nebuchadnezzar"
+          ],
+          "answer": "Cyrus",
+          "evidence": {
+            "verse": 28,
+            "reference": "Daniel 6:28",
+            "verseId": "kjv-pce-source-v1:DAN.6.28",
+            "text": "So this Daniel prospered in the reign of Darius, and in the reign of Cyrus the Persian.",
+            "spanStart": 69,
+            "spanEnd": 74
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "gen-22",
+      "reference": "Genesis 22",
+      "book": "Genesis",
+      "chapter": 22,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Genesis 22:1",
+          "verseId": "kjv-pce-source-v1:GEN.22.1",
+          "text": "And it came to pass after these things, that God did tempt Abraham, and said unto him, Abraham: and he said, Behold, [here] I [am]."
+        },
+        {
+          "verse": 2,
+          "reference": "Genesis 22:2",
+          "verseId": "kjv-pce-source-v1:GEN.22.2",
+          "text": "And he said, Take now thy son, thine only [son] Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of."
+        },
+        {
+          "verse": 3,
+          "reference": "Genesis 22:3",
+          "verseId": "kjv-pce-source-v1:GEN.22.3",
+          "text": "And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him."
+        },
+        {
+          "verse": 4,
+          "reference": "Genesis 22:4",
+          "verseId": "kjv-pce-source-v1:GEN.22.4",
+          "text": "Then on the third day Abraham lifted up his eyes, and saw the place afar off."
+        },
+        {
+          "verse": 5,
+          "reference": "Genesis 22:5",
+          "verseId": "kjv-pce-source-v1:GEN.22.5",
+          "text": "And Abraham said unto his young men, Abide ye here with the ass; and I and the lad will go yonder and worship, and come again to you."
+        },
+        {
+          "verse": 6,
+          "reference": "Genesis 22:6",
+          "verseId": "kjv-pce-source-v1:GEN.22.6",
+          "text": "And Abraham took the wood of the burnt offering, and laid [it] upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together."
+        },
+        {
+          "verse": 7,
+          "reference": "Genesis 22:7",
+          "verseId": "kjv-pce-source-v1:GEN.22.7",
+          "text": "And Isaac spake unto Abraham his father, and said, My father: and he said, Here [am] I, my son. And he said, Behold the fire and the wood: but where [is] the lamb for a burnt offering?"
+        },
+        {
+          "verse": 8,
+          "reference": "Genesis 22:8",
+          "verseId": "kjv-pce-source-v1:GEN.22.8",
+          "text": "And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together."
+        },
+        {
+          "verse": 9,
+          "reference": "Genesis 22:9",
+          "verseId": "kjv-pce-source-v1:GEN.22.9",
+          "text": "And they came to the place which God had told him of; and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood."
+        },
+        {
+          "verse": 10,
+          "reference": "Genesis 22:10",
+          "verseId": "kjv-pce-source-v1:GEN.22.10",
+          "text": "And Abraham stretched forth his hand, and took the knife to slay his son."
+        },
+        {
+          "verse": 11,
+          "reference": "Genesis 22:11",
+          "verseId": "kjv-pce-source-v1:GEN.22.11",
+          "text": "And the angel of the LORD called unto him out of heaven, and said, Abraham, Abraham: and he said, Here [am] I."
+        },
+        {
+          "verse": 12,
+          "reference": "Genesis 22:12",
+          "verseId": "kjv-pce-source-v1:GEN.22.12",
+          "text": "And he said, Lay not thine hand upon the lad, neither do thou any thing unto him: for now I know that thou fearest God, seeing thou hast not withheld thy son, thine only [son] from me."
+        },
+        {
+          "verse": 13,
+          "reference": "Genesis 22:13",
+          "verseId": "kjv-pce-source-v1:GEN.22.13",
+          "text": "And Abraham lifted up his eyes, and looked, and behold behind [him] a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son."
+        },
+        {
+          "verse": 14,
+          "reference": "Genesis 22:14",
+          "verseId": "kjv-pce-source-v1:GEN.22.14",
+          "text": "And Abraham called the name of that place Jehovahjireh: as it is said [to] this day, In the mount of the LORD it shall be seen."
+        },
+        {
+          "verse": 15,
+          "reference": "Genesis 22:15",
+          "verseId": "kjv-pce-source-v1:GEN.22.15",
+          "text": "And the angel of the LORD called unto Abraham out of heaven the second time,"
+        },
+        {
+          "verse": 16,
+          "reference": "Genesis 22:16",
+          "verseId": "kjv-pce-source-v1:GEN.22.16",
+          "text": "And said, By myself have I sworn, saith the LORD, for because thou hast done this thing, and hast not withheld thy son, thine only [son]:"
+        },
+        {
+          "verse": 17,
+          "reference": "Genesis 22:17",
+          "verseId": "kjv-pce-source-v1:GEN.22.17",
+          "text": "That in blessing I will bless thee, and in multiplying I will multiply thy seed as the stars of the heaven, and as the sand which [is] upon the sea shore; and thy seed shall possess the gate of his enemies;"
+        },
+        {
+          "verse": 18,
+          "reference": "Genesis 22:18",
+          "verseId": "kjv-pce-source-v1:GEN.22.18",
+          "text": "And in thy seed shall all the nations of the earth be blessed; because thou hast obeyed my voice."
+        },
+        {
+          "verse": 19,
+          "reference": "Genesis 22:19",
+          "verseId": "kjv-pce-source-v1:GEN.22.19",
+          "text": "So Abraham returned unto his young men, and they rose up and went together to Beersheba; and Abraham dwelt at Beersheba."
+        },
+        {
+          "verse": 20,
+          "reference": "Genesis 22:20",
+          "verseId": "kjv-pce-source-v1:GEN.22.20",
+          "text": "And it came to pass after these things, that it was told Abraham, saying, Behold, Milcah, she hath also born children unto thy brother Nahor;"
+        },
+        {
+          "verse": 21,
+          "reference": "Genesis 22:21",
+          "verseId": "kjv-pce-source-v1:GEN.22.21",
+          "text": "Huz his firstborn, and Buz his brother, and Kemuel the father of Aram,"
+        },
+        {
+          "verse": 22,
+          "reference": "Genesis 22:22",
+          "verseId": "kjv-pce-source-v1:GEN.22.22",
+          "text": "And Chesed, and Hazo, and Pildash, and Jidlaph, and Bethuel."
+        },
+        {
+          "verse": 23,
+          "reference": "Genesis 22:23",
+          "verseId": "kjv-pce-source-v1:GEN.22.23",
+          "text": "And Bethuel begat Rebekah: these eight Milcah did bear to Nahor, Abraham’s brother."
+        },
+        {
+          "verse": 24,
+          "reference": "Genesis 22:24",
+          "verseId": "kjv-pce-source-v1:GEN.22.24",
+          "text": "And his concubine, whose name [was] Reumah, she bare also Tebah, and Gaham, and Thahash, and Maachah."
+        }
+      ],
+      "questions": [
+        {
+          "id": "gen-22-son",
+          "prompt": "Which son did God tell Abraham to take and offer?",
+          "options": [
+            "Ishmael",
+            "Jacob",
+            "Esau",
+            "Isaac"
+          ],
+          "answer": "Isaac",
+          "evidence": {
+            "verse": 2,
+            "reference": "Genesis 22:2",
+            "verseId": "kjv-pce-source-v1:GEN.22.2",
+            "text": "And he said, Take now thy son, thine only [son] Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.",
+            "spanStart": 48,
+            "spanEnd": 53
+          }
+        },
+        {
+          "id": "gen-22-ass",
+          "prompt": "What did Abraham saddle early in the morning?",
+          "options": [
+            "his horse",
+            "his ass",
+            "his camel",
+            "his ox"
+          ],
+          "answer": "his ass",
+          "evidence": {
+            "verse": 3,
+            "reference": "Genesis 22:3",
+            "verseId": "kjv-pce-source-v1:GEN.22.3",
+            "text": "And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him.",
+            "spanStart": 54,
+            "spanEnd": 61
+          }
+        },
+        {
+          "id": "gen-22-day",
+          "prompt": "On which day did Abraham lift up his eyes and see the place afar off?",
+          "options": [
+            "the second day",
+            "the seventh day",
+            "the first day",
+            "the third day"
+          ],
+          "answer": "the third day",
+          "evidence": {
+            "verse": 4,
+            "reference": "Genesis 22:4",
+            "verseId": "kjv-pce-source-v1:GEN.22.4",
+            "text": "Then on the third day Abraham lifted up his eyes, and saw the place afar off.",
+            "spanStart": 8,
+            "spanEnd": 21
+          }
+        },
+        {
+          "id": "gen-22-fire",
+          "prompt": "What did Abraham carry in his hand, together with a knife?",
+          "options": [
+            "the fire",
+            "a staff",
+            "a bow",
+            "a sling"
+          ],
+          "answer": "the fire",
+          "evidence": {
+            "verse": 6,
+            "reference": "Genesis 22:6",
+            "verseId": "kjv-pce-source-v1:GEN.22.6",
+            "text": "And Abraham took the wood of the burnt offering, and laid [it] upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.",
+            "spanStart": 95,
+            "spanEnd": 103
+          }
+        },
+        {
+          "id": "gen-22-lamb",
+          "prompt": "Isaac saw the fire and the wood, and asked where was what?",
+          "options": [
+            "the altar",
+            "the servant",
+            "the lamb",
+            "the ram"
+          ],
+          "answer": "the lamb",
+          "evidence": {
+            "verse": 7,
+            "reference": "Genesis 22:7",
+            "verseId": "kjv-pce-source-v1:GEN.22.7",
+            "text": "And Isaac spake unto Abraham his father, and said, My father: and he said, Here [am] I, my son. And he said, Behold the fire and the wood: but where [is] the lamb for a burnt offering?",
+            "spanStart": 154,
+            "spanEnd": 162
+          }
+        },
+        {
+          "id": "gen-22-altar",
+          "prompt": "What did Abraham build at the place which God had told him of?",
+          "options": [
+            "a tent",
+            "an altar",
+            "a house",
+            "a tower"
+          ],
+          "answer": "an altar",
+          "evidence": {
+            "verse": 9,
+            "reference": "Genesis 22:9",
+            "verseId": "kjv-pce-source-v1:GEN.22.9",
+            "text": "And they came to the place which God had told him of; and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",
+            "spanStart": 72,
+            "spanEnd": 80
+          }
+        },
+        {
+          "id": "gen-22-voice",
+          "prompt": "From where did the angel of the LORD call unto Abraham?",
+          "options": [
+            "out of a flame of fire",
+            "out of heaven",
+            "out of the thicket",
+            "out of a cloud"
+          ],
+          "answer": "out of heaven",
+          "evidence": {
+            "verse": 11,
+            "reference": "Genesis 22:11",
+            "verseId": "kjv-pce-source-v1:GEN.22.11",
+            "text": "And the angel of the LORD called unto him out of heaven, and said, Abraham, Abraham: and he said, Here [am] I.",
+            "spanStart": 42,
+            "spanEnd": 55
+          }
+        },
+        {
+          "id": "gen-22-ram",
+          "prompt": "What did Abraham see behind him, caught in a thicket by its horns?",
+          "options": [
+            "a ram",
+            "a lamb",
+            "a bullock",
+            "a goat"
+          ],
+          "answer": "a ram",
+          "evidence": {
+            "verse": 13,
+            "reference": "Genesis 22:13",
+            "verseId": "kjv-pce-source-v1:GEN.22.13",
+            "text": "And Abraham lifted up his eyes, and looked, and behold behind [him] a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son.",
+            "spanStart": 68,
+            "spanEnd": 73
+          }
+        },
+        {
+          "id": "gen-22-name",
+          "prompt": "What name did Abraham give to that place?",
+          "options": [
+            "Bethel",
+            "Penuel",
+            "Jehovahjireh",
+            "Beersheba"
+          ],
+          "answer": "Jehovahjireh",
+          "evidence": {
+            "verse": 14,
+            "reference": "Genesis 22:14",
+            "verseId": "kjv-pce-source-v1:GEN.22.14",
+            "text": "And Abraham called the name of that place Jehovahjireh: as it is said [to] this day, In the mount of the LORD it shall be seen.",
+            "spanStart": 42,
+            "spanEnd": 54
+          }
+        },
+        {
+          "id": "gen-22-seed",
+          "prompt": "God said he would multiply Abraham’s seed as the sand upon the sea shore, and as what other thing?",
+          "options": [
+            "the trees of the forest",
+            "the drops of the rain",
+            "the grass of the field",
+            "the stars of the heaven"
+          ],
+          "answer": "the stars of the heaven",
+          "evidence": {
+            "verse": 17,
+            "reference": "Genesis 22:17",
+            "verseId": "kjv-pce-source-v1:GEN.22.17",
+            "text": "That in blessing I will bless thee, and in multiplying I will multiply thy seed as the stars of the heaven, and as the sand which [is] upon the sea shore; and thy seed shall possess the gate of his enemies;",
+            "spanStart": 83,
+            "spanEnd": 106
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "exo-3",
+      "reference": "Exodus 3",
+      "book": "Exodus",
+      "chapter": 3,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Exodus 3:1",
+          "verseId": "kjv-pce-source-v1:EXO.3.1",
+          "text": "Now Moses kept the flock of Jethro his father in law, the priest of Midian: and he led the flock to the backside of the desert, and came to the mountain of God, [even] to Horeb."
+        },
+        {
+          "verse": 2,
+          "reference": "Exodus 3:2",
+          "verseId": "kjv-pce-source-v1:EXO.3.2",
+          "text": "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush [was] not consumed."
+        },
+        {
+          "verse": 3,
+          "reference": "Exodus 3:3",
+          "verseId": "kjv-pce-source-v1:EXO.3.3",
+          "text": "And Moses said, I will now turn aside, and see this great sight, why the bush is not burnt."
+        },
+        {
+          "verse": 4,
+          "reference": "Exodus 3:4",
+          "verseId": "kjv-pce-source-v1:EXO.3.4",
+          "text": "And when the LORD saw that he turned aside to see, God called unto him out of the midst of the bush, and said, Moses, Moses. And he said, Here [am] I."
+        },
+        {
+          "verse": 5,
+          "reference": "Exodus 3:5",
+          "verseId": "kjv-pce-source-v1:EXO.3.5",
+          "text": "And he said, Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest [is] holy ground."
+        },
+        {
+          "verse": 6,
+          "reference": "Exodus 3:6",
+          "verseId": "kjv-pce-source-v1:EXO.3.6",
+          "text": "Moreover he said, I [am] the God of thy father, the God of Abraham, the God of Isaac, and the God of Jacob. And Moses hid his face; for he was afraid to look upon God."
+        },
+        {
+          "verse": 7,
+          "reference": "Exodus 3:7",
+          "verseId": "kjv-pce-source-v1:EXO.3.7",
+          "text": "And the LORD said, I have surely seen the affliction of my people which [are] in Egypt, and have heard their cry by reason of their taskmasters; for I know their sorrows;"
+        },
+        {
+          "verse": 8,
+          "reference": "Exodus 3:8",
+          "verseId": "kjv-pce-source-v1:EXO.3.8",
+          "text": "And I am come down to deliver them out of the hand of the Egyptians, and to bring them up out of that land unto a good land and a large, unto a land flowing with milk and honey; unto the place of the Canaanites, and the Hittites, and the Amorites, and the Perizzites, and the Hivites, and the Jebusites."
+        },
+        {
+          "verse": 9,
+          "reference": "Exodus 3:9",
+          "verseId": "kjv-pce-source-v1:EXO.3.9",
+          "text": "Now therefore, behold, the cry of the children of Israel is come unto me: and I have also seen the oppression wherewith the Egyptians oppress them."
+        },
+        {
+          "verse": 10,
+          "reference": "Exodus 3:10",
+          "verseId": "kjv-pce-source-v1:EXO.3.10",
+          "text": "Come now therefore, and I will send thee unto Pharaoh, that thou mayest bring forth my people the children of Israel out of Egypt."
+        },
+        {
+          "verse": 11,
+          "reference": "Exodus 3:11",
+          "verseId": "kjv-pce-source-v1:EXO.3.11",
+          "text": "And Moses said unto God, Who [am] I, that I should go unto Pharaoh, and that I should bring forth the children of Israel out of Egypt?"
+        },
+        {
+          "verse": 12,
+          "reference": "Exodus 3:12",
+          "verseId": "kjv-pce-source-v1:EXO.3.12",
+          "text": "And he said, Certainly I will be with thee; and this [shall be] a token unto thee, that I have sent thee: When thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain."
+        },
+        {
+          "verse": 13,
+          "reference": "Exodus 3:13",
+          "verseId": "kjv-pce-source-v1:EXO.3.13",
+          "text": "And Moses said unto God, Behold, [when] I come unto the children of Israel, and shall say unto them, The God of your fathers hath sent me unto you; and they shall say to me, What [is] his name? what shall I say unto them?"
+        },
+        {
+          "verse": 14,
+          "reference": "Exodus 3:14",
+          "verseId": "kjv-pce-source-v1:EXO.3.14",
+          "text": "And God said unto Moses, I AM THAT I AM: and he said, Thus shalt thou say unto the children of Israel, I AM hath sent me unto you."
+        },
+        {
+          "verse": 15,
+          "reference": "Exodus 3:15",
+          "verseId": "kjv-pce-source-v1:EXO.3.15",
+          "text": "And God said moreover unto Moses, Thus shalt thou say unto the children of Israel, The LORD God of your fathers, the God of Abraham, the God of Isaac, and the God of Jacob, hath sent me unto you: this [is] my name for ever, and this [is] my memorial unto all generations."
+        },
+        {
+          "verse": 16,
+          "reference": "Exodus 3:16",
+          "verseId": "kjv-pce-source-v1:EXO.3.16",
+          "text": "Go, and gather the elders of Israel together, and say unto them, The LORD God of your fathers, the God of Abraham, of Isaac, and of Jacob, appeared unto me, saying, I have surely visited you, and [seen] that which is done to you in Egypt:"
+        },
+        {
+          "verse": 17,
+          "reference": "Exodus 3:17",
+          "verseId": "kjv-pce-source-v1:EXO.3.17",
+          "text": "And I have said, I will bring you up out of the affliction of Egypt unto the land of the Canaanites, and the Hittites, and the Amorites, and the Perizzites, and the Hivites, and the Jebusites, unto a land flowing with milk and honey."
+        },
+        {
+          "verse": 18,
+          "reference": "Exodus 3:18",
+          "verseId": "kjv-pce-source-v1:EXO.3.18",
+          "text": "And they shall hearken to thy voice: and thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him, The LORD God of the Hebrews hath met with us: and now let us go, we beseech thee, three days’ journey into the wilderness, that we may sacrifice to the LORD our God."
+        },
+        {
+          "verse": 19,
+          "reference": "Exodus 3:19",
+          "verseId": "kjv-pce-source-v1:EXO.3.19",
+          "text": "And I am sure that the king of Egypt will not let you go, no, not by a mighty hand."
+        },
+        {
+          "verse": 20,
+          "reference": "Exodus 3:20",
+          "verseId": "kjv-pce-source-v1:EXO.3.20",
+          "text": "And I will stretch out my hand, and smite Egypt with all my wonders which I will do in the midst thereof: and after that he will let you go."
+        },
+        {
+          "verse": 21,
+          "reference": "Exodus 3:21",
+          "verseId": "kjv-pce-source-v1:EXO.3.21",
+          "text": "And I will give this people favour in the sight of the Egyptians: and it shall come to pass, that, when ye go, ye shall not go empty:"
+        },
+        {
+          "verse": 22,
+          "reference": "Exodus 3:22",
+          "verseId": "kjv-pce-source-v1:EXO.3.22",
+          "text": "But every woman shall borrow of her neighbour, and of her that sojourneth in her house, jewels of silver, and jewels of gold, and raiment: and ye shall put [them] upon your sons, and upon your daughters; and ye shall spoil the Egyptians."
+        }
+      ],
+      "questions": [
+        {
+          "id": "exo-3-flock",
+          "prompt": "Whose flock did Moses keep?",
+          "options": [
+            "Laban",
+            "Aaron",
+            "Jethro",
+            "Pharaoh"
+          ],
+          "answer": "Jethro",
+          "evidence": {
+            "verse": 1,
+            "reference": "Exodus 3:1",
+            "verseId": "kjv-pce-source-v1:EXO.3.1",
+            "text": "Now Moses kept the flock of Jethro his father in law, the priest of Midian: and he led the flock to the backside of the desert, and came to the mountain of God, [even] to Horeb.",
+            "spanStart": 28,
+            "spanEnd": 34
+          }
+        },
+        {
+          "id": "exo-3-mountain",
+          "prompt": "To which mountain of God did Moses come?",
+          "options": [
+            "Horeb",
+            "Hermon",
+            "Nebo",
+            "Carmel"
+          ],
+          "answer": "Horeb",
+          "evidence": {
+            "verse": 1,
+            "reference": "Exodus 3:1",
+            "verseId": "kjv-pce-source-v1:EXO.3.1",
+            "text": "Now Moses kept the flock of Jethro his father in law, the priest of Midian: and he led the flock to the backside of the desert, and came to the mountain of God, [even] to Horeb.",
+            "spanStart": 171,
+            "spanEnd": 176
+          }
+        },
+        {
+          "id": "exo-3-bush",
+          "prompt": "In a flame of fire, out of the midst of what did the angel of the LORD appear?",
+          "options": [
+            "a cave",
+            "a rock",
+            "a cloud",
+            "a bush"
+          ],
+          "answer": "a bush",
+          "evidence": {
+            "verse": 2,
+            "reference": "Exodus 3:2",
+            "verseId": "kjv-pce-source-v1:EXO.3.2",
+            "text": "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush [was] not consumed.",
+            "spanStart": 83,
+            "spanEnd": 89
+          }
+        },
+        {
+          "id": "exo-3-shoes",
+          "prompt": "What was Moses told to put off, because the place was holy ground?",
+          "options": [
+            "thy garment",
+            "thy shoes",
+            "thy ring",
+            "thy robe"
+          ],
+          "answer": "thy shoes",
+          "evidence": {
+            "verse": 5,
+            "reference": "Exodus 3:5",
+            "verseId": "kjv-pce-source-v1:EXO.3.5",
+            "text": "And he said, Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest [is] holy ground.",
+            "spanStart": 43,
+            "spanEnd": 52
+          }
+        },
+        {
+          "id": "exo-3-afraid",
+          "prompt": "Why did Moses hide his face? He was afraid to do what?",
+          "options": [
+            "enter the land",
+            "follow the flock",
+            "look upon God",
+            "speak to Pharaoh"
+          ],
+          "answer": "look upon God",
+          "evidence": {
+            "verse": 6,
+            "reference": "Exodus 3:6",
+            "verseId": "kjv-pce-source-v1:EXO.3.6",
+            "text": "Moreover he said, I [am] the God of thy father, the God of Abraham, the God of Isaac, and the God of Jacob. And Moses hid his face; for he was afraid to look upon God.",
+            "spanStart": 153,
+            "spanEnd": 166
+          }
+        },
+        {
+          "id": "exo-3-taskmasters",
+          "prompt": "The LORD heard the cry of his people in Egypt by reason of whom?",
+          "options": [
+            "their kings",
+            "their taskmasters",
+            "their neighbours",
+            "their elders"
+          ],
+          "answer": "their taskmasters",
+          "evidence": {
+            "verse": 7,
+            "reference": "Exodus 3:7",
+            "verseId": "kjv-pce-source-v1:EXO.3.7",
+            "text": "And the LORD said, I have surely seen the affliction of my people which [are] in Egypt, and have heard their cry by reason of their taskmasters; for I know their sorrows;",
+            "spanStart": 126,
+            "spanEnd": 143
+          }
+        },
+        {
+          "id": "exo-3-land",
+          "prompt": "The LORD would bring them up unto a good land flowing with what?",
+          "options": [
+            "milk and honey",
+            "corn and wine",
+            "water and fish",
+            "wine and oil"
+          ],
+          "answer": "milk and honey",
+          "evidence": {
+            "verse": 8,
+            "reference": "Exodus 3:8",
+            "verseId": "kjv-pce-source-v1:EXO.3.8",
+            "text": "And I am come down to deliver them out of the hand of the Egyptians, and to bring them up out of that land unto a good land and a large, unto a land flowing with milk and honey; unto the place of the Canaanites, and the Hittites, and the Amorites, and the Perizzites, and the Hivites, and the Jebusites.",
+            "spanStart": 162,
+            "spanEnd": 176
+          }
+        },
+        {
+          "id": "exo-3-token",
+          "prompt": "After Moses had brought the people out of Egypt, where would they serve God?",
+          "options": [
+            "in the house of Pharaoh",
+            "in the land of Canaan",
+            "beside the sea",
+            "upon this mountain"
+          ],
+          "answer": "upon this mountain",
+          "evidence": {
+            "verse": 12,
+            "reference": "Exodus 3:12",
+            "verseId": "kjv-pce-source-v1:EXO.3.12",
+            "text": "And he said, Certainly I will be with thee; and this [shall be] a token unto thee, that I have sent thee: When thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain.",
+            "spanStart": 179,
+            "spanEnd": 197
+          }
+        },
+        {
+          "id": "exo-3-name",
+          "prompt": "When Moses asked for his name, what did God answer?",
+          "options": [
+            "The LORD of hosts",
+            "The Most High",
+            "I AM THAT I AM",
+            "The Almighty"
+          ],
+          "answer": "I AM THAT I AM",
+          "evidence": {
+            "verse": 14,
+            "reference": "Exodus 3:14",
+            "verseId": "kjv-pce-source-v1:EXO.3.14",
+            "text": "And God said unto Moses, I AM THAT I AM: and he said, Thus shalt thou say unto the children of Israel, I AM hath sent me unto you.",
+            "spanStart": 25,
+            "spanEnd": 39
+          }
+        },
+        {
+          "id": "exo-3-journey",
+          "prompt": "How far into the wilderness were Moses and the elders to ask leave to go, that they might sacrifice?",
+          "options": [
+            "a day’s journey",
+            "seven days’ journey",
+            "forty days’ journey",
+            "three days’ journey"
+          ],
+          "answer": "three days’ journey",
+          "evidence": {
+            "verse": 18,
+            "reference": "Exodus 3:18",
+            "verseId": "kjv-pce-source-v1:EXO.3.18",
+            "text": "And they shall hearken to thy voice: and thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him, The LORD God of the Hebrews hath met with us: and now let us go, we beseech thee, three days’ journey into the wilderness, that we may sacrifice to the LORD our God.",
+            "spanStart": 222,
+            "spanEnd": 241
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "1sa-3",
+      "reference": "1 Samuel 3",
+      "book": "1 Samuel",
+      "chapter": 3,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "1 Samuel 3:1",
+          "verseId": "kjv-pce-source-v1:1SA.3.1",
+          "text": "And the child Samuel ministered unto the LORD before Eli. And the word of the LORD was precious in those days; [there was] no open vision."
+        },
+        {
+          "verse": 2,
+          "reference": "1 Samuel 3:2",
+          "verseId": "kjv-pce-source-v1:1SA.3.2",
+          "text": "And it came to pass at that time, when Eli [was] laid down in his place, and his eyes began to wax dim, [that] he could not see;"
+        },
+        {
+          "verse": 3,
+          "reference": "1 Samuel 3:3",
+          "verseId": "kjv-pce-source-v1:1SA.3.3",
+          "text": "And ere the lamp of God went out in the temple of the LORD, where the ark of God [was], and Samuel was laid down [to sleep];"
+        },
+        {
+          "verse": 4,
+          "reference": "1 Samuel 3:4",
+          "verseId": "kjv-pce-source-v1:1SA.3.4",
+          "text": "That the LORD called Samuel: and he answered, Here [am] I."
+        },
+        {
+          "verse": 5,
+          "reference": "1 Samuel 3:5",
+          "verseId": "kjv-pce-source-v1:1SA.3.5",
+          "text": "And he ran unto Eli, and said, Here [am] I; for thou calledst me. And he said, I called not; lie down again. And he went and lay down."
+        },
+        {
+          "verse": 6,
+          "reference": "1 Samuel 3:6",
+          "verseId": "kjv-pce-source-v1:1SA.3.6",
+          "text": "And the LORD called yet again, Samuel. And Samuel arose and went to Eli, and said, Here [am] I; for thou didst call me. And he answered, I called not, my son; lie down again."
+        },
+        {
+          "verse": 7,
+          "reference": "1 Samuel 3:7",
+          "verseId": "kjv-pce-source-v1:1SA.3.7",
+          "text": "Now Samuel did not yet know the LORD, neither was the word of the LORD yet revealed unto him."
+        },
+        {
+          "verse": 8,
+          "reference": "1 Samuel 3:8",
+          "verseId": "kjv-pce-source-v1:1SA.3.8",
+          "text": "And the LORD called Samuel again the third time. And he arose and went to Eli, and said, Here [am] I; for thou didst call me. And Eli perceived that the LORD had called the child."
+        },
+        {
+          "verse": 9,
+          "reference": "1 Samuel 3:9",
+          "verseId": "kjv-pce-source-v1:1SA.3.9",
+          "text": "Therefore Eli said unto Samuel, Go, lie down: and it shall be, if he call thee, that thou shalt say, Speak, LORD; for thy servant heareth. So Samuel went and lay down in his place."
+        },
+        {
+          "verse": 10,
+          "reference": "1 Samuel 3:10",
+          "verseId": "kjv-pce-source-v1:1SA.3.10",
+          "text": "And the LORD came, and stood, and called as at other times, Samuel, Samuel. Then Samuel answered, Speak; for thy servant heareth."
+        },
+        {
+          "verse": 11,
+          "reference": "1 Samuel 3:11",
+          "verseId": "kjv-pce-source-v1:1SA.3.11",
+          "text": "And the LORD said to Samuel, Behold, I will do a thing in Israel, at which both the ears of every one that heareth it shall tingle."
+        },
+        {
+          "verse": 12,
+          "reference": "1 Samuel 3:12",
+          "verseId": "kjv-pce-source-v1:1SA.3.12",
+          "text": "In that day I will perform against Eli all [things] which I have spoken concerning his house: when I begin, I will also make an end."
+        },
+        {
+          "verse": 13,
+          "reference": "1 Samuel 3:13",
+          "verseId": "kjv-pce-source-v1:1SA.3.13",
+          "text": "For I have told him that I will judge his house for ever for the iniquity which he knoweth; because his sons made themselves vile, and he restrained them not."
+        },
+        {
+          "verse": 14,
+          "reference": "1 Samuel 3:14",
+          "verseId": "kjv-pce-source-v1:1SA.3.14",
+          "text": "And therefore I have sworn unto the house of Eli, that the iniquity of Eli’s house shall not be purged with sacrifice nor offering for ever."
+        },
+        {
+          "verse": 15,
+          "reference": "1 Samuel 3:15",
+          "verseId": "kjv-pce-source-v1:1SA.3.15",
+          "text": "And Samuel lay until the morning, and opened the doors of the house of the LORD. And Samuel feared to shew Eli the vision."
+        },
+        {
+          "verse": 16,
+          "reference": "1 Samuel 3:16",
+          "verseId": "kjv-pce-source-v1:1SA.3.16",
+          "text": "Then Eli called Samuel, and said, Samuel, my son. And he answered, Here [am] I."
+        },
+        {
+          "verse": 17,
+          "reference": "1 Samuel 3:17",
+          "verseId": "kjv-pce-source-v1:1SA.3.17",
+          "text": "And he said, What [is] the thing that [the LORD] hath said unto thee? I pray thee hide [it] not from me: God do so to thee, and more also, if thou hide [any] thing from me of all the things that he said unto thee."
+        },
+        {
+          "verse": 18,
+          "reference": "1 Samuel 3:18",
+          "verseId": "kjv-pce-source-v1:1SA.3.18",
+          "text": "And Samuel told him every whit, and hid nothing from him. And he said, It [is] the LORD: let him do what seemeth him good."
+        },
+        {
+          "verse": 19,
+          "reference": "1 Samuel 3:19",
+          "verseId": "kjv-pce-source-v1:1SA.3.19",
+          "text": "And Samuel grew, and the LORD was with him, and did let none of his words fall to the ground."
+        },
+        {
+          "verse": 20,
+          "reference": "1 Samuel 3:20",
+          "verseId": "kjv-pce-source-v1:1SA.3.20",
+          "text": "And all Israel from Dan even to Beersheba knew that Samuel [was] established [to be] a prophet of the LORD."
+        },
+        {
+          "verse": 21,
+          "reference": "1 Samuel 3:21",
+          "verseId": "kjv-pce-source-v1:1SA.3.21",
+          "text": "And the LORD appeared again in Shiloh: for the LORD revealed himself to Samuel in Shiloh by the word of the LORD."
+        }
+      ],
+      "questions": [
+        {
+          "id": "1sa-3-minister",
+          "prompt": "Before whom did the child Samuel minister unto the LORD?",
+          "options": [
+            "Elkanah",
+            "Eli",
+            "Saul",
+            "Hophni"
+          ],
+          "answer": "Eli",
+          "evidence": {
+            "verse": 1,
+            "reference": "1 Samuel 3:1",
+            "verseId": "kjv-pce-source-v1:1SA.3.1",
+            "text": "And the child Samuel ministered unto the LORD before Eli. And the word of the LORD was precious in those days; [there was] no open vision.",
+            "spanStart": 53,
+            "spanEnd": 56
+          }
+        },
+        {
+          "id": "1sa-3-dim",
+          "prompt": "What began to wax dim, so that Eli could not see?",
+          "options": [
+            "his eyes",
+            "his hands",
+            "his memory",
+            "his ears"
+          ],
+          "answer": "his eyes",
+          "evidence": {
+            "verse": 2,
+            "reference": "1 Samuel 3:2",
+            "verseId": "kjv-pce-source-v1:1SA.3.2",
+            "text": "And it came to pass at that time, when Eli [was] laid down in his place, and his eyes began to wax dim, [that] he could not see;",
+            "spanStart": 77,
+            "spanEnd": 85
+          }
+        },
+        {
+          "id": "1sa-3-lamp",
+          "prompt": "What had not yet gone out when Samuel was laid down to sleep?",
+          "options": [
+            "the lamp of God",
+            "the light of the morning",
+            "the fire on the altar",
+            "the fire of the sacrifice"
+          ],
+          "answer": "the lamp of God",
+          "evidence": {
+            "verse": 3,
+            "reference": "1 Samuel 3:3",
+            "verseId": "kjv-pce-source-v1:1SA.3.3",
+            "text": "And ere the lamp of God went out in the temple of the LORD, where the ark of God [was], and Samuel was laid down [to sleep];",
+            "spanStart": 8,
+            "spanEnd": 23
+          }
+        },
+        {
+          "id": "1sa-3-called",
+          "prompt": "Who called Samuel as he lay down to sleep?",
+          "options": [
+            "Hophni",
+            "Eli",
+            "the LORD",
+            "his mother"
+          ],
+          "answer": "the LORD",
+          "evidence": {
+            "verse": 4,
+            "reference": "1 Samuel 3:4",
+            "verseId": "kjv-pce-source-v1:1SA.3.4",
+            "text": "That the LORD called Samuel: and he answered, Here [am] I.",
+            "spanStart": 5,
+            "spanEnd": 13
+          }
+        },
+        {
+          "id": "1sa-3-third",
+          "prompt": "On which call did Eli perceive that the LORD had called the child?",
+          "options": [
+            "the fourth time",
+            "the third time",
+            "the second time",
+            "the first time"
+          ],
+          "answer": "the third time",
+          "evidence": {
+            "verse": 8,
+            "reference": "1 Samuel 3:8",
+            "verseId": "kjv-pce-source-v1:1SA.3.8",
+            "text": "And the LORD called Samuel again the third time. And he arose and went to Eli, and said, Here [am] I; for thou didst call me. And Eli perceived that the LORD had called the child.",
+            "spanStart": 33,
+            "spanEnd": 47
+          }
+        },
+        {
+          "id": "1sa-3-speak",
+          "prompt": "What did Eli tell Samuel to say, if the LORD called him?",
+          "options": [
+            "Thy will be done",
+            "Here am I, send me",
+            "Lord, I am not worthy",
+            "Speak, LORD; for thy servant heareth"
+          ],
+          "answer": "Speak, LORD; for thy servant heareth",
+          "evidence": {
+            "verse": 9,
+            "reference": "1 Samuel 3:9",
+            "verseId": "kjv-pce-source-v1:1SA.3.9",
+            "text": "Therefore Eli said unto Samuel, Go, lie down: and it shall be, if he call thee, that thou shalt say, Speak, LORD; for thy servant heareth. So Samuel went and lay down in his place.",
+            "spanStart": 101,
+            "spanEnd": 137
+          }
+        },
+        {
+          "id": "1sa-3-tingle",
+          "prompt": "What would tingle at the thing the LORD would do in Israel?",
+          "options": [
+            "the knees",
+            "the hands",
+            "the hearts",
+            "the ears"
+          ],
+          "answer": "the ears",
+          "evidence": {
+            "verse": 11,
+            "reference": "1 Samuel 3:11",
+            "verseId": "kjv-pce-source-v1:1SA.3.11",
+            "text": "And the LORD said to Samuel, Behold, I will do a thing in Israel, at which both the ears of every one that heareth it shall tingle.",
+            "spanStart": 80,
+            "spanEnd": 88
+          }
+        },
+        {
+          "id": "1sa-3-vile",
+          "prompt": "The LORD would judge Eli’s house because his sons made themselves vile, and he did what?",
+          "options": [
+            "rebuked them openly",
+            "restrained them not",
+            "sent them away",
+            "offered sacrifice for them"
+          ],
+          "answer": "restrained them not",
+          "evidence": {
+            "verse": 13,
+            "reference": "1 Samuel 3:13",
+            "verseId": "kjv-pce-source-v1:1SA.3.13",
+            "text": "For I have told him that I will judge his house for ever for the iniquity which he knoweth; because his sons made themselves vile, and he restrained them not.",
+            "spanStart": 138,
+            "spanEnd": 157
+          }
+        },
+        {
+          "id": "1sa-3-doors",
+          "prompt": "What did Samuel open when he rose in the morning?",
+          "options": [
+            "the veil of the ark",
+            "the gates of Shiloh",
+            "the doors of the house of the LORD",
+            "the windows of the temple"
+          ],
+          "answer": "the doors of the house of the LORD",
+          "evidence": {
+            "verse": 15,
+            "reference": "1 Samuel 3:15",
+            "verseId": "kjv-pce-source-v1:1SA.3.15",
+            "text": "And Samuel lay until the morning, and opened the doors of the house of the LORD. And Samuel feared to shew Eli the vision.",
+            "spanStart": 45,
+            "spanEnd": 79
+          }
+        },
+        {
+          "id": "1sa-3-prophet",
+          "prompt": "All Israel from Dan even to which place knew that Samuel was established to be a prophet?",
+          "options": [
+            "Beersheba",
+            "Gilgal",
+            "Bethel",
+            "Hebron"
+          ],
+          "answer": "Beersheba",
+          "evidence": {
+            "verse": 20,
+            "reference": "1 Samuel 3:20",
+            "verseId": "kjv-pce-source-v1:1SA.3.20",
+            "text": "And all Israel from Dan even to Beersheba knew that Samuel [was] established [to be] a prophet of the LORD.",
+            "spanStart": 32,
+            "spanEnd": 41
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "1co-13",
+      "reference": "1 Corinthians 13",
+      "book": "1 Corinthians",
+      "chapter": 13,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "1 Corinthians 13:1",
+          "verseId": "kjv-pce-source-v1:1CO.13.1",
+          "text": "Though I speak with the tongues of men and of angels, and have not charity, I am become [as] sounding brass, or a tinkling cymbal."
+        },
+        {
+          "verse": 2,
+          "reference": "1 Corinthians 13:2",
+          "verseId": "kjv-pce-source-v1:1CO.13.2",
+          "text": "And though I have [the gift of] prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing."
+        },
+        {
+          "verse": 3,
+          "reference": "1 Corinthians 13:3",
+          "verseId": "kjv-pce-source-v1:1CO.13.3",
+          "text": "And though I bestow all my goods to feed [the poor], and though I give my body to be burned, and have not charity, it profiteth me nothing."
+        },
+        {
+          "verse": 4,
+          "reference": "1 Corinthians 13:4",
+          "verseId": "kjv-pce-source-v1:1CO.13.4",
+          "text": "Charity suffereth long, [and] is kind; charity envieth not; charity vaunteth not itself, is not puffed up,"
+        },
+        {
+          "verse": 5,
+          "reference": "1 Corinthians 13:5",
+          "verseId": "kjv-pce-source-v1:1CO.13.5",
+          "text": "Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;"
+        },
+        {
+          "verse": 6,
+          "reference": "1 Corinthians 13:6",
+          "verseId": "kjv-pce-source-v1:1CO.13.6",
+          "text": "Rejoiceth not in iniquity, but rejoiceth in the truth;"
+        },
+        {
+          "verse": 7,
+          "reference": "1 Corinthians 13:7",
+          "verseId": "kjv-pce-source-v1:1CO.13.7",
+          "text": "Beareth all things, believeth all things, hopeth all things, endureth all things."
+        },
+        {
+          "verse": 8,
+          "reference": "1 Corinthians 13:8",
+          "verseId": "kjv-pce-source-v1:1CO.13.8",
+          "text": "Charity never faileth: but whether [there be] prophecies, they shall fail; whether [there be] tongues, they shall cease; whether [there be] knowledge, it shall vanish away."
+        },
+        {
+          "verse": 9,
+          "reference": "1 Corinthians 13:9",
+          "verseId": "kjv-pce-source-v1:1CO.13.9",
+          "text": "For we know in part, and we prophesy in part."
+        },
+        {
+          "verse": 10,
+          "reference": "1 Corinthians 13:10",
+          "verseId": "kjv-pce-source-v1:1CO.13.10",
+          "text": "But when that which is perfect is come, then that which is in part shall be done away."
+        },
+        {
+          "verse": 11,
+          "reference": "1 Corinthians 13:11",
+          "verseId": "kjv-pce-source-v1:1CO.13.11",
+          "text": "When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things."
+        },
+        {
+          "verse": 12,
+          "reference": "1 Corinthians 13:12",
+          "verseId": "kjv-pce-source-v1:1CO.13.12",
+          "text": "For now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known."
+        },
+        {
+          "verse": 13,
+          "reference": "1 Corinthians 13:13",
+          "verseId": "kjv-pce-source-v1:1CO.13.13",
+          "text": "And now abideth faith, hope, charity, these three; but the greatest of these [is] charity."
+        }
+      ],
+      "questions": [
+        {
+          "id": "1co-13-cymbal",
+          "prompt": "Without charity, I am become as sounding brass, or as what?",
+          "options": [
+            "a tinkling cymbal",
+            "a silent pipe",
+            "a broken harp",
+            "a sounding trumpet"
+          ],
+          "answer": "a tinkling cymbal",
+          "evidence": {
+            "verse": 1,
+            "reference": "1 Corinthians 13:1",
+            "verseId": "kjv-pce-source-v1:1CO.13.1",
+            "text": "Though I speak with the tongues of men and of angels, and have not charity, I am become [as] sounding brass, or a tinkling cymbal.",
+            "spanStart": 112,
+            "spanEnd": 129
+          }
+        },
+        {
+          "id": "1co-13-mountains",
+          "prompt": "Having all faith, what could one do?",
+          "options": [
+            "divide the sea",
+            "stop the sun",
+            "remove mountains",
+            "raise the dead"
+          ],
+          "answer": "remove mountains",
+          "evidence": {
+            "verse": 2,
+            "reference": "1 Corinthians 13:2",
+            "verseId": "kjv-pce-source-v1:1CO.13.2",
+            "text": "And though I have [the gift of] prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.",
+            "spanStart": 136,
+            "spanEnd": 152
+          }
+        },
+        {
+          "id": "1co-13-body",
+          "prompt": "Though I have not charity, I give my body to be what?",
+          "options": [
+            "scourged",
+            "sold",
+            "stoned",
+            "burned"
+          ],
+          "answer": "burned",
+          "evidence": {
+            "verse": 3,
+            "reference": "1 Corinthians 13:3",
+            "verseId": "kjv-pce-source-v1:1CO.13.3",
+            "text": "And though I bestow all my goods to feed [the poor], and though I give my body to be burned, and have not charity, it profiteth me nothing.",
+            "spanStart": 85,
+            "spanEnd": 91
+          }
+        },
+        {
+          "id": "1co-13-kind",
+          "prompt": "Charity suffereth long, and is what?",
+          "options": [
+            "wise",
+            "kind",
+            "silent",
+            "swift"
+          ],
+          "answer": "kind",
+          "evidence": {
+            "verse": 4,
+            "reference": "1 Corinthians 13:4",
+            "verseId": "kjv-pce-source-v1:1CO.13.4",
+            "text": "Charity suffereth long, [and] is kind; charity envieth not; charity vaunteth not itself, is not puffed up,",
+            "spanStart": 33,
+            "spanEnd": 37
+          }
+        },
+        {
+          "id": "1co-13-thinketh",
+          "prompt": "Charity is not easily provoked, and thinketh no what?",
+          "options": [
+            "evil",
+            "wrong",
+            "shame",
+            "harm"
+          ],
+          "answer": "evil",
+          "evidence": {
+            "verse": 5,
+            "reference": "1 Corinthians 13:5",
+            "verseId": "kjv-pce-source-v1:1CO.13.5",
+            "text": "Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;",
+            "spanStart": 90,
+            "spanEnd": 94
+          }
+        },
+        {
+          "id": "1co-13-rejoiceth",
+          "prompt": "In what doth charity rejoice?",
+          "options": [
+            "iniquity",
+            "prophecy",
+            "the truth",
+            "knowledge"
+          ],
+          "answer": "the truth",
+          "evidence": {
+            "verse": 6,
+            "reference": "1 Corinthians 13:6",
+            "verseId": "kjv-pce-source-v1:1CO.13.6",
+            "text": "Rejoiceth not in iniquity, but rejoiceth in the truth;",
+            "spanStart": 44,
+            "spanEnd": 53
+          }
+        },
+        {
+          "id": "1co-13-faileth",
+          "prompt": "Which one never faileth?",
+          "options": [
+            "Knowledge",
+            "Charity",
+            "Tongues",
+            "Prophecy"
+          ],
+          "answer": "Charity",
+          "evidence": {
+            "verse": 8,
+            "reference": "1 Corinthians 13:8",
+            "verseId": "kjv-pce-source-v1:1CO.13.8",
+            "text": "Charity never faileth: but whether [there be] prophecies, they shall fail; whether [there be] tongues, they shall cease; whether [there be] knowledge, it shall vanish away.",
+            "spanStart": 0,
+            "spanEnd": 7
+          }
+        },
+        {
+          "id": "1co-13-child",
+          "prompt": "When I became a man, I put away what?",
+          "options": [
+            "my goods",
+            "all knowledge",
+            "my sins",
+            "childish things"
+          ],
+          "answer": "childish things",
+          "evidence": {
+            "verse": 11,
+            "reference": "1 Corinthians 13:11",
+            "verseId": "kjv-pce-source-v1:1CO.13.11",
+            "text": "When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things.",
+            "spanStart": 123,
+            "spanEnd": 138
+          }
+        },
+        {
+          "id": "1co-13-glass",
+          "prompt": "Now we see through a glass, darkly; but then how?",
+          "options": [
+            "heart to heart",
+            "eye to eye",
+            "face to face",
+            "hand to hand"
+          ],
+          "answer": "face to face",
+          "evidence": {
+            "verse": 12,
+            "reference": "1 Corinthians 13:12",
+            "verseId": "kjv-pce-source-v1:1CO.13.12",
+            "text": "For now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known.",
+            "spanStart": 49,
+            "spanEnd": 61
+          }
+        },
+        {
+          "id": "1co-13-abideth",
+          "prompt": "Faith and charity abide with which other?",
+          "options": [
+            "joy",
+            "peace",
+            "wisdom",
+            "hope"
+          ],
+          "answer": "hope",
+          "evidence": {
+            "verse": 13,
+            "reference": "1 Corinthians 13:13",
+            "verseId": "kjv-pce-source-v1:1CO.13.13",
+            "text": "And now abideth faith, hope, charity, these three; but the greatest of these [is] charity.",
+            "spanStart": 23,
+            "spanEnd": 27
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "act-12",
+      "reference": "Acts 12",
+      "book": "Acts",
+      "chapter": 12,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Acts 12:1",
+          "verseId": "kjv-pce-source-v1:ACT.12.1",
+          "text": "Now about that time Herod the king stretched forth [his] hands to vex certain of the church."
+        },
+        {
+          "verse": 2,
+          "reference": "Acts 12:2",
+          "verseId": "kjv-pce-source-v1:ACT.12.2",
+          "text": "And he killed James the brother of John with the sword."
+        },
+        {
+          "verse": 3,
+          "reference": "Acts 12:3",
+          "verseId": "kjv-pce-source-v1:ACT.12.3",
+          "text": "And because he saw it pleased the Jews, he proceeded further to take Peter also. (Then were the days of unleavened bread.)"
+        },
+        {
+          "verse": 4,
+          "reference": "Acts 12:4",
+          "verseId": "kjv-pce-source-v1:ACT.12.4",
+          "text": "And when he had apprehended him, he put [him] in prison, and delivered [him] to four quaternions of soldiers to keep him; intending after Easter to bring him forth to the people."
+        },
+        {
+          "verse": 5,
+          "reference": "Acts 12:5",
+          "verseId": "kjv-pce-source-v1:ACT.12.5",
+          "text": "Peter therefore was kept in prison: but prayer was made without ceasing of the church unto God for him."
+        },
+        {
+          "verse": 6,
+          "reference": "Acts 12:6",
+          "verseId": "kjv-pce-source-v1:ACT.12.6",
+          "text": "And when Herod would have brought him forth, the same night Peter was sleeping between two soldiers, bound with two chains: and the keepers before the door kept the prison."
+        },
+        {
+          "verse": 7,
+          "reference": "Acts 12:7",
+          "verseId": "kjv-pce-source-v1:ACT.12.7",
+          "text": "And, behold, the angel of the Lord came upon [him], and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from [his] hands."
+        },
+        {
+          "verse": 8,
+          "reference": "Acts 12:8",
+          "verseId": "kjv-pce-source-v1:ACT.12.8",
+          "text": "And the angel said unto him, Gird thyself, and bind on thy sandals. And so he did. And he saith unto him, Cast thy garment about thee, and follow me."
+        },
+        {
+          "verse": 9,
+          "reference": "Acts 12:9",
+          "verseId": "kjv-pce-source-v1:ACT.12.9",
+          "text": "And he went out, and followed him; and wist not that it was true which was done by the angel; but thought he saw a vision."
+        },
+        {
+          "verse": 10,
+          "reference": "Acts 12:10",
+          "verseId": "kjv-pce-source-v1:ACT.12.10",
+          "text": "When they were past the first and the second ward, they came unto the iron gate that leadeth unto the city; which opened to them of his own accord: and they went out, and passed on through one street; and forthwith the angel departed from him."
+        },
+        {
+          "verse": 11,
+          "reference": "Acts 12:11",
+          "verseId": "kjv-pce-source-v1:ACT.12.11",
+          "text": "And when Peter was come to himself, he said, Now I know of a surety, that the Lord hath sent his angel, and hath delivered me out of the hand of Herod, and [from] all the expectation of the people of the Jews."
+        },
+        {
+          "verse": 12,
+          "reference": "Acts 12:12",
+          "verseId": "kjv-pce-source-v1:ACT.12.12",
+          "text": "And when he had considered [the thing], he came to the house of Mary the mother of John, whose surname was Mark; where many were gathered together praying."
+        },
+        {
+          "verse": 13,
+          "reference": "Acts 12:13",
+          "verseId": "kjv-pce-source-v1:ACT.12.13",
+          "text": "And as Peter knocked at the door of the gate, a damsel came to hearken, named Rhoda."
+        },
+        {
+          "verse": 14,
+          "reference": "Acts 12:14",
+          "verseId": "kjv-pce-source-v1:ACT.12.14",
+          "text": "And when she knew Peter’s voice, she opened not the gate for gladness, but ran in, and told how Peter stood before the gate."
+        },
+        {
+          "verse": 15,
+          "reference": "Acts 12:15",
+          "verseId": "kjv-pce-source-v1:ACT.12.15",
+          "text": "And they said unto her, Thou art mad. But she constantly affirmed that it was even so. Then said they, It is his angel."
+        },
+        {
+          "verse": 16,
+          "reference": "Acts 12:16",
+          "verseId": "kjv-pce-source-v1:ACT.12.16",
+          "text": "But Peter continued knocking: and when they had opened [the door], and saw him, they were astonished."
+        },
+        {
+          "verse": 17,
+          "reference": "Acts 12:17",
+          "verseId": "kjv-pce-source-v1:ACT.12.17",
+          "text": "But he, beckoning unto them with the hand to hold their peace, declared unto them how the Lord had brought him out of the prison. And he said, Go shew these things unto James, and to the brethren. And he departed, and went into another place."
+        },
+        {
+          "verse": 18,
+          "reference": "Acts 12:18",
+          "verseId": "kjv-pce-source-v1:ACT.12.18",
+          "text": "Now as soon as it was day, there was no small stir among the soldiers, what was become of Peter."
+        },
+        {
+          "verse": 19,
+          "reference": "Acts 12:19",
+          "verseId": "kjv-pce-source-v1:ACT.12.19",
+          "text": "And when Herod had sought for him, and found him not, he examined the keepers, and commanded that [they] should be put to death. And he went down from Judaea to Caesarea, and [there] abode."
+        },
+        {
+          "verse": 20,
+          "reference": "Acts 12:20",
+          "verseId": "kjv-pce-source-v1:ACT.12.20",
+          "text": "And Herod was highly displeased with them of Tyre and Sidon: but they came with one accord to him, and, having made Blastus the king’s chamberlain their friend, desired peace; because their country was nourished by the king’s [country]."
+        },
+        {
+          "verse": 21,
+          "reference": "Acts 12:21",
+          "verseId": "kjv-pce-source-v1:ACT.12.21",
+          "text": "And upon a set day Herod, arrayed in royal apparel, sat upon his throne, and made an oration unto them."
+        },
+        {
+          "verse": 22,
+          "reference": "Acts 12:22",
+          "verseId": "kjv-pce-source-v1:ACT.12.22",
+          "text": "And the people gave a shout, [saying, It is] the voice of a god, and not of a man."
+        },
+        {
+          "verse": 23,
+          "reference": "Acts 12:23",
+          "verseId": "kjv-pce-source-v1:ACT.12.23",
+          "text": "And immediately the angel of the Lord smote him, because he gave not God the glory: and he was eaten of worms, and gave up the ghost."
+        },
+        {
+          "verse": 24,
+          "reference": "Acts 12:24",
+          "verseId": "kjv-pce-source-v1:ACT.12.24",
+          "text": "But the word of God grew and multiplied."
+        },
+        {
+          "verse": 25,
+          "reference": "Acts 12:25",
+          "verseId": "kjv-pce-source-v1:ACT.12.25",
+          "text": "And Barnabas and Saul returned from Jerusalem, when they had fulfilled [their] ministry, and took with them John, whose surname was Mark."
+        }
+      ],
+      "questions": [
+        {
+          "id": "act-12-james",
+          "prompt": "How did Herod kill James the brother of John?",
+          "options": [
+            "stones",
+            "the sword",
+            "the cross",
+            "a spear"
+          ],
+          "answer": "the sword",
+          "evidence": {
+            "verse": 2,
+            "reference": "Acts 12:2",
+            "verseId": "kjv-pce-source-v1:ACT.12.2",
+            "text": "And he killed James the brother of John with the sword.",
+            "spanStart": 45,
+            "spanEnd": 54
+          }
+        },
+        {
+          "id": "act-12-quaternions",
+          "prompt": "To how many quaternions of soldiers did Herod deliver Peter?",
+          "options": [
+            "four",
+            "twelve",
+            "seven",
+            "two"
+          ],
+          "answer": "four",
+          "evidence": {
+            "verse": 4,
+            "reference": "Acts 12:4",
+            "verseId": "kjv-pce-source-v1:ACT.12.4",
+            "text": "And when he had apprehended him, he put [him] in prison, and delivered [him] to four quaternions of soldiers to keep him; intending after Easter to bring him forth to the people.",
+            "spanStart": 80,
+            "spanEnd": 84
+          }
+        },
+        {
+          "id": "act-12-prayer",
+          "prompt": "What was made without ceasing of the church unto God for Peter?",
+          "options": [
+            "prayer",
+            "sacrifice",
+            "fasting",
+            "singing"
+          ],
+          "answer": "prayer",
+          "evidence": {
+            "verse": 5,
+            "reference": "Acts 12:5",
+            "verseId": "kjv-pce-source-v1:ACT.12.5",
+            "text": "Peter therefore was kept in prison: but prayer was made without ceasing of the church unto God for him.",
+            "spanStart": 40,
+            "spanEnd": 46
+          }
+        },
+        {
+          "id": "act-12-chains",
+          "prompt": "With what was Peter bound as he slept between two soldiers?",
+          "options": [
+            "two ropes",
+            "two chains",
+            "two cords",
+            "one rope"
+          ],
+          "answer": "two chains",
+          "evidence": {
+            "verse": 6,
+            "reference": "Acts 12:6",
+            "verseId": "kjv-pce-source-v1:ACT.12.6",
+            "text": "And when Herod would have brought him forth, the same night Peter was sleeping between two soldiers, bound with two chains: and the keepers before the door kept the prison.",
+            "spanStart": 112,
+            "spanEnd": 122
+          }
+        },
+        {
+          "id": "act-12-side",
+          "prompt": "Where did the angel smite Peter to raise him up?",
+          "options": [
+            "on the head",
+            "on the hand",
+            "on the foot",
+            "on the side"
+          ],
+          "answer": "on the side",
+          "evidence": {
+            "verse": 7,
+            "reference": "Acts 12:7",
+            "verseId": "kjv-pce-source-v1:ACT.12.7",
+            "text": "And, behold, the angel of the Lord came upon [him], and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from [his] hands.",
+            "spanStart": 105,
+            "spanEnd": 116
+          }
+        },
+        {
+          "id": "act-12-sandals",
+          "prompt": "What did the angel tell Peter to bind on?",
+          "options": [
+            "thy breastplate",
+            "thy helmet",
+            "thy sandals",
+            "thy crown"
+          ],
+          "answer": "thy sandals",
+          "evidence": {
+            "verse": 8,
+            "reference": "Acts 12:8",
+            "verseId": "kjv-pce-source-v1:ACT.12.8",
+            "text": "And the angel said unto him, Gird thyself, and bind on thy sandals. And so he did. And he saith unto him, Cast thy garment about thee, and follow me.",
+            "spanStart": 55,
+            "spanEnd": 66
+          }
+        },
+        {
+          "id": "act-12-gate",
+          "prompt": "Which gate that leadeth unto the city opened to them of his own accord?",
+          "options": [
+            "the iron gate",
+            "the golden gate",
+            "the sheep gate",
+            "the east gate"
+          ],
+          "answer": "the iron gate",
+          "evidence": {
+            "verse": 10,
+            "reference": "Acts 12:10",
+            "verseId": "kjv-pce-source-v1:ACT.12.10",
+            "text": "When they were past the first and the second ward, they came unto the iron gate that leadeth unto the city; which opened to them of his own accord: and they went out, and passed on through one street; and forthwith the angel departed from him.",
+            "spanStart": 66,
+            "spanEnd": 79
+          }
+        },
+        {
+          "id": "act-12-house",
+          "prompt": "At whose house were many gathered together praying?",
+          "options": [
+            "Salome",
+            "Martha",
+            "Mary",
+            "Rhoda"
+          ],
+          "answer": "Mary",
+          "evidence": {
+            "verse": 12,
+            "reference": "Acts 12:12",
+            "verseId": "kjv-pce-source-v1:ACT.12.12",
+            "text": "And when he had considered [the thing], he came to the house of Mary the mother of John, whose surname was Mark; where many were gathered together praying.",
+            "spanStart": 64,
+            "spanEnd": 68
+          }
+        },
+        {
+          "id": "act-12-damsel",
+          "prompt": "What was the name of the damsel who came to hearken at the door of the gate?",
+          "options": [
+            "Lydia",
+            "Priscilla",
+            "Dorcas",
+            "Rhoda"
+          ],
+          "answer": "Rhoda",
+          "evidence": {
+            "verse": 13,
+            "reference": "Acts 12:13",
+            "verseId": "kjv-pce-source-v1:ACT.12.13",
+            "text": "And as Peter knocked at the door of the gate, a damsel came to hearken, named Rhoda.",
+            "spanStart": 78,
+            "spanEnd": 83
+          }
+        },
+        {
+          "id": "act-12-worms",
+          "prompt": "Of what was Herod eaten when the angel of the Lord smote him?",
+          "options": [
+            "lions",
+            "worms",
+            "fire",
+            "leprosy"
+          ],
+          "answer": "worms",
+          "evidence": {
+            "verse": 23,
+            "reference": "Acts 12:23",
+            "verseId": "kjv-pce-source-v1:ACT.12.23",
+            "text": "And immediately the angel of the Lord smote him, because he gave not God the glory: and he was eaten of worms, and gave up the ghost.",
+            "spanStart": 104,
+            "spanEnd": 109
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "luk-15",
+      "reference": "Luke 15",
+      "book": "Luke",
+      "chapter": 15,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Luke 15:1",
+          "verseId": "kjv-pce-source-v1:LUK.15.1",
+          "text": "Then drew near unto him all the publicans and sinners for to hear him."
+        },
+        {
+          "verse": 2,
+          "reference": "Luke 15:2",
+          "verseId": "kjv-pce-source-v1:LUK.15.2",
+          "text": "And the Pharisees and scribes murmured, saying, This man receiveth sinners, and eateth with them."
+        },
+        {
+          "verse": 3,
+          "reference": "Luke 15:3",
+          "verseId": "kjv-pce-source-v1:LUK.15.3",
+          "text": "And he spake this parable unto them, saying,"
+        },
+        {
+          "verse": 4,
+          "reference": "Luke 15:4",
+          "verseId": "kjv-pce-source-v1:LUK.15.4",
+          "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+        },
+        {
+          "verse": 5,
+          "reference": "Luke 15:5",
+          "verseId": "kjv-pce-source-v1:LUK.15.5",
+          "text": "And when he hath found [it], he layeth [it] on his shoulders, rejoicing."
+        },
+        {
+          "verse": 6,
+          "reference": "Luke 15:6",
+          "verseId": "kjv-pce-source-v1:LUK.15.6",
+          "text": "And when he cometh home, he calleth together [his] friends and neighbours, saying unto them, Rejoice with me; for I have found my sheep which was lost."
+        },
+        {
+          "verse": 7,
+          "reference": "Luke 15:7",
+          "verseId": "kjv-pce-source-v1:LUK.15.7",
+          "text": "I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance."
+        },
+        {
+          "verse": 8,
+          "reference": "Luke 15:8",
+          "verseId": "kjv-pce-source-v1:LUK.15.8",
+          "text": "Either what woman having ten pieces of silver, if she lose one piece, doth not light a candle, and sweep the house, and seek diligently till she find [it]?"
+        },
+        {
+          "verse": 9,
+          "reference": "Luke 15:9",
+          "verseId": "kjv-pce-source-v1:LUK.15.9",
+          "text": "And when she hath found [it], she calleth [her] friends and [her] neighbours together, saying, Rejoice with me; for I have found the piece which I had lost."
+        },
+        {
+          "verse": 10,
+          "reference": "Luke 15:10",
+          "verseId": "kjv-pce-source-v1:LUK.15.10",
+          "text": "Likewise, I say unto you, there is joy in the presence of the angels of God over one sinner that repenteth."
+        },
+        {
+          "verse": 11,
+          "reference": "Luke 15:11",
+          "verseId": "kjv-pce-source-v1:LUK.15.11",
+          "text": "And he said, A certain man had two sons:"
+        },
+        {
+          "verse": 12,
+          "reference": "Luke 15:12",
+          "verseId": "kjv-pce-source-v1:LUK.15.12",
+          "text": "And the younger of them said to [his] father, Father, give me the portion of goods that falleth [to me]. And he divided unto them [his] living."
+        },
+        {
+          "verse": 13,
+          "reference": "Luke 15:13",
+          "verseId": "kjv-pce-source-v1:LUK.15.13",
+          "text": "And not many days after the younger son gathered all together, and took his journey into a far country, and there wasted his substance with riotous living."
+        },
+        {
+          "verse": 14,
+          "reference": "Luke 15:14",
+          "verseId": "kjv-pce-source-v1:LUK.15.14",
+          "text": "And when he had spent all, there arose a mighty famine in that land; and he began to be in want."
+        },
+        {
+          "verse": 15,
+          "reference": "Luke 15:15",
+          "verseId": "kjv-pce-source-v1:LUK.15.15",
+          "text": "And he went and joined himself to a citizen of that country; and he sent him into his fields to feed swine."
+        },
+        {
+          "verse": 16,
+          "reference": "Luke 15:16",
+          "verseId": "kjv-pce-source-v1:LUK.15.16",
+          "text": "And he would fain have filled his belly with the husks that the swine did eat: and no man gave unto him."
+        },
+        {
+          "verse": 17,
+          "reference": "Luke 15:17",
+          "verseId": "kjv-pce-source-v1:LUK.15.17",
+          "text": "And when he came to himself, he said, How many hired servants of my father’s have bread enough and to spare, and I perish with hunger!"
+        },
+        {
+          "verse": 18,
+          "reference": "Luke 15:18",
+          "verseId": "kjv-pce-source-v1:LUK.15.18",
+          "text": "I will arise and go to my father, and will say unto him, Father, I have sinned against heaven, and before thee,"
+        },
+        {
+          "verse": 19,
+          "reference": "Luke 15:19",
+          "verseId": "kjv-pce-source-v1:LUK.15.19",
+          "text": "And am no more worthy to be called thy son: make me as one of thy hired servants."
+        },
+        {
+          "verse": 20,
+          "reference": "Luke 15:20",
+          "verseId": "kjv-pce-source-v1:LUK.15.20",
+          "text": "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him."
+        },
+        {
+          "verse": 21,
+          "reference": "Luke 15:21",
+          "verseId": "kjv-pce-source-v1:LUK.15.21",
+          "text": "And the son said unto him, Father, I have sinned against heaven, and in thy sight, and am no more worthy to be called thy son."
+        },
+        {
+          "verse": 22,
+          "reference": "Luke 15:22",
+          "verseId": "kjv-pce-source-v1:LUK.15.22",
+          "text": "But the father said to his servants, Bring forth the best robe, and put [it] on him; and put a ring on his hand, and shoes on [his] feet:"
+        },
+        {
+          "verse": 23,
+          "reference": "Luke 15:23",
+          "verseId": "kjv-pce-source-v1:LUK.15.23",
+          "text": "And bring hither the fatted calf, and kill [it]; and let us eat, and be merry:"
+        },
+        {
+          "verse": 24,
+          "reference": "Luke 15:24",
+          "verseId": "kjv-pce-source-v1:LUK.15.24",
+          "text": "For this my son was dead, and is alive again; he was lost, and is found. And they began to be merry."
+        },
+        {
+          "verse": 25,
+          "reference": "Luke 15:25",
+          "verseId": "kjv-pce-source-v1:LUK.15.25",
+          "text": "Now his elder son was in the field: and as he came and drew nigh to the house, he heard musick and dancing."
+        },
+        {
+          "verse": 26,
+          "reference": "Luke 15:26",
+          "verseId": "kjv-pce-source-v1:LUK.15.26",
+          "text": "And he called one of the servants, and asked what these things meant."
+        },
+        {
+          "verse": 27,
+          "reference": "Luke 15:27",
+          "verseId": "kjv-pce-source-v1:LUK.15.27",
+          "text": "And he said unto him, Thy brother is come; and thy father hath killed the fatted calf, because he hath received him safe and sound."
+        },
+        {
+          "verse": 28,
+          "reference": "Luke 15:28",
+          "verseId": "kjv-pce-source-v1:LUK.15.28",
+          "text": "And he was angry, and would not go in: therefore came his father out, and intreated him."
+        },
+        {
+          "verse": 29,
+          "reference": "Luke 15:29",
+          "verseId": "kjv-pce-source-v1:LUK.15.29",
+          "text": "And he answering said to [his] father, Lo, these many years do I serve thee, neither transgressed I at any time thy commandment: and yet thou never gavest me a kid, that I might make merry with my friends:"
+        },
+        {
+          "verse": 30,
+          "reference": "Luke 15:30",
+          "verseId": "kjv-pce-source-v1:LUK.15.30",
+          "text": "But as soon as this thy son was come, which hath devoured thy living with harlots, thou hast killed for him the fatted calf."
+        },
+        {
+          "verse": 31,
+          "reference": "Luke 15:31",
+          "verseId": "kjv-pce-source-v1:LUK.15.31",
+          "text": "And he said unto him, Son, thou art ever with me, and all that I have is thine."
+        },
+        {
+          "verse": 32,
+          "reference": "Luke 15:32",
+          "verseId": "kjv-pce-source-v1:LUK.15.32",
+          "text": "It was meet that we should make merry, and be glad: for this thy brother was dead, and is alive again; and was lost, and is found."
+        }
+      ],
+      "questions": [
+        {
+          "id": "luk-15-sinners",
+          "prompt": "Who drew near unto him to hear him?",
+          "options": [
+            "all the publicans and sinners",
+            "all the disciples",
+            "all the Pharisees and scribes",
+            "all the priests and Levites"
+          ],
+          "answer": "all the publicans and sinners",
+          "evidence": {
+            "verse": 1,
+            "reference": "Luke 15:1",
+            "verseId": "kjv-pce-source-v1:LUK.15.1",
+            "text": "Then drew near unto him all the publicans and sinners for to hear him.",
+            "spanStart": 24,
+            "spanEnd": 53
+          }
+        },
+        {
+          "id": "luk-15-flock",
+          "prompt": "How many sheep had the man who lost one?",
+          "options": [
+            "ten",
+            "a thousand",
+            "an hundred",
+            "twelve"
+          ],
+          "answer": "an hundred",
+          "evidence": {
+            "verse": 4,
+            "reference": "Luke 15:4",
+            "verseId": "kjv-pce-source-v1:LUK.15.4",
+            "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?",
+            "spanStart": 24,
+            "spanEnd": 34
+          }
+        },
+        {
+          "id": "luk-15-shoulders",
+          "prompt": "Upon what did the shepherd lay the sheep when he had found it?",
+          "options": [
+            "a cart",
+            "his shoulders",
+            "an ass",
+            "his arms"
+          ],
+          "answer": "his shoulders",
+          "evidence": {
+            "verse": 5,
+            "reference": "Luke 15:5",
+            "verseId": "kjv-pce-source-v1:LUK.15.5",
+            "text": "And when he hath found [it], he layeth [it] on his shoulders, rejoicing.",
+            "spanStart": 47,
+            "spanEnd": 60
+          }
+        },
+        {
+          "id": "luk-15-silver",
+          "prompt": "How many pieces of silver had the woman?",
+          "options": [
+            "thirty",
+            "five",
+            "twelve",
+            "ten"
+          ],
+          "answer": "ten",
+          "evidence": {
+            "verse": 8,
+            "reference": "Luke 15:8",
+            "verseId": "kjv-pce-source-v1:LUK.15.8",
+            "text": "Either what woman having ten pieces of silver, if she lose one piece, doth not light a candle, and sweep the house, and seek diligently till she find [it]?",
+            "spanStart": 25,
+            "spanEnd": 28
+          }
+        },
+        {
+          "id": "luk-15-living",
+          "prompt": "In a far country, the younger son wasted his substance in what manner?",
+          "options": [
+            "idle living",
+            "riotous living",
+            "careful living",
+            "godly living"
+          ],
+          "answer": "riotous living",
+          "evidence": {
+            "verse": 13,
+            "reference": "Luke 15:13",
+            "verseId": "kjv-pce-source-v1:LUK.15.13",
+            "text": "And not many days after the younger son gathered all together, and took his journey into a far country, and there wasted his substance with riotous living.",
+            "spanStart": 140,
+            "spanEnd": 154
+          }
+        },
+        {
+          "id": "luk-15-swine",
+          "prompt": "What was he sent into the fields to feed?",
+          "options": [
+            "swine",
+            "oxen",
+            "sheep",
+            "goats"
+          ],
+          "answer": "swine",
+          "evidence": {
+            "verse": 15,
+            "reference": "Luke 15:15",
+            "verseId": "kjv-pce-source-v1:LUK.15.15",
+            "text": "And he went and joined himself to a citizen of that country; and he sent him into his fields to feed swine.",
+            "spanStart": 101,
+            "spanEnd": 106
+          }
+        },
+        {
+          "id": "luk-15-husks",
+          "prompt": "What would he fain have filled his belly with?",
+          "options": [
+            "the figs",
+            "the corn",
+            "the husks",
+            "the grapes"
+          ],
+          "answer": "the husks",
+          "evidence": {
+            "verse": 16,
+            "reference": "Luke 15:16",
+            "verseId": "kjv-pce-source-v1:LUK.15.16",
+            "text": "And he would fain have filled his belly with the husks that the swine did eat: and no man gave unto him.",
+            "spanStart": 45,
+            "spanEnd": 54
+          }
+        },
+        {
+          "id": "luk-15-ring",
+          "prompt": "What did the father command to be put on his son’s hand?",
+          "options": [
+            "a glove",
+            "a bracelet",
+            "a staff",
+            "a ring"
+          ],
+          "answer": "a ring",
+          "evidence": {
+            "verse": 22,
+            "reference": "Luke 15:22",
+            "verseId": "kjv-pce-source-v1:LUK.15.22",
+            "text": "But the father said to his servants, Bring forth the best robe, and put [it] on him; and put a ring on his hand, and shoes on [his] feet:",
+            "spanStart": 93,
+            "spanEnd": 99
+          }
+        },
+        {
+          "id": "luk-15-calf",
+          "prompt": "What did the father bid his servants bring hither and kill?",
+          "options": [
+            "the fatted calf",
+            "a young kid",
+            "the fattest ox",
+            "the best lamb"
+          ],
+          "answer": "the fatted calf",
+          "evidence": {
+            "verse": 23,
+            "reference": "Luke 15:23",
+            "verseId": "kjv-pce-source-v1:LUK.15.23",
+            "text": "And bring hither the fatted calf, and kill [it]; and let us eat, and be merry:",
+            "spanStart": 17,
+            "spanEnd": 32
+          }
+        },
+        {
+          "id": "luk-15-musick",
+          "prompt": "What did the elder son hear as he drew nigh to the house?",
+          "options": [
+            "shouting and war",
+            "weeping and wailing",
+            "singing and prayer",
+            "musick and dancing"
+          ],
+          "answer": "musick and dancing",
+          "evidence": {
+            "verse": 25,
+            "reference": "Luke 15:25",
+            "verseId": "kjv-pce-source-v1:LUK.15.25",
+            "text": "Now his elder son was in the field: and as he came and drew nigh to the house, he heard musick and dancing.",
+            "spanStart": 88,
+            "spanEnd": 106
+          }
+        }
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "mat-2",
+      "reference": "Matthew 2",
+      "book": "Matthew",
+      "chapter": 2,
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "verses": [
+        {
+          "verse": 1,
+          "reference": "Matthew 2:1",
+          "verseId": "kjv-pce-source-v1:MAT.2.1",
+          "text": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
+        },
+        {
+          "verse": 2,
+          "reference": "Matthew 2:2",
+          "verseId": "kjv-pce-source-v1:MAT.2.2",
+          "text": "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
+        },
+        {
+          "verse": 3,
+          "reference": "Matthew 2:3",
+          "verseId": "kjv-pce-source-v1:MAT.2.3",
+          "text": "When Herod the king had heard [these things], he was troubled, and all Jerusalem with him."
+        },
+        {
+          "verse": 4,
+          "reference": "Matthew 2:4",
+          "verseId": "kjv-pce-source-v1:MAT.2.4",
+          "text": "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."
+        },
+        {
+          "verse": 5,
+          "reference": "Matthew 2:5",
+          "verseId": "kjv-pce-source-v1:MAT.2.5",
+          "text": "And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,"
+        },
+        {
+          "verse": 6,
+          "reference": "Matthew 2:6",
+          "verseId": "kjv-pce-source-v1:MAT.2.6",
+          "text": "And thou Bethlehem, [in] the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."
+        },
+        {
+          "verse": 7,
+          "reference": "Matthew 2:7",
+          "verseId": "kjv-pce-source-v1:MAT.2.7",
+          "text": "Then Herod, when he had privily called the wise men, inquired of them diligently what time the star appeared."
+        },
+        {
+          "verse": 8,
+          "reference": "Matthew 2:8",
+          "verseId": "kjv-pce-source-v1:MAT.2.8",
+          "text": "And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found [him], bring me word again, that I may come and worship him also."
+        },
+        {
+          "verse": 9,
+          "reference": "Matthew 2:9",
+          "verseId": "kjv-pce-source-v1:MAT.2.9",
+          "text": "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."
+        },
+        {
+          "verse": 10,
+          "reference": "Matthew 2:10",
+          "verseId": "kjv-pce-source-v1:MAT.2.10",
+          "text": "When they saw the star, they rejoiced with exceeding great joy."
+        },
+        {
+          "verse": 11,
+          "reference": "Matthew 2:11",
+          "verseId": "kjv-pce-source-v1:MAT.2.11",
+          "text": "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."
+        },
+        {
+          "verse": 12,
+          "reference": "Matthew 2:12",
+          "verseId": "kjv-pce-source-v1:MAT.2.12",
+          "text": "And being warned of God in a dream that they should not return to Herod, they departed into their own country another way."
+        },
+        {
+          "verse": 13,
+          "reference": "Matthew 2:13",
+          "verseId": "kjv-pce-source-v1:MAT.2.13",
+          "text": "And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him."
+        },
+        {
+          "verse": 14,
+          "reference": "Matthew 2:14",
+          "verseId": "kjv-pce-source-v1:MAT.2.14",
+          "text": "When he arose, he took the young child and his mother by night, and departed into Egypt:"
+        },
+        {
+          "verse": 15,
+          "reference": "Matthew 2:15",
+          "verseId": "kjv-pce-source-v1:MAT.2.15",
+          "text": "And was there until the death of Herod: that it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son."
+        },
+        {
+          "verse": 16,
+          "reference": "Matthew 2:16",
+          "verseId": "kjv-pce-source-v1:MAT.2.16",
+          "text": "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently inquired of the wise men."
+        },
+        {
+          "verse": 17,
+          "reference": "Matthew 2:17",
+          "verseId": "kjv-pce-source-v1:MAT.2.17",
+          "text": "Then was fulfilled that which was spoken by Jeremy the prophet, saying,"
+        },
+        {
+          "verse": 18,
+          "reference": "Matthew 2:18",
+          "verseId": "kjv-pce-source-v1:MAT.2.18",
+          "text": "In Rama was there a voice heard, lamentation, and weeping, and great mourning, Rachel weeping [for] her children, and would not be comforted, because they are not."
+        },
+        {
+          "verse": 19,
+          "reference": "Matthew 2:19",
+          "verseId": "kjv-pce-source-v1:MAT.2.19",
+          "text": "But when Herod was dead, behold, an angel of the Lord appeareth in a dream to Joseph in Egypt,"
+        },
+        {
+          "verse": 20,
+          "reference": "Matthew 2:20",
+          "verseId": "kjv-pce-source-v1:MAT.2.20",
+          "text": "Saying, Arise, and take the young child and his mother, and go into the land of Israel: for they are dead which sought the young child’s life."
+        },
+        {
+          "verse": 21,
+          "reference": "Matthew 2:21",
+          "verseId": "kjv-pce-source-v1:MAT.2.21",
+          "text": "And he arose, and took the young child and his mother, and came into the land of Israel."
+        },
+        {
+          "verse": 22,
+          "reference": "Matthew 2:22",
+          "verseId": "kjv-pce-source-v1:MAT.2.22",
+          "text": "But when he heard that Archelaus did reign in Judaea in the room of his father Herod, he was afraid to go thither: notwithstanding, being warned of God in a dream, he turned aside into the parts of Galilee:"
+        },
+        {
+          "verse": 23,
+          "reference": "Matthew 2:23",
+          "verseId": "kjv-pce-source-v1:MAT.2.23",
+          "text": "And he came and dwelt in a city called Nazareth: that it might be fulfilled which was spoken by the prophets, He shall be called a Nazarene."
+        }
+      ],
+      "questions": [
+        {
+          "id": "mat-2-born",
+          "prompt": "In which town was Jesus born, in the days of Herod the king?",
+          "options": [
+            "Capernaum",
+            "Bethany",
+            "Bethlehem",
+            "Nazareth"
+          ],
+          "answer": "Bethlehem",
+          "evidence": {
+            "verse": 1,
+            "reference": "Matthew 2:1",
+            "verseId": "kjv-pce-source-v1:MAT.2.1",
+            "text": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
+            "spanStart": 27,
+            "spanEnd": 36
+          }
+        },
+        {
+          "id": "mat-2-star",
+          "prompt": "What had the wise men seen in the east?",
+          "options": [
+            "a fire",
+            "his star",
+            "an angel",
+            "a great light"
+          ],
+          "answer": "his star",
+          "evidence": {
+            "verse": 2,
+            "reference": "Matthew 2:2",
+            "verseId": "kjv-pce-source-v1:MAT.2.2",
+            "text": "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.",
+            "spanStart": 68,
+            "spanEnd": 76
+          }
+        },
+        {
+          "id": "mat-2-troubled",
+          "prompt": "When Herod heard of the new king, who was troubled with him?",
+          "options": [
+            "all Jerusalem",
+            "all Rama",
+            "all Galilee",
+            "all Egypt"
+          ],
+          "answer": "all Jerusalem",
+          "evidence": {
+            "verse": 3,
+            "reference": "Matthew 2:3",
+            "verseId": "kjv-pce-source-v1:MAT.2.3",
+            "text": "When Herod the king had heard [these things], he was troubled, and all Jerusalem with him.",
+            "spanStart": 67,
+            "spanEnd": 80
+          }
+        },
+        {
+          "id": "mat-2-governor",
+          "prompt": "Out of Bethlehem, said the prophet, shall come a Governor to rule whom?",
+          "options": [
+            "the wise men",
+            "the princes of Juda",
+            "my people Israel",
+            "all the nations"
+          ],
+          "answer": "my people Israel",
+          "evidence": {
+            "verse": 6,
+            "reference": "Matthew 2:6",
+            "verseId": "kjv-pce-source-v1:MAT.2.6",
+            "text": "And thou Bethlehem, [in] the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel.",
+            "spanStart": 143,
+            "spanEnd": 159
+          }
+        },
+        {
+          "id": "mat-2-joy",
+          "prompt": "When they saw the star, how did the wise men rejoice?",
+          "options": [
+            "with loud singing",
+            "with exceeding great joy",
+            "with a great shout",
+            "with tears of gladness"
+          ],
+          "answer": "with exceeding great joy",
+          "evidence": {
+            "verse": 10,
+            "reference": "Matthew 2:10",
+            "verseId": "kjv-pce-source-v1:MAT.2.10",
+            "text": "When they saw the star, they rejoiced with exceeding great joy.",
+            "spanStart": 38,
+            "spanEnd": 62
+          }
+        },
+        {
+          "id": "mat-2-gifts",
+          "prompt": "What did the wise men present unto the young child?",
+          "options": [
+            "gold, and silver, and precious stones",
+            "silver, and brass, and iron",
+            "frankincense, and balm, and spices",
+            "gold, and frankincense, and myrrh"
+          ],
+          "answer": "gold, and frankincense, and myrrh",
+          "evidence": {
+            "verse": 11,
+            "reference": "Matthew 2:11",
+            "verseId": "kjv-pce-source-v1:MAT.2.11",
+            "text": "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.",
+            "spanStart": 195,
+            "spanEnd": 228
+          }
+        },
+        {
+          "id": "mat-2-warned",
+          "prompt": "How were the wise men warned not to return to Herod?",
+          "options": [
+            "by a prophet",
+            "in a dream",
+            "by a letter",
+            "by an angel"
+          ],
+          "answer": "in a dream",
+          "evidence": {
+            "verse": 12,
+            "reference": "Matthew 2:12",
+            "verseId": "kjv-pce-source-v1:MAT.2.12",
+            "text": "And being warned of God in a dream that they should not return to Herod, they departed into their own country another way.",
+            "spanStart": 24,
+            "spanEnd": 34
+          }
+        },
+        {
+          "id": "mat-2-flee",
+          "prompt": "To which country was Joseph told to flee with the young child and his mother?",
+          "options": [
+            "Samaria",
+            "Syria",
+            "Assyria",
+            "Egypt"
+          ],
+          "answer": "Egypt",
+          "evidence": {
+            "verse": 13,
+            "reference": "Matthew 2:13",
+            "verseId": "kjv-pce-source-v1:MAT.2.13",
+            "text": "And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him.",
+            "spanStart": 161,
+            "spanEnd": 166
+          }
+        },
+        {
+          "id": "mat-2-age",
+          "prompt": "Herod slew all the children in Bethlehem of what age and under?",
+          "options": [
+            "twelve years old",
+            "one year old",
+            "two years old",
+            "three years old"
+          ],
+          "answer": "two years old",
+          "evidence": {
+            "verse": 16,
+            "reference": "Matthew 2:16",
+            "verseId": "kjv-pce-source-v1:MAT.2.16",
+            "text": "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently inquired of the wise men.",
+            "spanStart": 183,
+            "spanEnd": 196
+          }
+        },
+        {
+          "id": "mat-2-city",
+          "prompt": "He came and dwelt in a city called what?",
+          "options": [
+            "Nazareth",
+            "Bethany",
+            "Cana",
+            "Capernaum"
+          ],
+          "answer": "Nazareth",
+          "evidence": {
+            "verse": 23,
+            "reference": "Matthew 2:23",
+            "verseId": "kjv-pce-source-v1:MAT.2.23",
+            "text": "And he came and dwelt in a city called Nazareth: that it might be fulfilled which was spoken by the prophets, He shall be called a Nazarene.",
+            "spanStart": 39,
+            "spanEnd": 47
+          }
+        }
+      ],
+      "difficulty": 2
     }
   ]
 }

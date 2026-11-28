@@ -55,3 +55,43 @@ test('a suspect sentence that is not supplied is removed', () => {
   assert.equal(comment.includes('Thou shalt'), false)
   assert.match(comment, /ordinary/)
 })
+
+test('a slow model call is abandoned and not graded', async () => {
+  let aborted = false
+  const fetchImpl: typeof fetch = (_input, init) =>
+    new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => {
+        aborted = true
+        reject(init.signal?.reason)
+      })
+    })
+  const result = await reflectOnWords({
+    apiKey: 'test-key',
+    model: 'gpt-4.1-mini',
+    words: 'A fish swallowed the person in the story I retold.',
+    supplied,
+    fetchImpl,
+    timeoutMs: 20,
+  })
+  assert.equal(aborted, true)
+  assert.equal(result.graded, false)
+  assert.equal(result.xp, 0)
+})
+
+test('repeating one word is not enough to be graded', async () => {
+  let asked = false
+  const fetchImpl: typeof fetch = async () => {
+    asked = true
+    return new Response('{}')
+  }
+  const result = await reflectOnWords({
+    apiKey: 'test-key',
+    model: 'gpt-4.1-mini',
+    words: 'fish fish fish fish fish fish',
+    supplied,
+    fetchImpl,
+  })
+  assert.equal(asked, false)
+  assert.equal(result.graded, false)
+  assert.equal(result.xp, 0)
+})

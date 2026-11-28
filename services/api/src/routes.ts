@@ -1,8 +1,10 @@
 import type { Hono } from 'hono'
+import { bodyLimit } from 'hono/body-limit'
 
 import type { BibleServer } from './bible.js'
 import { ApiError } from './errors.js'
 import type { Hub } from './hub.js'
+import type { Retention } from './retention.js'
 
 type App = Hono<{ Variables: { requestId: string; player: { id: string; displayName: string } } }>
 
@@ -19,7 +21,7 @@ type Upgrade = (
   },
 ) => any
 
-export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: Upgrade) {
+export function mount(app: App, bible: BibleServer, retention: Retention, hub: Hub, upgradeWebSocket: Upgrade, trustProxy = false) {
   app.get('/health/live', (c) => c.json({ status: 'live' }))
   app.get('/health/ready', (c) => {
     bible.db.get('SELECT 1 AS ok')
@@ -27,14 +29,14 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
   })
   app.get('/v1/catalogue', (c) => c.json(bible.catalogueView()))
   app.post('/v1/players', async (c) => {
+    bible.limiter.take(`ip:${clientIp(c, trustProxy)}`, bible.limits.playersPerHour, 3_600_000)
     const body = await readBody(c)
     return c.json(bible.createPlayer(body.displayName), 201)
   })
-  app.post('/v1/reflect', async (c) => c.json(await bible.reflect(await readBody(c))))
 
   app.use('*', async (c, next) => {
     const path = c.req.path
-    if (!path.startsWith('/v1/') || path === '/v1/catalogue' || path === '/v1/players' || path === '/v1/reflect') return next()
+    if (!path.startsWith('/v1/') || path === '/v1/catalogue' || path === '/v1/players') return next()
     const header = c.req.header('authorization') ?? ''
     const token = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : ''
     if (!token && c.req.path !== '/v1/live') throw new ApiError(401, 'unauthorized', 'Sign in again.')
@@ -42,7 +44,37 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
     await next()
   })
 
+  app.post(
+    '/v1/reflect',
+    bodyLimit({
+      maxSize: 8 * 1024,
+      onError: () => {
+        throw new ApiError(413, 'payload_too_large', 'That request is too large.')
+      },
+    }),
+    async (c) => c.json(await bible.reflect(player(c), await readBody(c))),
+  )
   app.get('/v1/me', (c) => c.json(bible.me(player(c))))
+  app.get('/v1/me/progress', (c) => c.json(retention.progress(player(c), { tz: c.req.query('tz'), tzOffsetMinutes: c.req.query('tzOffsetMinutes'), limit: c.req.query('limit') })))
+  app.post(
+    '/v1/sync/events',
+    bodyLimit({
+      maxSize: 64 * 1024,
+      onError: () => {
+        throw new ApiError(413, 'payload_too_large', 'That request is too large.')
+      },
+    }),
+    async (c) => {
+      bible.limiter.take(`sync:${player(c).id}`, 60, 60_000)
+      return c.json(retention.syncEvents(player(c), await readBody(c)))
+    },
+  )
+  app.get('/v1/daily', (c) => c.json(retention.daily(player(c), { date: c.req.query('date'), tz: c.req.query('tz'), tzOffsetMinutes: c.req.query('tzOffsetMinutes') })))
+  app.post('/v1/daily/:date/result', async (c) => {
+    const body = await readBody(c)
+    return c.json(retention.dailyResult(player(c), c.req.param('date'), c.req.query('tz'), c.req.query('tzOffsetMinutes'), body))
+  })
+  app.get('/v1/tenants/:slug/league', (c) => c.json(retention.league(player(c), c.req.param('slug'), c.req.query('week'))))
   app.post('/v1/tenants', async (c) => {
     const body = await readBody(c)
     return c.json(bible.createTenant(player(c), body), 201)
@@ -103,7 +135,7 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
         try {
           const current = bible.playerFromToken(token)
           playerId = current.id
-          detach = hub.join(roomId, { playerId, send: (data) => ws.send(data) })
+          detach = hub.join(roomId, { playerId, send: (data) => ws.send(data), close: (code, reason) => ws.close(code, reason) })
           const snapshot = bible.connect(current, roomId)
           ws.send(JSON.stringify({ type: 'snapshot', ...snapshot }))
         } catch (error) {
@@ -150,12 +182,24 @@ export function mount(app: App, bible: BibleServer, hub: Hub, upgradeWebSocket: 
   }))
 }
 
+function clientIp(c: { req: { header: (name: string) => string | undefined }; env: unknown }, trustProxy: boolean) {
+  const forwarded = trustProxy ? c.req.header('x-forwarded-for') : undefined
+  if (forwarded) return forwarded.split(',').at(-1)!.trim()
+  const env = c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined
+  return env?.incoming?.socket?.remoteAddress ?? 'unknown'
+}
+
 function player(c: { get: (key: 'player') => { id: string; displayName: string } }) {
   return c.get('player')
 }
 
 async function readBody(c: { req: { json: () => Promise<unknown> } }) {
-  const body = await c.req.json()
+  let body: unknown
+  try {
+    body = await c.req.json()
+  } catch {
+    throw new ApiError(400, 'invalid_body', 'Send a JSON object.')
+  }
   if (!body || typeof body !== 'object') throw new ApiError(400, 'invalid_body', 'Send a JSON object.')
   return body as Record<string, unknown>
 }

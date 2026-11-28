@@ -13,7 +13,7 @@ void main() {
   test('the pack is local practice and tiles rebuild the verse', () {
     expect(pack.practiceOnly, isTrue);
     expect(pack.independentReview, isFalse);
-    expect(pack.rightsStatus, 'unresolved-not-for-public-distribution');
+    expect(pack.rightsStatus, 'public-domain');
     expect(pack.xpCorrect, scrambleXpCorrect);
     expect(pack.xpHinted, scrambleXpHinted);
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);

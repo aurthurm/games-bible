@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/providers.dart';
 import '../application/daily_five_session.dart';
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/result_card.dart';
 import '../../progress/progress_store.dart';
 import '../../scripture/evidence_sheet.dart';
 import '../../scripture/marked_verse.dart';
@@ -60,13 +61,15 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               context,
               () => ref.read(playControllerProvider.notifier).pause(),
             ),
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
       bottomNavigationBar: question == null
           ? null
-          : SafeArea(
+          : Padding(
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+              child: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                 child: state.pending == null
@@ -87,6 +90,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                         ),
                       ),
               ),
+            ),
             ),
       body: question == null
           ? const Center(child: Text('Choose Play now to start a round.'))
@@ -353,46 +357,29 @@ class _Reveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = outcome.correct ? 'Correct' : 'Not quite';
-    final color = outcome.correct ? BibleColors.success : BibleColors.error;
-    final xpLine = outcome.duplicate
-        ? 'Already recorded. No additional XP.'
-        : 'Practice XP recorded: ${outcome.xpGranted}.';
-    return Card(
+    return ResultCard(
       key: const Key('verse-reveal'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(outcome.correct ? Icons.check_circle : Icons.cancel, color: color),
-                const SizedBox(width: 8),
-                Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (outcome.correct)
-              MarkedVerse(
-                key: const Key('verse-focus'),
-                text: question.text,
-                mark: supportingSpan(text: question.text, answer: question.blanks.map((blank) => blank.answer).join(' ')),
-              )
-            else
-              Text(question.text, key: const Key('verse-focus'), style: scriptureStyle),
-            TeachingLine(question.teaching),
-            const SizedBox(height: 8),
-            Text(xpLine, style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 8),
-            TextButton(
-              key: const Key('evidence'),
-              onPressed: () => showEvidenceSheet(context: context, pack: pack, question: question),
-              child: Text('Read ${question.reference}'),
-            ),
-          ],
+      correct: outcome.correct,
+      title: outcome.correct ? 'Correct' : 'Not quite',
+      xpGranted: outcome.xpGranted,
+      duplicate: outcome.duplicate,
+      children: [
+        if (outcome.correct)
+          MarkedVerse(
+            key: const Key('verse-focus'),
+            text: question.text,
+            mark: supportingSpan(text: question.text, answer: question.blanks.map((blank) => blank.answer).join(' ')),
+          )
+        else
+          Text(question.text, key: const Key('verse-focus'), style: scriptureStyle),
+        TeachingLine(question.teaching),
+        const SizedBox(height: 8),
+        TextButton(
+          key: const Key('evidence'),
+          onPressed: () => showEvidenceSheet(context: context, pack: pack, question: question),
+          child: Text('Read ${question.reference}'),
         ),
-      ),
+      ],
     );
   }
 }

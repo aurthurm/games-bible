@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
 import '../../progress/progress_store.dart';
+import '../domain/fsrs.dart';
 import '../domain/verse_scramble.dart';
 
 enum ScramblePhase { idle, playing, complete }
@@ -306,6 +307,10 @@ class VerseScrambleSession {
       hintUsed: state.hintUsed,
     );
     await store.recordPlay(gameId: verseScrambleGameId, xp: decision.granted);
+    await store.recordMemoryReview(
+      verseId: verse.verseId,
+      rating: memoryRating(correct: correct, hintUsed: state.hintUsed),
+    );
     state = state.copyWith(
       pending: ScrambleOutcome(
         correct: correct,

@@ -5,7 +5,95 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
 import '../../progress/progress_store.dart';
+import '../domain/adaptive_duel.dart';
+import '../domain/conversation.dart';
+import '../domain/fsrs.dart';
 import '../domain/local_round.dart';
+import '../domain/party.dart';
+import '../domain/scene.dart';
+import '../domain/word_search.dart';
+
+/// Seconds one party turn lasts. Tests override it.
+final partyTurnSecondsProvider = Provider<int>((ref) => partyTurnSeconds);
+
+/// What the player has done on the current question of a scene, conversation or riddle game.
+class LocalMech {
+  const LocalMech({this.inspected = const [], this.held = const [], this.asked = const [], this.hints = 0});
+
+  final List<String> inspected;
+  final List<String> held;
+  final List<String> asked;
+  final int hints;
+
+  LocalMech copyWith({List<String>? inspected, List<String>? held, List<String>? asked, int? hints}) {
+    return LocalMech(
+      inspected: inspected ?? this.inspected,
+      held: held ?? this.held,
+      asked: asked ?? this.asked,
+      hints: hints ?? this.hints,
+    );
+  }
+
+  Map<String, Object?> toJson() => {'inspected': inspected, 'held': held, 'asked': asked, 'hints': hints};
+
+  factory LocalMech.fromJson(Map<String, Object?> json) {
+    List<String> names(String key) => [for (final entry in json[key] as List<Object?>? ?? const []) entry as String];
+    return LocalMech(
+      inspected: names('inspected'),
+      held: names('held'),
+      asked: names('asked'),
+      hints: json['hints'] as int? ?? 0,
+    );
+  }
+}
+
+class LocalDraft {
+  const LocalDraft({this.selected, this.order = const [], this.typed = '', this.spelled = const [], this.path = const []});
+
+  final String? selected;
+  final List<String> order;
+  final String typed;
+  final List<String> spelled;
+  final List<String> path;
+
+  Map<String, Object?> toJson() => {
+    'selected': selected,
+    'order': order,
+    'typed': typed,
+    'spelled': spelled,
+    'path': path,
+  };
+
+  factory LocalDraft.fromJson(Map<String, Object?> json) {
+    return LocalDraft(
+      selected: json['selected'] as String?,
+      order: [for (final entry in json['order'] as List<Object?>? ?? const []) entry as String],
+      typed: json['typed'] as String? ?? '',
+      spelled: [for (final entry in json['spelled'] as List<Object?>? ?? const []) entry as String],
+      path: [for (final entry in json['path'] as List<Object?>? ?? const []) entry as String],
+    );
+  }
+}
+
+class LocalMark {
+  const LocalMark({required this.itemId, required this.correct, required this.xpGranted, required this.unanswered});
+
+  final String itemId;
+  final bool correct;
+  final int xpGranted;
+  final bool unanswered;
+
+  Map<String, Object?> toJson() => {'itemId': itemId, 'correct': correct, 'xpGranted': xpGranted, 'unanswered': unanswered};
+
+  factory LocalMark.fromJson(Map<String, Object?> json) {
+    return LocalMark(
+      itemId: json['itemId'] as String,
+      correct: json['correct'] as bool,
+      xpGranted: json['xpGranted'] as int,
+      unanswered: json['unanswered'] as bool? ?? false,
+    );
+  }
+}
 
 class LocalOutcome {
   const LocalOutcome({required this.correct, required this.xpGranted, required this.duplicate});
@@ -43,6 +131,13 @@ class LocalState {
     required this.pending,
     required this.sessionXp,
     this.lastCorrect,
+    this.drafts = const {},
+    this.browsing = false,
+    this.marks = const [],
+    this.reviewed = false,
+    this.mech = const LocalMech(),
+    this.teams,
+    this.duel,
   });
 
   factory LocalState.idle() {
@@ -81,6 +176,17 @@ class LocalState {
   final LocalOutcome? pending;
   final int sessionXp;
   final bool? lastCorrect;
+  final Map<String, LocalDraft> drafts;
+  final bool browsing;
+  final List<LocalMark> marks;
+  final bool reviewed;
+  final LocalMech mech;
+
+  /// Set for party games. Scores are kept for the whole round.
+  final LocalTeams? teams;
+
+  /// Set for the adaptive duel: the level dealt and what the bot answers.
+  final DuelState? duel;
 
   LocalItem? get current => index >= 0 && index < items.length ? items[index] : null;
 
@@ -100,6 +206,12 @@ class LocalState {
     LocalOutcome? pending,
     bool clearPending = false,
     int? sessionXp,
+    Map<String, LocalDraft>? drafts,
+    bool? browsing,
+    List<LocalMark>? marks,
+    bool? reviewed,
+    LocalMech? mech,
+    LocalTeams? teams,
   }) {
     return LocalState(
       phase: phase ?? this.phase,
@@ -118,6 +230,13 @@ class LocalState {
       pending: clearPending ? null : (pending ?? this.pending),
       sessionXp: sessionXp ?? this.sessionXp,
       lastCorrect: lastCorrect,
+      drafts: drafts ?? this.drafts,
+      browsing: browsing ?? this.browsing,
+      marks: marks ?? this.marks,
+      reviewed: reviewed ?? this.reviewed,
+      mech: mech ?? this.mech,
+      teams: teams ?? this.teams,
+      duel: duel,
     );
   }
 
@@ -138,6 +257,13 @@ class LocalState {
     'pending': pending?.toJson(),
     'sessionXp': sessionXp,
     'lastCorrect': lastCorrect,
+    'browsing': browsing,
+    'drafts': {for (final entry in drafts.entries) entry.key: entry.value.toJson()},
+    'reviewed': reviewed,
+    'marks': [for (final mark in marks) mark.toJson()],
+    'mech': mech.toJson(),
+    'teams': teams?.toJson(),
+    'duel': duel?.toJson(),
   };
 }
 
@@ -152,11 +278,43 @@ class LocalRoundSession {
     final game = pack.tryGame(gameId);
     if (game == null) return;
     final seed = await store.takeNamedSeed(gameId);
-    var items = gameId == 'adaptive-duel' ? await _duelItem(game) : localSessionForSeed(game, seed);
+    if (game.active.isEmpty) return;
+    var items = localSessionForSeed(game, seed);
+    var level = 0;
+    if (game.mechanic == 'duel') {
+      level = await _duelLevel(gameId);
+      items = dealDuel(game.active, level, seed);
+    }
     if (maxItems != null && maxItems > 0 && items.length > maxItems) {
       items = items.sublist(0, maxItems);
     }
-    state = _fresh(game: game, seed: seed, items: items, index: 0, sessionXp: 0);
+    state = _fresh(
+      game: game,
+      seed: seed,
+      items: items,
+      index: 0,
+      sessionXp: 0,
+      browsing: revealsAtReview(gameId),
+      teams: isPartyGame(game) ? const LocalTeams.pending() : null,
+      duel: game.mechanic == 'duel' ? DuelState(level: level, bot: botAnswers(items, level, seed)) : null,
+    );
+    await _persist();
+  }
+
+  /// Party games wait for the group to say how many teams play. A relay deals one chain per team.
+  Future<void> setTeams(int count) async {
+    final game = pack.tryGame(state.gameId);
+    final teams = state.teams;
+    if (game == null || teams == null || teams.ready || !partyTeamChoices.contains(count)) return;
+    final items = game.mechanic == 'relay' ? dealRelay(game.active, count, state.seed) : state.items;
+    state = _fresh(
+      game: game,
+      seed: state.seed,
+      items: items,
+      index: 0,
+      sessionXp: 0,
+      teams: LocalTeams(count: count, scores: List.filled(count, 0)),
+    );
     await _persist();
   }
 
@@ -214,21 +372,121 @@ class LocalRoundSession {
     state = state.copyWith(letters: letters, spelled: spelled);
   }
 
+  WordGrid? _grid(LocalItem item) => item.raw['words'] is List ? gridOfItem(item, state.seed) : null;
+
+  List<String> _found() => [for (final word in state.typed.split(',')) if (word.isNotEmpty) word];
+
+  void _foundWord(LocalItem item, String word) {
+    final targets = item.answer.split('|');
+    if (!targets.contains(word)) {
+      state = state.copyWith(path: const [], notice: 'That is not a word on the list.');
+      return;
+    }
+    if (_found().contains(word)) {
+      state = state.copyWith(path: const [], notice: '$word is already found.');
+      return;
+    }
+    final got = {..._found(), word};
+    state = state.copyWith(
+      path: const [],
+      typed: ([for (final target in targets) if (got.contains(target)) target]).join(','),
+      clearNotice: true,
+    );
+  }
+
+  /// A tap on a letter. The first tap marks where a word starts. The second marks where it ends.
   void tapCell(int row, int column) {
     final item = state.current;
     if (item == null || state.pending != null) return;
-    final key = '$row,$column';
-    if (state.path.contains(key)) return;
-    if (state.path.isNotEmpty && !_adjacent(state.path.last, row, column)) {
-      state = state.copyWith(notice: 'Move to a neighbouring letter.');
+    if (state.path.isEmpty) {
+      state = state.copyWith(path: ['$row,$column'], clearNotice: true);
       return;
     }
-    final path = [...state.path, key];
-    final word = _word(item, path);
-    state = state.copyWith(path: path, clearNotice: true);
-    if (word == item.answer) {
-      state = state.copyWith(selected: word);
+    final start = state.path.first.split(',');
+    final fromRow = int.parse(start[0]);
+    final fromColumn = int.parse(start[1]);
+    if (fromRow == row && fromColumn == column) {
+      state = state.copyWith(path: const [], clearNotice: true);
+      return;
     }
+    selectLine(fromRow, fromColumn, row, column);
+  }
+
+  /// A drag, or a start and end tap, from one letter to another.
+  void selectLine(int fromRow, int fromColumn, int toRow, int toColumn) {
+    final item = state.current;
+    final grid = item == null ? null : _grid(item);
+    if (item == null || grid == null || state.pending != null) return;
+    final line = gridLine(fromRow, fromColumn, toRow, toColumn);
+    if (line == null) {
+      state = state.copyWith(path: const [], notice: 'Those letters are not in a straight line.');
+      return;
+    }
+    final word = wordOnLine(grid, line, item.answer.split('|'));
+    if (word == null) {
+      state = state.copyWith(path: const [], notice: 'That is not a word on the list.');
+      return;
+    }
+    _foundWord(item, word);
+  }
+
+  /// The word-list way to play: type a word seen in the rows of letters.
+  void markWord(String typed) {
+    final item = state.current;
+    if (item == null || state.pending != null) return;
+    final word = typed.toUpperCase().replaceAll(RegExp(r'[^A-Z]'), '');
+    if (word.isEmpty) return;
+    _foundWord(item, word);
+  }
+
+  /// Opens a hotspot, or says why it is locked.
+  void inspect(String id) {
+    final item = state.current;
+    final scene = item == null ? null : sceneOf(item);
+    final spot = scene?.spot(id);
+    if (scene == null || spot == null || state.pending != null) return;
+    if (!hotspotOpens(spot, state.mech.held)) {
+      state = state.copyWith(notice: spot.lockedText.isEmpty ? 'It is locked.' : spot.lockedText);
+      return;
+    }
+    final mech = state.mech;
+    final gives = spot.gives;
+    final held = gives == null || mech.held.contains(gives) ? mech.held : [...mech.held, gives];
+    state = state.copyWith(
+      mech: mech.copyWith(inspected: mech.inspected.contains(id) ? mech.inspected : [...mech.inspected, id], held: held),
+      notice: gives == null || mech.held.contains(gives) ? null : 'You pick up ${scene.inventory[gives] ?? gives}.',
+      clearNotice: gives == null || mech.held.contains(gives),
+    );
+  }
+
+  /// Asks one menu question of a hidden answer or a witness, while questions remain.
+  void askQuestion(String id) {
+    final item = state.current;
+    if (item == null || state.pending != null || state.mech.asked.contains(id)) return;
+    final ask = askPlanOf(item);
+    final interview = interviewPlanOf(item);
+    final limit = ask?.limit ?? interview?.limit ?? 0;
+    final known = ask?.question(id) != null || interview?.question(id) != null;
+    if (!known) return;
+    if (state.mech.asked.length >= limit) {
+      state = state.copyWith(notice: 'No questions left. Make your choice.');
+      return;
+    }
+    state = state.copyWith(mech: state.mech.copyWith(asked: [...state.mech.asked, id]), clearNotice: true);
+  }
+
+  void revealHint() {
+    final item = state.current;
+    if (item == null || state.pending != null) return;
+    if (state.mech.hints >= hintsOf(item).length) return;
+    state = state.copyWith(mech: state.mech.copyWith(hints: state.mech.hints + 1));
+  }
+
+  /// The turn timer ran out. The turn is skipped and scores nothing.
+  Future<void> timeUp() async {
+    if (state.pending != null || state.current == null) return;
+    state = state.copyWith(selected: 'skip', revealed: true);
+    await submit();
   }
 
   void revealPrompt() {
@@ -240,26 +498,27 @@ class LocalRoundSession {
     final game = pack.tryGame(state.gameId);
     final item = state.current;
     if (game == null || item == null || state.pending != null) return;
-    final found = state.path.isEmpty ? null : _word(item, state.path);
     final ready = switch (game.kind) {
       LocalKind.choose || LocalKind.act => state.selected != null,
       LocalKind.order => state.order.length == item.options.length,
       LocalKind.type => state.typed.trim().isNotEmpty,
       LocalKind.spell => state.spelled.isNotEmpty,
-      LocalKind.grid => found == item.answer,
+      LocalKind.grid => state.typed.trim().isNotEmpty,
     };
     if (!ready) {
-      state = state.copyWith(notice: 'Answer to continue.');
+      state = state.copyWith(notice: game.kind == LocalKind.grid ? 'Find at least one word first.' : 'Answer to continue.');
       return;
     }
-    final correct = localAnswerMatches(
-      game.kind,
+    final scene = sceneOf(item);
+    if (scene != null && !scene.unlocked(state.mech.inspected)) {
+      final left = scene.remaining(state.mech.inspected);
+      state = state.copyWith(notice: left == 1 ? 'Open one more clue first.' : 'Open $left more clues first.');
+      return;
+    }
+    final correct = _matches(
+      game,
       item,
-      selected: state.selected,
-      order: state.order,
-      typed: state.typed,
-      spelled: state.spelled.join(),
-      found: found,
+      LocalDraft(selected: state.selected, order: state.order, typed: state.typed, spelled: state.spelled, path: state.path),
     );
     final decision = await store.awardXp(
       questionId: '${state.gameId}:${item.id}',
@@ -268,10 +527,163 @@ class LocalRoundSession {
       mode: state.gameId,
     );
     await store.recordPlay(gameId: state.gameId, xp: decision.granted);
+    await _recordMemory(item, correct);
     state = state.copyWith(
       clearNotice: true,
       pending: LocalOutcome(correct: correct, xpGranted: decision.granted, duplicate: decision.duplicate),
       sessionXp: state.sessionXp + decision.granted,
+      teams: _scored(game, correct),
+      marks: [
+        for (final mark in state.marks)
+          if (mark.itemId != item.id) mark,
+        LocalMark(itemId: item.id, correct: correct, xpGranted: decision.granted, unanswered: false),
+      ],
+    );
+    await _persist();
+  }
+
+  LocalTeams? _scored(LocalGame game, bool correct) {
+    final teams = state.teams;
+    if (teams == null || !teams.ready || !correct) return teams;
+    return teams.scored(teamForTurn(game, state.index, teams.count));
+  }
+
+  bool _matches(LocalGame game, LocalItem item, LocalDraft draft) {
+    if (game.kind == LocalKind.grid) {
+      final found = draft.typed.split(',');
+      return item.answer.split('|').every(found.contains);
+    }
+    return localAnswerMatches(
+      game.kind,
+      item,
+      selected: draft.selected,
+      order: draft.order,
+      typed: draft.typed,
+      spelled: draft.spelled.join(),
+    );
+  }
+
+  void showQuestions() {
+    state = state.copyWith(browsing: true, clearNotice: true);
+  }
+
+  void openQuestion(int index) {
+    if (index < 0 || index >= state.items.length) return;
+    final item = state.items[index];
+    final draft = state.drafts[item.id];
+    final letters = _shuffle(item.answer.split(''), state.seed + index);
+    state = LocalState(
+      phase: LocalPhase.playing,
+      gameId: state.gameId,
+      seed: state.seed,
+      items: state.items,
+      index: index,
+      selected: draft?.selected,
+      order: draft?.order ?? const [],
+      typed: draft?.typed ?? '',
+      letters: letters,
+      spelled: draft?.spelled ?? const [],
+      path: draft?.path ?? const [],
+      revealed: false,
+      notice: null,
+      pending: null,
+      sessionXp: state.sessionXp,
+      lastCorrect: state.lastCorrect,
+      drafts: state.drafts,
+      browsing: false,
+      marks: state.marks,
+      reviewed: state.reviewed,
+      teams: state.teams,
+      duel: state.duel,
+    );
+  }
+
+  Future<void> saveAnswer() async {
+    final game = pack.tryGame(state.gameId);
+    final item = state.current;
+    if (game == null || item == null) return;
+    if (game.mechanic == 'duel') {
+      await submit();
+      return;
+    }
+    final ready = switch (game.kind) {
+      LocalKind.choose || LocalKind.act => state.selected != null,
+      LocalKind.order => state.order.length == item.options.length,
+      LocalKind.type => state.typed.trim().isNotEmpty,
+      LocalKind.spell => state.spelled.isNotEmpty,
+      LocalKind.grid => state.typed.trim().isNotEmpty,
+    };
+    if (!ready) {
+      state = state.copyWith(notice: 'Answer this question before saving it.');
+      return;
+    }
+    final drafts = Map<String, LocalDraft>.from(state.drafts);
+    drafts[item.id] = LocalDraft(
+      selected: state.selected,
+      order: state.order,
+      typed: state.typed,
+      spelled: state.spelled,
+      path: state.path,
+    );
+    state = state.copyWith(
+      drafts: drafts,
+      browsing: true,
+      clearPending: true,
+      notice: 'Saved. The answer stays hidden until you review.',
+    );
+    await _persist();
+  }
+
+  Future<void> _recordMemory(LocalItem item, bool correct) async {
+    if (state.gameId != verseRepairGameId || item.evidence.isEmpty) return;
+    await store.recordMemoryReview(verseId: item.evidence.first.verseId, rating: memoryRating(correct: correct));
+  }
+
+  Future<void> review() async {
+    final game = pack.tryGame(state.gameId);
+    if (game == null || game.mechanic == 'duel') return;
+    final marks = <LocalMark>[];
+    var xp = 0;
+    for (final item in state.items) {
+      final draft = state.drafts[item.id];
+      if (draft == null) {
+        marks.add(LocalMark(itemId: item.id, correct: false, xpGranted: 0, unanswered: true));
+        continue;
+      }
+      final correct = _matches(game, item, draft);
+      final decision = await store.awardXp(
+        questionId: '${state.gameId}:${item.id}',
+        xp: xpForLocal(correct: correct),
+        seed: state.seed,
+        mode: state.gameId,
+      );
+      await store.recordPlay(gameId: state.gameId, xp: decision.granted);
+      await _recordMemory(item, correct);
+      xp += decision.granted;
+      marks.add(LocalMark(itemId: item.id, correct: correct, xpGranted: decision.granted, unanswered: false));
+    }
+    state = LocalState(
+      phase: LocalPhase.playing,
+      gameId: state.gameId,
+      seed: state.seed,
+      items: state.items,
+      index: 0,
+      selected: null,
+      order: const [],
+      typed: '',
+      letters: const [],
+      spelled: const [],
+      path: const [],
+      revealed: true,
+      notice: null,
+      pending: null,
+      sessionXp: xp,
+      drafts: state.drafts,
+      browsing: false,
+      marks: marks,
+      reviewed: true,
+      teams: state.teams,
+      duel: state.duel,
     );
     await _persist();
   }
@@ -299,6 +711,9 @@ class LocalRoundSession {
         pending: null,
         sessionXp: state.sessionXp,
         lastCorrect: state.pending!.correct,
+        marks: state.marks,
+        teams: state.teams,
+        duel: state.duel,
       );
     } else {
       state = _fresh(
@@ -308,6 +723,9 @@ class LocalRoundSession {
         index: next,
         sessionXp: state.sessionXp,
         phase: LocalPhase.playing,
+        marks: state.marks,
+        teams: state.teams,
+        duel: state.duel,
       );
     }
     await _persist();
@@ -322,6 +740,10 @@ class LocalRoundSession {
     required int index,
     required int sessionXp,
     LocalPhase phase = LocalPhase.playing,
+    bool browsing = false,
+    List<LocalMark> marks = const [],
+    LocalTeams? teams,
+    DuelState? duel,
   }) {
     final item = items[index];
     return LocalState(
@@ -340,6 +762,10 @@ class LocalRoundSession {
       notice: null,
       pending: null,
       sessionXp: sessionXp,
+      browsing: browsing,
+      marks: marks,
+      teams: teams,
+      duel: duel,
     );
   }
 
@@ -352,6 +778,18 @@ class LocalRoundSession {
     }
     if (items.isEmpty) return null;
     final pending = json['pending'];
+    final rawDrafts = json['drafts'];
+    final drafts = <String, LocalDraft>{};
+    if (rawDrafts is Map) {
+      for (final entry in rawDrafts.entries) {
+        final value = entry.value;
+        if (value is Map<String, Object?>) drafts['${entry.key}'] = LocalDraft.fromJson(value);
+        if (value is Map) drafts['${entry.key}'] = LocalDraft.fromJson(Map<String, Object?>.from(value));
+      }
+    }
+    final rawMech = json['mech'];
+    final rawTeams = json['teams'];
+    final rawDuel = json['duel'];
     return LocalState(
       phase: json['phase'] == 'complete' ? LocalPhase.complete : LocalPhase.playing,
       gameId: game.id,
@@ -369,6 +807,16 @@ class LocalRoundSession {
       pending: pending is Map<String, Object?> ? LocalOutcome.fromJson(pending) : null,
       sessionXp: json['sessionXp'] as int,
       lastCorrect: json['lastCorrect'] as bool?,
+      drafts: drafts,
+      browsing: json['browsing'] as bool? ?? false,
+      reviewed: json['reviewed'] as bool? ?? false,
+      marks: [
+        for (final entry in json['marks'] as List<Object?>? ?? const [])
+          if (entry is Map) LocalMark.fromJson(Map<String, Object?>.from(entry)),
+      ],
+      mech: rawMech is Map ? LocalMech.fromJson(Map<String, Object?>.from(rawMech)) : const LocalMech(),
+      teams: rawTeams is Map ? LocalTeams.fromJson(Map<String, Object?>.from(rawTeams)) : null,
+      duel: rawDuel is Map ? DuelState.fromJson(Map<String, Object?>.from(rawDuel)) : null,
     );
   }
 
@@ -388,33 +836,28 @@ class LocalRoundSession {
     return copy;
   }
 
-  bool _adjacent(String previous, int row, int column) {
-    final parts = previous.split(',');
-    final lastRow = int.parse(parts[0]);
-    final lastColumn = int.parse(parts[1]);
-    final dRow = (lastRow - row).abs();
-    final dColumn = (lastColumn - column).abs();
-    return dRow <= 1 && dColumn <= 1 && (dRow + dColumn) > 0;
-  }
-
-  String _word(LocalItem item, List<String> path) {
-    final buffer = StringBuffer();
-    for (final cell in path) {
-      final parts = cell.split(',');
-      buffer.write(item.grid[int.parse(parts[0])][int.parse(parts[1])]);
-    }
-    return buffer.toString();
-  }
-
-  Future<List<LocalItem>> _duelItem(LocalGame game) async {
-    final raw = await store.loadGameCheckpoint(game.id);
-    var harder = false;
-    if (raw != null) {
+  /// The level for the next duel: a win moves up one, a loss down one. The first duel is Medium.
+  Future<int> _duelLevel(String id) async {
+    final raw = await store.loadGameCheckpoint(id);
+    if (raw == null) return 2;
+    try {
       final saved = jsonDecode(raw);
-      if (saved is Map<String, Object?> && saved['lastCorrect'] == true) harder = true;
+      final rawDuel = saved is Map ? saved['duel'] : null;
+      if (rawDuel is! Map) return 2;
+      final duel = DuelState.fromJson(Map<String, Object?>.from(rawDuel));
+      if (saved['phase'] != 'complete') return duel.level;
+      final marks = [
+        for (final entry in saved['marks'] as List<Object?>? ?? const [])
+          if (entry is Map) LocalMark.fromJson(Map<String, Object?>.from(entry)),
+      ];
+      return nextDuelLevel(
+        level: duel.level,
+        player: marks.where((mark) => mark.correct).length,
+        bot: duel.botScore(marks.length),
+      );
+    } catch (_) {
+      return 2;
     }
-    final wanted = harder ? 'duel-next' : 'duel-practice';
-    return [game.active.firstWhere((item) => item.id == wanted)];
   }
 
   Future<void> _persist() async {
@@ -475,6 +918,42 @@ class LocalRoundController extends Notifier<LocalState> {
     state = _live.state;
   }
 
+  void selectLine(int fromRow, int fromColumn, int toRow, int toColumn) {
+    _live.selectLine(fromRow, fromColumn, toRow, toColumn);
+    state = _live.state;
+  }
+
+  void markWord(String typed) {
+    _live.markWord(typed);
+    state = _live.state;
+  }
+
+  void inspect(String id) {
+    _live.inspect(id);
+    state = _live.state;
+  }
+
+  void askQuestion(String id) {
+    _live.askQuestion(id);
+    state = _live.state;
+  }
+
+  void revealHint() {
+    _live.revealHint();
+    state = _live.state;
+  }
+
+  Future<void> setTeams(int count) async {
+    await _live.setTeams(count);
+    state = _live.state;
+  }
+
+  Future<void> timeUp() async {
+    await _live.timeUp();
+    state = _live.state;
+    ref.invalidate(homeSnapshotProvider);
+  }
+
   void revealPrompt() {
     _live.revealPrompt();
     state = _live.state;
@@ -482,6 +961,27 @@ class LocalRoundController extends Notifier<LocalState> {
 
   Future<void> submit() async {
     await _live.submit();
+    state = _live.state;
+    ref.invalidate(homeSnapshotProvider);
+  }
+
+  void showQuestions() {
+    _live.showQuestions();
+    state = _live.state;
+  }
+
+  void openQuestion(int index) {
+    _live.openQuestion(index);
+    state = _live.state;
+  }
+
+  Future<void> saveAnswer() async {
+    await _live.saveAnswer();
+    state = _live.state;
+  }
+
+  Future<void> review() async {
+    await _live.review();
     state = _live.state;
     ref.invalidate(homeSnapshotProvider);
   }

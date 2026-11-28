@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -27,8 +27,8 @@
       "options": [
         "Pharaoh",
         "Moses and Aaron",
-        "Joshua",
-        "Joseph"
+        "Joseph",
+        "Joshua"
       ],
       "answer": "Moses and Aaron",
       "speakerNote": "The verse names Moses and Aaron as the ones who told Pharaoh. They are reporting what the LORD saith.",
@@ -43,7 +43,8 @@
         "text": "And afterward Moses and Aaron went in, and told Pharaoh, Thus saith the LORD God of Israel, Let my people go, that they may hold a feast unto me in the wilderness.",
         "spanStart": 92,
         "spanEnd": 163
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "said-thou-art-the-christ",
@@ -51,10 +52,10 @@
       "speech": "direct",
       "note": "The verse says the speaker answered with these words.",
       "options": [
-        "Jesus",
-        "John",
         "Judas",
-        "Simon Peter"
+        "Jesus",
+        "Simon Peter",
+        "John"
       ],
       "answer": "Simon Peter",
       "speakerNote": "Simon Peter speaks. The verse says he answered and said this.",
@@ -69,7 +70,8 @@
         "text": "And Simon Peter answered and said, Thou art the Christ, the Son of the living God.",
         "spanStart": 35,
         "spanEnd": 82
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "said-lamb-of-god",
@@ -95,7 +97,8 @@
         "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.",
         "spanStart": 58,
         "spanEnd": 121
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "said-magnify-the-lord",
@@ -103,10 +106,10 @@
       "speech": "direct",
       "note": "The verse says the speaker said these words.",
       "options": [
-        "Elisabeth",
         "Mary",
         "Zacharias",
-        "Anna"
+        "Anna",
+        "Elisabeth"
       ],
       "answer": "Mary",
       "speakerNote": "Mary speaks. The verse says Mary said this.",
@@ -121,7 +124,8 @@
         "text": "And Mary said, My soul doth magnify the Lord,",
         "spanStart": 15,
         "spanEnd": 44
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "said-she-believes",
@@ -129,9 +133,9 @@
       "speech": "direct",
       "note": "The verse says she saith these words.",
       "options": [
+        "Peter",
         "Mary",
         "Martha",
-        "Peter",
         "John"
       ],
       "answer": "Martha",
@@ -147,7 +151,548 @@
         "text": "She saith unto him, Yea, Lord: I believe that thou art the Christ, the Son of God, which should come into the world.",
         "spanStart": 31,
         "spanEnd": 116
-      }
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-brothers-keeper",
+      "quotation": "I know not: [Am] I my brother’s keeper?",
+      "speech": "direct",
+      "note": "The LORD has just asked this speaker where a brother is.",
+      "options": [
+        "Lamech",
+        "Esau",
+        "Abel",
+        "Cain"
+      ],
+      "answer": "Cain",
+      "speakerNote": "Cain speaks. The verse says the LORD asked him where Abel was, and he answered.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Genesis 4:9",
+        "verseId": "kjv-pce-source-v1:GEN.4.9",
+        "book": "Genesis",
+        "chapter": 4,
+        "verse": 9,
+        "text": "And the LORD said unto Cain, Where [is] Abel thy brother? And he said, I know not: [Am] I my brother’s keeper?",
+        "spanStart": 71,
+        "spanEnd": 110
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "said-god-will-provide-a-lamb",
+      "quotation": "God will provide himself a lamb for a burnt offering",
+      "speech": "direct",
+      "note": "A father answers his son's question about what will be offered.",
+      "options": [
+        "Abraham",
+        "Jacob",
+        "Noah",
+        "Isaac"
+      ],
+      "answer": "Abraham",
+      "speakerNote": "Abraham speaks. The verse says Abraham said this to his son.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Genesis 22:8",
+        "verseId": "kjv-pce-source-v1:GEN.22.8",
+        "book": "Genesis",
+        "chapter": 22,
+        "verse": 8,
+        "text": "And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together.",
+        "spanStart": 26,
+        "spanEnd": 78
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-sarah-laughed-within",
+      "quotation": "After I am waxed old shall I have pleasure, my lord being old also?",
+      "speech": "narration",
+      "note": "Narration reports what this woman said to herself when she laughed.",
+      "options": [
+        "Rebekah",
+        "Sarah",
+        "Leah",
+        "Rachel"
+      ],
+      "answer": "Sarah",
+      "speakerNote": "Sarah speaks, but only within herself. The verse says she laughed within herself, saying this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Genesis 18:12",
+        "verseId": "kjv-pce-source-v1:GEN.18.12",
+        "book": "Genesis",
+        "chapter": 18,
+        "verse": 12,
+        "text": "Therefore Sarah laughed within herself, saying, After I am waxed old shall I have pleasure, my lord being old also?",
+        "spanStart": 48,
+        "spanEnd": 115
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-come-near-to-me",
+      "quotation": "Come near to me, I pray you.",
+      "speech": "direct",
+      "note": "A man in Egypt calls his brethren closer.",
+      "options": [
+        "Joseph",
+        "Judah",
+        "Benjamin",
+        "Reuben"
+      ],
+      "answer": "Joseph",
+      "speakerNote": "Joseph speaks. The verse says he said this to his brethren before telling them who he was.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Genesis 45:4",
+        "verseId": "kjv-pce-source-v1:GEN.45.4",
+        "book": "Genesis",
+        "chapter": 45,
+        "verse": 4,
+        "text": "And Joseph said unto his brethren, Come near to me, I pray you. And they came near. And he said, I [am] Joseph your brother, whom ye sold into Egypt.",
+        "spanStart": 35,
+        "spanEnd": 63
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-speak-thy-servant-heareth",
+      "quotation": "Speak; for thy servant heareth.",
+      "speech": "direct",
+      "note": "The verse says the speaker answered after the LORD called him by name twice.",
+      "options": [
+        "Saul",
+        "Samuel",
+        "David",
+        "Eli"
+      ],
+      "answer": "Samuel",
+      "speakerNote": "Samuel speaks. The verse says Samuel answered when the LORD called Samuel, Samuel.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "1 Samuel 3:10",
+        "verseId": "kjv-pce-source-v1:1SA.3.10",
+        "book": "1 Samuel",
+        "chapter": 3,
+        "verse": 10,
+        "text": "And the LORD came, and stood, and called as at other times, Samuel, Samuel. Then Samuel answered, Speak; for thy servant heareth.",
+        "spanStart": 98,
+        "spanEnd": 129
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "said-woman-of-sorrowful-spirit",
+      "quotation": "I [am] a woman of a sorrowful spirit",
+      "speech": "direct",
+      "note": "A woman answers a priest who thought she was drunken.",
+      "options": [
+        "Naomi",
+        "Peninnah",
+        "Michal",
+        "Hannah"
+      ],
+      "answer": "Hannah",
+      "speakerNote": "Hannah speaks. The verse says Hannah answered and said this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "1 Samuel 1:15",
+        "verseId": "kjv-pce-source-v1:1SA.1.15",
+        "book": "1 Samuel",
+        "chapter": 1,
+        "verse": 15,
+        "text": "And Hannah answered and said, No, my lord, I [am] a woman of a sorrowful spirit: I have drunk neither wine nor strong drink, but have poured out my soul before the LORD.",
+        "spanStart": 43,
+        "spanEnd": 79
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-sword-spear-and-shield",
+      "quotation": "Thou comest to me with a sword, and with a spear, and with a shield",
+      "speech": "direct",
+      "note": "A young man answers a Philistine who came out to fight.",
+      "options": [
+        "Saul",
+        "Goliath",
+        "David",
+        "Jonathan"
+      ],
+      "answer": "David",
+      "speakerNote": "David speaks. The verse says David said this to the Philistine.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "1 Samuel 17:45",
+        "verseId": "kjv-pce-source-v1:1SA.17.45",
+        "book": "1 Samuel",
+        "chapter": 17,
+        "verse": 45,
+        "text": "Then said David to the Philistine, Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts, the God of the armies of Israel, whom thou hast defied.",
+        "spanStart": 35,
+        "spanEnd": 102
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "said-thou-art-the-man",
+      "quotation": "Thou [art] the man.",
+      "speech": "direct",
+      "note": "A prophet speaks to a king and then says what the LORD saith.",
+      "options": [
+        "Elijah",
+        "Nathan",
+        "Gad",
+        "Samuel"
+      ],
+      "answer": "Nathan",
+      "speakerNote": "Nathan speaks. The verse says Nathan said this to David.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "2 Samuel 12:7",
+        "verseId": "kjv-pce-source-v1:2SA.12.7",
+        "book": "2 Samuel",
+        "chapter": 12,
+        "verse": 7,
+        "text": "And Nathan said to David, Thou [art] the man. Thus saith the LORD God of Israel, I anointed thee king over Israel, and I delivered thee out of the hand of Saul;",
+        "spanStart": 26,
+        "spanEnd": 45
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-halt-between-two-opinions",
+      "quotation": "How long halt ye between two opinions?",
+      "speech": "direct",
+      "note": "A prophet speaks to all the people, and they answer him not a word.",
+      "options": [
+        "Elijah",
+        "Elisha",
+        "Ahab",
+        "Isaiah"
+      ],
+      "answer": "Elijah",
+      "speakerNote": "Elijah speaks. The verse says Elijah came to all the people and said this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "1 Kings 18:21",
+        "verseId": "kjv-pce-source-v1:1KI.18.21",
+        "book": "1 Kings",
+        "chapter": 18,
+        "verse": 21,
+        "text": "And Elijah came unto all the people, and said, How long halt ye between two opinions? if the LORD [be] God, follow him: but if Baal, [then] follow him. And the people answered him not a word.",
+        "spanStart": 47,
+        "spanEnd": 85
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-i-will-not-rule-over-you",
+      "quotation": "I will not rule over you, neither shall my son rule over you: the LORD shall rule over you.",
+      "speech": "direct",
+      "note": "A judge refuses to be made ruler over the people.",
+      "options": [
+        "Samson",
+        "Barak",
+        "Gideon",
+        "Samuel"
+      ],
+      "answer": "Gideon",
+      "speakerNote": "Gideon speaks. The verse says Gideon said this to them.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Judges 8:23",
+        "verseId": "kjv-pce-source-v1:JDG.8.23",
+        "book": "Judges",
+        "chapter": 8,
+        "verse": 23,
+        "text": "And Gideon said unto them, I will not rule over you, neither shall my son rule over you: the LORD shall rule over you.",
+        "spanStart": 27,
+        "spanEnd": 118
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "said-let-me-die-with-the-philistines",
+      "quotation": "Let me die with the Philistines.",
+      "speech": "direct",
+      "note": "A man bows himself with all his might, and the house falls.",
+      "options": [
+        "Saul",
+        "Jonathan",
+        "Gideon",
+        "Samson"
+      ],
+      "answer": "Samson",
+      "speakerNote": "Samson speaks. The verse says Samson said this before the house fell.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Judges 16:30",
+        "verseId": "kjv-pce-source-v1:JDG.16.30",
+        "book": "Judges",
+        "chapter": 16,
+        "verse": 30,
+        "text": "And Samson said, Let me die with the Philistines. And he bowed himself with [all his] might; and the house fell upon the lords, and upon all the people that [were] therein. So the dead which he slew at his death were more than [they] which he slew in his life.",
+        "spanStart": 17,
+        "spanEnd": 49
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-intreat-me-not-to-leave-thee",
+      "quotation": "Intreat me not to leave thee",
+      "speech": "direct",
+      "note": "A woman from Moab answers her mother-in-law.",
+      "options": [
+        "Naomi",
+        "Rahab",
+        "Orpah",
+        "Ruth"
+      ],
+      "answer": "Ruth",
+      "speakerNote": "Ruth speaks. The verse says Ruth said this to Naomi.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Ruth 1:16",
+        "verseId": "kjv-pce-source-v1:RUT.1.16",
+        "book": "Ruth",
+        "chapter": 1,
+        "verse": 16,
+        "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+        "spanStart": 15,
+        "spanEnd": 43
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "said-the-adversary-and-enemy",
+      "quotation": "The adversary and enemy [is] this wicked Haman.",
+      "speech": "direct",
+      "note": "A queen names the enemy of her people before the king.",
+      "options": [
+        "Haman",
+        "Esther",
+        "Vashti",
+        "Mordecai"
+      ],
+      "answer": "Esther",
+      "speakerNote": "Esther speaks. The verse says Esther said this, and that Haman was then afraid.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Esther 7:6",
+        "verseId": "kjv-pce-source-v1:EST.7.6",
+        "book": "Esther",
+        "chapter": 7,
+        "verse": 6,
+        "text": "And Esther said, The adversary and enemy [is] this wicked Haman. Then Haman was afraid before the king and the queen.",
+        "spanStart": 17,
+        "spanEnd": 64
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-let-thy-gifts-be-to-thyself",
+      "quotation": "Let thy gifts be to thyself, and give thy rewards to another",
+      "speech": "direct",
+      "note": "The verse says the speaker answered before the king and refused his rewards.",
+      "options": [
+        "Daniel",
+        "Nebuchadnezzar",
+        "Belshazzar",
+        "Shadrach"
+      ],
+      "answer": "Daniel",
+      "speakerNote": "Daniel speaks. The verse says Daniel answered and said this before the king.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Daniel 5:17",
+        "verseId": "kjv-pce-source-v1:DAN.5.17",
+        "book": "Daniel",
+        "chapter": 5,
+        "verse": 17,
+        "text": "Then Daniel answered and said before the king, Let thy gifts be to thyself, and give thy rewards to another; yet I will read the writing unto the king, and make known to him the interpretation.",
+        "spanStart": 47,
+        "spanEnd": 107
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "said-any-good-thing-out-of-nazareth",
+      "quotation": "Can there any good thing come out of Nazareth?",
+      "speech": "direct",
+      "note": "A man answers a friend who has just told him about Jesus.",
+      "options": [
+        "Andrew",
+        "Philip",
+        "Nathanael",
+        "Thomas"
+      ],
+      "answer": "Nathanael",
+      "speakerNote": "Nathanael speaks. The verse says Nathanael said this, and Philip answered, Come and see.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "John 1:46",
+        "verseId": "kjv-pce-source-v1:JHN.1.46",
+        "book": "John",
+        "chapter": 1,
+        "verse": 46,
+        "text": "And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see.",
+        "spanStart": 29,
+        "spanEnd": 75
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-my-lord-and-my-god",
+      "quotation": "My Lord and my God.",
+      "speech": "direct",
+      "note": "The verse says a disciple answered the risen Jesus.",
+      "options": [
+        "Thomas",
+        "Peter",
+        "Philip",
+        "Judas"
+      ],
+      "answer": "Thomas",
+      "speakerNote": "Thomas speaks. The verse says Thomas answered and said this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "John 20:28",
+        "verseId": "kjv-pce-source-v1:JHN.20.28",
+        "book": "John",
+        "chapter": 20,
+        "verse": 28,
+        "text": "And Thomas answered and said unto him, My Lord and my God.",
+        "spanStart": 39,
+        "spanEnd": 58
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "said-what-is-truth",
+      "quotation": "What is truth?",
+      "speech": "direct",
+      "note": "The verse says a governor spoke to Jesus, then went out again to the Jews.",
+      "options": [
+        "Caiaphas",
+        "Pilate",
+        "Felix",
+        "Herod"
+      ],
+      "answer": "Pilate",
+      "speakerNote": "Pilate speaks. The verse says Pilate saith this to Jesus before going out to the Jews.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "John 18:38",
+        "verseId": "kjv-pce-source-v1:JHN.18.38",
+        "book": "John",
+        "chapter": 18,
+        "verse": 38,
+        "text": "Pilate saith unto him, What is truth? And when he had said this, he went out again unto the Jews, and saith unto them, I find in him no fault [at all].",
+        "spanStart": 23,
+        "spanEnd": 37
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-half-of-my-goods",
+      "quotation": "the half of my goods I give to the poor",
+      "speech": "direct",
+      "note": "A man stood and spoke to the Lord about what he would give away.",
+      "options": [
+        "Matthew",
+        "Bartimaeus",
+        "Zacchaeus",
+        "Nicodemus"
+      ],
+      "answer": "Zacchaeus",
+      "speakerNote": "Zacchaeus speaks. The verse says Zacchaeus stood and said this unto the Lord.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Luke 19:8",
+        "verseId": "kjv-pce-source-v1:LUK.19.8",
+        "book": "Luke",
+        "chapter": 19,
+        "verse": 8,
+        "text": "And Zacchaeus stood, and said unto the Lord; Behold, Lord, the half of my goods I give to the poor; and if I have taken any thing from any man by false accusation, I restore [him] fourfold.",
+        "spanStart": 59,
+        "spanEnd": 98
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "said-almost-thou-persuadest-me",
+      "quotation": "Almost thou persuadest me to be a Christian.",
+      "speech": "direct",
+      "note": "A king answers a prisoner who has been speaking in his defence.",
+      "options": [
+        "Felix",
+        "Festus",
+        "Paul",
+        "Agrippa"
+      ],
+      "answer": "Agrippa",
+      "speakerNote": "Agrippa speaks. The verse says Agrippa said this to Paul.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Acts 26:28",
+        "verseId": "kjv-pce-source-v1:ACT.26.28",
+        "book": "Acts",
+        "chapter": 26,
+        "verse": 28,
+        "text": "Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian.",
+        "spanStart": 29,
+        "spanEnd": 73
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "said-understandest-thou-what-thou-readest",
+      "quotation": "Understandest thou what thou readest?",
+      "speech": "narration",
+      "note": "Narration says a man ran up to a traveller who was reading the prophet aloud.",
+      "options": [
+        "Ananias",
+        "Barnabas",
+        "Philip",
+        "Paul"
+      ],
+      "answer": "Philip",
+      "speakerNote": "Philip speaks. The verse says Philip ran up, heard him read, and asked this.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Acts 8:30",
+        "verseId": "kjv-pce-source-v1:ACT.8.30",
+        "book": "Acts",
+        "chapter": 8,
+        "verse": 30,
+        "text": "And Philip ran thither to [him], and heard him read the prophet Esaias, and said, Understandest thou what thou readest?",
+        "spanStart": 82,
+        "spanEnd": 119
+      },
+      "difficulty": 3
     }
   ]
 }

@@ -41,6 +41,7 @@ dependencies:
   sqflite_common_ffi: ^2.4.7
   path: ^1.9.1
   path_provider: ^2.1.6
+  sensors_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,7 @@ flutter:
     - assets/packs/local_p2_v1.json
     - assets/packs/draft_scenes_v1.json
     - assets/packs/remaining_modes_v1.json
+    - assets/data/bible_places.json
     - assets/illustrations/detective/
     - assets/illustrations/escape/
     - assets/illustrations/journey/

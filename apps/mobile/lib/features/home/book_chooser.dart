@@ -24,6 +24,16 @@ Future<String?> showBookChooser(BuildContext context, List<String> books) {
               title: const Text('All'),
               onTap: () => Navigator.of(context).pop(''),
             ),
+            ListTile(
+              key: const Key('book-ot'),
+              title: const Text('Old Testament'),
+              onTap: () => Navigator.of(context).pop('ot'),
+            ),
+            ListTile(
+              key: const Key('book-nt'),
+              title: const Text('New Testament'),
+              onTap: () => Navigator.of(context).pop('nt'),
+            ),
             for (final book in books)
               ListTile(
                 key: Key('book-$book'),

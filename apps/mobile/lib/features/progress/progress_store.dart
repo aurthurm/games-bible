@@ -7,13 +7,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart' show databaseFactoryFfi, sqfliteFfiInit;
 
+import '../gameplay/domain/fsrs.dart';
+
 /// Practice XP decision shared by the memory and SQLite stores.
 class XpDecision {
-  const XpDecision({
-    required this.granted,
-    required this.duplicate,
-    required this.eventId,
-  });
+  const XpDecision({required this.granted, required this.duplicate, required this.eventId});
 
   final int granted;
   final bool duplicate;
@@ -23,16 +21,51 @@ class XpDecision {
 /// One settled play, kept so the home can suggest a next game.
 /// This is not an XP award. Scoring still goes through [decideXp].
 class PlayRecord {
-  const PlayRecord({
-    required this.gameId,
-    required this.xp,
-    required this.playedAt,
-  });
+  const PlayRecord({required this.gameId, required this.xp, required this.playedAt});
 
   final String gameId;
   final int xp;
   final String playedAt;
 }
+
+/// Consecutive local days with at least one settled play.
+class StreakSummary {
+  const StreakSummary({required this.current, required this.best, required this.playedToday});
+
+  static const none = StreakSummary(current: 0, best: 0, playedToday: false);
+
+  final int current;
+  final int best;
+  final bool playedToday;
+}
+
+/// A streak stays alive until the end of the day after the last play.
+StreakSummary dailyStreak(Iterable<PlayRecord> plays, DateTime now) {
+  final days = <int>{};
+  for (final play in plays) {
+    final parsed = DateTime.tryParse(play.playedAt);
+    if (parsed != null) days.add(_dayNumber(parsed.toLocal()));
+  }
+  if (days.isEmpty) return StreakSummary.none;
+  final today = _dayNumber(now);
+  var cursor = days.contains(today) ? today : today - 1;
+  var current = 0;
+  while (days.contains(cursor)) {
+    current += 1;
+    cursor -= 1;
+  }
+  final ordered = days.toList()..sort();
+  var best = 1;
+  var run = 1;
+  for (var index = 1; index < ordered.length; index++) {
+    run = ordered[index] == ordered[index - 1] + 1 ? run + 1 : 1;
+    if (run > best) best = run;
+  }
+  return StreakSummary(current: current, best: best, playedToday: days.contains(today));
+}
+
+int _dayNumber(DateTime local) =>
+    DateTime.utc(local.year, local.month, local.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
 
 /// One settled answer, kept apart from the XP award map.
 ///
@@ -65,6 +98,29 @@ int countCleanRecalls(Iterable<SettledAttempt> attempts) {
     if (attempt.cleanRecall) recalled.add(attempt.questionId);
   }
   return recalled.length;
+}
+
+/// One progress event waiting to be sent to /v1/sync/events.
+class SyncEvent {
+  const SyncEvent({required this.eventId, required this.payload});
+
+  final String eventId;
+  final Map<String, Object?> payload;
+}
+
+/// The queue keeps the newest events. The server refuses events older than 30 days anyway.
+const syncQueueLimit = 1000;
+const syncStreakMetaKey = 'sync:streak_day';
+
+Map<String, Object?> syncPayload(String eventId, String type, DateTime at, Map<String, Object?> fields) {
+  return {'eventId': eventId, 'type': type, 'at': at.toUtc().toIso8601String(), ...fields};
+}
+
+String localDayKey(DateTime at) {
+  final local = at.toLocal();
+  final month = local.month.toString().padLeft(2, '0');
+  final day = local.day.toString().padLeft(2, '0');
+  return '${local.year}-$month-$day';
 }
 
 XpDecision decideXp({
@@ -206,15 +262,12 @@ class SessionCheckpoint {
       questionIds: [for (final id in json['questionIds'] as List<Object?>) id as String],
       index: json['index'] as int,
       hintUsed: json['hintUsed'] as bool,
-      responses: {
-        for (final entry in rawResponses.entries) int.parse(entry.key): entry.value as String,
-      },
+      responses: {for (final entry in rawResponses.entries) int.parse(entry.key): entry.value as String},
       pending: pending is Map<String, Object?> ? AttemptOutcome.fromJson(pending) : null,
       sessionXp: json['sessionXp'] as int,
       completed: json['completed'] as bool,
       rounds: [
-        for (final round in json['rounds'] as List<Object?>)
-          RoundResult.fromJson(round as Map<String, Object?>),
+        for (final round in json['rounds'] as List<Object?>) RoundResult.fromJson(round as Map<String, Object?>),
       ],
       book: json['book'] as String?,
     );
@@ -236,12 +289,7 @@ abstract class ProgressStore {
   Future<void> saveGameCheckpoint(String gameId, String payload);
   Future<String?> loadGameCheckpoint(String gameId);
   Future<void> clearGameCheckpoint(String gameId);
-  Future<XpDecision> awardXp({
-    required String questionId,
-    required int xp,
-    required int seed,
-    required String mode,
-  });
+  Future<XpDecision> awardXp({required String questionId, required int xp, required int seed, required String mode});
   Future<void> recordAttempt({
     required String questionId,
     required String gameId,
@@ -255,6 +303,15 @@ abstract class ProgressStore {
   Future<int> totalXp();
   Future<String?> readMeta(String key);
   Future<void> writeMeta(String key, String value);
+
+  /// Updates the FSRS state for one verse and queues a memory_review event.
+  Future<FsrsCard> recordMemoryReview({required String verseId, required int rating});
+  Future<Map<String, FsrsCard>> memoryCards();
+  Future<List<SyncEvent>> pendingSyncEvents({int limit = 100});
+  Future<void> removeSyncEvents(Iterable<String> eventIds);
+
+  /// Called after an event is queued, so a sync can be scheduled. Never awaited.
+  set onSyncQueued(void Function()? listener);
 }
 
 class MemoryProgressStore implements ProgressStore {
@@ -268,7 +325,42 @@ class MemoryProgressStore implements ProgressStore {
   final List<SettledAttempt> attemptLog = [];
   final List<PlayRecord> playLog = [];
   final Map<String, String> meta = {};
+  final Map<String, FsrsCard> memory = {};
+  final List<SyncEvent> syncQueue = [];
+  void Function()? _onQueued;
   DateTime Function()? clock;
+
+  DateTime _now() => (clock ?? DateTime.now)();
+
+  @override
+  set onSyncQueued(void Function()? listener) => _onQueued = listener;
+
+  void _enqueue(Map<String, Object?> payload) {
+    syncQueue.add(SyncEvent(eventId: payload['eventId'] as String, payload: payload));
+    if (syncQueue.length > syncQueueLimit) syncQueue.removeRange(0, syncQueue.length - syncQueueLimit);
+    _onQueued?.call();
+  }
+
+  @override
+  Future<FsrsCard> recordMemoryReview({required String verseId, required int rating}) async {
+    final now = _now();
+    final next = fsrsReview(memory[verseId], rating, now.millisecondsSinceEpoch);
+    memory[verseId] = next;
+    _enqueue(syncPayload(newLocalId(), 'memory_review', now, {'verseId': verseId, 'rating': rating}));
+    return next;
+  }
+
+  @override
+  Future<Map<String, FsrsCard>> memoryCards() async => Map.unmodifiable(memory);
+
+  @override
+  Future<List<SyncEvent>> pendingSyncEvents({int limit = 100}) async => syncQueue.take(limit).toList();
+
+  @override
+  Future<void> removeSyncEvents(Iterable<String> eventIds) async {
+    final gone = eventIds.toSet();
+    syncQueue.removeWhere((event) => gone.contains(event.eventId));
+  }
 
   @override
   Future<int> takeNextSeed() async {
@@ -326,6 +418,7 @@ class MemoryProgressStore implements ProgressStore {
     );
     if (!decision.duplicate && decision.granted > 0) {
       _awards[questionId] = _Award(decision.granted, decision.eventId);
+      _enqueue(syncPayload(decision.eventId, 'xp', _now(), {'amount': decision.granted}));
     }
     return decision;
   }
@@ -360,13 +453,14 @@ class MemoryProgressStore implements ProgressStore {
   Future<void> recordPlay({required String gameId, required int xp}) async {
     if (xp < 0) throw ArgumentError('XP cannot be negative');
     if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
-    playLog.add(
-      PlayRecord(
-        gameId: gameId,
-        xp: xp,
-        playedAt: (clock ?? DateTime.now)().toUtc().toIso8601String(),
-      ),
-    );
+    final now = _now();
+    playLog.add(PlayRecord(gameId: gameId, xp: xp, playedAt: now.toUtc().toIso8601String()));
+    _enqueue(syncPayload(newLocalId(), 'play', now, {'gameId': gameId}));
+    final day = localDayKey(now);
+    if (meta[syncStreakMetaKey] != day) {
+      meta[syncStreakMetaKey] = day;
+      _enqueue(syncPayload(newLocalId(), 'streak_day', now, {'day': day}));
+    }
   }
 
   @override
@@ -424,6 +518,27 @@ CREATE TABLE IF NOT EXISTS attempts (
 );
 ''';
 
+const memoryStateSql = '''
+CREATE TABLE IF NOT EXISTS memory_state (
+  verse_id TEXT PRIMARY KEY,
+  stability REAL NOT NULL,
+  difficulty REAL NOT NULL,
+  reps INTEGER NOT NULL,
+  lapses INTEGER NOT NULL,
+  last_review INTEGER NOT NULL,
+  due INTEGER NOT NULL
+);
+''';
+
+const syncQueueSql = '''
+CREATE TABLE IF NOT EXISTS sync_queue (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id TEXT NOT NULL UNIQUE,
+  payload TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+''';
+
 const schemaV1 = '''
 CREATE TABLE meta (
   key TEXT PRIMARY KEY,
@@ -455,19 +570,72 @@ class SqliteProgressStore implements ProgressStore {
 
   final Database _db;
   final DateTime Function() _now;
+  void Function()? _onQueued;
+
+  @override
+  set onSyncQueued(void Function()? listener) => _onQueued = listener;
+
+  Future<void> _enqueue(DatabaseExecutor db, Map<String, Object?> payload) async {
+    await db.insert('sync_queue', {
+      'event_id': payload['eventId'],
+      'payload': jsonEncode(payload),
+      'created_at': _now().toUtc().toIso8601String(),
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
+    await db.rawDelete('DELETE FROM sync_queue WHERE seq <= (SELECT MAX(seq) FROM sync_queue) - ?', [syncQueueLimit]);
+  }
+
+  @override
+  Future<FsrsCard> recordMemoryReview({required String verseId, required int rating}) async {
+    final now = _now();
+    final next = await _db.transaction((txn) async {
+      final rows = await txn.query('memory_state', where: 'verse_id = ?', whereArgs: [verseId]);
+      final prior = rows.isEmpty ? null : _cardFrom(rows.single);
+      final card = fsrsReview(prior, rating, now.millisecondsSinceEpoch);
+      await txn.insert('memory_state', {
+        'verse_id': verseId,
+        ..._cardColumns(card),
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+      await _enqueue(txn, syncPayload(newLocalId(), 'memory_review', now, {'verseId': verseId, 'rating': rating}));
+      return card;
+    });
+    _onQueued?.call();
+    return next;
+  }
+
+  @override
+  Future<Map<String, FsrsCard>> memoryCards() async {
+    final rows = await _db.query('memory_state');
+    return {for (final row in rows) row['verse_id'] as String: _cardFrom(row)};
+  }
+
+  @override
+  Future<List<SyncEvent>> pendingSyncEvents({int limit = 100}) async {
+    final rows = await _db.query('sync_queue', orderBy: 'seq ASC', limit: limit);
+    return [
+      for (final row in rows)
+        SyncEvent(
+          eventId: row['event_id'] as String,
+          payload: (jsonDecode(row['payload'] as String) as Map).map((key, value) => MapEntry('$key', value)),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> removeSyncEvents(Iterable<String> eventIds) async {
+    final ids = eventIds.toList();
+    if (ids.isEmpty) return;
+    await _db.delete('sync_queue', where: 'event_id IN (${List.filled(ids.length, '?').join(',')})', whereArgs: ids);
+  }
 
   static Future<SqliteProgressStore> openDefault() async {
     final directory = await getApplicationDocumentsDirectory();
     return openFile(p.join(directory.path, 'bible_games.db'));
   }
 
-  static Future<SqliteProgressStore> openFile(
-    String path, {
-    DateTime Function()? now,
-  }) async {
+  static Future<SqliteProgressStore> openFile(String path, {DateTime Function()? now}) async {
     final db = await openDatabase(
       path,
-      version: 4,
+      version: 5,
       onCreate: (db, version) async {
         await db.execute('PRAGMA foreign_keys = ON');
         for (final statement in schemaV1.split(';')) {
@@ -477,12 +645,18 @@ class SqliteProgressStore implements ProgressStore {
         await db.execute(gameCheckpointSql);
         await db.execute(playsSql);
         await db.execute(attemptsSql);
+        await db.execute(memoryStateSql);
+        await db.execute(syncQueueSql);
         await db.insert('meta', {'key': 'next_seed', 'value': '1'});
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) await db.execute(gameCheckpointSql);
         if (oldVersion < 3) await db.execute(playsSql);
         if (oldVersion < 4) await db.execute(attemptsSql);
+        if (oldVersion < 5) {
+          await db.execute(memoryStateSql);
+          await db.execute(syncQueueSql);
+        }
       },
     );
     return SqliteProgressStore(db, now: now);
@@ -493,12 +667,7 @@ class SqliteProgressStore implements ProgressStore {
     return _db.transaction((txn) async {
       final rows = await txn.query('meta', where: 'key = ?', whereArgs: ['next_seed']);
       final current = int.parse(rows.single['value'] as String);
-      await txn.update(
-        'meta',
-        {'value': '${current + 1}'},
-        where: 'key = ?',
-        whereArgs: ['next_seed'],
-      );
+      await txn.update('meta', {'value': '${current + 1}'}, where: 'key = ?', whereArgs: ['next_seed']);
       return current;
     });
   }
@@ -533,12 +702,7 @@ class SqliteProgressStore implements ProgressStore {
       if (rows.isEmpty) {
         await txn.insert('meta', {'key': key, 'value': '${current + 1}'});
       } else {
-        await txn.update(
-          'meta',
-          {'value': '${current + 1}'},
-          where: 'key = ?',
-          whereArgs: [key],
-        );
+        await txn.update('meta', {'value': '${current + 1}'}, where: 'key = ?', whereArgs: [key]);
       }
       return current;
     });
@@ -555,11 +719,7 @@ class SqliteProgressStore implements ProgressStore {
 
   @override
   Future<String?> loadGameCheckpoint(String gameId) async {
-    final rows = await _db.query(
-      'game_checkpoint',
-      where: 'game_id = ?',
-      whereArgs: [gameId],
-    );
+    final rows = await _db.query('game_checkpoint', where: 'game_id = ?', whereArgs: [gameId]);
     if (rows.isEmpty) return null;
     return rows.single['payload'] as String;
   }
@@ -576,12 +736,8 @@ class SqliteProgressStore implements ProgressStore {
     required int seed,
     required String mode,
   }) async {
-    return _db.transaction((txn) async {
-      final rows = await txn.query(
-        'xp_awards',
-        where: 'question_id = ?',
-        whereArgs: [questionId],
-      );
+    final decision = await _db.transaction((txn) async {
+      final rows = await txn.query('xp_awards', where: 'question_id = ?', whereArgs: [questionId]);
       final existing = rows.isEmpty ? null : rows.single;
       final decision = decideXp(
         alreadyAwarded: existing != null,
@@ -598,9 +754,12 @@ class SqliteProgressStore implements ProgressStore {
           'event_id': decision.eventId,
           'awarded_at': _now().toUtc().toIso8601String(),
         });
+        await _enqueue(txn, syncPayload(decision.eventId, 'xp', _now(), {'amount': decision.granted}));
       }
       return decision;
     });
+    if (!decision.duplicate && decision.granted > 0) _onQueued?.call();
+    return decision;
   }
 
   @override
@@ -648,11 +807,15 @@ class SqliteProgressStore implements ProgressStore {
   Future<void> recordPlay({required String gameId, required int xp}) async {
     if (xp < 0) throw ArgumentError('XP cannot be negative');
     if (gameId.trim().isEmpty) throw ArgumentError('A play needs a game');
-    await _db.insert('plays', {
-      'game_id': gameId,
-      'xp': xp,
-      'played_at': _now().toUtc().toIso8601String(),
-    });
+    final now = _now();
+    await _db.insert('plays', {'game_id': gameId, 'xp': xp, 'played_at': now.toUtc().toIso8601String()});
+    await _enqueue(_db, syncPayload(newLocalId(), 'play', now, {'gameId': gameId}));
+    final day = localDayKey(now);
+    if (await readMeta(syncStreakMetaKey) != day) {
+      await writeMeta(syncStreakMetaKey, day);
+      await _enqueue(_db, syncPayload(newLocalId(), 'streak_day', now, {'day': day}));
+    }
+    _onQueued?.call();
   }
 
   @override
@@ -660,11 +823,7 @@ class SqliteProgressStore implements ProgressStore {
     final rows = await _db.query('plays', orderBy: 'id ASC');
     return [
       for (final row in rows)
-        PlayRecord(
-          gameId: row['game_id'] as String,
-          xp: row['xp'] as int,
-          playedAt: row['played_at'] as String,
-        ),
+        PlayRecord(gameId: row['game_id'] as String, xp: row['xp'] as int, playedAt: row['played_at'] as String),
     ];
   }
 
@@ -690,6 +849,28 @@ class SqliteProgressStore implements ProgressStore {
       await _db.update('meta', {'value': value}, where: 'key = ?', whereArgs: [key]);
     }
   }
+}
+
+FsrsCard _cardFrom(Map<String, Object?> row) {
+  return FsrsCard(
+    stability: (row['stability'] as num).toDouble(),
+    difficulty: (row['difficulty'] as num).toDouble(),
+    reps: row['reps'] as int,
+    lapses: row['lapses'] as int,
+    lastReview: row['last_review'] as int,
+    due: row['due'] as int,
+  );
+}
+
+Map<String, Object?> _cardColumns(FsrsCard card) {
+  return {
+    'stability': card.stability,
+    'difficulty': card.difficulty,
+    'reps': card.reps,
+    'lapses': card.lapses,
+    'last_review': card.lastReview,
+    'due': card.due,
+  };
 }
 
 String newLocalId() {

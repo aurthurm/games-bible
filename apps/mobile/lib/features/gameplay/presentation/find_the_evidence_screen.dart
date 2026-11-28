@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/celebration.dart';
+import '../../../design_system/result_card.dart';
 import '../application/daily_five_session.dart';
 import '../application/find_the_evidence_session.dart';
 import '../../scripture/teaching_line.dart';
@@ -32,7 +34,7 @@ class FindTheEvidenceScreen extends ConsumerWidget {
               context,
               () => ref.read(findTheEvidenceControllerProvider.notifier).pause(),
             ),
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
@@ -223,38 +225,21 @@ class _EvidenceReveal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = outcome.correct ? 'Correct' : 'Not quite';
-    final color = outcome.correct ? BibleColors.success : BibleColors.error;
-    final xpLine = outcome.duplicate
-        ? 'Already recorded. No additional XP.'
-        : 'Practice XP recorded: ${outcome.xpGranted}.';
     final span = item.correct.span ?? '';
-    return Card(
+    return ResultCard(
       key: const Key('evidence-reveal'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(outcome.correct ? Icons.check_circle : Icons.cancel, color: color),
-                const SizedBox(width: 8),
-                Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(item.correct.reference, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Text('Supporting words: $span', key: const Key('evidence-span')),
-            TeachingLine(item.teaching),
-            const SizedBox(height: 8),
-            Text(xpLine),
-            const SizedBox(height: 8),
-            Text(item.correct.verseId, style: const TextStyle(fontSize: 14, color: BibleColors.muted)),
-          ],
-        ),
-      ),
+      correct: outcome.correct,
+      title: outcome.correct ? 'Correct' : 'Not quite',
+      xpGranted: outcome.xpGranted,
+      duplicate: outcome.duplicate,
+      children: [
+        Text(item.correct.reference, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        Text('Supporting words: $span', key: const Key('evidence-span')),
+        TeachingLine(item.teaching),
+        const SizedBox(height: 8),
+        Text(item.correct.verseId, style: const TextStyle(fontSize: 14, color: BibleColors.muted)),
+      ],
     );
   }
 }
@@ -277,10 +262,11 @@ class FindTheEvidenceResultsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Text(
-            '${state.sessionXp} practice XP',
-            key: const Key('evidence-session-xp'),
-            style: Theme.of(context).textTheme.headlineMedium,
+          SessionCelebration(
+            xp: state.sessionXp,
+            xpKey: const Key('evidence-session-xp'),
+            correct: state.rounds.where((round) => round.correct).length,
+            total: state.rounds.length,
           ),
           const SizedBox(height: 8),
           const Text(

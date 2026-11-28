@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../design_system/celebration.dart';
 import '../../scripture/evidence_sheet.dart';
 import '../application/play_session.dart';
 import 'practice_results.dart';
@@ -26,10 +27,11 @@ class ResultsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Text(
-            '${state.sessionXp} practice XP',
-            key: const Key('session-xp'),
-            style: Theme.of(context).textTheme.headlineMedium,
+          SessionCelebration(
+            xp: state.sessionXp,
+            xpKey: const Key('session-xp'),
+            correct: state.rounds.where((round) => round.correct).length,
+            total: state.rounds.length,
           ),
           const SizedBox(height: 8),
           const Text(

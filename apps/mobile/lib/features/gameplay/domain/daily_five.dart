@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'find_the_evidence.dart';
 import 'finish_the_verse.dart';
+import 'memory_due.dart';
 import 'verse_scramble.dart';
 import 'who_am_i.dart';
 
@@ -72,6 +73,7 @@ class DailyTrail {
     required this.steps,
     required this.index,
     required this.completed,
+    this.server = false,
   });
 
   final String date;
@@ -79,6 +81,9 @@ class DailyTrail {
   final List<DailyStep> steps;
   final int index;
   final bool completed;
+
+  /// True when the server dealt this day, so the result is shared and sent back.
+  final bool server;
 
   int get xp => steps.fold(0, (sum, step) => sum + step.xpGranted);
 
@@ -91,6 +96,7 @@ class DailyTrail {
       steps: steps ?? this.steps,
       index: index ?? this.index,
       completed: completed ?? this.completed,
+      server: server,
     );
   }
 
@@ -101,6 +107,7 @@ class DailyTrail {
     'steps': [for (final step in steps) step.toJson()],
     'index': index,
     'completed': completed,
+    'server': server,
   };
 
   factory DailyTrail.fromJson(Map<String, Object?> json) {
@@ -113,6 +120,7 @@ class DailyTrail {
       ],
       index: json['index'] as int,
       completed: json['completed'] as bool,
+      server: json['server'] as bool? ?? false,
     );
   }
 
@@ -144,13 +152,36 @@ DailyTrail buildDailyTrail({
   required WhoAmIPack who,
   required VerseScramblePack scramble,
   required FindTheEvidencePack evidence,
+  List<DueVerse> due = const [],
 }) {
   final seed = dailySeed(date);
   final whoRound = whoSessionForSeed(who, seed);
+  DueVerse? dueFinish;
+  for (final verse in due) {
+    if (verse.finishId != null) {
+      dueFinish = verse;
+      break;
+    }
+  }
+  DueVerse? dueScramble;
+  for (final verse in due) {
+    if (verse.scrambleId != null && verse.verseId != dueFinish?.verseId) {
+      dueScramble = verse;
+      break;
+    }
+  }
   final steps = [
-    _step(DailyKind.finish, sessionForSeed(finish, seed).first.id, 'Finish the Verse'),
+    _step(
+      DailyKind.finish,
+      dueFinish?.finishId ?? sessionForSeed(finish, seed).first.id,
+      dueFinish == null ? 'Finish the Verse' : 'Finish the Verse · due for review',
+    ),
     _step(DailyKind.who, whoRound[0].id, 'Who Am I?'),
-    _step(DailyKind.scramble, scrambleSessionForSeed(scramble, seed).first.id, 'Verse Scramble'),
+    _step(
+      DailyKind.scramble,
+      dueScramble?.scrambleId ?? scrambleSessionForSeed(scramble, seed).first.id,
+      dueScramble == null ? 'Verse Scramble' : 'Verse Scramble · due for review',
+    ),
     _step(DailyKind.evidence, evidenceSessionForSeed(evidence, seed).first.id, 'Find the Evidence'),
     _step(DailyKind.who, whoRound[1].id, 'Who Am I?'),
   ];

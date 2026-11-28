@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -35,14 +35,15 @@
           "answer": "begotten",
           "aliases": [],
           "options": [
-            "begotten",
             "beloved",
+            "begotten",
             "righteous",
             "holy"
           ]
         }
       ],
       "teaching": "This verse says God loved the world and gave his only begotten Son so that believers would not perish, but have everlasting life.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -62,14 +63,15 @@
           "answer": "created",
           "aliases": [],
           "options": [
-            "created",
+            "borrowed",
             "imagined",
             "copied",
-            "borrowed"
+            "created"
           ]
         }
       ],
       "teaching": "This verse says that in the beginning God created the heaven and the earth.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -89,14 +91,15 @@
           "answer": "strengtheneth",
           "aliases": [],
           "options": [
-            "strengtheneth",
-            "weakeneth",
             "forsaketh",
+            "weakeneth",
+            "strengtheneth",
             "hideth"
           ]
         }
       ],
       "teaching": "This verse says the speaker can do all things through Christ, who strengtheneth him.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -117,13 +120,14 @@
           "aliases": [],
           "options": [
             "heart",
+            "hands",
             "mind",
-            "soul",
-            "hands"
+            "soul"
           ]
         }
       ],
       "teaching": "This verse says to trust in the LORD with all the heart, and not to lean on one's own understanding.",
+      "difficulty": 1,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -143,9 +147,9 @@
           "answer": "way",
           "aliases": [],
           "options": [
-            "way",
-            "door",
             "gate",
+            "door",
+            "way",
             "road"
           ]
         },
@@ -157,12 +161,13 @@
           "options": [
             "truth",
             "light",
-            "law",
-            "hope"
+            "hope",
+            "law"
           ]
         }
       ],
       "teaching": "This verse says Jesus is the way, the truth, and the life, and that no man comes to the Father but by him.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -182,10 +187,10 @@
           "answer": "shepherd",
           "aliases": [],
           "options": [
-            "shepherd",
             "king",
-            "priest",
-            "prophet"
+            "shepherd",
+            "prophet",
+            "priest"
           ]
         },
         {
@@ -194,14 +199,15 @@
           "answer": "want",
           "aliases": [],
           "options": [
-            "want",
             "fear",
             "hunger",
-            "wander"
+            "wander",
+            "want"
           ]
         }
       ],
       "teaching": "This verse calls the LORD the speaker's shepherd and says the speaker shall not want.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -221,9 +227,9 @@
           "answer": "justly",
           "aliases": [],
           "options": [
+            "loudly",
             "justly",
             "proudly",
-            "loudly",
             "secretly"
           ]
         },
@@ -241,6 +247,7 @@
         }
       ],
       "teaching": "This verse says what the LORD requires: to do justly, to love mercy, and to walk humbly with thy God.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -260,10 +267,10 @@
           "answer": "light",
           "aliases": [],
           "options": [
-            "light",
-            "salt",
+            "sword",
             "seed",
-            "sword"
+            "light",
+            "salt"
           ]
         },
         {
@@ -272,14 +279,15 @@
           "answer": "city",
           "aliases": [],
           "options": [
-            "city",
             "river",
             "mountain",
-            "garden"
+            "garden",
+            "city"
           ]
         }
       ],
       "teaching": "This verse says the hearers are the light of the world, and that a city set on a hill cannot be hid.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -304,11 +312,12 @@
         }
       ],
       "teaching": "This verse says God gave his only begotten Son so that whoever believes in him should have everlasting life.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     },
     {
-      "id": "php-4-13-type-strengtheneth",
+      "id": "php-4-13-type-all-things",
       "reference": "Philippians 4:13",
       "verseId": "kjv-pce-source-v1:PHP.4.13",
       "book": "Philippians",
@@ -318,14 +327,15 @@
       "kind": "typed-recall",
       "blanks": [
         {
-          "start": 41,
-          "end": 54,
-          "answer": "strengtheneth",
+          "start": 9,
+          "end": 19,
+          "answer": "all things",
           "aliases": [],
           "options": []
         }
       ],
-      "teaching": "This verse ties what the speaker can do to Christ, who strengtheneth him.",
+      "teaching": "This verse says the speaker can do all things through Christ, who strengtheneth him.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -348,6 +358,7 @@
         }
       ],
       "teaching": "This verse says to be strong and of a good courage, and not dismayed, because the LORD is with the hearer wherever he goes.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -370,6 +381,7 @@
         }
       ],
       "teaching": "This verse calls the word a lamp unto the feet and a light unto the path.",
+      "difficulty": 2,
       "withdrawn": false,
       "withdrawnReason": null
     },
@@ -389,13 +401,14 @@
           "answer": "beginning",
           "aliases": [],
           "options": [
-            "beginning",
-            "ending",
             "middle",
-            "evening"
+            "evening",
+            "beginning",
+            "ending"
           ]
         }
       ],
+      "difficulty": 1,
       "withdrawn": true,
       "withdrawnReason": "Withdrawn before publication. This item is kept in the pack so the game can prove unpublished questions are never served."
     },
@@ -415,16 +428,17 @@
           "answer": "again",
           "aliases": [],
           "options": [
-            "again",
+            "never",
             "first",
             "twice",
-            "never"
+            "again"
           ]
         }
       ],
       "teaching": "This verse says a man cannot see the kingdom of God unless he is born again.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-8-12-darkness",
@@ -442,16 +456,17 @@
           "answer": "darkness",
           "aliases": [],
           "options": [
+            "water",
             "darkness",
             "silence",
-            "prison",
-            "water"
+            "prison"
           ]
         }
       ],
       "teaching": "This verse says Jesus is the light of the world, and that whoever follows him shall not walk in darkness.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-10-11-sheep",
@@ -470,15 +485,16 @@
           "aliases": [],
           "options": [
             "sheep",
-            "goats",
             "oxen",
+            "goats",
             "wolves"
           ]
         }
       ],
       "teaching": "This verse says the good shepherd gives his life for the sheep.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "jhn-11-35-wept",
@@ -497,15 +513,16 @@
           "aliases": [],
           "options": [
             "wept",
-            "slept",
             "sang",
+            "slept",
             "ran"
           ]
         }
       ],
       "teaching": "This verse says that Jesus wept.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "jhn-14-16-comforter",
@@ -523,16 +540,17 @@
           "answer": "Comforter",
           "aliases": [],
           "options": [
-            "Comforter",
             "messenger",
-            "prophet",
-            "priest"
+            "priest",
+            "Comforter",
+            "prophet"
           ]
         }
       ],
       "teaching": "This verse says the Father will give another Comforter to abide with the hearers for ever.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-19-28-thirst",
@@ -550,16 +568,17 @@
           "answer": "thirst",
           "aliases": [],
           "options": [
-            "thirst",
             "hunger",
             "rest",
-            "leave"
+            "leave",
+            "thirst"
           ]
         }
       ],
       "teaching": "This verse says Jesus, knowing all things were accomplished, said that he thirsted.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-19-30-finished",
@@ -577,16 +596,17 @@
           "answer": "finished",
           "aliases": [],
           "options": [
-            "finished",
             "started",
-            "failed",
-            "fled"
+            "finished",
+            "fled",
+            "failed"
           ]
         }
       ],
       "teaching": "This verse says Jesus received the vinegar, said it was finished, and gave up the ghost.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-1-29-lamb-sin",
@@ -604,10 +624,10 @@
           "answer": "Lamb",
           "aliases": [],
           "options": [
-            "Lamb",
+            "Priest",
             "Lion",
             "King",
-            "Priest"
+            "Lamb"
           ]
         },
         {
@@ -617,15 +637,16 @@
           "aliases": [],
           "options": [
             "sin",
-            "guilt",
             "debt",
-            "fear"
+            "fear",
+            "guilt"
           ]
         }
       ],
       "teaching": "This verse says John called Jesus the Lamb of God, which taketh away the sin of the world.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-4-14-thirst-well",
@@ -643,8 +664,8 @@
           "answer": "thirst",
           "aliases": [],
           "options": [
-            "thirst",
             "hunger",
+            "thirst",
             "sleep",
             "faint"
           ]
@@ -655,16 +676,17 @@
           "answer": "well",
           "aliases": [],
           "options": [
-            "well",
+            "fountain",
             "river",
-            "cup",
-            "fountain"
+            "well",
+            "cup"
           ]
         }
       ],
       "teaching": "This verse says whoever drinks the water Jesus gives shall never thirst, and that this water shall be in him a well springing up into everlasting life.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 3
     },
     {
       "id": "jhn-6-35-bread-hunger",
@@ -682,9 +704,9 @@
           "answer": "bread",
           "aliases": [],
           "options": [
+            "fish",
             "bread",
             "meat",
-            "fish",
             "manna"
           ]
         },
@@ -694,16 +716,17 @@
           "answer": "hunger",
           "aliases": [],
           "options": [
-            "hunger",
+            "pain",
             "fear",
-            "shame",
-            "pain"
+            "hunger",
+            "shame"
           ]
         }
       ],
       "teaching": "This verse says Jesus is the bread of life, and that the one who comes to him shall never hunger.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-8-32-know-free",
@@ -722,9 +745,9 @@
           "aliases": [],
           "options": [
             "know",
-            "forget",
+            "deny",
             "sell",
-            "deny"
+            "forget"
           ]
         },
         {
@@ -733,16 +756,17 @@
           "answer": "free",
           "aliases": [],
           "options": [
-            "free",
             "rich",
             "blind",
-            "captive"
+            "captive",
+            "free"
           ]
         }
       ],
       "teaching": "This verse says that knowing the truth shall make the hearers free.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "jhn-11-25-resurrection-life",
@@ -760,9 +784,9 @@
           "answer": "resurrection",
           "aliases": [],
           "options": [
+            "temple",
             "resurrection",
             "judgment",
-            "temple",
             "harvest"
           ]
         },
@@ -773,15 +797,16 @@
           "aliases": [],
           "options": [
             "life",
-            "light",
+            "rest",
             "peace",
-            "rest"
+            "light"
           ]
         }
       ],
       "teaching": "This verse says Jesus is the resurrection and the life, and that the one who believes in him shall live even though he were dead.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-14-27-peace-afraid",
@@ -799,9 +824,9 @@
           "answer": "Peace",
           "aliases": [],
           "options": [
-            "Peace",
-            "Gold",
             "Silence",
+            "Gold",
+            "Peace",
             "Power"
           ]
         },
@@ -811,16 +836,17 @@
           "answer": "afraid",
           "aliases": [],
           "options": [
-            "afraid",
             "angry",
+            "asleep",
             "proud",
-            "asleep"
+            "afraid"
           ]
         }
       ],
       "teaching": "This verse says Jesus leaves his peace with the hearers and tells them not to let their heart be afraid.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-15-5-vine-branches",
@@ -838,10 +864,10 @@
           "answer": "vine",
           "aliases": [],
           "options": [
-            "vine",
-            "cedar",
+            "reed",
             "oak",
-            "reed"
+            "cedar",
+            "vine"
           ]
         },
         {
@@ -851,15 +877,16 @@
           "aliases": [],
           "options": [
             "branches",
-            "leaves",
             "roots",
+            "leaves",
             "thorns"
           ]
         }
       ],
       "teaching": "This verse says Jesus is the vine and the hearers are the branches, and that without him they can do nothing.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-1-14-only-begotten",
@@ -881,7 +908,8 @@
       ],
       "teaching": "This verse says the Word was made flesh and dwelt among us, full of grace and truth.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-3-16-everlasting",
@@ -903,7 +931,8 @@
       ],
       "teaching": "This verse says whoever believes in the Son should not perish, but have everlasting life.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-8-58-before-abraham",
@@ -925,7 +954,8 @@
       ],
       "teaching": "This verse says Jesus told them that before Abraham was, he is.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-10-30-are-one",
@@ -947,7 +977,8 @@
       ],
       "teaching": "This verse says Jesus and his Father are one.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 1
     },
     {
       "id": "jhn-13-34-new-commandment",
@@ -969,7 +1000,8 @@
       ],
       "teaching": "This verse gives a new commandment that the hearers love one another as Jesus has loved them.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-15-13-friends",
@@ -991,7 +1023,8 @@
       ],
       "teaching": "This verse says the greater love is that a man lay down his life for his friends.",
       "withdrawn": false,
-      "withdrawnReason": null
+      "withdrawnReason": null,
+      "difficulty": 2
     },
     {
       "id": "jhn-20-28-my-lord",
@@ -1012,6 +1045,809 @@
         }
       ],
       "teaching": "This verse says Thomas answered Jesus, My Lord and my God.",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "difficulty": 1
+    },
+    {
+      "id": "psa-46-10-still",
+      "reference": "Psalm 46:10",
+      "verseId": "kjv-pce-source-v1:PSA.46.10",
+      "book": "Psalm",
+      "chapter": 46,
+      "verse": 10,
+      "text": "Be still, and know that I [am] God: I will be exalted among the heathen, I will be exalted in the earth.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 3,
+          "end": 8,
+          "answer": "still",
+          "aliases": [],
+          "options": [
+            "silent",
+            "still",
+            "patient",
+            "quiet"
+          ]
+        }
+      ],
+      "teaching": "This verse tells the hearer to be still and know that the speaker is God.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "psa-119-11-hid",
+      "reference": "Psalm 119:11",
+      "verseId": "kjv-pce-source-v1:PSA.119.11",
+      "book": "Psalm",
+      "chapter": 119,
+      "verse": 11,
+      "text": "Thy word have I hid in mine heart, that I might not sin against thee.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 19,
+          "answer": "hid",
+          "aliases": [],
+          "options": [
+            "found",
+            "sung",
+            "hid",
+            "wrote"
+          ]
+        }
+      ],
+      "teaching": "This verse says the speaker has hid God's word in his heart so that he might not sin against God.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "psa-51-10-clean",
+      "reference": "Psalm 51:10",
+      "verseId": "kjv-pce-source-v1:PSA.51.10",
+      "book": "Psalm",
+      "chapter": 51,
+      "verse": 10,
+      "text": "Create in me a clean heart, O God; and renew a right spirit within me.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 20,
+          "answer": "clean",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse is a prayer for God to create a clean heart and renew a right spirit within the speaker.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "pro-3-6-acknowledge",
+      "reference": "Proverbs 3:6",
+      "verseId": "kjv-pce-source-v1:PRO.3.6",
+      "book": "Proverbs",
+      "chapter": 3,
+      "verse": 6,
+      "text": "In all thy ways acknowledge him, and he shall direct thy paths.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 16,
+          "end": 27,
+          "answer": "acknowledge",
+          "aliases": [],
+          "options": [
+            "acknowledge",
+            "deny",
+            "question",
+            "forget"
+          ]
+        }
+      ],
+      "teaching": "This verse says that if the hearer acknowledges God in all his ways, God shall direct his paths.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "pro-15-1-soft-wrath",
+      "reference": "Proverbs 15:1",
+      "verseId": "kjv-pce-source-v1:PRO.15.1",
+      "book": "Proverbs",
+      "chapter": 15,
+      "verse": 1,
+      "text": "A soft answer turneth away wrath: but grievous words stir up anger.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 2,
+          "end": 6,
+          "answer": "soft",
+          "aliases": [],
+          "options": [
+            "loud",
+            "harsh",
+            "quick",
+            "soft"
+          ]
+        },
+        {
+          "start": 27,
+          "end": 32,
+          "answer": "wrath",
+          "aliases": [],
+          "options": [
+            "envy",
+            "wrath",
+            "pride",
+            "sorrow"
+          ]
+        }
+      ],
+      "teaching": "This verse says a soft answer turns away wrath, while grievous words stir up anger.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "pro-22-6-train-up",
+      "reference": "Proverbs 22:6",
+      "verseId": "kjv-pce-source-v1:PRO.22.6",
+      "book": "Proverbs",
+      "chapter": 22,
+      "verse": 6,
+      "text": "Train up a child in the way he should go: and when he is old, he will not depart from it.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8,
+          "answer": "Train up",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says to train up a child in the way he should go, and that when he is old he will not depart from it.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "isa-40-31-renew-eagles",
+      "reference": "Isaiah 40:31",
+      "verseId": "kjv-pce-source-v1:ISA.40.31",
+      "book": "Isaiah",
+      "chapter": 40,
+      "verse": 31,
+      "text": "But they that wait upon the LORD shall renew [their] strength; they shall mount up with wings as eagles; they shall run, and not be weary; [and] they shall walk, and not faint.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 39,
+          "end": 44,
+          "answer": "renew",
+          "aliases": [],
+          "options": [
+            "restore",
+            "hide",
+            "renew",
+            "lose"
+          ]
+        },
+        {
+          "start": 97,
+          "end": 103,
+          "answer": "eagles",
+          "aliases": [],
+          "options": [
+            "ravens",
+            "doves",
+            "sparrows",
+            "eagles"
+          ]
+        }
+      ],
+      "teaching": "This verse says those who wait upon the LORD shall renew their strength and mount up with wings as eagles.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "isa-41-10-uphold",
+      "reference": "Isaiah 41:10",
+      "verseId": "kjv-pce-source-v1:ISA.41.10",
+      "book": "Isaiah",
+      "chapter": 41,
+      "verse": 10,
+      "text": "Fear thou not; for I [am] with thee: be not dismayed; for I [am] thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 133,
+          "end": 139,
+          "answer": "uphold",
+          "aliases": [],
+          "options": [
+            "deliver",
+            "shelter",
+            "uphold",
+            "carry"
+          ]
+        }
+      ],
+      "teaching": "This verse tells the hearer not to fear, because God is with him, will strengthen him, and will uphold him with the right hand of his righteousness.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "isa-53-6-sheep",
+      "reference": "Isaiah 53:6",
+      "verseId": "kjv-pce-source-v1:ISA.53.6",
+      "book": "Isaiah",
+      "chapter": 53,
+      "verse": 6,
+      "text": "All we like sheep have gone astray; we have turned every one to his own way; and the LORD hath laid on him the iniquity of us all.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 12,
+          "end": 17,
+          "answer": "sheep",
+          "aliases": [],
+          "options": [
+            "sheep",
+            "goats",
+            "lambs",
+            "oxen"
+          ]
+        }
+      ],
+      "teaching": "This verse says all of us like sheep have gone astray, and that the LORD has laid the iniquity of us all on him.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jer-29-11-peace",
+      "reference": "Jeremiah 29:11",
+      "verseId": "kjv-pce-source-v1:JER.29.11",
+      "book": "Jeremiah",
+      "chapter": 29,
+      "verse": 11,
+      "text": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 77,
+          "end": 82,
+          "answer": "peace",
+          "aliases": [],
+          "options": [
+            "wealth",
+            "peace",
+            "glory",
+            "joy"
+          ]
+        }
+      ],
+      "teaching": "This verse says the LORD knows the thoughts he thinks toward his people, thoughts of peace and not of evil, to give them an expected end.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jer-33-3-call-mighty",
+      "reference": "Jeremiah 33:3",
+      "verseId": "kjv-pce-source-v1:JER.33.3",
+      "book": "Jeremiah",
+      "chapter": 33,
+      "verse": 3,
+      "text": "Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 4,
+          "answer": "Call",
+          "aliases": [],
+          "options": [
+            "Listen",
+            "Write",
+            "Look",
+            "Call"
+          ]
+        },
+        {
+          "start": 62,
+          "end": 68,
+          "answer": "mighty",
+          "aliases": [],
+          "options": [
+            "mighty",
+            "secret",
+            "hidden",
+            "ancient"
+          ]
+        }
+      ],
+      "teaching": "This verse says the LORD invites the hearer to call, and promises to answer and show great and mighty things he knows not.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "jos-24-15-choose",
+      "reference": "Joshua 24:15",
+      "verseId": "kjv-pce-source-v1:JOS.24.15",
+      "book": "Joshua",
+      "chapter": 24,
+      "verse": 15,
+      "text": "And if it seem evil unto you to serve the LORD, choose you this day whom ye will serve; whether the gods which your fathers served that [were] on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the LORD.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 48,
+          "end": 54,
+          "answer": "choose",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse tells the hearers to choose this day whom they will serve, and Joshua says that he and his house will serve the LORD.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "deu-6-5-might",
+      "reference": "Deuteronomy 6:5",
+      "verseId": "kjv-pce-source-v1:DEU.6.5",
+      "book": "Deuteronomy",
+      "chapter": 6,
+      "verse": 5,
+      "text": "And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 99,
+          "end": 104,
+          "answer": "might",
+          "aliases": [],
+          "options": [
+            "wealth",
+            "wisdom",
+            "might",
+            "courage"
+          ]
+        }
+      ],
+      "teaching": "This verse says to love the LORD thy God with all thine heart, with all thy soul, and with all thy might.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "ecc-3-1-season",
+      "reference": "Ecclesiastes 3:1",
+      "verseId": "kjv-pce-source-v1:ECC.3.1",
+      "book": "Ecclesiastes",
+      "chapter": 3,
+      "verse": 1,
+      "text": "To every [thing there is] a season, and a time to every purpose under the heaven:",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 28,
+          "end": 34,
+          "answer": "season",
+          "aliases": [],
+          "options": [
+            "journey",
+            "season",
+            "harvest",
+            "feast"
+          ]
+        }
+      ],
+      "teaching": "This verse says that to every thing there is a season, and a time to every purpose under the heaven.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "ecc-12-13-fear",
+      "reference": "Ecclesiastes 12:13",
+      "verseId": "kjv-pce-source-v1:ECC.12.13",
+      "book": "Ecclesiastes",
+      "chapter": 12,
+      "verse": 13,
+      "text": "Let us hear the conclusion of the whole matter: Fear God, and keep his commandments: for this [is] the whole [duty] of man.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 48,
+          "end": 52,
+          "answer": "Fear",
+          "aliases": [],
+          "options": [
+            "Love",
+            "Praise",
+            "Trust",
+            "Fear"
+          ]
+        }
+      ],
+      "teaching": "This verse gives the conclusion of the whole matter: fear God and keep his commandments, for this is the whole duty of man.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "lam-3-23-morning-faithfulness",
+      "reference": "Lamentations 3:23",
+      "verseId": "kjv-pce-source-v1:LAM.3.23",
+      "book": "Lamentations",
+      "chapter": 3,
+      "verse": 23,
+      "text": "[They are] new every morning: great [is] thy faithfulness.",
+      "kind": "select-multiple",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 28,
+          "answer": "morning",
+          "aliases": [],
+          "options": [
+            "morning",
+            "harvest",
+            "sabbath",
+            "evening"
+          ]
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "answer": "faithfulness",
+          "aliases": [],
+          "options": [
+            "wisdom",
+            "patience",
+            "faithfulness",
+            "anger"
+          ]
+        }
+      ],
+      "teaching": "This verse says that God's mercies are new every morning, and calls his faithfulness great.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "hab-2-4-faith",
+      "reference": "Habakkuk 2:4",
+      "verseId": "kjv-pce-source-v1:HAB.2.4",
+      "book": "Habakkuk",
+      "chapter": 2,
+      "verse": 4,
+      "text": "Behold, his soul [which] is lifted up is not upright in him: but the just shall live by his faith.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 92,
+          "end": 97,
+          "answer": "faith",
+          "aliases": [],
+          "options": [
+            "works",
+            "faith",
+            "zeal",
+            "wealth"
+          ]
+        }
+      ],
+      "teaching": "This verse says the just shall live by his faith, in contrast to the soul that is lifted up and not upright.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "mal-3-10-tithes",
+      "reference": "Malachi 3:10",
+      "verseId": "kjv-pce-source-v1:MAL.3.10",
+      "book": "Malachi",
+      "chapter": 3,
+      "verse": 10,
+      "text": "Bring ye all the tithes into the storehouse, that there may be meat in mine house, and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven, and pour you out a blessing, that [there shall] not [be room] enough [to receive it].",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 17,
+          "end": 23,
+          "answer": "tithes",
+          "aliases": [],
+          "options": [
+            "tithes",
+            "gifts",
+            "firstfruits",
+            "sacrifices"
+          ]
+        }
+      ],
+      "teaching": "This verse tells the hearers to bring all the tithes into the storehouse, and promises that the LORD will open the windows of heaven and pour out a blessing.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "gen-12-2-blessing",
+      "reference": "Genesis 12:2",
+      "verseId": "kjv-pce-source-v1:GEN.12.2",
+      "book": "Genesis",
+      "chapter": 12,
+      "verse": 2,
+      "text": "And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing:",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 108,
+          "end": 116,
+          "answer": "blessing",
+          "aliases": [],
+          "options": [
+            "burden",
+            "warning",
+            "curse",
+            "blessing"
+          ]
+        }
+      ],
+      "teaching": "This verse records God's promise to make of Abram a great nation, to bless him, to make his name great, and to make him a blessing.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "exo-14-14-fight",
+      "reference": "Exodus 14:14",
+      "verseId": "kjv-pce-source-v1:EXO.14.14",
+      "book": "Exodus",
+      "chapter": 14,
+      "verse": 14,
+      "text": "The LORD shall fight for you, and ye shall hold your peace.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 15,
+          "end": 20,
+          "answer": "fight",
+          "aliases": [],
+          "options": [
+            "labour",
+            "fight",
+            "plead",
+            "pray"
+          ]
+        }
+      ],
+      "teaching": "This verse says the LORD shall fight for his people while they hold their peace.",
+      "difficulty": 1,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "exo-20-12-honour",
+      "reference": "Exodus 20:12",
+      "verseId": "kjv-pce-source-v1:EXO.20.12",
+      "book": "Exodus",
+      "chapter": 20,
+      "verse": 12,
+      "text": "Honour thy father and thy mother: that thy days may be long upon the land which the LORD thy God giveth thee.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 6,
+          "answer": "Honour",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse commands the hearer to honour his father and his mother, so that his days may be long upon the land.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "joel-2-28-visions",
+      "reference": "Joel 2:28",
+      "verseId": "kjv-pce-source-v1:JOL.2.28",
+      "book": "Joel",
+      "chapter": 2,
+      "verse": 28,
+      "text": "And it shall come to pass afterward, [that] I will pour out my spirit upon all flesh; and your sons and your daughters shall prophesy, your old men shall dream dreams, your young men shall see visions:",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 193,
+          "end": 200,
+          "answer": "visions",
+          "aliases": [],
+          "options": [
+            "songs",
+            "riddles",
+            "visions",
+            "proverbs"
+          ]
+        }
+      ],
+      "teaching": "This verse says God will pour out his spirit upon all flesh, and that young men shall see visions.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "zep-3-17-mighty",
+      "reference": "Zephaniah 3:17",
+      "verseId": "kjv-pce-source-v1:ZEP.3.17",
+      "book": "Zephaniah",
+      "chapter": 3,
+      "verse": 17,
+      "text": "The LORD thy God in the midst of thee [is] mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 43,
+          "end": 49,
+          "answer": "mighty",
+          "aliases": [],
+          "options": [
+            "mighty",
+            "gentle",
+            "patient",
+            "faithful"
+          ]
+        }
+      ],
+      "teaching": "This verse says the LORD thy God in the midst of his people is mighty, and that he will save and rejoice over them.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "1sa-16-7-outward-appearance",
+      "reference": "1 Samuel 16:7",
+      "verseId": "kjv-pce-source-v1:1SA.16.7",
+      "book": "1 Samuel",
+      "chapter": 16,
+      "verse": 7,
+      "text": "But the LORD said unto Samuel, Look not on his countenance, or on the height of his stature; because I have refused him: for [the LORD seeth] not as man seeth; for man looketh on the outward appearance, but the LORD looketh on the heart.",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 183,
+          "end": 201,
+          "answer": "outward appearance",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse says man looks on the outward appearance, but the LORD looks on the heart.",
+      "difficulty": 3,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "amo-5-24-righteousness",
+      "reference": "Amos 5:24",
+      "verseId": "kjv-pce-source-v1:AMO.5.24",
+      "book": "Amos",
+      "chapter": 5,
+      "verse": 24,
+      "text": "But let judgment run down as waters, and righteousness as a mighty stream.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 41,
+          "end": 54,
+          "answer": "righteousness",
+          "aliases": [],
+          "options": [
+            "worship",
+            "wisdom",
+            "kindness",
+            "righteousness"
+          ]
+        }
+      ],
+      "teaching": "This verse says to let judgment run down as waters, and righteousness as a mighty stream.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "hos-6-6-mercy",
+      "reference": "Hosea 6:6",
+      "verseId": "kjv-pce-source-v1:HOS.6.6",
+      "book": "Hosea",
+      "chapter": 6,
+      "verse": 6,
+      "text": "For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings.",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 14,
+          "end": 19,
+          "answer": "mercy",
+          "aliases": [],
+          "options": [
+            "fasting",
+            "tribute",
+            "mercy",
+            "silver"
+          ]
+        }
+      ],
+      "teaching": "This verse says God desired mercy and not sacrifice, and the knowledge of God more than burnt offerings.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "job-19-25-redeemer",
+      "reference": "Job 19:25",
+      "verseId": "kjv-pce-source-v1:JOB.19.25",
+      "book": "Job",
+      "chapter": 19,
+      "verse": 25,
+      "text": "For I know [that] my redeemer liveth, and [that] he shall stand at the latter [day] upon the earth:",
+      "kind": "select-one",
+      "blanks": [
+        {
+          "start": 21,
+          "end": 29,
+          "answer": "redeemer",
+          "aliases": [],
+          "options": [
+            "teacher",
+            "redeemer",
+            "shepherd",
+            "deliverer"
+          ]
+        }
+      ],
+      "teaching": "This verse says Job knows that his redeemer liveth and shall stand at the latter day upon the earth.",
+      "difficulty": 2,
+      "withdrawn": false,
+      "withdrawnReason": null
+    },
+    {
+      "id": "rut-1-16-whither",
+      "reference": "Ruth 1:16",
+      "verseId": "kjv-pce-source-v1:RUT.1.16",
+      "book": "Ruth",
+      "chapter": 1,
+      "verse": 16,
+      "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+      "kind": "typed-recall",
+      "blanks": [
+        {
+          "start": 91,
+          "end": 109,
+          "answer": "whither thou goest",
+          "aliases": [],
+          "options": []
+        }
+      ],
+      "teaching": "This verse is Ruth's pledge to Naomi: she will go where Naomi goes, lodge where she lodges, and take Naomi's people and God as her own.",
+      "difficulty": 3,
       "withdrawn": false,
       "withdrawnReason": null
     }

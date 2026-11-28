@@ -1,5 +1,6 @@
 import '../../progress/progress_store.dart';
 import '../domain/finish_the_verse.dart';
+import '../domain/fsrs.dart';
 
 enum PlayPhase { idle, playing, complete }
 
@@ -261,6 +262,10 @@ class PlaySession {
       hintUsed: state.hintUsed,
     );
     await store.recordPlay(gameId: finishTheVerseGameId, xp: decision.granted);
+    await store.recordMemoryReview(
+      verseId: question.verseId,
+      rating: memoryRating(correct: grade.correct, hintUsed: state.hintUsed),
+    );
     state = state.copyWith(
       pending: AttemptOutcome(
         questionId: question.id,

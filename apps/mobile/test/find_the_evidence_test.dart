@@ -14,7 +14,7 @@ void main() {
     expect(pack.practiceOnly, isTrue);
     expect(pack.independentReview, isFalse);
     expect(pack.explanationMode, isFalse);
-    expect(pack.rightsStatus, 'unresolved-not-for-public-distribution');
+    expect(pack.rightsStatus, 'public-domain');
     expect(pack.xpCorrect, evidenceXpCorrect);
     expect(pack.items.where((item) => item.withdrawn), isNotEmpty);
     expect(pack.items.where((item) => !item.withdrawn).every((item) => item.book != null), isTrue);

@@ -2,8 +2,11 @@ import '../gameplay/domain/chapter_challenge.dart';
 import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
+import '../gameplay/domain/heads_up.dart';
 import '../gameplay/domain/local_round.dart';
+import '../gameplay/domain/map_explorer.dart';
 import '../gameplay/domain/name_that_book.dart';
+import '../gameplay/domain/party.dart';
 import '../gameplay/domain/who_said_it.dart';
 import '../gameplay/domain/finish_the_verse.dart';
 import '../gameplay/domain/verse_scramble.dart';
@@ -91,6 +94,42 @@ final gameListings = <GameListing>[
     summary: 'Read a line that does not name its book, then choose the book.',
     categoryId: categoryRecall,
   ),
+  const GameListing(
+    id: 'memory-ladder',
+    title: 'Memory ladder',
+    summary: 'Read a verse, hide every other word, then recall it from the first letters.',
+    categoryId: categoryRecall,
+  ),
+  const GameListing(
+    id: 'daily-reference',
+    title: 'Daily reference',
+    summary: 'One verse today. Five guesses at its book, chapter, and verse.',
+    categoryId: categoryRecall,
+  ),
+  const GameListing(
+    id: 'section-guess',
+    title: 'Section guess',
+    summary: 'Read a verse and name its part of the Bible: Law, History, Poetry, Prophets, Gospels, or Letters.',
+    categoryId: categoryRecall,
+  ),
+  const GameListing(
+    id: 'pair-match',
+    title: 'Pair match',
+    summary: 'Turn a name and the clue that belongs to it. One person can finish the board.',
+    categoryId: categoryPeople,
+  ),
+  const GameListing(
+    id: mapExplorerGameId,
+    title: 'Map Explorer',
+    summary: 'Tap where a Bible place is on the map. Closer guesses score more, then read the passage.',
+    categoryId: categoryEvidence,
+  ),
+  const GameListing(
+    id: headsUpGameId,
+    title: 'Heads Up',
+    summary: 'One phone, 60 seconds. Hold it up, the others give hints, and you guess the Bible person.',
+    categoryId: categoryPeople,
+  ),
   for (final game in localGames)
     GameListing(id: game.id, title: game.title, summary: game.summary, categoryId: game.categoryId),
   const GameListing(
@@ -98,30 +137,6 @@ final gameListings = <GameListing>[
     title: 'Clue Creator',
     summary: 'Write a clue on this phone. It is saved as a draft and scores no XP.',
     categoryId: categoryPeople,
-  ),
-  const GameListing(
-    id: 'family-mixed',
-    title: 'Family mixed-level',
-    summary: 'A parent sets profiles on this phone. There is no chat.',
-    categoryId: categoryGroups,
-  ),
-  const GameListing(
-    id: 'challenge-a-friend',
-    title: 'Challenge a Friend',
-    summary: 'Two players, the same questions, when a room server address is saved.',
-    categoryId: categoryGroups,
-  ),
-  const GameListing(
-    id: 'live-quiz',
-    title: 'Private live quiz',
-    summary: 'A private room on the room server. Answers stay hidden until reveal.',
-    categoryId: categoryGroups,
-  ),
-  const GameListing(
-    id: 'church-tournament',
-    title: 'Church Tournament',
-    summary: 'A host and a roster on the room server. No prizes.',
-    categoryId: categoryGroups,
   ),
 ];
 
@@ -134,7 +149,8 @@ final suggestionEngineIds = <String>[
   chapterGameId,
   whoSaidItGameId,
   nameThatBookGameId,
-  ...localGameIds,
+  for (final id in localGameIds)
+    if (!partyGameIds.contains(id)) id,
 ];
 
 class GameCategory {
@@ -237,8 +253,10 @@ NextPlay suggestNextPlay({
   required Set<String> inProgress,
   required bool dailyDoneToday,
   Iterable<QueuedReview> queued = const [],
+  Set<String> hidden = const {},
 }) {
-  final known = {for (final game in gameListings) game.id};
+  final known = {for (final game in gameListings) if (!hidden.contains(game.id)) game.id};
+  final engines = [for (final id in suggestionEngineIds) if (!hidden.contains(id)) id];
   final open = [for (final id in inProgress) if (known.contains(id)) id];
   if (open.isNotEmpty) {
     open.sort((a, b) {
@@ -263,7 +281,7 @@ NextPlay suggestNextPlay({
       resume: false,
     );
   }
-  final ranked = [...suggestionEngineIds]..sort((a, b) {
+  final ranked = [...engines]..sort((a, b) {
     final count = (playCounts[a] ?? 0).compareTo(playCounts[b] ?? 0);
     if (count != 0) return count;
     final older = _olderFirst(lastPlayedAt[a], lastPlayedAt[b]);
@@ -272,7 +290,7 @@ NextPlay suggestNextPlay({
   });
   final chosen = ranked.first;
   final count = playCounts[chosen] ?? 0;
-  final others = suggestionEngineIds.where((id) => id != chosen).map((id) => playCounts[id] ?? 0);
+  final others = engines.where((id) => id != chosen).map((id) => playCounts[id] ?? 0);
   final leastOther = others.reduce((left, right) => left < right ? left : right);
   final reason = count == 0
       ? 'You have not tried this one yet.'

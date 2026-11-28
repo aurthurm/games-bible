@@ -22,12 +22,13 @@ export async function reflectOnWords(options: {
   words: string
   supplied: SuppliedVerse[]
   fetchImpl?: typeof fetch
+  timeoutMs?: number
 }): Promise<ReflectResult> {
   const words = options.words.trim()
   if (!options.apiKey) {
     return { available: false, graded: false, coveredVerseIds: [], references: [], comment: unconfigured, xp: 0 }
   }
-  if (words.length < 12 || options.supplied.length === 0) {
+  if (words.length < 12 || distinctWords(words) < 4 || options.supplied.length === 0) {
     return {
       available: true,
       graded: false,
@@ -41,6 +42,7 @@ export async function reflectOnWords(options: {
   try {
     const response = await (options.fetchImpl ?? fetch)('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
+      signal: AbortSignal.timeout(options.timeoutMs ?? 8000),
       headers: {
         authorization: `Bearer ${options.apiKey}`,
         'content-type': 'application/json',
@@ -94,6 +96,10 @@ export async function reflectOnWords(options: {
   } catch {
     return { available: true, graded: false, coveredVerseIds: [], references: [], comment: unfinished, xp: 0 }
   }
+}
+
+function distinctWords(words: string) {
+  return new Set(words.toLowerCase().match(/[\p{L}']+/gu) ?? []).size
 }
 
 export function safeComment(comment: string, supplied: string[]) {

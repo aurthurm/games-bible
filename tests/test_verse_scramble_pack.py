@@ -26,7 +26,7 @@ class VerseScramblePackTest(unittest.TestCase):
     def test_tiles_match_the_source_and_keep_repeated_words(self) -> None:
         self.assertFalse(self.pack["independentReview"])
         self.assertTrue(self.pack["practiceOnly"])
-        self.assertEqual(self.pack["rightsStatus"], "unresolved-not-for-public-distribution")
+        self.assertEqual(self.pack["rightsStatus"], "public-domain")
         self.assertEqual(
             self.pack["scoring"],
             {"correct": 100, "correctWithHint": 60, "incorrect": 0},
@@ -77,6 +77,19 @@ class VerseScramblePackTest(unittest.TestCase):
             self.assertTrue(teaching.strip())
             self.assertNotEqual(teaching, item["text"])
         self.assertGreaterEqual(active, 28)
+
+    def test_old_testament_spread_and_difficulty(self) -> None:
+        active = [item for item in self.pack["items"] if not item["withdrawn"]]
+        new_testament = {"Matthew", "Mark", "Luke", "John", "Acts", "Romans", "Revelation"}
+        old = [item for item in active if item["book"] not in new_testament]
+        self.assertGreaterEqual(len(old), 15)
+        self.assertGreaterEqual(len({item["book"] for item in old}), 10)
+        john = [item for item in active if item["book"] == "John"]
+        self.assertLess(len(john) / len(active), 0.45)
+        keys = {(item["book"], item["chapter"], item["verse"]) for item in active}
+        self.assertEqual(len(keys), len(active))
+        for item in active:
+            self.assertIn(item["difficulty"], (1, 2, 3))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,9 @@ import '../gameplay/domain/connections.dart';
 import '../gameplay/domain/daily_five.dart';
 import '../gameplay/domain/find_the_evidence.dart';
 import '../gameplay/domain/finish_the_verse.dart';
+import '../gameplay/domain/heads_up.dart';
 import '../gameplay/domain/local_round.dart';
+import '../gameplay/domain/map_explorer.dart';
 import '../gameplay/domain/name_that_book.dart';
 import '../gameplay/domain/verse_scramble.dart';
 import '../gameplay/domain/who_am_i.dart';
@@ -69,6 +71,13 @@ Map<String, int> questionCounts({
   return counts;
 }
 
+/// Modes the packs mark as cut.
+Set<String> hiddenGames(LocalRoundPack local, {ChapterPack? chapter}) => {
+  for (final game in local.games)
+    if (game.hidden) game.id,
+  if (chapter != null && chapter.hidden) chapterGameId,
+};
+
 /// How many questions a shelf tile should show. Daily Bible Five is five steps.
 int? questionsInGame({
   required String gameId,
@@ -83,6 +92,14 @@ int? questionsInGame({
   required LocalRoundPack local,
 }) {
   if (gameId == dailyFiveGameId) return 5;
+  if (gameId == 'memory-ladder') return _kept(finish.items, (item) => item.withdrawn);
+  if (gameId == 'daily-reference') return 1;
+  if (gameId == mapExplorerGameId) return mapExplorerRoundSize;
+  if (gameId == 'section-guess') return 6;
+  if (gameId == 'pair-match') {
+    final people = _kept(who.items, (item) => item.withdrawn);
+    return people < 6 ? people : 6;
+  }
   if (gameId == finishTheVerseGameId) return _kept(finish.items, (item) => item.withdrawn);
   if (gameId == whoAmIGameId) return _kept(who.items, (item) => item.withdrawn);
   if (gameId == verseScrambleGameId) return _kept(scramble.items, (item) => item.withdrawn);
@@ -329,6 +346,7 @@ class _GameTile extends StatelessWidget {
 }
 
 String _meta(ShelfGame tile) {
+  if (tile.open && tile.game.id == 'daily-five') return 'Today';
   if (tile.open) return 'Open round';
   if (tile.questions != null) return questionLabel(tile.questions!);
   if (tile.plays == 1) return '1 play';
@@ -541,6 +559,10 @@ _PlayAction _primaryAction(ShelfGame tile) {
     case nameThatBookGameId:
       if (open) return const _PlayAction(Key('book-resume'), 'Resume');
       return const _PlayAction(Key('name-that-book'), 'Play');
+    case mapExplorerGameId:
+      return const _PlayAction(Key(mapExplorerGameId), 'Play');
+    case headsUpGameId:
+      return const _PlayAction(Key(headsUpGameId), 'Play');
     default:
       if (localGameIds.contains(tile.game.id)) {
         return open

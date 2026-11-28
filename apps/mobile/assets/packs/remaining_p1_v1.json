@@ -1,9 +1,9 @@
 {
   "packId": "remaining-p1",
-  "revision": 1,
+  "revision": 2,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "practiceOnly": true,
   "independentReview": false,
   "scoring": {
@@ -55,6 +55,7 @@
               "spanEnd": 53
             }
           ],
+          "difficulty": 1,
           "withdrawn": false,
           "withdrawnReason": null
         },
@@ -80,31 +81,137 @@
               "spanEnd": 10
             }
           ],
+          "difficulty": 1,
           "withdrawn": false,
           "withdrawnReason": null
         },
         {
-          "id": "tf-sea",
-          "prompt": "Using only Genesis 1:1, the claim is: God created the heaven and the sea.",
+          "id": "tf-lions-mouths",
+          "prompt": "Using only Daniel 6:22, the claim is: the speaker says his God sent his angel and shut the lions’ mouths.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "True",
+          "note": "Daniel 6:22 says My God hath sent his angel, and hath shut the lions’ mouths.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-manger",
+          "prompt": "Using only Luke 2:7, the claim is: the baby was laid in a manger.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "True",
+          "note": "Luke 2:7 says she laid him in a manger.",
+          "evidence": [
+            {
+              "reference": "Luke 2:7",
+              "verseId": "kjv-pce-source-v1:LUK.2.7",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-jonah-days",
+          "prompt": "Using only Jonah 1:17, the claim is: Jonah was in the belly of the fish seven days and seven nights.",
           "options": [
             "True",
             "False",
             "Not stated"
           ],
           "answer": "False",
-          "note": "This verse says the heaven and the earth, not the sea.",
+          "note": "Jonah 1:17 says three days and three nights, not seven.",
           "evidence": [
             {
-              "reference": "Genesis 1:1",
-              "verseId": "kjv-pce-source-v1:GEN.1.1",
-              "book": "Genesis",
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
               "chapter": 1,
-              "verse": 1,
-              "text": "In the beginning God created the heaven and the earth.",
-              "spanStart": 29,
-              "spanEnd": 53
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
             }
           ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-steal",
+          "prompt": "Using only Exodus 20:13, the claim is: the verse says, Thou shalt not steal.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "False",
+          "note": "Exodus 20:13 says Thou shalt not kill. It does not say steal.",
+          "evidence": [
+            {
+              "reference": "Exodus 20:13",
+              "verseId": "kjv-pce-source-v1:EXO.20.13",
+              "book": "Exodus",
+              "chapter": 20,
+              "verse": 13,
+              "text": "Thou shalt not kill.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-dove-fig",
+          "prompt": "Using only Genesis 8:11, the claim is: the dove had a fig leaf in her mouth.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "False",
+          "note": "Genesis 8:11 says an olive leaf, not a fig leaf.",
+          "evidence": [
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         },
@@ -130,6 +237,59 @@
               "spanEnd": 53
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-jericho",
+          "prompt": "Using only Joshua 6:20, the claim is: the wall that fell down flat was the wall of Jericho.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "Not stated",
+          "note": "Joshua 6:20 speaks of the wall and the city but does not name Jericho. Not stated means this verse does not say it.",
+          "evidence": [
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "tf-ruth-glean",
+          "prompt": "Using only Ruth 1:16, the claim is: Ruth says she will gather grain in the fields.",
+          "options": [
+            "True",
+            "False",
+            "Not stated"
+          ],
+          "answer": "Not stated",
+          "note": "Ruth 1:16 is about going and lodging where the other goes. It does not mention grain or fields.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": 4,
+              "spanEnd": 8
+            }
+          ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         },
@@ -155,6 +315,7 @@
               "spanEnd": 61
             }
           ],
+          "difficulty": 2,
           "withdrawn": true,
           "withdrawnReason": "The title names David and the next clause names the LORD, so the claim is disputable."
         }
@@ -171,9 +332,9 @@
           "prompt": "Who is not named in Matthew 10:2?",
           "options": [
             "Simon",
-            "Andrew",
+            "Amraphel",
             "James",
-            "Amraphel"
+            "Andrew"
           ],
           "answer": "Amraphel",
           "note": "Simon, Andrew, and James are named in Matthew 10:2. Amraphel is a king in Genesis 14:1.",
@@ -199,6 +360,196 @@
               "spanEnd": 43
             }
           ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-noah-sons",
+          "prompt": "Which name is not among Noah’s sons in Genesis 6:10?",
+          "options": [
+            "Esau",
+            "Shem",
+            "Japheth",
+            "Ham"
+          ],
+          "answer": "Esau",
+          "note": "Genesis 6:10 names Shem, Ham, and Japheth. Esau is not in that verse.",
+          "evidence": [
+            {
+              "reference": "Genesis 6:10",
+              "verseId": "kjv-pce-source-v1:GEN.6.10",
+              "book": "Genesis",
+              "chapter": 6,
+              "verse": 10,
+              "text": "And Noah begat three sons, Shem, Ham, and Japheth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-naomi-family",
+          "prompt": "Which name is not in the family of Ruth 1:2?",
+          "options": [
+            "Naomi",
+            "Elimelech",
+            "Boaz",
+            "Mahlon"
+          ],
+          "answer": "Boaz",
+          "note": "Ruth 1:2 names Elimelech, Naomi, Mahlon, and Chilion. Boaz is not named in that verse.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-daniel-friends",
+          "prompt": "Which name is not named in Daniel 1:6?",
+          "options": [
+            "Mishael",
+            "Hananiah",
+            "Daniel",
+            "Zerubbabel"
+          ],
+          "answer": "Zerubbabel",
+          "note": "Daniel 1:6 names Daniel, Hananiah, Mishael, and Azariah. Zerubbabel is not in that verse.",
+          "evidence": [
+            {
+              "reference": "Daniel 1:6",
+              "verseId": "kjv-pce-source-v1:DAN.1.6",
+              "book": "Daniel",
+              "chapter": 1,
+              "verse": 6,
+              "text": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-jesse-sons",
+          "prompt": "Which name is not named in 1 Samuel 17:13?",
+          "options": [
+            "Absalom",
+            "Abinadab",
+            "Shammah",
+            "Eliab"
+          ],
+          "answer": "Absalom",
+          "note": "1 Samuel 17:13 names Eliab, Abinadab, and Shammah as the three sons who went to the battle. Absalom is not in that verse.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:13",
+              "verseId": "kjv-pce-source-v1:1SA.17.13",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 13,
+              "text": "And the three eldest sons of Jesse went [and] followed Saul to the battle: and the names of his three sons that went to the battle [were] Eliab the firstborn, and next unto him Abinadab, and the third Shammah.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-miriam-aaron",
+          "prompt": "Which name is not named in Numbers 12:1?",
+          "options": [
+            "Moses",
+            "Gideon",
+            "Aaron",
+            "Miriam"
+          ],
+          "answer": "Gideon",
+          "note": "Numbers 12:1 names Miriam, Aaron, and Moses. Gideon is not in that verse.",
+          "evidence": [
+            {
+              "reference": "Numbers 12:1",
+              "verseId": "kjv-pce-source-v1:NUM.12.1",
+              "book": "Numbers",
+              "chapter": 12,
+              "verse": 1,
+              "text": "And Miriam and Aaron spake against Moses because of the Ethiopian woman whom he had married: for he had married an Ethiopian woman.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-upper-room",
+          "prompt": "Which name is not named in Acts 1:13?",
+          "options": [
+            "Peter",
+            "Bartholomew",
+            "Thomas",
+            "Barnabas"
+          ],
+          "answer": "Barnabas",
+          "note": "Acts 1:13 names Peter, Thomas, Bartholomew, and others. Barnabas is not in that verse.",
+          "evidence": [
+            {
+              "reference": "Acts 1:13",
+              "verseId": "kjv-pce-source-v1:ACT.1.13",
+              "book": "Acts",
+              "chapter": 1,
+              "verse": 13,
+              "text": "And when they were come in, they went up into an upper room, where abode both Peter, and James, and John, and Andrew, Philip, and Thomas, Bartholomew, and Matthew, James [the son] of Alphaeus, and Simon Zelotes, and Judas [the brother] of James.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "odd-kings-shinar",
+          "prompt": "Which name is not named in Genesis 14:1?",
+          "options": [
+            "Arioch",
+            "Tidal",
+            "Nebuchadnezzar",
+            "Chedorlaomer"
+          ],
+          "answer": "Nebuchadnezzar",
+          "note": "Genesis 14:1 names Amraphel, Arioch, Chedorlaomer, and Tidal. Nebuchadnezzar is not in that verse.",
+          "evidence": [
+            {
+              "reference": "Genesis 14:1",
+              "verseId": "kjv-pce-source-v1:GEN.14.1",
+              "book": "Genesis",
+              "chapter": 14,
+              "verse": 1,
+              "text": "And it came to pass in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of nations;",
+              "spanStart": 35,
+              "spanEnd": 43
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -212,7 +563,7 @@
       "items": [
         {
           "id": "order-joseph",
-          "prompt": "In Genesis, which does the book tell first?",
+          "prompt": "In Genesis, in the story of Joseph, which does the book tell first?",
           "options": [
             "Joseph is sold to the Ishmeelites",
             "Pharaoh sets Joseph over all the land of Egypt"
@@ -241,6 +592,287 @@
               "spanEnd": 77
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-ark",
+          "prompt": "In Genesis, in the story of the ark, which does the book tell first?",
+          "options": [
+            "A dove comes back with an olive leaf",
+            "The ark rests upon the mountains of Ararat"
+          ],
+          "answer": "The ark rests upon the mountains of Ararat",
+          "note": "Genesis 8:4 comes before Genesis 8:11. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Genesis 8:4",
+              "verseId": "kjv-pce-source-v1:GEN.8.4",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 4,
+              "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-exodus-bush",
+          "prompt": "In Exodus, which does the book tell first?",
+          "options": [
+            "The waters of the sea are divided",
+            "A bush burns with fire and is not consumed"
+          ],
+          "answer": "A bush burns with fire and is not consumed",
+          "note": "Exodus 3:2 comes before Exodus 14:21. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Exodus 3:2",
+              "verseId": "kjv-pce-source-v1:EXO.3.2",
+              "book": "Exodus",
+              "chapter": 3,
+              "verse": 2,
+              "text": "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush [was] not consumed.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-jonah-fish",
+          "prompt": "In Jonah, which does the book tell first?",
+          "options": [
+            "A great fish swallows Jonah",
+            "The people of Nineveh proclaim a fast"
+          ],
+          "answer": "A great fish swallows Jonah",
+          "note": "Jonah 1:17 comes before Jonah 3:5. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            },
+            {
+              "reference": "Jonah 3:5",
+              "verseId": "kjv-pce-source-v1:JON.3.5",
+              "book": "Jonah",
+              "chapter": 3,
+              "verse": 5,
+              "text": "So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-daniel-fire",
+          "prompt": "In Daniel, which does the book tell first?",
+          "options": [
+            "A stone is laid on the mouth of the den and the king seals it",
+            "Nebuchadnezzar asks about three men cast into the fire"
+          ],
+          "answer": "Nebuchadnezzar asks about three men cast into the fire",
+          "note": "Daniel 3:24 comes before Daniel 6:17. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Daniel 3:24",
+              "verseId": "kjv-pce-source-v1:DAN.3.24",
+              "book": "Daniel",
+              "chapter": 3,
+              "verse": 24,
+              "text": "Then Nebuchadnezzar the king was astonied, and rose up in haste, [and] spake, and said unto his counsellers, Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Daniel 6:17",
+              "verseId": "kjv-pce-source-v1:DAN.6.17",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 17,
+              "text": "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-joshua-jordan",
+          "prompt": "In Joshua, which does the book tell first?",
+          "options": [
+            "All the Israelites pass over Jordan on dry ground",
+            "The wall falls down flat"
+          ],
+          "answer": "All the Israelites pass over Jordan on dry ground",
+          "note": "Joshua 3:17 comes before Joshua 6:20. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Joshua 3:17",
+              "verseId": "kjv-pce-source-v1:JOS.3.17",
+              "book": "Joshua",
+              "chapter": 3,
+              "verse": 17,
+              "text": "And the priests that bare the ark of the covenant of the LORD stood firm on dry ground in the midst of Jordan, and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-david",
+          "prompt": "In 1 Samuel, which does the book tell first?",
+          "options": [
+            "David strikes the Philistine with a stone",
+            "Samuel anoints David with the horn of oil"
+          ],
+          "answer": "Samuel anoints David with the horn of oil",
+          "note": "1 Samuel 16:13 comes before 1 Samuel 17:49. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 16:13",
+              "verseId": "kjv-pce-source-v1:1SA.16.13",
+              "book": "1 Samuel",
+              "chapter": 16,
+              "verse": 13,
+              "text": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the LORD came upon David from that day forward. So Samuel rose up, and went to Ramah.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "1 Samuel 17:49",
+              "verseId": "kjv-pce-source-v1:1SA.17.49",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 49,
+              "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-matthew",
+          "prompt": "In Matthew, which does the book tell first?",
+          "options": [
+            "Wise men come from the east to Jerusalem",
+            "The names of the twelve apostles are given"
+          ],
+          "answer": "Wise men come from the east to Jerusalem",
+          "note": "Matthew 2:1 comes before Matthew 10:2. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "Matthew 2:1",
+              "verseId": "kjv-pce-source-v1:MAT.2.1",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 1,
+              "text": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;",
+              "spanStart": 59,
+              "spanEnd": 64
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "order-john-cana",
+          "prompt": "In John, which does the book tell first?",
+          "options": [
+            "The ruler of the feast tastes the water that was made wine",
+            "Jesus wept"
+          ],
+          "answer": "The ruler of the feast tastes the water that was made wine",
+          "note": "John 2:9 comes before John 11:35. This uses book order, not a date.",
+          "evidence": [
+            {
+              "reference": "John 2:9",
+              "verseId": "kjv-pce-source-v1:JHN.2.9",
+              "book": "John",
+              "chapter": 2,
+              "verse": 9,
+              "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "John 11:35",
+              "verseId": "kjv-pce-source-v1:JHN.11.35",
+              "book": "John",
+              "chapter": 11,
+              "verse": 35,
+              "text": "Jesus wept.",
+              "spanStart": 0,
+              "spanEnd": 10
+            }
+          ],
+          "difficulty": 1,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -256,10 +888,10 @@
           "id": "name-ruth",
           "prompt": "And ____ said, Intreat me not to leave thee.",
           "options": [
-            "Ruth",
             "Orpah",
-            "Naomi",
-            "Boaz"
+            "Boaz",
+            "Ruth",
+            "Naomi"
           ],
           "answer": "Ruth",
           "note": "Ruth 1:16 says And Ruth said.",
@@ -275,6 +907,196 @@
               "spanEnd": 8
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-saul-voice",
+          "prompt": "And he fell to the earth, and heard a voice saying unto him, ____, ____, why persecutest thou me?",
+          "options": [
+            "Saul",
+            "Silas",
+            "Stephen",
+            "Barnabas"
+          ],
+          "answer": "Saul",
+          "note": "Acts 9:4 says Saul, Saul, why persecutest thou me?",
+          "evidence": [
+            {
+              "reference": "Acts 9:4",
+              "verseId": "kjv-pce-source-v1:ACT.9.4",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 4,
+              "text": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-daniel-den",
+          "prompt": "Then the king commanded, and they brought ____, and cast him into the den of lions.",
+          "options": [
+            "Jeremiah",
+            "Shadrach",
+            "Joseph",
+            "Daniel"
+          ],
+          "answer": "Daniel",
+          "note": "Daniel 6:16 says they brought Daniel, and cast him into the den of lions.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:16",
+              "verseId": "kjv-pce-source-v1:DAN.6.16",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-moses-sea",
+          "prompt": "And ____ stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night.",
+          "options": [
+            "Aaron",
+            "Moses",
+            "Joshua",
+            "Pharaoh"
+          ],
+          "answer": "Moses",
+          "note": "Exodus 14:21 says And Moses stretched out his hand over the sea.",
+          "evidence": [
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-city-of-david",
+          "prompt": "For unto you is born this day in the city of ____ a Saviour, which is Christ the Lord.",
+          "options": [
+            "Abraham",
+            "Solomon",
+            "Herod",
+            "David"
+          ],
+          "answer": "David",
+          "note": "Luke 2:11 says in the city of David a Saviour.",
+          "evidence": [
+            {
+              "reference": "Luke 2:11",
+              "verseId": "kjv-pce-source-v1:LUK.2.11",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 11,
+              "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-david-stone",
+          "prompt": "And ____ put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead.",
+          "options": [
+            "David",
+            "Samuel",
+            "Saul",
+            "Jonathan"
+          ],
+          "answer": "David",
+          "note": "1 Samuel 17:49 says And David put his hand in his bag.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:49",
+              "verseId": "kjv-pce-source-v1:1SA.17.49",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 49,
+              "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-noah-dove",
+          "prompt": "The dove came in to him in the evening, with an olive leaf in her mouth, so ____ knew that the waters were abated from off the earth.",
+          "options": [
+            "Abraham",
+            "Noah",
+            "Shem",
+            "Lot"
+          ],
+          "answer": "Noah",
+          "note": "Genesis 8:11 says so Noah knew that the waters were abated.",
+          "evidence": [
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "name-judas",
+          "prompt": "Simon the Canaanite, and ____ Iscariot, who also betrayed him.",
+          "options": [
+            "Philip",
+            "Thomas",
+            "Judas",
+            "Peter"
+          ],
+          "answer": "Judas",
+          "note": "Matthew 10:4 says Judas Iscariot, who also betrayed him.",
+          "evidence": [
+            {
+              "reference": "Matthew 10:4",
+              "verseId": "kjv-pce-source-v1:MAT.10.4",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 4,
+              "text": "Simon the Canaanite, and Judas Iscariot, who also betrayed him.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -288,12 +1110,12 @@
       "items": [
         {
           "id": "repair-earth",
-          "prompt": "The line was changed to sky. Which word is in Genesis 1:1 instead?",
+          "prompt": "Practice line, not a quotation: “In the beginning God created the heaven and the sky.” One word was changed. Which word does Genesis 1:1 have in place of “sky”?",
           "options": [
-            "earth",
-            "sea",
+            "stars",
             "moon",
-            "stars"
+            "earth",
+            "sea"
           ],
           "answer": "earth",
           "note": "Genesis 1:1 says the heaven and the earth.",
@@ -309,6 +1131,223 @@
               "spanEnd": 53
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-wept",
+          "prompt": "Practice line, not a quotation: “Jesus laughed.” One word was changed. Which word does John 11:35 have in place of “laughed”?",
+          "options": [
+            "prayed",
+            "sang",
+            "slept",
+            "wept"
+          ],
+          "answer": "wept",
+          "note": "John 11:35 is the whole sentence: Jesus wept.",
+          "evidence": [
+            {
+              "reference": "John 11:35",
+              "verseId": "kjv-pce-source-v1:JHN.11.35",
+              "book": "John",
+              "chapter": 11,
+              "verse": 35,
+              "text": "Jesus wept.",
+              "spanStart": 0,
+              "spanEnd": 10
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-fish",
+          "prompt": "Practice line, not a quotation: “Now the LORD had prepared a great bird to swallow up Jonah.” One word was changed. Which word does Jonah 1:17 have in place of “bird”?",
+          "options": [
+            "fish",
+            "eagle",
+            "lion",
+            "serpent"
+          ],
+          "answer": "fish",
+          "note": "Jonah 1:17 says a great fish to swallow up Jonah.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-kill",
+          "prompt": "Practice line, not a quotation: “Thou shalt not steal.” One word was changed. Which word does Exodus 20:13 have in place of “steal”?",
+          "options": [
+            "hate",
+            "kill",
+            "covet",
+            "lie"
+          ],
+          "answer": "kill",
+          "note": "Exodus 20:13 says Thou shalt not kill.",
+          "evidence": [
+            {
+              "reference": "Exodus 20:13",
+              "verseId": "kjv-pce-source-v1:EXO.20.13",
+              "book": "Exodus",
+              "chapter": 20,
+              "verse": 13,
+              "text": "Thou shalt not kill.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-angel",
+          "prompt": "Practice line, not a quotation: “My God hath sent his prophet, and hath shut the lions’ mouths.” One word was changed. Which word does Daniel 6:22 have in place of “prophet”?",
+          "options": [
+            "angel",
+            "king",
+            "priest",
+            "servant"
+          ],
+          "answer": "angel",
+          "note": "Daniel 6:22 says My God hath sent his angel.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-manger",
+          "prompt": "Practice line, not a quotation: “And she laid him in a house; because there was no room for them in the inn.” One word was changed. Which word does Luke 2:7 have in place of “house”?",
+          "options": [
+            "basket",
+            "bed",
+            "manger",
+            "cradle"
+          ],
+          "answer": "manger",
+          "note": "Luke 2:7 says laid him in a manger.",
+          "evidence": [
+            {
+              "reference": "Luke 2:7",
+              "verseId": "kjv-pce-source-v1:LUK.2.7",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-five",
+          "prompt": "Practice line, not a quotation: “And he took his staff in his hand, and chose him ten smooth stones out of the brook.” One word was changed. Which word does 1 Samuel 17:40 have in place of “ten”?",
+          "options": [
+            "twelve",
+            "seven",
+            "three",
+            "five"
+          ],
+          "answer": "five",
+          "note": "1 Samuel 17:40 says chose him five smooth stones out of the brook.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:40",
+              "verseId": "kjv-pce-source-v1:1SA.17.40",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-shepherd",
+          "prompt": "Practice line, not a quotation: “The LORD is my king; I shall not want.” One word was changed. Which word does Psalm 23:1 have in place of “king”?",
+          "options": [
+            "keeper",
+            "shepherd",
+            "rock",
+            "light"
+          ],
+          "answer": "shepherd",
+          "note": "Psalm 23:1 says The LORD is my shepherd; I shall not want.",
+          "evidence": [
+            {
+              "reference": "Psalm 23:1",
+              "verseId": "kjv-pce-source-v1:PSA.23.1",
+              "book": "Psalm",
+              "chapter": 23,
+              "verse": 1,
+              "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want.",
+              "spanStart": 45,
+              "spanEnd": 61
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "repair-wall",
+          "prompt": "Practice line, not a quotation: “The people shouted with a great shout, that the tower fell down flat.” One word was changed. Which word does Joshua 6:20 have in place of “tower”?",
+          "options": [
+            "house",
+            "pillar",
+            "wall",
+            "gate"
+          ],
+          "answer": "wall",
+          "note": "Joshua 6:20 says that the wall fell down flat.",
+          "evidence": [
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -325,12 +1364,12 @@
           "prompt": "Genesis has told that Joseph was sold to the Ishmeelites. Which does the same book tell later?",
           "options": [
             "Pharaoh sets Joseph over all the land of Egypt",
-            "Joseph becomes Pharaoh",
-            "The pit is never mentioned",
-            "Genesis ends at the sale"
+            "The wall of Jericho falls down flat",
+            "Moses stretches out his hand over the sea",
+            "A great fish swallows Joseph"
           ],
           "answer": "Pharaoh sets Joseph over all the land of Egypt",
-          "note": "Genesis 41:41 comes after Genesis 37:28. Pharaoh sets Joseph over Egypt. Joseph does not become Pharaoh.",
+          "note": "Genesis 41:41 comes after Genesis 37:28. The other events are told in other books.",
           "evidence": [
             {
               "reference": "Genesis 37:28",
@@ -353,6 +1392,303 @@
               "spanEnd": 77
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-ark",
+          "prompt": "Genesis has told that the ark rested upon the mountains of Ararat. Which does the same book tell later?",
+          "options": [
+            "David strikes the Philistine with a stone",
+            "A dove comes back with an olive leaf",
+            "The people of Nineveh proclaim a fast",
+            "Daniel is cast into the den of lions"
+          ],
+          "answer": "A dove comes back with an olive leaf",
+          "note": "Genesis 8:11 comes after Genesis 8:4. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Genesis 8:4",
+              "verseId": "kjv-pce-source-v1:GEN.8.4",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 4,
+              "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-bush",
+          "prompt": "Exodus has told that a bush burned with fire and was not consumed. Which does the same book tell later?",
+          "options": [
+            "A great fish swallows Jonah",
+            "Samuel anoints David with the horn of oil",
+            "The wall of Jericho falls down flat",
+            "The LORD causes the sea to go back and the waters are divided"
+          ],
+          "answer": "The LORD causes the sea to go back and the waters are divided",
+          "note": "Exodus 14:21 comes after Exodus 3:2. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Exodus 3:2",
+              "verseId": "kjv-pce-source-v1:EXO.3.2",
+              "book": "Exodus",
+              "chapter": 3,
+              "verse": 2,
+              "text": "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush [was] not consumed.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-jonah-fish",
+          "prompt": "Jonah has told that a great fish swallowed Jonah. Which does the same book tell later?",
+          "options": [
+            "Daniel is cast into the den of lions",
+            "The wall of Jericho falls down flat",
+            "The people of Nineveh believe God and proclaim a fast",
+            "The ark rests upon the mountains of Ararat"
+          ],
+          "answer": "The people of Nineveh believe God and proclaim a fast",
+          "note": "Jonah 3:5 comes after Jonah 1:17. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            },
+            {
+              "reference": "Jonah 3:5",
+              "verseId": "kjv-pce-source-v1:JON.3.5",
+              "book": "Jonah",
+              "chapter": 3,
+              "verse": 5,
+              "text": "So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-daniel-den",
+          "prompt": "Daniel has told that the king had Daniel cast into the den of lions. Which does the same book tell later?",
+          "options": [
+            "Daniel leaves Babylon before the night is over",
+            "The lions devour Daniel at once",
+            "The king says Daniel must be cast into the sea",
+            "God sends his angel and shuts the lions’ mouths"
+          ],
+          "answer": "God sends his angel and shuts the lions’ mouths",
+          "note": "Daniel 6:22 comes after Daniel 6:16. It says the lions have not hurt him.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:16",
+              "verseId": "kjv-pce-source-v1:DAN.6.16",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-jordan",
+          "prompt": "Joshua has told that all the Israelites passed over Jordan on dry ground. Which does the same book tell later?",
+          "options": [
+            "Samuel anoints David with the horn of oil",
+            "The wall falls down flat and the people take the city",
+            "A great fish swallows Jonah",
+            "A dove comes back with an olive leaf"
+          ],
+          "answer": "The wall falls down flat and the people take the city",
+          "note": "Joshua 6:20 comes after Joshua 3:17. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Joshua 3:17",
+              "verseId": "kjv-pce-source-v1:JOS.3.17",
+              "book": "Joshua",
+              "chapter": 3,
+              "verse": 17,
+              "text": "And the priests that bare the ark of the covenant of the LORD stood firm on dry ground in the midst of Jordan, and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-david-anointed",
+          "prompt": "1 Samuel has told that Samuel anointed David in the midst of his brethren. Which does the same book tell later?",
+          "options": [
+            "David strikes the Philistine in his forehead with a stone",
+            "A dove comes back with an olive leaf",
+            "The wall of Jericho falls down flat",
+            "The people of Nineveh proclaim a fast"
+          ],
+          "answer": "David strikes the Philistine in his forehead with a stone",
+          "note": "1 Samuel 17:49 comes after 1 Samuel 16:13. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 16:13",
+              "verseId": "kjv-pce-source-v1:1SA.16.13",
+              "book": "1 Samuel",
+              "chapter": 16,
+              "verse": 13,
+              "text": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the LORD came upon David from that day forward. So Samuel rose up, and went to Ramah.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "1 Samuel 17:49",
+              "verseId": "kjv-pce-source-v1:1SA.17.49",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 49,
+              "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-manger",
+          "prompt": "Luke has told that the baby was laid in a manger. Which does the same book tell later?",
+          "options": [
+            "The wall of Jericho falls down flat",
+            "The ark rests upon the mountains of Ararat",
+            "The angel says, Fear not, I bring you good tidings of great joy",
+            "Daniel is cast into the den of lions"
+          ],
+          "answer": "The angel says, Fear not, I bring you good tidings of great joy",
+          "note": "Luke 2:10 comes after Luke 2:7. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Luke 2:7",
+              "verseId": "kjv-pce-source-v1:LUK.2.7",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Luke 2:10",
+              "verseId": "kjv-pce-source-v1:LUK.2.10",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 10,
+              "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "next-saul-voice",
+          "prompt": "Acts has told that Saul heard a voice saying, Saul, Saul, why persecutest thou me? Which does the same book tell later?",
+          "options": [
+            "The wall of Jericho falls down flat",
+            "A great fish swallows Saul",
+            "Daniel is cast into the den of lions",
+            "Something like scales falls from his eyes and he receives sight"
+          ],
+          "answer": "Something like scales falls from his eyes and he receives sight",
+          "note": "Acts 9:18 comes after Acts 9:4. The other events are told in other books.",
+          "evidence": [
+            {
+              "reference": "Acts 9:4",
+              "verseId": "kjv-pce-source-v1:ACT.9.4",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 4,
+              "text": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Acts 9:18",
+              "verseId": "kjv-pce-source-v1:ACT.9.18",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 18,
+              "text": "And immediately there fell from his eyes as it had been scales: and he received sight forthwith, and arose, and was baptized.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -366,11 +1702,11 @@
       "items": [
         {
           "id": "timeline-genesis",
-          "prompt": "Put these in the order Genesis tells them.",
+          "prompt": "Put these events about the creation and Joseph in the order Genesis tells them.",
           "options": [
-            "God created the heaven and the earth",
             "Joseph is sold to the Ishmeelites",
-            "Pharaoh sets Joseph over all the land of Egypt"
+            "Pharaoh sets Joseph over all the land of Egypt",
+            "God created the heaven and the earth"
           ],
           "answer": [
             "God created the heaven and the earth",
@@ -410,6 +1746,491 @@
               "spanEnd": 77
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-flood",
+          "prompt": "Put these events about the flood in the order Genesis tells them.",
+          "options": [
+            "The command is given: Make thee an ark of gopher wood",
+            "A dove comes back with an olive leaf",
+            "The ark rests upon the mountains of Ararat",
+            "The rain is upon the earth forty days and forty nights"
+          ],
+          "answer": [
+            "The command is given: Make thee an ark of gopher wood",
+            "The rain is upon the earth forty days and forty nights",
+            "The ark rests upon the mountains of Ararat",
+            "A dove comes back with an olive leaf"
+          ],
+          "note": "The order is Genesis 6:14, 7:12, 8:4, then 8:11. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Genesis 6:14",
+              "verseId": "kjv-pce-source-v1:GEN.6.14",
+              "book": "Genesis",
+              "chapter": 6,
+              "verse": 14,
+              "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 7:12",
+              "verseId": "kjv-pce-source-v1:GEN.7.12",
+              "book": "Genesis",
+              "chapter": 7,
+              "verse": 12,
+              "text": "And the rain was upon the earth forty days and forty nights.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 8:4",
+              "verseId": "kjv-pce-source-v1:GEN.8.4",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 4,
+              "text": "And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-exodus",
+          "prompt": "Put these in the order Exodus tells them.",
+          "options": [
+            "The waters of the sea are divided",
+            "A bush burns with fire and is not consumed",
+            "The command is given: Thou shalt not kill",
+            "Miriam takes a timbrel in her hand"
+          ],
+          "answer": [
+            "A bush burns with fire and is not consumed",
+            "The waters of the sea are divided",
+            "Miriam takes a timbrel in her hand",
+            "The command is given: Thou shalt not kill"
+          ],
+          "note": "The order is Exodus 3:2, 14:21, 15:20, then 20:13. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Exodus 3:2",
+              "verseId": "kjv-pce-source-v1:EXO.3.2",
+              "book": "Exodus",
+              "chapter": 3,
+              "verse": 2,
+              "text": "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush [was] not consumed.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 15:20",
+              "verseId": "kjv-pce-source-v1:EXO.15.20",
+              "book": "Exodus",
+              "chapter": 15,
+              "verse": 20,
+              "text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 20:13",
+              "verseId": "kjv-pce-source-v1:EXO.20.13",
+              "book": "Exodus",
+              "chapter": 20,
+              "verse": 13,
+              "text": "Thou shalt not kill.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-jonah",
+          "prompt": "Put these in the order Jonah tells them.",
+          "options": [
+            "The LORD God prepares a gourd over Jonah",
+            "The LORD speaks to the fish and it vomits out Jonah",
+            "The people of Nineveh believe God and proclaim a fast",
+            "A great fish swallows Jonah"
+          ],
+          "answer": [
+            "A great fish swallows Jonah",
+            "The LORD speaks to the fish and it vomits out Jonah",
+            "The people of Nineveh believe God and proclaim a fast",
+            "The LORD God prepares a gourd over Jonah"
+          ],
+          "note": "The order is Jonah 1:17, 2:10, 3:5, then 4:6. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            },
+            {
+              "reference": "Jonah 2:10",
+              "verseId": "kjv-pce-source-v1:JON.2.10",
+              "book": "Jonah",
+              "chapter": 2,
+              "verse": 10,
+              "text": "And the LORD spake unto the fish, and it vomited out Jonah upon the dry [land].",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Jonah 3:5",
+              "verseId": "kjv-pce-source-v1:JON.3.5",
+              "book": "Jonah",
+              "chapter": 3,
+              "verse": 5,
+              "text": "So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Jonah 4:6",
+              "verseId": "kjv-pce-source-v1:JON.4.6",
+              "book": "Jonah",
+              "chapter": 4,
+              "verse": 6,
+              "text": "And the LORD God prepared a gourd, and made [it] to come up over Jonah, that it might be a shadow over his head, to deliver him from his grief. So Jonah was exceeding glad of the gourd.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-daniel",
+          "prompt": "Put these in the order Daniel tells them.",
+          "options": [
+            "Nebuchadnezzar asks about three men cast into the fire",
+            "His God sends his angel and shuts the lions’ mouths",
+            "A stone is laid on the mouth of the den",
+            "Daniel is cast into the den of lions"
+          ],
+          "answer": [
+            "Nebuchadnezzar asks about three men cast into the fire",
+            "Daniel is cast into the den of lions",
+            "A stone is laid on the mouth of the den",
+            "His God sends his angel and shuts the lions’ mouths"
+          ],
+          "note": "The order is Daniel 3:24, 6:16, 6:17, then 6:22. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Daniel 3:24",
+              "verseId": "kjv-pce-source-v1:DAN.3.24",
+              "book": "Daniel",
+              "chapter": 3,
+              "verse": 24,
+              "text": "Then Nebuchadnezzar the king was astonied, and rose up in haste, [and] spake, and said unto his counsellers, Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Daniel 6:16",
+              "verseId": "kjv-pce-source-v1:DAN.6.16",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Daniel 6:17",
+              "verseId": "kjv-pce-source-v1:DAN.6.17",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 17,
+              "text": "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-ruth",
+          "prompt": "Put these in the order Ruth tells them.",
+          "options": [
+            "A family comes into the country of Moab",
+            "Boaz takes Ruth and she is his wife",
+            "The women name the son Obed",
+            "Ruth says, Intreat me not to leave thee"
+          ],
+          "answer": [
+            "A family comes into the country of Moab",
+            "Ruth says, Intreat me not to leave thee",
+            "Boaz takes Ruth and she is his wife",
+            "The women name the son Obed"
+          ],
+          "note": "The order is Ruth 1:2, 1:16, 4:13, then 4:17. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": 4,
+              "spanEnd": 8
+            },
+            {
+              "reference": "Ruth 4:13",
+              "verseId": "kjv-pce-source-v1:RUT.4.13",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 13,
+              "text": "So Boaz took Ruth, and she was his wife: and when he went in unto her, the LORD gave her conception, and she bare a son.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Ruth 4:17",
+              "verseId": "kjv-pce-source-v1:RUT.4.17",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 17,
+              "text": "And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he [is] the father of Jesse, the father of David.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-joshua",
+          "prompt": "Put these in the order Joshua tells them.",
+          "options": [
+            "The wall falls down flat",
+            "The priests stand on dry ground in the midst of Jordan",
+            "The people encamp in Gilgal"
+          ],
+          "answer": [
+            "The priests stand on dry ground in the midst of Jordan",
+            "The people encamp in Gilgal",
+            "The wall falls down flat"
+          ],
+          "note": "The order is Joshua 3:17, 4:19, then 6:20. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Joshua 3:17",
+              "verseId": "kjv-pce-source-v1:JOS.3.17",
+              "book": "Joshua",
+              "chapter": 3,
+              "verse": 17,
+              "text": "And the priests that bare the ark of the covenant of the LORD stood firm on dry ground in the midst of Jordan, and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Joshua 4:19",
+              "verseId": "kjv-pce-source-v1:JOS.4.19",
+              "book": "Joshua",
+              "chapter": 4,
+              "verse": 19,
+              "text": "And the people came up out of Jordan on the tenth [day] of the first month, and encamped in Gilgal, in the east border of Jericho.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-samuel",
+          "prompt": "Put these in the order 1 Samuel tells them.",
+          "options": [
+            "Samuel anoints David with the horn of oil",
+            "David strikes the Philistine with a stone",
+            "Three eldest sons of Jesse follow Saul to the battle",
+            "David chooses five smooth stones out of the brook"
+          ],
+          "answer": [
+            "Samuel anoints David with the horn of oil",
+            "Three eldest sons of Jesse follow Saul to the battle",
+            "David chooses five smooth stones out of the brook",
+            "David strikes the Philistine with a stone"
+          ],
+          "note": "The order is 1 Samuel 16:13, 17:13, 17:40, then 17:49. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 16:13",
+              "verseId": "kjv-pce-source-v1:1SA.16.13",
+              "book": "1 Samuel",
+              "chapter": 16,
+              "verse": 13,
+              "text": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the LORD came upon David from that day forward. So Samuel rose up, and went to Ramah.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "1 Samuel 17:13",
+              "verseId": "kjv-pce-source-v1:1SA.17.13",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 13,
+              "text": "And the three eldest sons of Jesse went [and] followed Saul to the battle: and the names of his three sons that went to the battle [were] Eliab the firstborn, and next unto him Abinadab, and the third Shammah.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "1 Samuel 17:40",
+              "verseId": "kjv-pce-source-v1:1SA.17.40",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "1 Samuel 17:49",
+              "verseId": "kjv-pce-source-v1:1SA.17.49",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 49,
+              "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "timeline-matthew",
+          "prompt": "Put these in the order Matthew tells them.",
+          "options": [
+            "Wise men come from the east to Jerusalem",
+            "The names of the twelve apostles are given",
+            "A son is foretold: thou shalt call his name JESUS",
+            "The wise men present gold, frankincense, and myrrh"
+          ],
+          "answer": [
+            "A son is foretold: thou shalt call his name JESUS",
+            "Wise men come from the east to Jerusalem",
+            "The wise men present gold, frankincense, and myrrh",
+            "The names of the twelve apostles are given"
+          ],
+          "note": "The order is Matthew 1:21, 2:1, 2:11, then 10:2. This is book order, not a calendar date.",
+          "evidence": [
+            {
+              "reference": "Matthew 1:21",
+              "verseId": "kjv-pce-source-v1:MAT.1.21",
+              "book": "Matthew",
+              "chapter": 1,
+              "verse": 21,
+              "text": "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Matthew 2:1",
+              "verseId": "kjv-pce-source-v1:MAT.2.1",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 1,
+              "text": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Matthew 2:11",
+              "verseId": "kjv-pce-source-v1:MAT.2.11",
+              "book": "Matthew",
+              "chapter": 2,
+              "verse": 11,
+              "text": "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;",
+              "spanStart": 59,
+              "spanEnd": 64
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -425,10 +2246,10 @@
           "id": "invented-sun",
           "prompt": "Genesis 1:1 is on screen. Which detail is not in that verse?",
           "options": [
-            "In the beginning",
-            "the heaven and the earth",
             "the sun stood still",
-            "God created"
+            "the heaven and the earth",
+            "God created",
+            "In the beginning"
           ],
           "answer": "the sun stood still",
           "note": "Genesis 1:1 does not mention the sun. The other words are in the verse.",
@@ -444,6 +2265,233 @@
               "spanEnd": 53
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-jonah-boat",
+          "prompt": "Jonah 1:17 is on screen. Which detail is not in that verse?",
+          "options": [
+            "three days and three nights",
+            "the belly of the fish",
+            "a great fish",
+            "a boat waiting on the shore"
+          ],
+          "answer": "a boat waiting on the shore",
+          "note": "Jonah 1:17 has the great fish, the belly, and three days and three nights. It does not mention a boat.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-daniel-sword",
+          "prompt": "Daniel 6:16 is on screen. Which detail is not in that verse?",
+          "options": [
+            "Thy God whom thou servest continually",
+            "the king commanded",
+            "Daniel was given a sword",
+            "the den of lions"
+          ],
+          "answer": "Daniel was given a sword",
+          "note": "Daniel 6:16 does not say Daniel was given a sword. The other details are in the verse.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:16",
+              "verseId": "kjv-pce-source-v1:DAN.6.16",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-manger-donkey",
+          "prompt": "Luke 2:7 is on screen. Which detail is not in that verse?",
+          "options": [
+            "her firstborn son",
+            "a donkey stood nearby",
+            "swaddling clothes",
+            "no room in the inn"
+          ],
+          "answer": "a donkey stood nearby",
+          "note": "Luke 2:7 has the firstborn son, swaddling clothes, the manger, and no room in the inn. It does not mention a donkey.",
+          "evidence": [
+            {
+              "reference": "Luke 2:7",
+              "verseId": "kjv-pce-source-v1:LUK.2.7",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-ark-sails",
+          "prompt": "Genesis 6:14 is on screen. Which detail is not in that verse?",
+          "options": [
+            "an ark of gopher wood",
+            "pitch within and without",
+            "rooms in the ark",
+            "sails of linen"
+          ],
+          "answer": "sails of linen",
+          "note": "Genesis 6:14 has gopher wood, rooms, and pitch within and without. It does not mention sails.",
+          "evidence": [
+            {
+              "reference": "Genesis 6:14",
+              "verseId": "kjv-pce-source-v1:GEN.6.14",
+              "book": "Genesis",
+              "chapter": 6,
+              "verse": 14,
+              "text": "Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-jericho-king",
+          "prompt": "Joshua 6:20 is on screen. Which detail is not in that verse?",
+          "options": [
+            "the king of the city surrendered",
+            "the wall fell down flat",
+            "the priests blew with the trumpets",
+            "the people shouted with a great shout"
+          ],
+          "answer": "the king of the city surrendered",
+          "note": "Joshua 6:20 does not say a king surrendered. The other details are in the verse.",
+          "evidence": [
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-damascus-earthquake",
+          "prompt": "Acts 9:3 and Acts 9:4 are on screen. Which detail is not in those verses?",
+          "options": [
+            "a light from heaven",
+            "a great earthquake shook the road",
+            "he fell to the earth",
+            "near Damascus"
+          ],
+          "answer": "a great earthquake shook the road",
+          "note": "Acts 9:3-4 have Damascus, the light from heaven, and his fall to the earth. They do not mention an earthquake.",
+          "evidence": [
+            {
+              "reference": "Acts 9:3",
+              "verseId": "kjv-pce-source-v1:ACT.9.3",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 3,
+              "text": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Acts 9:4",
+              "verseId": "kjv-pce-source-v1:ACT.9.4",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 4,
+              "text": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-ruth-land",
+          "prompt": "Ruth 1:16 is on screen. Which detail is not in that verse?",
+          "options": [
+            "whither thou goest, I will go",
+            "where thou lodgest, I will lodge",
+            "thy land shall be my land",
+            "thy people shall be my people"
+          ],
+          "answer": "thy land shall be my land",
+          "note": "Ruth 1:16 says thy people shall be my people, and thy God my God. It does not say thy land shall be my land.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": 4,
+              "spanEnd": 8
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "invented-sea-forty",
+          "prompt": "Exodus 14:21 is on screen. Which detail is not in that verse?",
+          "options": [
+            "the waters were divided",
+            "Moses stretched out his hand over the sea",
+            "the east wind blew for forty days",
+            "a strong east wind all that night"
+          ],
+          "answer": "the east wind blew for forty days",
+          "note": "Exodus 14:21 says a strong east wind all that night, not forty days.",
+          "evidence": [
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -473,6 +2521,187 @@
               "spanEnd": 61
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-wept",
+          "prompt": "Jesus ____.",
+          "answer": "wept",
+          "aliases": [],
+          "note": "John 11:35 is the whole sentence: Jesus wept.",
+          "evidence": [
+            {
+              "reference": "John 11:35",
+              "verseId": "kjv-pce-source-v1:JHN.11.35",
+              "book": "John",
+              "chapter": 11,
+              "verse": 35,
+              "text": "Jesus wept.",
+              "spanStart": 0,
+              "spanEnd": 10
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-created",
+          "prompt": "In the beginning God ____ the heaven and the earth.",
+          "answer": "created",
+          "aliases": [],
+          "note": "Genesis 1:1 says God created the heaven and the earth.",
+          "evidence": [
+            {
+              "reference": "Genesis 1:1",
+              "verseId": "kjv-pce-source-v1:GEN.1.1",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 1,
+              "text": "In the beginning God created the heaven and the earth.",
+              "spanStart": 29,
+              "spanEnd": 53
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-kill",
+          "prompt": "Thou shalt not ____.",
+          "answer": "kill",
+          "aliases": [],
+          "note": "Exodus 20:13 says Thou shalt not kill.",
+          "evidence": [
+            {
+              "reference": "Exodus 20:13",
+              "verseId": "kjv-pce-source-v1:EXO.20.13",
+              "book": "Exodus",
+              "chapter": 20,
+              "verse": 13,
+              "text": "Thou shalt not kill.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-intreat",
+          "prompt": "____ me not to leave thee, or to return from following after thee.",
+          "answer": "Intreat",
+          "aliases": [
+            "Entreat"
+          ],
+          "note": "Ruth 1:16 says Intreat me not to leave thee. The modern spelling Entreat is also accepted.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:16",
+              "verseId": "kjv-pce-source-v1:RUT.1.16",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 16,
+              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "spanStart": 4,
+              "spanEnd": 8
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-saviour",
+          "prompt": "For unto you is born this day in the city of David a ____, which is Christ the Lord.",
+          "answer": "Saviour",
+          "aliases": [
+            "Savior"
+          ],
+          "note": "Luke 2:11 says a Saviour. The spelling Savior is also accepted.",
+          "evidence": [
+            {
+              "reference": "Luke 2:11",
+              "verseId": "kjv-pce-source-v1:LUK.2.11",
+              "book": "Luke",
+              "chapter": 2,
+              "verse": 11,
+              "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-nights",
+          "prompt": "And Jonah was in the belly of the fish three days and three ____.",
+          "answer": "nights",
+          "aliases": [],
+          "note": "Jonah 1:17 says three days and three nights.",
+          "evidence": [
+            {
+              "reference": "Jonah 1:17",
+              "verseId": "kjv-pce-source-v1:JON.1.17",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 17,
+              "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
+              "spanStart": 26,
+              "spanEnd": 58
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-heart",
+          "prompt": "Trust in the LORD with all thine ____; and lean not unto thine own understanding.",
+          "answer": "heart",
+          "aliases": [],
+          "note": "Proverbs 3:5 says Trust in the LORD with all thine heart.",
+          "evidence": [
+            {
+              "reference": "Proverbs 3:5",
+              "verseId": "kjv-pce-source-v1:PRO.3.5",
+              "book": "Proverbs",
+              "chapter": 3,
+              "verse": 5,
+              "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "guess-mouths",
+          "prompt": "My God hath sent his angel, and hath shut the lions’ ____, that they have not hurt me.",
+          "answer": "mouths",
+          "aliases": [],
+          "note": "Daniel 6:22 says hath shut the lions’ mouths.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -501,6 +2730,164 @@
               "spanEnd": 58
             }
           ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-daniel",
+          "prompt": "Spell the name of the man the king had cast into the den of lions.",
+          "answer": "Daniel",
+          "note": "Daniel 6:16 says they brought Daniel, and cast him into the den of lions.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:16",
+              "verseId": "kjv-pce-source-v1:DAN.6.16",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 16,
+              "text": "Then the king commanded, and they brought Daniel, and cast [him] into the den of lions. [Now] the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-moses",
+          "prompt": "Spell the name of the man who stretched out his hand over the sea.",
+          "answer": "Moses",
+          "note": "Exodus 14:21 says And Moses stretched out his hand over the sea.",
+          "evidence": [
+            {
+              "reference": "Exodus 14:21",
+              "verseId": "kjv-pce-source-v1:EXO.14.21",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 21,
+              "text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go [back] by a strong east wind all that night, and made the sea dry [land], and the waters were divided.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-david",
+          "prompt": "Spell the name of the one who took a stone from his bag and slang it at the Philistine.",
+          "answer": "David",
+          "note": "1 Samuel 17:49 says And David put his hand in his bag.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:49",
+              "verseId": "kjv-pce-source-v1:1SA.17.49",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 49,
+              "text": "And David put his hand in his bag, and took thence a stone, and slang [it], and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-saul",
+          "prompt": "Spell the name the voice calls twice to the man who fell to the earth near Damascus.",
+          "answer": "Saul",
+          "note": "Acts 9:4 says Saul, Saul, why persecutest thou me?",
+          "evidence": [
+            {
+              "reference": "Acts 9:3",
+              "verseId": "kjv-pce-source-v1:ACT.9.3",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 3,
+              "text": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Acts 9:4",
+              "verseId": "kjv-pce-source-v1:ACT.9.4",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 4,
+              "text": "And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-obed",
+          "prompt": "Spell the name the neighbour women gave to the son born to Naomi, the father of Jesse.",
+          "answer": "Obed",
+          "note": "Ruth 4:17 says they called his name Obed: he is the father of Jesse.",
+          "evidence": [
+            {
+              "reference": "Ruth 4:17",
+              "verseId": "kjv-pce-source-v1:RUT.4.17",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 17,
+              "text": "And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he [is] the father of Jesse, the father of David.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-judas",
+          "prompt": "Spell the first name of the apostle Matthew 10:4 says also betrayed him.",
+          "answer": "Judas",
+          "note": "Matthew 10:4 says Judas Iscariot, who also betrayed him.",
+          "evidence": [
+            {
+              "reference": "Matthew 10:4",
+              "verseId": "kjv-pce-source-v1:MAT.10.4",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 4,
+              "text": "Simon the Canaanite, and Judas Iscariot, who also betrayed him.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "spell-noah",
+          "prompt": "Spell the name of the man who knew the waters were abated when the dove came with an olive leaf.",
+          "answer": "Noah",
+          "note": "Genesis 8:11 says so Noah knew that the waters were abated.",
+          "evidence": [
+            {
+              "reference": "Genesis 8:11",
+              "verseId": "kjv-pce-source-v1:GEN.8.11",
+              "book": "Genesis",
+              "chapter": 8,
+              "verse": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth [was] an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -510,32 +2897,1001 @@
       "id": "word-search",
       "title": "Bible Word Search",
       "kind": "grid",
-      "roundSize": 1,
+      "roundSize": 3,
+      "deal": 3,
+      "mechanic": "word-search",
       "items": [
         {
-          "id": "grid-ruth",
-          "prompt": "Find RUTH. Move across, down, or on a diagonal.",
-          "answer": "RUTH",
-          "grid": [
-            "RUTHX",
-            "ABCDE",
-            "FGIMN",
-            "LOPQS",
-            "VWYZA"
+          "id": "ws-sons-of-jacob",
+          "prompt": "Find these sons of Jacob in the grid. Each one is named in Genesis 35.",
+          "words": [
+            "REUBEN",
+            "SIMEON",
+            "LEVI",
+            "JUDAH",
+            "DAN",
+            "GAD"
           ],
-          "note": "Ruth 1:16 names Ruth.",
+          "size": 8,
+          "directions": "easy",
+          "answer": "REUBEN|SIMEON|LEVI|JUDAH|DAN|GAD",
+          "note": "Six of the twelve sons of Jacob, listed by their mothers in Genesis 35.",
           "evidence": [
             {
-              "reference": "Ruth 1:16",
-              "verseId": "kjv-pce-source-v1:RUT.1.16",
-              "book": "Ruth",
+              "reference": "Genesis 35:23",
+              "verseId": "kjv-pce-source-v1:GEN.35.23",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 23,
+              "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:",
+              "spanStart": 18,
+              "spanEnd": 24
+            },
+            {
+              "reference": "Genesis 35:23",
+              "verseId": "kjv-pce-source-v1:GEN.35.23",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 23,
+              "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:",
+              "spanStart": 49,
+              "spanEnd": 55
+            },
+            {
+              "reference": "Genesis 35:23",
+              "verseId": "kjv-pce-source-v1:GEN.35.23",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 23,
+              "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:",
+              "spanStart": 61,
+              "spanEnd": 65
+            },
+            {
+              "reference": "Genesis 35:23",
+              "verseId": "kjv-pce-source-v1:GEN.35.23",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 23,
+              "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:",
+              "spanStart": 71,
+              "spanEnd": 76
+            },
+            {
+              "reference": "Genesis 35:25",
+              "verseId": "kjv-pce-source-v1:GEN.35.25",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 25,
+              "text": "And the sons of Bilhah, Rachel’s handmaid; Dan, and Naphtali:",
+              "spanStart": 43,
+              "spanEnd": 46
+            },
+            {
+              "reference": "Genesis 35:26",
+              "verseId": "kjv-pce-source-v1:GEN.35.26",
+              "book": "Genesis",
+              "chapter": 35,
+              "verse": 26,
+              "text": "And the sons of Zilpah, Leah’s handmaid; Gad, and Asher: these [are] the sons of Jacob, which were born to him in Padanaram.",
+              "spanStart": 41,
+              "spanEnd": 44
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-apostles",
+          "prompt": "Find these apostles of Jesus in the grid. Each one is named in Matthew 10.",
+          "words": [
+            "PETER",
+            "JAMES",
+            "JOHN",
+            "PHILIP",
+            "THOMAS"
+          ],
+          "size": 8,
+          "directions": "easy",
+          "answer": "PETER|JAMES|JOHN|PHILIP|THOMAS",
+          "note": "Matthew 10 names the twelve apostles in pairs.",
+          "evidence": [
+            {
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;",
+              "spanStart": 80,
+              "spanEnd": 85
+            },
+            {
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;",
+              "spanStart": 111,
+              "spanEnd": 116
+            },
+            {
+              "reference": "Matthew 10:2",
+              "verseId": "kjv-pce-source-v1:MAT.10.2",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 2,
+              "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James [the son] of Zebedee, and John his brother;",
+              "spanStart": 143,
+              "spanEnd": 147
+            },
+            {
+              "reference": "Matthew 10:3",
+              "verseId": "kjv-pce-source-v1:MAT.10.3",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 3,
+              "text": "Philip, and Bartholomew; Thomas, and Matthew the publican; James [the son] of Alphaeus, and Lebbaeus, whose surname was Thaddaeus;",
+              "spanStart": 0,
+              "spanEnd": 6
+            },
+            {
+              "reference": "Matthew 10:3",
+              "verseId": "kjv-pce-source-v1:MAT.10.3",
+              "book": "Matthew",
+              "chapter": 10,
+              "verse": 3,
+              "text": "Philip, and Bartholomew; Thomas, and Matthew the publican; James [the son] of Alphaeus, and Lebbaeus, whose surname was Thaddaeus;",
+              "spanStart": 25,
+              "spanEnd": 31
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-minor-prophets",
+          "prompt": "Find these prophets in the grid. Each one is named in the first verse of their own books.",
+          "words": [
+            "HOSEA",
+            "JOEL",
+            "AMOS",
+            "JONAH",
+            "MICAH",
+            "NAHUM"
+          ],
+          "size": 8,
+          "directions": "easy",
+          "answer": "HOSEA|JOEL|AMOS|JONAH|MICAH|NAHUM",
+          "note": "Each book of these six prophets opens with his name.",
+          "evidence": [
+            {
+              "reference": "Hosea 1:1",
+              "verseId": "kjv-pce-source-v1:HOS.1.1",
+              "book": "Hosea",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The word of the LORD that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel.",
+              "spanStart": 36,
+              "spanEnd": 41
+            },
+            {
+              "reference": "Joel 1:1",
+              "verseId": "kjv-pce-source-v1:JOL.1.1",
+              "book": "Joel",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The word of the LORD that came to Joel the son of Pethuel.",
+              "spanStart": 34,
+              "spanEnd": 38
+            },
+            {
+              "reference": "Amos 1:1",
+              "verseId": "kjv-pce-source-v1:AMO.1.1",
+              "book": "Amos",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake.",
+              "spanStart": 13,
+              "spanEnd": 17
+            },
+            {
+              "reference": "Jonah 1:1",
+              "verseId": "kjv-pce-source-v1:JON.1.1",
+              "book": "Jonah",
+              "chapter": 1,
+              "verse": 1,
+              "text": "Now the word of the LORD came unto Jonah the son of Amittai, saying,",
+              "spanStart": 35,
+              "spanEnd": 40
+            },
+            {
+              "reference": "Micah 1:1",
+              "verseId": "kjv-pce-source-v1:MIC.1.1",
+              "book": "Micah",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, [and] Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.",
+              "spanStart": 34,
+              "spanEnd": 39
+            },
+            {
+              "reference": "Nahum 1:1",
+              "verseId": "kjv-pce-source-v1:NAM.1.1",
+              "book": "Nahum",
+              "chapter": 1,
+              "verse": 1,
+              "text": "The burden of Nineveh. The book of the vision of Nahum the Elkoshite.",
+              "spanStart": 49,
+              "spanEnd": 54
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-creation",
+          "prompt": "Find these things made in the first week in the grid. Each one is named in Genesis 1.",
+          "words": [
+            "LIGHT",
+            "GRASS",
+            "STARS",
+            "FOWL",
+            "CATTLE"
+          ],
+          "size": 8,
+          "directions": "easy",
+          "answer": "LIGHT|GRASS|STARS|FOWL|CATTLE",
+          "note": "God made light on the first day, then plants, lights in the sky, birds and cattle.",
+          "evidence": [
+            {
+              "reference": "Genesis 1:3",
+              "verseId": "kjv-pce-source-v1:GEN.1.3",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 3,
+              "text": "And God said, Let there be light: and there was light.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Genesis 1:11",
+              "verseId": "kjv-pce-source-v1:GEN.1.11",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 11,
+              "text": "And God said, Let the earth bring forth grass, the herb yielding seed, [and] the fruit tree yielding fruit after his kind, whose seed [is] in itself, upon the earth: and it was so.",
+              "spanStart": 40,
+              "spanEnd": 45
+            },
+            {
+              "reference": "Genesis 1:16",
+              "verseId": "kjv-pce-source-v1:GEN.1.16",
+              "book": "Genesis",
               "chapter": 1,
               "verse": 16,
-              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
+              "text": "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: [he made] the stars also.",
+              "spanStart": 120,
+              "spanEnd": 125
+            },
+            {
+              "reference": "Genesis 1:20",
+              "verseId": "kjv-pce-source-v1:GEN.1.20",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 20,
+              "text": "And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl [that] may fly above the earth in the open firmament of heaven.",
+              "spanStart": 92,
+              "spanEnd": 96
+            },
+            {
+              "reference": "Genesis 1:24",
+              "verseId": "kjv-pce-source-v1:GEN.1.24",
+              "book": "Genesis",
+              "chapter": 1,
+              "verse": 24,
+              "text": "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.",
+              "spanStart": 76,
+              "spanEnd": 82
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-ruth-family",
+          "prompt": "Find these members of a family from Bethlehem in the grid. Each one is named in Ruth.",
+          "words": [
+            "ELIMELECH",
+            "NAOMI",
+            "MAHLON",
+            "BOAZ",
+            "OBED",
+            "JESSE"
+          ],
+          "size": 10,
+          "directions": "medium",
+          "answer": "ELIMELECH|NAOMI|MAHLON|BOAZ|OBED|JESSE",
+          "note": "The family of Elimelech and Naomi, and the line that leads from Boaz to David.",
+          "evidence": [
+            {
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there.",
+              "spanStart": 30,
+              "spanEnd": 39
+            },
+            {
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there.",
+              "spanStart": 66,
+              "spanEnd": 71
+            },
+            {
+              "reference": "Ruth 1:2",
+              "verseId": "kjv-pce-source-v1:RUT.1.2",
+              "book": "Ruth",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And the name of the man [was] Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehemjudah. And they came into the country of Moab, and continued there.",
+              "spanStart": 102,
+              "spanEnd": 108
+            },
+            {
+              "reference": "Ruth 4:13",
+              "verseId": "kjv-pce-source-v1:RUT.4.13",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 13,
+              "text": "So Boaz took Ruth, and she was his wife: and when he went in unto her, the LORD gave her conception, and she bare a son.",
+              "spanStart": 3,
+              "spanEnd": 7
+            },
+            {
+              "reference": "Ruth 4:17",
+              "verseId": "kjv-pce-source-v1:RUT.4.17",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 17,
+              "text": "And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he [is] the father of Jesse, the father of David.",
+              "spanStart": 108,
+              "spanEnd": 112
+            },
+            {
+              "reference": "Ruth 4:17",
+              "verseId": "kjv-pce-source-v1:RUT.4.17",
+              "book": "Ruth",
+              "chapter": 4,
+              "verse": 17,
+              "text": "And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he [is] the father of Jesse, the father of David.",
+              "spanStart": 136,
+              "spanEnd": 141
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-kings",
+          "prompt": "Find these kings who ruled Israel or Judah in the grid. Each one is named in Samuel and Kings.",
+          "words": [
+            "SAUL",
+            "DAVID",
+            "SOLOMON",
+            "AHAB",
+            "HEZEKIAH",
+            "JOSIAH"
+          ],
+          "size": 10,
+          "directions": "medium",
+          "answer": "SAUL|DAVID|SOLOMON|AHAB|HEZEKIAH|JOSIAH",
+          "note": "Two kings of the united kingdom and four who ruled afterward.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 9:2",
+              "verseId": "kjv-pce-source-v1:1SA.9.2",
+              "book": "1 Samuel",
+              "chapter": 9,
+              "verse": 2,
+              "text": "And he had a son, whose name [was] Saul, a choice young man, and a goodly: and [there was] not among the children of Israel a goodlier person than he: from his shoulders and upward [he was] higher than any of the people.",
+              "spanStart": 35,
+              "spanEnd": 39
+            },
+            {
+              "reference": "2 Samuel 5:4",
+              "verseId": "kjv-pce-source-v1:2SA.5.4",
+              "book": "2 Samuel",
+              "chapter": 5,
+              "verse": 4,
+              "text": "David [was] thirty years old when he began to reign, [and] he reigned forty years.",
+              "spanStart": 0,
+              "spanEnd": 5
+            },
+            {
+              "reference": "1 Kings 11:42",
+              "verseId": "kjv-pce-source-v1:1KI.11.42",
+              "book": "1 Kings",
+              "chapter": 11,
+              "verse": 42,
+              "text": "And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.",
+              "spanStart": 18,
+              "spanEnd": 25
+            },
+            {
+              "reference": "1 Kings 16:30",
+              "verseId": "kjv-pce-source-v1:1KI.16.30",
+              "book": "1 Kings",
+              "chapter": 16,
+              "verse": 30,
+              "text": "And Ahab the son of Omri did evil in the sight of the LORD above all that [were] before him.",
               "spanStart": 4,
+              "spanEnd": 8
+            },
+            {
+              "reference": "2 Kings 18:1",
+              "verseId": "kjv-pce-source-v1:2KI.18.1",
+              "book": "2 Kings",
+              "chapter": 18,
+              "verse": 1,
+              "text": "Now it came to pass in the third year of Hoshea son of Elah king of Israel, [that] Hezekiah the son of Ahaz king of Judah began to reign.",
+              "spanStart": 83,
+              "spanEnd": 91
+            },
+            {
+              "reference": "2 Kings 22:1",
+              "verseId": "kjv-pce-source-v1:2KI.22.1",
+              "book": "2 Kings",
+              "chapter": 22,
+              "verse": 1,
+              "text": "Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem. And his mother’s name [was] Jedidah, the daughter of Adaiah of Boscath.",
+              "spanStart": 0,
+              "spanEnd": 6
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-fruit-of-the-spirit",
+          "prompt": "Find these parts of the fruit of the Spirit in the grid. Each one is named in Galatians.",
+          "words": [
+            "LOVE",
+            "JOY",
+            "PEACE",
+            "FAITH",
+            "GOODNESS",
+            "MEEKNESS"
+          ],
+          "size": 10,
+          "directions": "medium",
+          "answer": "LOVE|JOY|PEACE|FAITH|GOODNESS|MEEKNESS",
+          "note": "Paul lists the fruit of the Spirit in Galatians 5:22-23.",
+          "evidence": [
+            {
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+              "spanStart": 31,
+              "spanEnd": 35
+            },
+            {
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+              "spanStart": 37,
+              "spanEnd": 40
+            },
+            {
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+              "spanStart": 42,
+              "spanEnd": 47
+            },
+            {
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+              "spanStart": 86,
+              "spanEnd": 91
+            },
+            {
+              "reference": "Galatians 5:22",
+              "verseId": "kjv-pce-source-v1:GAL.5.22",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 22,
+              "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+              "spanStart": 76,
+              "spanEnd": 84
+            },
+            {
+              "reference": "Galatians 5:23",
+              "verseId": "kjv-pce-source-v1:GAL.5.23",
+              "book": "Galatians",
+              "chapter": 5,
+              "verse": 23,
+              "text": "Meekness, temperance: against such there is no law.",
+              "spanStart": 0,
               "spanEnd": 8
             }
           ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-tabernacle",
+          "prompt": "Find these furnishings and hangings of the tabernacle in the grid. Each one is named in Exodus.",
+          "words": [
+            "ARK",
+            "TABLE",
+            "CURTAINS",
+            "VAIL",
+            "ALTAR",
+            "LAVER"
+          ],
+          "size": 10,
+          "directions": "medium",
+          "answer": "ARK|TABLE|CURTAINS|VAIL|ALTAR|LAVER",
+          "note": "The King James Version spells the veil as vail.",
+          "evidence": [
+            {
+              "reference": "Exodus 25:10",
+              "verseId": "kjv-pce-source-v1:EXO.25.10",
+              "book": "Exodus",
+              "chapter": 25,
+              "verse": 10,
+              "text": "And they shall make an ark [of] shittim wood: two cubits and a half [shall be] the length thereof, and a cubit and a half the breadth thereof, and a cubit and a half the height thereof.",
+              "spanStart": 23,
+              "spanEnd": 26
+            },
+            {
+              "reference": "Exodus 25:23",
+              "verseId": "kjv-pce-source-v1:EXO.25.23",
+              "book": "Exodus",
+              "chapter": 25,
+              "verse": 23,
+              "text": "Thou shalt also make a table [of] shittim wood: two cubits [shall be] the length thereof, and a cubit the breadth thereof, and a cubit and a half the height thereof.",
+              "spanStart": 23,
+              "spanEnd": 28
+            },
+            {
+              "reference": "Exodus 26:1",
+              "verseId": "kjv-pce-source-v1:EXO.26.1",
+              "book": "Exodus",
+              "chapter": 26,
+              "verse": 1,
+              "text": "Moreover thou shalt make the tabernacle [with] ten curtains [of] fine twined linen, and blue, and purple, and scarlet: [with] cherubims of cunning work shalt thou make them.",
+              "spanStart": 51,
+              "spanEnd": 59
+            },
+            {
+              "reference": "Exodus 26:31",
+              "verseId": "kjv-pce-source-v1:EXO.26.31",
+              "book": "Exodus",
+              "chapter": 26,
+              "verse": 31,
+              "text": "And thou shalt make a vail [of] blue, and purple, and scarlet, and fine twined linen of cunning work: with cherubims shall it be made:",
+              "spanStart": 22,
+              "spanEnd": 26
+            },
+            {
+              "reference": "Exodus 27:1",
+              "verseId": "kjv-pce-source-v1:EXO.27.1",
+              "book": "Exodus",
+              "chapter": 27,
+              "verse": 1,
+              "text": "And thou shalt make an altar [of] shittim wood, five cubits long, and five cubits broad; the altar shall be foursquare: and the height thereof [shall be] three cubits.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 30:18",
+              "verseId": "kjv-pce-source-v1:EXO.30.18",
+              "book": "Exodus",
+              "chapter": 30,
+              "verse": 18,
+              "text": "Thou shalt also make a laver [of] brass, and his foot [also of] brass, to wash [withal]: and thou shalt put it between the tabernacle of the congregation and the altar, and thou shalt put water therein.",
+              "spanStart": 23,
+              "spanEnd": 28
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-judges",
+          "prompt": "Find these judges of Israel in the grid. Each one is named in Judges.",
+          "words": [
+            "OTHNIEL",
+            "EHUD",
+            "DEBORAH",
+            "BARAK",
+            "GIDEON",
+            "JEPHTHAH",
+            "SAMSON"
+          ],
+          "size": 12,
+          "directions": "hard",
+          "answer": "OTHNIEL|EHUD|DEBORAH|BARAK|GIDEON|JEPHTHAH|SAMSON",
+          "note": "Seven of the people God raised up in the book of Judges.",
+          "evidence": [
+            {
+              "reference": "Judges 3:9",
+              "verseId": "kjv-pce-source-v1:JDG.3.9",
+              "book": "Judges",
+              "chapter": 3,
+              "verse": 9,
+              "text": "And when the children of Israel cried unto the LORD, the LORD raised up a deliverer to the children of Israel, who delivered them, [even] Othniel the son of Kenaz, Caleb’s younger brother.",
+              "spanStart": 138,
+              "spanEnd": 145
+            },
+            {
+              "reference": "Judges 3:15",
+              "verseId": "kjv-pce-source-v1:JDG.3.15",
+              "book": "Judges",
+              "chapter": 3,
+              "verse": 15,
+              "text": "But when the children of Israel cried unto the LORD, the LORD raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded: and by him the children of Israel sent a present unto Eglon the king of Moab.",
+              "spanStart": 90,
+              "spanEnd": 94
+            },
+            {
+              "reference": "Judges 4:4",
+              "verseId": "kjv-pce-source-v1:JDG.4.4",
+              "book": "Judges",
+              "chapter": 4,
+              "verse": 4,
+              "text": "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time.",
+              "spanStart": 4,
+              "spanEnd": 11
+            },
+            {
+              "reference": "Judges 4:6",
+              "verseId": "kjv-pce-source-v1:JDG.4.6",
+              "book": "Judges",
+              "chapter": 4,
+              "verse": 6,
+              "text": "And she sent and called Barak the son of Abinoam out of Kedeshnaphtali, and said unto him, Hath not the LORD God of Israel commanded, [saying], Go and draw toward mount Tabor, and take with thee ten thousand men of the children of Naphtali and of the children of Zebulun?",
+              "spanStart": 24,
+              "spanEnd": 29
+            },
+            {
+              "reference": "Judges 6:11",
+              "verseId": "kjv-pce-source-v1:JDG.6.11",
+              "book": "Judges",
+              "chapter": 6,
+              "verse": 11,
+              "text": "And there came an angel of the LORD, and sat under an oak which [was] in Ophrah, that [pertained] unto Joash the Abiezrite: and his son Gideon threshed wheat by the winepress, to hide [it] from the Midianites.",
+              "spanStart": 136,
+              "spanEnd": 142
+            },
+            {
+              "reference": "Judges 11:1",
+              "verseId": "kjv-pce-source-v1:JDG.11.1",
+              "book": "Judges",
+              "chapter": 11,
+              "verse": 1,
+              "text": "Now Jephthah the Gileadite was a mighty man of valour, and he [was] the son of an harlot: and Gilead begat Jephthah.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Judges 13:24",
+              "verseId": "kjv-pce-source-v1:JDG.13.24",
+              "book": "Judges",
+              "chapter": 13,
+              "verse": 24,
+              "text": "And the woman bare a son, and called his name Samson: and the child grew, and the LORD blessed him.",
+              "spanStart": 46,
+              "spanEnd": 52
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-plagues",
+          "prompt": "Find these plagues sent on Egypt in the grid. Each one is named in Exodus.",
+          "words": [
+            "BLOOD",
+            "FROGS",
+            "LICE",
+            "FLIES",
+            "HAIL",
+            "LOCUSTS",
+            "DARKNESS"
+          ],
+          "size": 12,
+          "directions": "hard",
+          "answer": "BLOOD|FROGS|LICE|FLIES|HAIL|LOCUSTS|DARKNESS",
+          "note": "Seven of the ten plagues, in the order they fell.",
+          "evidence": [
+            {
+              "reference": "Exodus 7:20",
+              "verseId": "kjv-pce-source-v1:EXO.7.20",
+              "book": "Exodus",
+              "chapter": 7,
+              "verse": 20,
+              "text": "And Moses and Aaron did so, as the LORD commanded; and he lifted up the rod, and smote the waters that [were] in the river, in the sight of Pharaoh, and in the sight of his servants; and all the waters that [were] in the river were turned to blood.",
+              "spanStart": 242,
+              "spanEnd": 247
+            },
+            {
+              "reference": "Exodus 8:6",
+              "verseId": "kjv-pce-source-v1:EXO.8.6",
+              "book": "Exodus",
+              "chapter": 8,
+              "verse": 6,
+              "text": "And Aaron stretched out his hand over the waters of Egypt; and the frogs came up, and covered the land of Egypt.",
+              "spanStart": 67,
+              "spanEnd": 72
+            },
+            {
+              "reference": "Exodus 8:17",
+              "verseId": "kjv-pce-source-v1:EXO.8.17",
+              "book": "Exodus",
+              "chapter": 8,
+              "verse": 17,
+              "text": "And they did so; for Aaron stretched out his hand with his rod, and smote the dust of the earth, and it became lice in man, and in beast; all the dust of the land became lice throughout all the land of Egypt.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 8:24",
+              "verseId": "kjv-pce-source-v1:EXO.8.24",
+              "book": "Exodus",
+              "chapter": 8,
+              "verse": 24,
+              "text": "And the LORD did so; and there came a grievous swarm [of flies] into the house of Pharaoh, and [into] his servants’ houses, and into all the land of Egypt: the land was corrupted by reason of the swarm [of flies].",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 9:23",
+              "verseId": "kjv-pce-source-v1:EXO.9.23",
+              "book": "Exodus",
+              "chapter": 9,
+              "verse": 23,
+              "text": "And Moses stretched forth his rod toward heaven: and the LORD sent thunder and hail, and the fire ran along upon the ground; and the LORD rained hail upon the land of Egypt.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Exodus 10:13",
+              "verseId": "kjv-pce-source-v1:EXO.10.13",
+              "book": "Exodus",
+              "chapter": 10,
+              "verse": 13,
+              "text": "And Moses stretched forth his rod over the land of Egypt, and the LORD brought an east wind upon the land all that day, and all [that] night; [and] when it was morning, the east wind brought the locusts.",
+              "spanStart": 195,
+              "spanEnd": 202
+            },
+            {
+              "reference": "Exodus 10:21",
+              "verseId": "kjv-pce-source-v1:EXO.10.21",
+              "book": "Exodus",
+              "chapter": 10,
+              "verse": 21,
+              "text": "And the LORD said unto Moses, Stretch out thine hand toward heaven, that there may be darkness over the land of Egypt, even darkness [which] may be felt.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-acts-places",
+          "prompt": "Find these places visited in the book of Acts in the grid. Each one is named in Acts.",
+          "words": [
+            "DAMASCUS",
+            "ANTIOCH",
+            "PHILIPPI",
+            "ATHENS",
+            "CORINTH",
+            "EPHESUS",
+            "ROME"
+          ],
+          "size": 12,
+          "directions": "hard",
+          "answer": "DAMASCUS|ANTIOCH|PHILIPPI|ATHENS|CORINTH|EPHESUS|ROME",
+          "note": "Cities from Paul's conversion to his arrival at the end of Acts.",
+          "evidence": [
+            {
+              "reference": "Acts 9:3",
+              "verseId": "kjv-pce-source-v1:ACT.9.3",
+              "book": "Acts",
+              "chapter": 9,
+              "verse": 3,
+              "text": "And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+              "spanStart": 34,
+              "spanEnd": 42
+            },
+            {
+              "reference": "Acts 11:26",
+              "verseId": "kjv-pce-source-v1:ACT.11.26",
+              "book": "Acts",
+              "chapter": 11,
+              "verse": 26,
+              "text": "And when he had found him, he brought him unto Antioch. And it came to pass, that a whole year they assembled themselves with the church, and taught much people. And the disciples were called Christians first in Antioch.",
+              "spanStart": null,
+              "spanEnd": null
+            },
+            {
+              "reference": "Acts 16:12",
+              "verseId": "kjv-pce-source-v1:ACT.16.12",
+              "book": "Acts",
+              "chapter": 16,
+              "verse": 12,
+              "text": "And from thence to Philippi, which is the chief city of that part of Macedonia, [and] a colony: and we were in that city abiding certain days.",
+              "spanStart": 19,
+              "spanEnd": 27
+            },
+            {
+              "reference": "Acts 17:15",
+              "verseId": "kjv-pce-source-v1:ACT.17.15",
+              "book": "Acts",
+              "chapter": 17,
+              "verse": 15,
+              "text": "And they that conducted Paul brought him unto Athens: and receiving a commandment unto Silas and Timotheus for to come to him with all speed, they departed.",
+              "spanStart": 46,
+              "spanEnd": 52
+            },
+            {
+              "reference": "Acts 18:1",
+              "verseId": "kjv-pce-source-v1:ACT.18.1",
+              "book": "Acts",
+              "chapter": 18,
+              "verse": 1,
+              "text": "After these things Paul departed from Athens, and came to Corinth;",
+              "spanStart": 58,
+              "spanEnd": 65
+            },
+            {
+              "reference": "Acts 19:1",
+              "verseId": "kjv-pce-source-v1:ACT.19.1",
+              "book": "Acts",
+              "chapter": 19,
+              "verse": 1,
+              "text": "And it came to pass, that, while Apollos was at Corinth, Paul having passed through the upper coasts came to Ephesus: and finding certain disciples,",
+              "spanStart": 109,
+              "spanEnd": 116
+            },
+            {
+              "reference": "Acts 28:14",
+              "verseId": "kjv-pce-source-v1:ACT.28.14",
+              "book": "Acts",
+              "chapter": 28,
+              "verse": 14,
+              "text": "Where we found brethren, and were desired to tarry with them seven days: and so we went toward Rome.",
+              "spanStart": 95,
+              "spanEnd": 99
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "ws-women",
+          "prompt": "Find these women of the Old Testament in the grid. Each one is named in Genesis, Exodus and 1 Samuel.",
+          "words": [
+            "SARAH",
+            "HAGAR",
+            "REBEKAH",
+            "LEAH",
+            "RACHEL",
+            "MIRIAM",
+            "HANNAH"
+          ],
+          "size": 12,
+          "directions": "hard",
+          "answer": "SARAH|HAGAR|REBEKAH|LEAH|RACHEL|MIRIAM|HANNAH",
+          "note": "Mothers, wives and a prophetess from the early books of the Old Testament.",
+          "evidence": [
+            {
+              "reference": "Genesis 17:15",
+              "verseId": "kjv-pce-source-v1:GEN.17.15",
+              "book": "Genesis",
+              "chapter": 17,
+              "verse": 15,
+              "text": "And God said unto Abraham, As for Sarai thy wife, thou shalt not call her name Sarai, but Sarah [shall] her name [be].",
+              "spanStart": 90,
+              "spanEnd": 95
+            },
+            {
+              "reference": "Genesis 16:1",
+              "verseId": "kjv-pce-source-v1:GEN.16.1",
+              "book": "Genesis",
+              "chapter": 16,
+              "verse": 1,
+              "text": "Now Sarai Abram’s wife bare him no children: and she had an handmaid, an Egyptian, whose name [was] Hagar.",
+              "spanStart": 100,
+              "spanEnd": 105
+            },
+            {
+              "reference": "Genesis 24:15",
+              "verseId": "kjv-pce-source-v1:GEN.24.15",
+              "book": "Genesis",
+              "chapter": 24,
+              "verse": 15,
+              "text": "And it came to pass, before he had done speaking, that, behold, Rebekah came out, who was born to Bethuel, son of Milcah, the wife of Nahor, Abraham’s brother, with her pitcher upon her shoulder.",
+              "spanStart": 64,
+              "spanEnd": 71
+            },
+            {
+              "reference": "Genesis 29:16",
+              "verseId": "kjv-pce-source-v1:GEN.29.16",
+              "book": "Genesis",
+              "chapter": 29,
+              "verse": 16,
+              "text": "And Laban had two daughters: the name of the elder [was] Leah, and the name of the younger [was] Rachel.",
+              "spanStart": 57,
+              "spanEnd": 61
+            },
+            {
+              "reference": "Genesis 29:16",
+              "verseId": "kjv-pce-source-v1:GEN.29.16",
+              "book": "Genesis",
+              "chapter": 29,
+              "verse": 16,
+              "text": "And Laban had two daughters: the name of the elder [was] Leah, and the name of the younger [was] Rachel.",
+              "spanStart": 97,
+              "spanEnd": 103
+            },
+            {
+              "reference": "Exodus 15:20",
+              "verseId": "kjv-pce-source-v1:EXO.15.20",
+              "book": "Exodus",
+              "chapter": 15,
+              "verse": 20,
+              "text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances.",
+              "spanStart": 4,
+              "spanEnd": 10
+            },
+            {
+              "reference": "1 Samuel 1:2",
+              "verseId": "kjv-pce-source-v1:1SA.1.2",
+              "book": "1 Samuel",
+              "chapter": 1,
+              "verse": 2,
+              "text": "And he had two wives; the name of the one [was] Hannah, and the name of the other Peninnah: and Peninnah had children, but Hannah had no children.",
+              "spanStart": null,
+              "spanEnd": null
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
@@ -545,12 +3901,62 @@
       "id": "charades",
       "title": "Bible Charades",
       "kind": "act",
-      "roundSize": 2,
+      "roundSize": 6,
+      "mechanic": "charades",
       "items": [
         {
-          "id": "act-jonah",
-          "prompt": "A great fish swallows Jonah.",
-          "note": "Untimed. No camera. The room decides. Jonah 1:17 is the passage.",
+          "id": "charade-noah",
+          "prompt": "Act out: Hammering and sawing planks to build a huge boat, then herding pairs of animals aboard",
+          "action": "Hammering and sawing planks to build a huge boat, then herding pairs of animals aboard",
+          "category": "person",
+          "answer": "Noah",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Hebrews 11:7.",
+          "evidence": [
+            {
+              "reference": "Hebrews 11:7",
+              "verseId": "kjv-pce-source-v1:HEB.11.7",
+              "book": "Hebrews",
+              "chapter": 11,
+              "verse": 7,
+              "text": "By faith Noah, being warned of God of things not seen as yet, moved with fear, prepared an ark to the saving of his house; by the which he condemned the world, and became heir of the righteousness which is by faith.",
+              "spanStart": 79,
+              "spanEnd": 94
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-david",
+          "prompt": "Act out: Choosing smooth stones from a stream, then swinging a leather strap round your head",
+          "action": "Choosing smooth stones from a stream, then swinging a leather strap round your head",
+          "category": "person",
+          "answer": "David",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is 1 Samuel 17:40.",
+          "evidence": [
+            {
+              "reference": "1 Samuel 17:40",
+              "verseId": "kjv-pce-source-v1:1SA.17.40",
+              "book": "1 Samuel",
+              "chapter": 17,
+              "verse": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling [was] in his hand: and he drew near to the Philistine.",
+              "spanStart": 154,
+              "spanEnd": 181
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-jonah",
+          "prompt": "Act out: Being swallowed by a huge fish, sitting in the dark, then landing on dry ground",
+          "action": "Being swallowed by a huge fish, sitting in the dark, then landing on dry ground",
+          "category": "person",
+          "answer": "Jonah",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Jonah 1:17.",
           "evidence": [
             {
               "reference": "Jonah 1:17",
@@ -563,48 +3969,334 @@
               "spanEnd": 58
             }
           ],
+          "difficulty": 1,
           "withdrawn": false,
           "withdrawnReason": null
         },
         {
-          "id": "act-create",
-          "prompt": "God creates the heaven and the earth.",
-          "note": "Untimed. No camera. Genesis 1:1 is the passage.",
+          "id": "charade-sower",
+          "prompt": "Act out: Walking along scattering handfuls of seed from a bag",
+          "action": "Walking along scattering handfuls of seed from a bag",
+          "category": "person",
+          "answer": "the sower",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Matthew 13:3.",
           "evidence": [
             {
-              "reference": "Genesis 1:1",
-              "verseId": "kjv-pce-source-v1:GEN.1.1",
-              "book": "Genesis",
-              "chapter": 1,
-              "verse": 1,
-              "text": "In the beginning God created the heaven and the earth.",
+              "reference": "Matthew 13:3",
+              "verseId": "kjv-pce-source-v1:MAT.13.3",
+              "book": "Matthew",
+              "chapter": 13,
+              "verse": 3,
+              "text": "And he spake many things unto them in parables, saying, Behold, a sower went forth to sow;",
+              "spanStart": 64,
+              "spanEnd": 89
+            }
+          ],
+          "difficulty": 1,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-zacchaeus",
+          "prompt": "Act out: Climbing a tree to see over a crowd, then waving at someone below",
+          "action": "Climbing a tree to see over a crowd, then waving at someone below",
+          "category": "person",
+          "answer": "Zacchaeus",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Luke 19:4.",
+          "evidence": [
+            {
+              "reference": "Luke 19:4",
+              "verseId": "kjv-pce-source-v1:LUK.19.4",
+              "book": "Luke",
+              "chapter": 19,
+              "verse": 4,
+              "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that [way].",
+              "spanStart": 23,
+              "spanEnd": 54
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-red-sea",
+          "prompt": "Act out: Holding your arms out wide as walls of water pile up on both sides while people walk through",
+          "action": "Holding your arms out wide as walls of water pile up on both sides while people walk through",
+          "category": "event",
+          "answer": "the Red Sea crossing",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Exodus 14:22.",
+          "evidence": [
+            {
+              "reference": "Exodus 14:22",
+              "verseId": "kjv-pce-source-v1:EXO.14.22",
+              "book": "Exodus",
+              "chapter": 14,
+              "verse": 22,
+              "text": "And the children of Israel went into the midst of the sea upon the dry [ground]: and the waters [were] a wall unto them on their right hand, and on their left.",
+              "spanStart": 85,
+              "spanEnd": 119
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-jericho",
+          "prompt": "Act out: Marching around in a circle, blowing a trumpet, then shouting as a wall falls down",
+          "action": "Marching around in a circle, blowing a trumpet, then shouting as a wall falls down",
+          "category": "event",
+          "answer": "the fall of Jericho",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Joshua 6:20.",
+          "evidence": [
+            {
+              "reference": "Joshua 6:20",
+              "verseId": "kjv-pce-source-v1:JOS.6.20",
+              "book": "Joshua",
+              "chapter": 6,
+              "verse": 20,
+              "text": "So the people shouted when [the priests] blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+              "spanStart": 182,
+              "spanEnd": 205
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-daniel",
+          "prompt": "Act out: Kneeling to pray calmly while growling big cats prowl around you",
+          "action": "Kneeling to pray calmly while growling big cats prowl around you",
+          "category": "person",
+          "answer": "Daniel",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Daniel 6:22.",
+          "evidence": [
+            {
+              "reference": "Daniel 6:22",
+              "verseId": "kjv-pce-source-v1:DAN.6.22",
+              "book": "Daniel",
+              "chapter": 6,
+              "verse": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
+              "spanStart": 32,
+              "spanEnd": 59
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-lost-sheep",
+          "prompt": "Act out: Lifting a lost lamb onto your shoulders with a big smile",
+          "action": "Lifting a lost lamb onto your shoulders with a big smile",
+          "category": "event",
+          "answer": "the lost sheep",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Luke 15:5.",
+          "evidence": [
+            {
+              "reference": "Luke 15:5",
+              "verseId": "kjv-pce-source-v1:LUK.15.5",
+              "book": "Luke",
+              "chapter": 15,
+              "verse": 5,
+              "text": "And when he hath found [it], he layeth [it] on his shoulders, rejoicing.",
               "spanStart": 29,
-              "spanEnd": 53
+              "spanEnd": 60
             }
           ],
+          "difficulty": 2,
           "withdrawn": false,
           "withdrawnReason": null
         },
         {
-          "id": "act-ruth",
-          "prompt": "Ruth asks to go where someone else goes.",
-          "note": "Untimed. No camera. Ruth 1:16 is the passage.",
+          "id": "charade-walking-on-water",
+          "prompt": "Act out: Carefully stepping across a rough lake as if the surface were solid ground",
+          "action": "Carefully stepping across a rough lake as if the surface were solid ground",
+          "category": "event",
+          "answer": "Jesus walking on the sea",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Matthew 14:25.",
           "evidence": [
             {
-              "reference": "Ruth 1:16",
-              "verseId": "kjv-pce-source-v1:RUT.1.16",
-              "book": "Ruth",
-              "chapter": 1,
-              "verse": 16,
-              "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
-              "spanStart": 4,
-              "spanEnd": 8
+              "reference": "Matthew 14:25",
+              "verseId": "kjv-pce-source-v1:MAT.14.25",
+              "book": "Matthew",
+              "chapter": 14,
+              "verse": 25,
+              "text": "And in the fourth watch of the night Jesus went unto them, walking on the sea.",
+              "spanStart": 59,
+              "spanEnd": 77
             }
           ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-good-samaritan",
+          "prompt": "Act out: Bandaging an injured traveller and lifting him onto a donkey",
+          "action": "Bandaging an injured traveller and lifting him onto a donkey",
+          "category": "person",
+          "answer": "the Good Samaritan",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Luke 10:34.",
+          "evidence": [
+            {
+              "reference": "Luke 10:34",
+              "verseId": "kjv-pce-source-v1:LUK.10.34",
+              "book": "Luke",
+              "chapter": 10,
+              "verse": 34,
+              "text": "And went to [him], and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him.",
+              "spanStart": 23,
+              "spanEnd": 42
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-prodigal-son",
+          "prompt": "Act out: Running down a road to throw your arms around someone coming home",
+          "action": "Running down a road to throw your arms around someone coming home",
+          "category": "event",
+          "answer": "the Prodigal Son",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Luke 15:20.",
+          "evidence": [
+            {
+              "reference": "Luke 15:20",
+              "verseId": "kjv-pce-source-v1:LUK.15.20",
+              "book": "Luke",
+              "chapter": 15,
+              "verse": 20,
+              "text": "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him.",
+              "spanStart": 119,
+              "spanEnd": 160
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-esther",
+          "prompt": "Act out: Stepping slowly toward a king and touching the tip of his golden staff",
+          "action": "Stepping slowly toward a king and touching the tip of his golden staff",
+          "category": "person",
+          "answer": "Esther",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Esther 5:2.",
+          "evidence": [
+            {
+              "reference": "Esther 5:2",
+              "verseId": "kjv-pce-source-v1:EST.5.2",
+              "book": "Esther",
+              "chapter": 5,
+              "verse": 2,
+              "text": "And it was so, when the king saw Esther the queen standing in the court, [that] she obtained favour in his sight: and the king held out to Esther the golden sceptre that [was] in his hand. So Esther drew near, and touched the top of the sceptre.",
+              "spanStart": 192,
+              "spanEnd": 244
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-five-thousand",
+          "prompt": "Act out: Sharing a small packed lunch of bread and fish with a huge crowd",
+          "action": "Sharing a small packed lunch of bread and fish with a huge crowd",
+          "category": "event",
+          "answer": "the feeding of the five thousand",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is John 6:9.",
+          "evidence": [
+            {
+              "reference": "John 6:9",
+              "verseId": "kjv-pce-source-v1:JHN.6.9",
+              "book": "John",
+              "chapter": 6,
+              "verse": 9,
+              "text": "There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?",
+              "spanStart": 32,
+              "spanEnd": 72
+            }
+          ],
+          "difficulty": 2,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-elijah",
+          "prompt": "Act out: Sitting beside a stream while big black birds bring you food",
+          "action": "Sitting beside a stream while big black birds bring you food",
+          "category": "person",
+          "answer": "Elijah",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is 1 Kings 17:6.",
+          "evidence": [
+            {
+              "reference": "1 Kings 17:6",
+              "verseId": "kjv-pce-source-v1:1KI.17.6",
+              "book": "1 Kings",
+              "chapter": 17,
+              "verse": 6,
+              "text": "And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook.",
+              "spanStart": 4,
+              "spanEnd": 42
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-nehemiah",
+          "prompt": "Act out: Stacking stones into a long wall while holding a tool",
+          "action": "Stacking stones into a long wall while holding a tool",
+          "category": "person",
+          "answer": "Nehemiah",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Nehemiah 4:6.",
+          "evidence": [
+            {
+              "reference": "Nehemiah 4:6",
+              "verseId": "kjv-pce-source-v1:NEH.4.6",
+              "book": "Nehemiah",
+              "chapter": 4,
+              "verse": 6,
+              "text": "So built we the wall; and all the wall was joined together unto the half thereof: for the people had a mind to work.",
+              "spanStart": 0,
+              "spanEnd": 20
+            }
+          ],
+          "difficulty": 3,
+          "withdrawn": false,
+          "withdrawnReason": null
+        },
+        {
+          "id": "charade-ruth",
+          "prompt": "Act out: Bending down in a field to pick up leftover grain behind the harvesters",
+          "action": "Bending down in a field to pick up leftover grain behind the harvesters",
+          "category": "person",
+          "answer": "Ruth",
+          "note": "Pass the phone to the actor. No camera. The others guess; the passage is Ruth 2:3.",
+          "evidence": [
+            {
+              "reference": "Ruth 2:3",
+              "verseId": "kjv-pce-source-v1:RUT.2.3",
+              "book": "Ruth",
+              "chapter": 2,
+              "verse": 3,
+              "text": "And she went, and came, and gleaned in the field after the reapers: and her hap was to light on a part of the field [belonging] unto Boaz, who [was] of the kindred of Elimelech.",
+              "spanStart": 28,
+              "spanEnd": 66
+            }
+          ],
+          "difficulty": 3,
           "withdrawn": false,
           "withdrawnReason": null
         }
-      ]
+      ],
+      "deal": 6
     }
   ]
 }

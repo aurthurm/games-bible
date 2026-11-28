@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/celebration.dart';
+import '../../../design_system/result_card.dart';
 import '../application/connections_session.dart';
 import '../domain/connections.dart';
 
@@ -23,9 +25,7 @@ class ConnectionsScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Boards finished', style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 8),
-              Text('${state.sessionXp} practice XP on this device.', style: const TextStyle(fontSize: 16)),
+              SessionCelebration(xp: state.sessionXp, title: 'Boards finished'),
               const SizedBox(height: 16),
               FilledButton(
                 key: const Key('connections-home'),
@@ -48,7 +48,7 @@ class ConnectionsScreen extends ConsumerWidget {
               await ref.read(connectionsControllerProvider.notifier).pause();
               if (context.mounted) context.go('/');
             },
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
@@ -83,14 +83,11 @@ class ConnectionsScreen extends ConsumerWidget {
           ],
           if (pending != null) ...[
             const SizedBox(height: 8),
-            Text(
-              pending.correctCount > 0 ? 'Correct' : 'Those four do not belong together.',
-              key: const Key('connections-result'),
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: pending.correctCount > 0 ? BibleColors.success : BibleColors.error,
-              ),
+            ResultCard(
+              key: ValueKey('result-${state.index}'),
+              correct: pending.correctCount > 0,
+              title: pending.correctCount > 0 ? 'Correct' : 'Those four do not belong together.',
+              titleKey: const Key('connections-result'),
             ),
           ],
           const SizedBox(height: 12),

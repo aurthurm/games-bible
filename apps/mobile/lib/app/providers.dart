@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderException;
 
 import '../features/gameplay/application/play_session.dart';
 import '../features/gameplay/domain/chapter_challenge.dart';
@@ -15,6 +16,8 @@ import '../features/gameplay/domain/who_am_i.dart';
 import '../features/home/play_suggestion.dart';
 import '../features/home/review_queue.dart';
 import '../features/progress/progress_store.dart';
+import '../features/sync/sync_service.dart';
+import '../features/together/room_api.dart';
 
 final packProvider = Provider<FinishTheVersePack>((ref) {
   throw StateError('FinishTheVersePack was not loaded');
@@ -23,6 +26,14 @@ final packProvider = Provider<FinishTheVersePack>((ref) {
 final progressStoreProvider = Provider<ProgressStore>((ref) {
   throw StateError('ProgressStore was not opened');
 });
+
+/// Screen-axis acceleration in m/s² from the phone. Null where there is no sensor, and in tests unless one is faked.
+final tiltSourceProvider = Provider<Stream<double>?>((ref) => null);
+
+/// Set in main. Tests leave it empty, so no timers run behind them.
+final syncServiceProvider = Provider<SyncService?>((ref) => null);
+
+final roomApiFactoryProvider = Provider<RoomApiFactory>((ref) => RoomApi.new);
 
 final whoPackProvider = Provider<WhoAmIPack>((ref) {
   throw StateError('WhoAmIPack was not loaded');
@@ -59,9 +70,27 @@ final localRoundPackProvider = Provider<LocalRoundPack>((ref) {
 /// Active question counts for shelf tiles. Empty until the packs are loaded.
 final questionCountsProvider = Provider<Map<String, int>>((ref) => const {});
 
+/// Modes the packs mark as cut. The home shelves and suggestions skip them.
+final hiddenGamesProvider = Provider<Set<String>>((ref) => const {});
+
+final streakProvider = FutureProvider.autoDispose<StreakSummary>((ref) async {
+  return dailyStreak(await ref.watch(progressStoreProvider).plays(), DateTime.now());
+});
+
+/// The app loads every pack before it starts. A test that loads only some gets no memory reviews from the rest.
+T? _loaded<T>(Ref ref, Provider<T> provider) {
+  try {
+    return ref.read(provider);
+  } on ProviderException {
+    return null;
+  }
+}
+
 final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
   final store = ref.watch(progressStoreProvider);
-  final summary = summarizePlays(await store.plays());
+  final plays = await store.plays();
+  final summary = summarizePlays(plays);
+  final cards = await store.memoryCards();
   return HomeSnapshot(
     checkpoint: await store.loadCheckpoint(),
     whoHome: whoHomeFrom(await store.loadGameCheckpoint(whoAmIGameId)),
@@ -76,10 +105,21 @@ final homeSnapshotProvider = FutureProvider<HomeSnapshot>((ref) async {
     },
     totalXp: await store.totalXp(),
     cleanRecalls: await store.cleanRecallCount(),
-    reviewQueue: reviewQueueFrom(await store.attempts()),
+    reviewQueue: mergeReviews(
+      dueReviews(await store.attempts(), DateTime.now()),
+      cards.isEmpty
+          ? const []
+          : memoryReviews(
+              cards,
+              DateTime.now(),
+              finish: _loaded(ref, packProvider),
+              scramble: _loaded(ref, scramblePackProvider),
+            ),
+    ),
     playCounts: summary.counts,
     lastPlayedAt: summary.lastPlayedAt,
     dailyCheckpoint: await store.loadGameCheckpoint(dailyFiveGameId),
+    streak: dailyStreak(plays, DateTime.now()),
   );
 });
 
@@ -100,6 +140,7 @@ class HomeSnapshot {
     required this.playCounts,
     required this.lastPlayedAt,
     required this.dailyCheckpoint,
+    this.streak = StreakSummary.none,
   });
 
   final SessionCheckpoint? checkpoint;
@@ -117,6 +158,7 @@ class HomeSnapshot {
   final Map<String, int> playCounts;
   final Map<String, String> lastPlayedAt;
   final String? dailyCheckpoint;
+  final StreakSummary streak;
 }
 
 class PlayController extends Notifier<PlayViewState> {

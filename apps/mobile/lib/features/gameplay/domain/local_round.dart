@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'finish_the_verse.dart';
 
-/// Remaining local P1 rounds. Detective, friend challenges, live rooms,
-/// and family profiles are listed as blocked and are not playable.
+/// Local rounds. Friend challenges, live rooms, and family profiles are listed
+/// as blocked and are not playable here.
 const localRoundXp = 100;
+const verseRepairGameId = 'verse-repair';
 
 enum LocalKind { choose, order, type, spell, grid, act }
 
@@ -88,13 +89,13 @@ const localGames = <LocalGameInfo>[
   LocalGameInfo(
     id: 'word-search',
     title: 'Bible Word Search',
-    summary: 'Find the name across the grid.',
+    summary: 'Find the names in a fresh letter grid. Drag across a word, or tap its first and last letter. A word list works too.',
     categoryId: 'words',
   ),
   LocalGameInfo(
     id: 'charades',
     title: 'Bible Charades',
-    summary: 'Pass the phone. Act the prompt. No camera and no timer.',
+    summary: 'Act out a Bible person or event in silence while your team guesses. Pass the phone between teams.',
     categoryId: 'people',
   ),
   LocalGameInfo(
@@ -124,7 +125,7 @@ const localGames = <LocalGameInfo>[
   LocalGameInfo(
     id: 'bible-taboo',
     title: 'Bible Taboo',
-    summary: 'Describe the term without the forbidden words. The app does not listen.',
+    summary: 'Describe a Bible term without saying the forbidden words. Teams take turns against a timer.',
     categoryId: 'people',
   ),
   LocalGameInfo(
@@ -142,91 +143,91 @@ const localGames = <LocalGameInfo>[
   LocalGameInfo(
     id: 'teach-the-scholar',
     title: 'Teach the Confused Scholar',
-    summary: 'Correct a mixed-up name with the verse.',
+    summary: 'A study note has a mix-up. Pick the correction the verse supports, and say it in your own words if you like.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'reviewed-riddle',
-    title: 'Reviewed Bible Riddle',
-    summary: 'The riddle is in the pack. This device did not write it.',
+    title: 'Bible Riddles',
+    summary: 'Solve a riddle written by hand for this pack. Ask for up to three hints.',
     categoryId: 'words',
   ),
   LocalGameInfo(
     id: 'yes-no-unknown',
-    title: 'Yes, No, or Unknown',
-    summary: 'Unknown means the verse does not say. A long chat is not included.',
+    title: 'Ask Twenty Questions',
+    summary: 'Ask a few yes, no, or unknown questions about a hidden person or object, then name it.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'draw-and-guess',
     title: 'Draw and Guess',
-    summary: 'Draw on paper. The app has no canvas and does not save a picture.',
+    summary: 'Draw a Bible object on the screen while your team guesses. Nothing is saved.',
     categoryId: 'people',
   ),
   LocalGameInfo(
     id: 'adaptive-duel',
     title: 'Adaptive Bible Duel',
-    summary: 'Practice on this device. There is no other player. A correct answer opens the next level later.',
+    summary: 'Play against a labelled practice bot. Your result sets the level of the next duel.',
     categoryId: 'recall',
   ),
   LocalGameInfo(
     id: 'team-relay',
-    title: 'Pass and Play Relay',
-    summary: 'Three questions on one phone. There is no live room.',
-    categoryId: 'groups',
+    title: 'Team Bible Relay',
+    summary: 'Teams pass one phone through three linked stages: name the person, find the words, find the evidence.',
+    categoryId: 'people',
   ),
   LocalGameInfo(
     id: 'bible-detective',
     title: 'Bible Detective',
-    summary: 'A draft courtyard. The picture is fictional. The verse is the case.',
+    summary: 'Inspect the drawn scene, collect clues, and decide what the verse says. Props that are not in the verse are marked.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'escape-the-bible-room',
     title: 'Escape the Bible Room',
-    summary: 'An invented archive. The verse, not the lock, is the way out.',
+    summary: 'Open locks with invented props and scripture clues to reach the exit. There is no timer.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'journey-through-the-bible',
     title: 'Journey Through the Bible',
-    summary: 'A story path with four stops. It is not a map.',
+    summary: 'Tap the stops on a story route, then put them in the order the book tells them. It is not a map.',
     categoryId: 'order',
   ),
   LocalGameInfo(
     id: 'character-quest',
     title: 'Character Quest',
-    summary: 'Ruth, chapter by chapter. The pictures are not a portrait of a real face.',
+    summary: 'Follow one person episode by episode and fill a journal from the verses.',
     categoryId: 'people',
   ),
   LocalGameInfo(
     id: 'artifact-adventure',
     title: 'Artifact Adventure',
-    summary: 'A drawn sling. It is not an archaeological artefact.',
+    summary: 'Inspect an object, connect it to its passage, and unlock a journal entry. Pictures are generic, not archaeology.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'explain-it-simply',
     title: 'Explain It Simply',
-    summary: 'Write in your own words. Those words are not graded. The verse check is.',
+    summary: 'Read a short passage, pick its main point, and explain it in your own words if you like.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'retell-the-story',
     title: 'Retell the Story',
-    summary: 'Type a retelling if you want. Only the event order is scored.',
+    summary: 'Put the events in the order the chapter tells them. A retelling in your own words is optional.',
     categoryId: 'order',
   ),
   LocalGameInfo(
     id: 'bible-analogy',
     title: 'Bible Analogy Challenge',
-    summary: 'A made-up modern scene. Pick the reviewed story it was written to match.',
+    summary: 'A made-up modern scene. Pick the story it was written to match.',
     categoryId: 'evidence',
   ),
   LocalGameInfo(
     id: 'witness-interview',
     title: 'Witness Interview',
-    summary: 'A fictional witness. The only answers are the words of the verse.',
+    summary: 'Question a fictional witness who can only repeat the verses, then decide what happened.',
     categoryId: 'people',
   ),
 ];
@@ -264,8 +265,15 @@ class LocalItem {
     this.image = '',
     this.caption = '',
     this.reflect = false,
+    this.difficulty = 2,
+    this.raw = const {},
   });
 
+  /// 1 easy, 2 medium, 3 hard. Packs written before the field existed read as 2.
+  final int difficulty;
+
+  /// The item as the pack wrote it. A mechanic reads its own fields from here.
+  final Map<String, Object?> raw;
   final String id;
   final String prompt;
   final List<String> options;
@@ -288,8 +296,21 @@ class LocalGame {
     required this.kind,
     required this.roundSize,
     required this.items,
+    this.hidden = false,
+    this.hiddenReason,
+    this.mechanic = '',
+    this.deal,
   });
 
+  /// Names the play loop a pick-one, ordering or act game uses. Empty is the plain loop.
+  final String mechanic;
+
+  /// Items in one round when the pack states it. Otherwise [roundSize] clamped to 5 to 10.
+  final int? deal;
+
+  /// True when the pack marks the mode as cut. The home screen decides what to do with it.
+  final bool hidden;
+  final String? hiddenReason;
   final String id;
   final String title;
   final LocalKind kind;
@@ -347,7 +368,8 @@ class LocalRoundPack {
     final games = <LocalGame>[];
     for (final entry in json['games'] as List<Object?>) {
       if (entry is! Map<String, Object?>) throw const FormatException('Each local game must be an object');
-      games.add(_game(entry));
+      final game = _game(entry);
+      games.add(game);
     }
     final blocked = <Map<String, String>>[];
     for (final entry in json['blocked'] as List<Object?>) {
@@ -364,13 +386,39 @@ class LocalRoundPack {
   }
 }
 
+/// Rounds hold 5 to 10 items. A pack with `roundSize` 1 deals 5, or the whole pack if it is smaller.
+int localRoundCount(LocalGame game) {
+  final wanted = game.deal ?? game.roundSize.clamp(5, 10);
+  final active = game.active.length;
+  return wanted < active ? wanted : active;
+}
+
+/// Each seed starts where the previous round ended, so small packs walk through every item.
 List<LocalItem> localSessionForSeed(LocalGame game, int seed) {
   final active = game.active;
   if (active.isEmpty) throw StateError('${game.id} has no active items');
-  final count = game.roundSize.clamp(1, active.length);
-  final start = seed.abs() % active.length;
+  if (game.mechanic == 'quest') return questEpisodes(active, seed);
+  final count = localRoundCount(game);
+  final start = (count * (seed.abs() - 1).clamp(0, 1 << 30)) % active.length;
   return [for (var offset = 0; offset < count; offset++) active[(start + offset) % active.length]];
 }
+
+/// Character Quest deals one person's episodes in order, and the next person on each seed.
+List<LocalItem> questEpisodes(List<LocalItem> items, int seed) {
+  String who(LocalItem item) => item.raw['character'] as String? ?? '';
+  final people = <String>[];
+  for (final item in items) {
+    if (!people.contains(who(item))) people.add(who(item));
+  }
+  final pick = people[(seed.abs() - 1).clamp(0, 1 << 30) % people.length];
+  final episodes = [for (final item in items) if (who(item) == pick) item];
+  int episode(LocalItem item) => item.raw['episode'] is int ? item.raw['episode'] as int : 0;
+  episodes.sort((a, b) => episode(a).compareTo(episode(b)));
+  return episodes;
+}
+
+/// Crossword clues are one puzzle, so the answers stay hidden until the set is reviewed.
+bool revealsAtReview(String gameId) => gameId == 'bible-crossword';
 
 bool localAnswerMatches(LocalKind kind, LocalItem item, {String? selected, List<String>? order, String? typed, String? spelled, String? found}) {
   switch (kind) {
@@ -404,6 +452,7 @@ String localHomePhase(String? raw) {
     final decoded = jsonDecode(raw);
     if (decoded is! Map<String, Object?>) return 'none';
     return switch (decoded['phase']) {
+      'review' => 'playing',
       'playing' => 'playing',
       'complete' => 'complete',
       _ => 'none',
@@ -426,6 +475,10 @@ LocalGame _game(Map<String, Object?> json) {
     kind: kind,
     roundSize: json['roundSize'] as int,
     items: items,
+    hidden: json['hidden'] == true,
+    hiddenReason: json['hiddenReason'] as String?,
+    mechanic: json['mechanic'] as String? ?? '',
+    deal: json['deal'] is int ? json['deal'] as int : null,
   );
 }
 
@@ -436,14 +489,8 @@ LocalItem _item(LocalKind kind, Map<String, Object?> json) {
   final answer = json['answer'];
   final answerText = answer is List ? (answer).cast<String>().join('\n') : (answer as String? ?? '');
   final storedOptions = answer is List ? answer.cast<String>() : options;
-  if (kind == LocalKind.grid) {
-    final grid = [for (final row in json['grid'] as List<Object?>) row as String];
-    if (grid.isEmpty || grid.any((row) => row.length != grid.first.length)) {
-      throw const FormatException('A word search grid must be rectangular');
-    }
-    if (!grid.join().contains(answerText)) {
-      throw FormatException('${json['id']} grid does not contain $answerText');
-    }
+  if (kind == LocalKind.grid && (json['words'] is! List || (json['words'] as List).isEmpty)) {
+    throw FormatException('${json['id']} needs a word list for its grid');
   }
   final evidence = <LocalEvidence>[];
   for (final entry in json['evidence'] as List<Object?>) {
@@ -473,5 +520,7 @@ LocalItem _item(LocalKind kind, Map<String, Object?> json) {
     image: json['image'] as String? ?? '',
     caption: json['caption'] as String? ?? '',
     reflect: json['reflect'] == true,
+    difficulty: json['difficulty'] is int ? (json['difficulty'] as int).clamp(1, 3) : 2,
+    raw: json,
   );
 }

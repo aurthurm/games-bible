@@ -54,7 +54,7 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('trail-step'))).data,
       'Step 1 of 5 · Finish the Verse',
     );
-    expect(find.byKey(const Key('open-case')), findsOneWidget);
+    expect(find.byKey(const Key('open-case')), findsNothing);
 
     final height =
         tester.view.physicalSize.height / tester.view.devicePixelRatio;
@@ -108,7 +108,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await reveal(tester, find.byKey(const Key('shelf-words')));
     expect(tester.takeException(), isNull);
-    await reveal(tester, find.byKey(const Key('about-link')));
+    await reveal(tester, find.byKey(const Key('progress-link')));
     expect(tester.takeException(), isNull);
   });
 
@@ -165,13 +165,17 @@ void main() {
 
     expect(
       tester.widget<Text>(find.byKey(const Key('suggestion-title'))).data,
-      'Daily Bible Five',
+      'Who Am I?',
     );
     expect(
       tester.widget<Text>(find.byKey(const Key('trail-step'))).data,
-      'Finished for today',
+      'You have not tried this one yet.',
     );
-    expect(find.byKey(const Key('open-case')), findsOneWidget);
+    expect(
+      find.text('Daily Bible Five · Finished for today'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('open-case')), findsNothing);
     await tester.enterText(find.byKey(const Key('game-search')), 'Who Am I');
     await tester.pumpAndSettle();
     await reveal(tester, find.byKey(const Key('who-am-i')));
@@ -290,12 +294,13 @@ void main() {
     );
     await tester.pumpAndSettle();
     await startListedGame(tester, 'theme-trail');
-    expect(find.textContaining('does not decide a doctrine'), findsOneWidget);
+    expect(find.textContaining('does not decide a doctrine'), findsWidgets);
     await tester.tap(find.byKey(const Key('local-choice-0')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('local-submit')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Jesus wept'), findsWidgets);
+    expect(find.byKey(const Key('local-result')), findsOneWidget);
+    expect(find.byKey(const Key('local-continue')), findsOneWidget);
     await tester.tap(find.byKey(const Key('local-pause')));
     await tester.pumpAndSettle();
     await reveal(tester, find.byKey(const Key('theme-trail-resume')));
@@ -303,7 +308,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the detective draft picture fits a small phone', (tester) async {
+  testWidgets('the detective picture fits a small phone', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -336,19 +341,18 @@ void main() {
     await tester.pumpAndSettle();
     await startListedGame(tester, 'bible-detective');
     expect(find.byKey(const Key('scene-image')), findsOneWidget);
-    expect(find.byKey(const Key('spot-1')), findsOneWidget);
-    expect(find.byKey(const Key('spot-2')), findsOneWidget);
-    expect(find.byKey(const Key('spot-3')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('spot-2')));
-    await tester.pump();
-    expect(find.text('Spot 2 opens this question.'), findsOneWidget);
-    await reveal(tester, find.byKey(const Key('local-choice-0')));
-    expect(find.byKey(const Key('local-choice-0')), findsOneWidget);
-    expect(find.textContaining('Unreviewed draft'), findsOneWidget);
-    expect(find.textContaining('Fictional courtyard'), findsOneWidget);
+    expect(find.byKey(const Key('hotspot-h1')), findsOneWidget);
+    expect(find.byKey(const Key('hotspot-h2')), findsOneWidget);
+    expect(find.byKey(const Key('object-h1')), findsOneWidget);
+    expect(find.text('Illustration'), findsOneWidget);
     final image = tester.getRect(find.byKey(const Key('scene-image')));
     expect(image.width, lessThanOrEqualTo(360));
     expect(image.height, greaterThanOrEqualTo(48));
+    await tester.drag(find.byType(ListView).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('object-h1')));
+    await tester.pump();
+    expect(find.byKey(const Key('clue-h1')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

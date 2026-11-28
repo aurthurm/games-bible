@@ -6,7 +6,7 @@
   "ruleVersion": 1,
   "translationId": "kjv-pce-source-v1",
   "editionLabel": "King James Bible, Pure Cambridge Edition (supplied source)",
-  "rightsStatus": "unresolved-not-for-public-distribution",
+  "rightsStatus": "public-domain",
   "language": "en",
   "offline": true,
   "practiceOnly": true,
@@ -22,10 +22,10 @@
       "id": "book-genesis-beginning",
       "quotation": "In the beginning God created the heaven and the earth.",
       "options": [
-        "Genesis",
-        "Exodus",
         "John",
-        "Isaiah"
+        "Exodus",
+        "Isaiah",
+        "Genesis"
       ],
       "answer": "Genesis",
       "withdrawn": false,
@@ -39,16 +39,17 @@
         "text": "In the beginning God created the heaven and the earth.",
         "spanStart": 0,
         "spanEnd": 54
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "book-ruth-goest",
       "quotation": "whither thou goest, I will go",
       "options": [
-        "Ruth",
-        "Esther",
         "Judges",
-        "Nehemiah"
+        "Nehemiah",
+        "Ruth",
+        "Esther"
       ],
       "answer": "Ruth",
       "withdrawn": false,
@@ -62,16 +63,17 @@
         "text": "And Ruth said, Intreat me not to leave thee, [or] to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people [shall be] my people, and thy God my God:",
         "spanStart": 91,
         "spanEnd": 120
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "book-esther-kingdom",
       "quotation": "who knoweth whether thou art come to the kingdom for [such] a time as this?",
       "options": [
         "Esther",
-        "Ruth",
         "Nehemiah",
-        "Ezra"
+        "Ezra",
+        "Ruth"
       ],
       "answer": "Esther",
       "withdrawn": false,
@@ -85,16 +87,17 @@
         "text": "For if thou altogether holdest thy peace at this time, [then] shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for [such] a time as this?",
         "spanStart": 196,
         "spanEnd": 271
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "book-matthew-light",
       "quotation": "Ye are the light of the world.",
       "options": [
-        "Matthew",
-        "John",
         "Luke",
-        "Mark"
+        "Matthew",
+        "Mark",
+        "John"
       ],
       "answer": "Matthew",
       "withdrawn": false,
@@ -108,16 +111,17 @@
         "text": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
         "spanStart": 0,
         "spanEnd": 30
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "book-jonah-fish",
       "quotation": "Now the LORD had prepared a great fish to swallow up Jonah.",
       "options": [
-        "Jonah",
-        "Genesis",
         "Daniel",
-        "Job"
+        "Genesis",
+        "Job",
+        "Jonah"
       ],
       "answer": "Jonah",
       "withdrawn": true,
@@ -131,7 +135,440 @@
         "text": "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.",
         "spanStart": 0,
         "spanEnd": 59
-      }
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-jonah-vomited",
+      "quotation": "spake unto the fish, and it vomited out",
+      "options": [
+        "Micah",
+        "Jonah",
+        "Nahum",
+        "Hosea"
+      ],
+      "answer": "Jonah",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Jonah 2:10",
+        "verseId": "kjv-pce-source-v1:JON.2.10",
+        "book": "Jonah",
+        "chapter": 2,
+        "verse": 10,
+        "text": "And the LORD spake unto the fish, and it vomited out Jonah upon the dry [land].",
+        "spanStart": 13,
+        "spanEnd": 52
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-psalms-shepherd",
+      "quotation": "The LORD [is] my shepherd; I shall not want.",
+      "options": [
+        "Ecclesiastes",
+        "Isaiah",
+        "Psalms",
+        "Proverbs"
+      ],
+      "answer": "Psalms",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Psalm 23:1",
+        "verseId": "kjv-pce-source-v1:PSA.23.1",
+        "book": "Psalm",
+        "chapter": 23,
+        "verse": 1,
+        "text": "A Psalm of David. The LORD [is] my shepherd; I shall not want.",
+        "spanStart": 18,
+        "spanEnd": 62
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-proverbs-lean-not",
+      "quotation": "lean not unto thine own understanding",
+      "options": [
+        "Proverbs",
+        "Job",
+        "Ecclesiastes",
+        "Psalms"
+      ],
+      "answer": "Proverbs",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Proverbs 3:5",
+        "verseId": "kjv-pce-source-v1:PRO.3.5",
+        "book": "Proverbs",
+        "chapter": 3,
+        "verse": 5,
+        "text": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+        "spanStart": 44,
+        "spanEnd": 81
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-ecclesiastes-a-time",
+      "quotation": "a time to every purpose under the heaven",
+      "options": [
+        "Psalms",
+        "Ecclesiastes",
+        "Song of Solomon",
+        "Proverbs"
+      ],
+      "answer": "Ecclesiastes",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Ecclesiastes 3:1",
+        "verseId": "kjv-pce-source-v1:ECC.3.1",
+        "book": "Ecclesiastes",
+        "chapter": 3,
+        "verse": 1,
+        "text": "To every [thing there is] a season, and a time to every purpose under the heaven:",
+        "spanStart": 40,
+        "spanEnd": 80
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-isaiah-wings-as-eagles",
+      "quotation": "they shall mount up with wings as eagles",
+      "options": [
+        "Isaiah",
+        "Psalms",
+        "Jeremiah",
+        "Ezekiel"
+      ],
+      "answer": "Isaiah",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Isaiah 40:31",
+        "verseId": "kjv-pce-source-v1:ISA.40.31",
+        "book": "Isaiah",
+        "chapter": 40,
+        "verse": 31,
+        "text": "But they that wait upon the LORD shall renew [their] strength; they shall mount up with wings as eagles; they shall run, and not be weary; [and] they shall walk, and not faint.",
+        "spanStart": 63,
+        "spanEnd": 103
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-jeremiah-thoughts-of-peace",
+      "quotation": "For I know the thoughts that I think toward you",
+      "options": [
+        "Ezekiel",
+        "Lamentations",
+        "Jeremiah",
+        "Isaiah"
+      ],
+      "answer": "Jeremiah",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Jeremiah 29:11",
+        "verseId": "kjv-pce-source-v1:JER.29.11",
+        "book": "Jeremiah",
+        "chapter": 29,
+        "verse": 11,
+        "text": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+        "spanStart": 0,
+        "spanEnd": 47
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-daniel-writing-on-the-wall",
+      "quotation": "MENE, MENE, TEKEL, UPHARSIN",
+      "options": [
+        "Esther",
+        "Ezekiel",
+        "Jeremiah",
+        "Daniel"
+      ],
+      "answer": "Daniel",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Daniel 5:25",
+        "verseId": "kjv-pce-source-v1:DAN.5.25",
+        "book": "Daniel",
+        "chapter": 5,
+        "verse": 25,
+        "text": "And this [is] the writing that was written, MENE, MENE, TEKEL, UPHARSIN.",
+        "spanStart": 44,
+        "spanEnd": 71
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-micah-do-justly",
+      "quotation": "to do justly, and to love mercy, and to walk humbly with thy God",
+      "options": [
+        "Amos",
+        "Micah",
+        "Zechariah",
+        "Hosea"
+      ],
+      "answer": "Micah",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Micah 6:8",
+        "verseId": "kjv-pce-source-v1:MIC.6.8",
+        "book": "Micah",
+        "chapter": 6,
+        "verse": 8,
+        "text": "He hath shewed thee, O man, what [is] good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?",
+        "spanStart": 88,
+        "spanEnd": 152
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-habakkuk-the-just",
+      "quotation": "the just shall live by his faith",
+      "options": [
+        "Habakkuk",
+        "Zephaniah",
+        "Nahum",
+        "Haggai"
+      ],
+      "answer": "Habakkuk",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Habakkuk 2:4",
+        "verseId": "kjv-pce-source-v1:HAB.2.4",
+        "book": "Habakkuk",
+        "chapter": 2,
+        "verse": 4,
+        "text": "Behold, his soul [which] is lifted up is not upright in him: but the just shall live by his faith.",
+        "spanStart": 65,
+        "spanEnd": 97
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "book-job-my-redeemer-liveth",
+      "quotation": "my redeemer liveth",
+      "options": [
+        "Isaiah",
+        "Psalms",
+        "Job",
+        "Ruth"
+      ],
+      "answer": "Job",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Job 19:25",
+        "verseId": "kjv-pce-source-v1:JOB.19.25",
+        "book": "Job",
+        "chapter": 19,
+        "verse": 25,
+        "text": "For I know [that] my redeemer liveth, and [that] he shall stand at the latter [day] upon the earth:",
+        "spanStart": 18,
+        "spanEnd": 36
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-joshua-have-not-i-commanded",
+      "quotation": "Have not I commanded thee?",
+      "options": [
+        "Deuteronomy",
+        "Numbers",
+        "Judges",
+        "Joshua"
+      ],
+      "answer": "Joshua",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Joshua 1:9",
+        "verseId": "kjv-pce-source-v1:JOS.1.9",
+        "book": "Joshua",
+        "chapter": 1,
+        "verse": 9,
+        "text": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God [is] with thee whithersoever thou goest.",
+        "spanStart": 0,
+        "spanEnd": 26
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "book-john-whosoever-believeth",
+      "quotation": "whosoever believeth in him should not perish",
+      "options": [
+        "John",
+        "Romans",
+        "Luke",
+        "Matthew"
+      ],
+      "answer": "John",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "John 3:16",
+        "verseId": "kjv-pce-source-v1:JHN.3.16",
+        "book": "John",
+        "chapter": 3,
+        "verse": 16,
+        "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+        "spanStart": 69,
+        "spanEnd": 113
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-acts-witnesses-unto-me",
+      "quotation": "ye shall be witnesses unto me both in Jerusalem",
+      "options": [
+        "Romans",
+        "Revelation",
+        "Luke",
+        "Acts"
+      ],
+      "answer": "Acts",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Acts 1:8",
+        "verseId": "kjv-pce-source-v1:ACT.1.8",
+        "book": "Acts",
+        "chapter": 1,
+        "verse": 8,
+        "text": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
+        "spanStart": 76,
+        "spanEnd": 123
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-romans-all-things-work-together",
+      "quotation": "all things work together for good to them that love God",
+      "options": [
+        "Hebrews",
+        "Romans",
+        "Galatians",
+        "Ephesians"
+      ],
+      "answer": "Romans",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Romans 8:28",
+        "verseId": "kjv-pce-source-v1:ROM.8.28",
+        "book": "Romans",
+        "chapter": 8,
+        "verse": 28,
+        "text": "And we know that all things work together for good to them that love God, to them who are the called according to [his] purpose.",
+        "spanStart": 17,
+        "spanEnd": 72
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-1corinthians-the-greatest-of-these",
+      "quotation": "these three; but the greatest of these",
+      "options": [
+        "James",
+        "2 Corinthians",
+        "1 Corinthians",
+        "Romans"
+      ],
+      "answer": "1 Corinthians",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "1 Corinthians 13:13",
+        "verseId": "kjv-pce-source-v1:1CO.13.13",
+        "book": "1 Corinthians",
+        "chapter": 13,
+        "verse": 13,
+        "text": "And now abideth faith, hope, charity, these three; but the greatest of these [is] charity.",
+        "spanStart": 38,
+        "spanEnd": 76
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-philippians-all-things-through-christ",
+      "quotation": "I can do all things through Christ which strengtheneth me.",
+      "options": [
+        "Ephesians",
+        "Colossians",
+        "Galatians",
+        "Philippians"
+      ],
+      "answer": "Philippians",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Philippians 4:13",
+        "verseId": "kjv-pce-source-v1:PHP.4.13",
+        "book": "Philippians",
+        "chapter": 4,
+        "verse": 13,
+        "text": "I can do all things through Christ which strengtheneth me.",
+        "spanStart": 0,
+        "spanEnd": 58
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "book-hebrews-substance-of-things-hoped-for",
+      "quotation": "faith is the substance of things hoped for",
+      "options": [
+        "Romans",
+        "James",
+        "Hebrews",
+        "1 Peter"
+      ],
+      "answer": "Hebrews",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Hebrews 11:1",
+        "verseId": "kjv-pce-source-v1:HEB.11.1",
+        "book": "Hebrews",
+        "chapter": 11,
+        "verse": 1,
+        "text": "Now faith is the substance of things hoped for, the evidence of things not seen.",
+        "spanStart": 4,
+        "spanEnd": 46
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "book-revelation-no-more-death",
+      "quotation": "there shall be no more death, neither sorrow, nor crying",
+      "options": [
+        "Revelation",
+        "Isaiah",
+        "Jude",
+        "1 John"
+      ],
+      "answer": "Revelation",
+      "withdrawn": false,
+      "withdrawnReason": null,
+      "evidence": {
+        "reference": "Revelation 21:4",
+        "verseId": "kjv-pce-source-v1:REV.21.4",
+        "book": "Revelation",
+        "chapter": 21,
+        "verse": 4,
+        "text": "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.",
+        "spanStart": 55,
+        "spanEnd": 111
+      },
+      "difficulty": 2
     }
   ]
 }

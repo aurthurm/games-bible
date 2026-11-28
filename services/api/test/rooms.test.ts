@@ -1,19 +1,17 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { readFileSync } from 'node:fs'
 import type { AddressInfo } from 'node:net'
 import { test } from 'node:test'
-import { fileURLToPath } from 'node:url'
 
 import { serve } from '@hono/node-server'
 
 import { createApp } from '../src/app.ts'
+import { fixturePacks, genesisText, makeClock, verseText } from './support/fixtures.ts'
 
-const contentDir = fileURLToPath(new URL('../../../apps/mobile/assets/packs/', import.meta.url))
-const verseText = 'Intreat me not to leave thee'
+const contentDir = fixturePacks()
 
-function boot(limits?: { answersPer10s?: number; joinsPerMinute?: number }) {
-  return createApp({ dataFile: ':memory:', contentDir, ...limits })
+function boot(options: { answersPer10s?: number; joinsPerMinute?: number; clock?: () => number } = {}) {
+  return createApp({ dataFile: ':memory:', contentDir, sweepMs: 0, ...options })
 }
 
 async function post(app: { request: (input: string, init?: RequestInit) => Promise<Response> }, path: string, token: string | undefined, body?: unknown) {
@@ -54,7 +52,7 @@ test('health and the catalogue hide verse text and answer keys', async () => {
 })
 
 test('two players share a question and the other player cannot see the result early', async () => {
-  const { app } = boot()
+  const { app } = boot({ clock: makeClock() })
   const host = await signIn(app, 'Ada')
   const guest = await signIn(app, 'Ben')
   const created = await post(app, '/v1/tenants/global/rooms', host.token, { gameId: 'bible-crossword', questionCount: 1, cap: 2 })
@@ -71,7 +69,7 @@ test('two players share a question and the other player cannot see the result ea
     requestId: 'request-host-1',
   })
   assert.equal(first.body.correct, true)
-  assert.equal(first.body.points, 100)
+  assert.equal(first.body.points, 1000)
   assert.equal(first.body.text ?? first.text.includes(verseText), false)
   const repeated = await post(app, `/v1/rooms/${roomId}/answers`, host.token, {
     itemId: (started.body.question as { itemId: string }).itemId,
@@ -79,7 +77,7 @@ test('two players share a question and the other player cannot see the result ea
     requestId: 'request-host-1',
   })
   assert.equal(repeated.body.duplicate, true)
-  assert.equal(repeated.body.points, 100)
+  assert.equal(repeated.body.points, 1000)
   const hidden = await get(app, `/v1/rooms/${roomId}`, guest.token)
   assert.equal(hidden.text.includes('"correct"'), false)
   assert.equal(hidden.text.includes(verseText), false)
@@ -94,7 +92,7 @@ test('two players share a question and the other player cannot see the result ea
   assert.equal(revealed.body.revealed, true)
   assert.equal(revealed.text.includes(verseText), false)
   const totals = revealed.body.totals as { points: number }[]
-  assert.deepEqual(totals.map((row) => row.points), [100, 100])
+  assert.deepEqual(totals.map((row) => row.points), [1000, 1000])
 })
 
 test('a reused request id cannot change the answer', async () => {
@@ -164,10 +162,7 @@ test('an async challenge hides the other score until both finish', async () => {
 
 test('order questions are not shown in the answer order', async () => {
   const { app } = boot()
-  const pack = JSON.parse(readFileSync(fileURLToPath(new URL('../../../apps/mobile/assets/packs/local_p2_v1.json', import.meta.url)), 'utf8')) as {
-    games: { id: string; items: { options: string[] }[] }[]
-  }
-  const correct = pack.games.find((game) => game.id === 'passage-jigsaw')!.items[0]!.options
+  const correct = [genesisText, 'And the earth was without form, and void.', 'And God said, Let there be light.']
   const host = await signIn(app, 'Gail')
   const created = await post(app, '/v1/tenants/global/rooms', host.token, { gameId: 'passage-jigsaw', questionCount: 1 })
   await post(app, `/v1/rooms/${created.body.roomId}/start`, host.token)
@@ -180,7 +175,7 @@ test('order questions are not shown in the answer order', async () => {
     requestId: 'order-request',
   })
   assert.equal(scored.body.correct, true)
-  assert.equal(scored.text.includes('In the beginning God created the heaven and the earth.'), false)
+  assert.equal(scored.text.includes(genesisText), false)
 })
 
 test('answer bursts are limited', async () => {

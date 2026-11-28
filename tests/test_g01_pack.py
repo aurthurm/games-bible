@@ -107,7 +107,7 @@ class FinishTheVersePackTest(unittest.TestCase):
         self.assertNotEqual(self.audit["input_book_order"], CANONICAL_SOURCE_NAMES)
 
     def test_pack_quotes_are_exact_and_unambiguous(self) -> None:
-        self.assertEqual(self.pack["rightsStatus"], "unresolved-not-for-public-distribution")
+        self.assertEqual(self.pack["rightsStatus"], "public-domain")
         self.assertFalse(self.pack["independentReview"])
         self.assertTrue(self.pack["practiceOnly"])
         self.assertEqual(self.pack["scoring"], {"correct": 100, "correctWithHint": 60, "incorrect": 0})
@@ -170,6 +170,21 @@ class FinishTheVersePackTest(unittest.TestCase):
             self.assertTrue(teaching.strip())
             self.assertNotEqual(teaching, item["text"])
         self.assertGreaterEqual(active, 33)
+
+    def test_old_testament_spread_and_difficulty(self) -> None:
+        active = [item for item in self.pack["items"] if not item["withdrawn"]]
+        ot_books = set(CANONICAL_SOURCE_NAMES[:39])
+        old = [item for item in active if item["book"] in ot_books]
+        self.assertGreaterEqual(len(old), 15)
+        self.assertGreaterEqual(len({item["book"] for item in old}), 10)
+        john = [item for item in active if item["book"] == "John"]
+        self.assertLess(len(john) / len(active), 0.45)
+        seen: set[tuple] = set()
+        for item in active:
+            self.assertIn(item["difficulty"], (1, 2, 3))
+            key = (item["book"], item["chapter"], item["verse"], tuple(b["answer"] for b in item["blanks"]))
+            self.assertNotIn(key, seen)
+            seen.add(key)
 
 
 if __name__ == "__main__":

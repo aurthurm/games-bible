@@ -3,9 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/bible_theme.dart';
+import '../../../design_system/celebration.dart';
+import '../../../design_system/choice_tile.dart';
+import '../../../design_system/result_card.dart';
+import '../../../design_system/round_progress.dart';
 import '../application/name_that_book_session.dart';
 import '../application/who_said_it_session.dart';
 import '../domain/name_that_book.dart';
+import '../domain/option_order.dart';
 import '../domain/who_said_it.dart';
 
 class WhoSaidItScreen extends ConsumerWidget {
@@ -22,6 +27,7 @@ class WhoSaidItScreen extends ConsumerWidget {
       return const Scaffold(body: SafeArea(child: Padding(padding: EdgeInsets.all(20), child: Text('Loading…'))));
     }
     final pending = state.pending;
+    final options = shuffledOptions(item.options, state.seed + state.index);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Who Said It?'),
@@ -32,7 +38,7 @@ class WhoSaidItScreen extends ConsumerWidget {
               await ref.read(whoSaidControllerProvider.notifier).pause();
               if (context.mounted) context.go('/');
             },
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
@@ -47,7 +53,7 @@ class WhoSaidItScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
-          Text('${state.index + 1} of ${state.items.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          RoundProgress(index: state.index, total: state.items.length),
           const SizedBox(height: 8),
           Text(item.quotation, key: const Key('who-said-quotation'), style: scriptureStyle),
           const SizedBox(height: 8),
@@ -56,32 +62,31 @@ class WhoSaidItScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(state.notice!, key: const Key('who-said-notice'), style: const TextStyle(color: BibleColors.error)),
           ],
-          if (pending != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              pending.correct ? 'Correct' : 'Not this speaker.',
-              key: const Key('who-said-result'),
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: pending.correct ? BibleColors.success : BibleColors.error),
-            ),
-            const SizedBox(height: 4),
-            Text(item.speakerNote, key: const Key('who-said-note')),
-            const SizedBox(height: 4),
-            Text(item.evidence.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text(item.evidence.text, style: scriptureStyle),
-          ],
           const SizedBox(height: 12),
-          for (var index = 0; index < item.options.length; index++)
+          for (var index = 0; index < options.length; index++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
+              child: ChoiceTile(
                 key: Key('speaker-$index'),
-                onPressed: pending == null ? () => ref.read(whoSaidControllerProvider.notifier).select(item.options[index]) : null,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  backgroundColor: state.selected == item.options[index] ? BibleColors.primarySoft : null,
-                ),
-                child: Text(item.options[index]),
+                label: options[index],
+                status: choiceStatus(option: options[index], selected: state.selected, answer: item.answer, revealed: pending != null),
+                onTap: pending == null ? () => ref.read(whoSaidControllerProvider.notifier).select(options[index]) : null,
               ),
+            ),
+          if (pending != null)
+            ResultCard(
+              key: ValueKey('result-${item.id}'),
+              correct: pending.correct,
+              title: pending.correct ? 'Correct' : 'Not this speaker.',
+              titleKey: const Key('who-said-result'),
+              xpGranted: pending.xpGranted,
+              duplicate: pending.duplicate,
+              children: [
+                Text(item.speakerNote, key: const Key('who-said-note')),
+                const SizedBox(height: 4),
+                Text(item.evidence.reference, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(item.evidence.text, style: scriptureStyle),
+              ],
             ),
         ],
       ),
@@ -103,6 +108,7 @@ class NameThatBookScreen extends ConsumerWidget {
       return const Scaffold(body: SafeArea(child: Padding(padding: EdgeInsets.all(20), child: Text('Loading…'))));
     }
     final pending = state.pending;
+    final options = shuffledOptions(item.options, state.seed + state.index);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Name That Book'),
@@ -113,7 +119,7 @@ class NameThatBookScreen extends ConsumerWidget {
               await ref.read(nameThatBookControllerProvider.notifier).pause();
               if (context.mounted) context.go('/');
             },
-            child: const Text('Pause'),
+            child: const Text('Save and leave'),
           ),
         ],
       ),
@@ -128,7 +134,7 @@ class NameThatBookScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
-          Text('${state.index + 1} of ${state.items.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: BibleColors.primary)),
+          RoundProgress(index: state.index, total: state.items.length),
           const SizedBox(height: 8),
           const Text('Which book are these words in?', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
@@ -137,30 +143,29 @@ class NameThatBookScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(state.notice!, key: const Key('book-notice'), style: const TextStyle(color: BibleColors.error)),
           ],
-          if (pending != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              pending.correct ? 'Correct' : 'Not this book.',
-              key: const Key('book-result'),
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: pending.correct ? BibleColors.success : BibleColors.error),
-            ),
-            const SizedBox(height: 4),
-            Text(item.evidence.reference, key: const Key('book-reference'), style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text(item.evidence.text, style: scriptureStyle),
-          ],
           const SizedBox(height: 12),
-          for (var index = 0; index < item.options.length; index++)
+          for (var index = 0; index < options.length; index++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
+              child: ChoiceTile(
                 key: Key('book-$index'),
-                onPressed: pending == null ? () => ref.read(nameThatBookControllerProvider.notifier).select(item.options[index]) : null,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  backgroundColor: state.selected == item.options[index] ? BibleColors.primarySoft : null,
-                ),
-                child: Text(item.options[index]),
+                label: options[index],
+                status: choiceStatus(option: options[index], selected: state.selected, answer: item.answer, revealed: pending != null),
+                onTap: pending == null ? () => ref.read(nameThatBookControllerProvider.notifier).select(options[index]) : null,
               ),
+            ),
+          if (pending != null)
+            ResultCard(
+              key: ValueKey('result-${item.id}'),
+              correct: pending.correct,
+              title: pending.correct ? 'Correct' : 'Not this book.',
+              titleKey: const Key('book-result'),
+              xpGranted: pending.xpGranted,
+              duplicate: pending.duplicate,
+              children: [
+                Text(item.evidence.reference, key: const Key('book-reference'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(item.evidence.text, style: scriptureStyle),
+              ],
             ),
         ],
       ),
@@ -215,7 +220,7 @@ class _Done extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('$xp practice XP on this device.', style: const TextStyle(fontSize: 16)),
+            SessionCelebration(xp: xp),
             const SizedBox(height: 16),
             FilledButton(key: Key(homeKey), onPressed: () => context.go('/'), child: const Text('Back home')),
           ],

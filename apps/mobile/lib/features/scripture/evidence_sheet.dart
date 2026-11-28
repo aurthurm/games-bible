@@ -29,7 +29,7 @@ Future<void> showEvidenceSheet({
               Text(pack.editionLabel, style: const TextStyle(fontSize: 14, height: 1.4)),
               const SizedBox(height: 8),
               const Text(
-                'The wording above is the supplied source text for this verse. It is not a generated quotation. Public distribution of this edition is still unresolved.',
+                'The wording above is the supplied source text for this verse. It is not a generated quotation.',
                 style: TextStyle(fontSize: 14, height: 1.45, color: BibleColors.muted),
               ),
             ],
